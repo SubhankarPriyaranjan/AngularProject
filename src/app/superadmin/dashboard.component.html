@@ -1,0 +1,479 @@
+<div class="box-content">
+  <div class="tab-content">
+    <div role="tabpanel" class="tab-pane active" id="dashboard">
+      <div *ngIf="isImageUpload">
+        <div class="form-group text-right">
+          <button class="btn"
+          data-dismiss="modal" data-target="#upload-profile-img" data-toggle="modal"
+          title="Upload Profile Image" data-backdrop="static" #openUploadBtn>
+          <i class="fa fa-upload" aria-hidden="true"></i> Upload Profile Pic</button>         
+        </div>
+      </div>
+      <div *ngIf="updateOrgData">
+        <div class="form-group text-right">
+          <button class="btn"
+          data-dismiss="modal" data-target="#update-org-data" data-toggle="modal" style="display: none;"
+          title="Update org data" data-backdrop="static" #openUpdateOrgBtn>
+          <i class="fa fa-upload" aria-hidden="true"></i> Update org data</button>       
+        </div>
+      </div>
+
+      <div class="row no-space">
+
+        <div class="dashboardUI" style="width:100%">
+
+          <div class="row row-top-action  dashboard-header">
+
+            <div class="">
+              <div class="pull-left">
+                <div class="dashboard-header-text">Home/ Dashboard</div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="row selectDate">
+            <div class="form-group ">
+              <select class="form-control" (change)="onChangeDate(selectDate.value)" #selectDate [disabled]="isLoading">
+                <option value="yearToDate">YTD (Year to Date)</option>
+                <option value="today">Today</option>
+                <option value="lastOneMonth">Last 1 Month</option>
+                <option value="lastThreeMonth">Last 3 Month</option>
+                <option value="lastSixMonth">Last 6 Month</option>
+                <option value="lastOneYear">Last 1 Year</option>
+                <option value="currentFiscalYear">Current Fiscal Year</option>
+                <option value="selectDateFromCalender">Choose dates</option>
+              </select>
+            </div>
+            <div class="chooseDate" *ngIf="IsUserSelectDate">
+              <div class="form-group">
+
+                <span>From:- </span><span>
+                  <app-datepicker [startDate]='today' [maxDate]='maxFromDate'
+                    (dateChangeEmitter)="onChooseDate($event,'from')"></app-datepicker>
+                </span>
+              </div>
+              <div class="form-group">
+
+                <span> To:- </span><span>
+                  <app-datepicker [startDate]='today' [maxDate]="today" (dateChangeEmitter)="onChooseDate($event,'to')"
+                    [minDate]="minToDate"></app-datepicker>
+                </span>
+              </div>
+              <div class="form-group" *ngIf="IsUserSelectDate">
+                <input type="submit" value="Go" class="btn" (click)="goToChooseDate()" [disabled]="isLoading" />
+              </div>
+            </div>
+          </div>
+          <div class="row" style="font-size:20px; color: #721c24; width: 100%;" *ngIf="message">
+            <div class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+              <p class="alert text-center"><strong>{{message}}</strong></p>
+            </div>
+          </div>
+          <div class="" *ngIf="!message">
+            <div class="" *ngIf="bestProductDetails && bestProductDetails.length > 0">
+              <div class="text-center selectedOptionHeader">{{selectedOption}} ({{startDate | date : 'mediumDate'}} -
+                {{endDate |
+                date : 'mediumDate'}})</div>
+              <div class="dashboard-body">
+                <div class="status-div row">
+                  <!--   -->
+                  <div class="col-sm-12 col-md-6 col-lg-4 ">
+                    <div class="" *ngIf="bestProductDetails && bestProductDetails.length > 0">
+                      <dashboard-header-card [CardCssColor]="dashboardScema.Product.StatusCardCssClass"
+                        [Heading]="productHeadingText" [StatusPercentage]="bestProductPercentage[0]"
+                        [SubHeading]="bestProductDetails[0]" [Body]="productBodyText">
+                      </dashboard-header-card>
+                    </div>
+                  </div>
+                  <div class=" col-sm-12 col-md-6 col-lg-4 ">
+                    <!-- TODO: Replace All  hard-coded value to actual Data -->
+                    <div class="" *ngIf="bestRetailerDetails && bestRetailerDetails.length > 0">
+                      <dashboard-header-card [CardCssColor]="dashboardScema.Retailer.StatusCardCssClass"
+                        [Heading]="retailerHeadingText" [StatusPercentage]="bestRetailerPercentage[0]"
+                        [SubHeading]="bestRetailerDetails[0]" [Body]="retailerBodyText">
+                      </dashboard-header-card>
+                    </div>
+                  </div>
+                  <div class="col-sm-12 col-md-6 col-lg-4 ">
+                    <div class="" *ngIf="bestDistributorDetails && bestDistributorDetails.length > 0">
+                      <dashboard-header-card [CardCssColor]="dashboardScema.Distributor.StatusCardCssClass"
+                        [Heading]="distributorHeadingText" [StatusPercentage]="bestDistributorPercentage[0]"
+                        [SubHeading]="bestDistributorDetails[0]" [Body]="distributorBodyText">
+                      </dashboard-header-card>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="dashboard-subheader box-shadow">
+                <div>
+                  <h3>Business of Organisation</h3>
+                </div>
+              </div>
+              <div class="totalBalanceContainer">
+                <div class="lefttotalBalance">
+                    <div class="contenttotalBalance" style="padding-bottom: 10px;">Total Business: 
+                      <span *ngIf="(collectionAndCreditDetails.TotalBalance != undefined || collectionAndCreditDetails.TotalBalance != null )">{{currency}} {{collectionAndCreditDetails.TotalBalance | number : '1.2-2'}}</span>
+                      <span *ngIf="(collectionAndCreditDetails.TotalBalance == undefined || collectionAndCreditDetails.TotalBalance == null )">N/A</span>
+                      </div>
+                    <div class="contenttotalBalance">Collection: 
+                      <span *ngIf="(collectionAndCreditDetails.Collection != undefined || collectionAndCreditDetails.Collection != null )">{{currency}} {{collectionAndCreditDetails.Collection | number : '1.2-2'}}</span>
+                      <span *ngIf="(collectionAndCreditDetails.Collection == undefined || collectionAndCreditDetails.Collection == null )">N/A</span>
+                      </div>
+                </div>
+                <div class="righttotalBalance">
+                    <div class="contenttotalBalance" style="padding-bottom: 10px;">Total Receivable: 
+                      <span *ngIf="(collectionAndCreditDetails.Credit != undefined || collectionAndCreditDetails.Credit != null )">{{currency}} {{collectionAndCreditDetails.Credit | number : '1.2-2'}}</span>
+                      <span *ngIf="(collectionAndCreditDetails.Credit == undefined || collectionAndCreditDetails.Credit == null )">N/A</span>
+                      </div>
+                    <div class="contenttotalBalance">Total Payable: <span *ngIf="(collectionAndCreditDetails.TotalPaybleBalance != undefined || collectionAndCreditDetails.TotalPaybleBalance != null )">{{currency}} {{collectionAndCreditDetails.TotalPaybleBalance | number : '1.2-2'}}</span>
+                      <span *ngIf="(collectionAndCreditDetails.TotalPaybleBalance == undefined || collectionAndCreditDetails.TotalPaybleBalance == null )">N/A</span></div>
+                </div>
+            </div>
+              <div class='chart-box'>
+                <div class="doughnut-chart-box">
+                  <div class="row no-space">
+
+                    <div class="col-12 col-sm-12 col-md-6  col-lg-6 no-space">
+                      <div class="" *ngIf="bestProductDetails && bestProductDetails.length > 0">
+                        <dashboard-chart-details [chartCardheader]="dashboardScema.Product.ChartCardHeading"
+                          [totalBalance]="collectionAndCreditDetails.TotalBalance"
+                          [collectionBalance]="collectionAndCreditDetails.Collection"
+                          [creditBalance]="collectionAndCreditDetails.Credit" [doughnutChartLabels]="bestProductDetails"
+                          [doughnutChartData]="bestProductPercentage" [barChartLabels]="bestProductDetails"
+                          [barChartData]="barChartProductData">
+                          <!--[collectionBalance]="dashboardScema.Product.CollectionBalance"
+                                    [creditBalance]="dashboardScema.Product.CreditBalance"
+                                    [businessBalance]="dashboardScema.Product.BusinessBalance"
+                                    -->
+                        </dashboard-chart-details>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-sm-12 col-md-6  col-lg-6 no-space">
+                      <div class="" *ngIf="bestRetailerDetails && bestRetailerDetails.length > 0">
+                        <dashboard-chart-details [chartCardheader]="dashboardScema.Retailer.ChartCardHeading"
+                          [totalBalance]="collectionAndCreditDetails.TotalBalance"
+                          [collectionBalance]="collectionAndCreditDetails.Collection"
+                          [creditBalance]="collectionAndCreditDetails.Credit"
+                          [doughnutChartLabels]="bestRetailerDetails" [doughnutChartData]="bestRetailerPercentage"
+                          [barChartLabels]="bestRetailerDetails" [barChartData]="barChartRetailerData">
+                        </dashboard-chart-details>
+                      </div>
+
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-6  col-lg-6 no-space">
+                      <div class="" *ngIf="bestDistributorDetails && bestDistributorDetails.length > 0">
+                        <dashboard-chart-details [chartCardheader]="dashboardScema.Distributor.ChartCardHeading"
+                          [totalBalance]="collectionAndCreditDetails.TotalBalance"
+                          [collectionBalance]="collectionAndCreditDetails.Collection"
+                          [creditBalance]="collectionAndCreditDetails.Credit"
+                          [doughnutChartLabels]="bestDistributorDetails" [doughnutChartData]="bestDistributorPercentage"
+                          [barChartLabels]="bestDistributorDetails" [barChartData]="barChartDistributorData">
+                        </dashboard-chart-details>
+                      </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-6  col-lg-6 no-space">
+                      <div class="row" style="font-size:20px; color: #721c24; width: 100%;" *ngIf="expiryAlertMessaage">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+                          <p class="alert text-center"><strong>{{expiryAlertMessaage}}</strong></p>
+                        </div>
+                      </div>
+
+                      <div class="expiryAlertBox"
+                        *ngIf="!expiryAlertMessaage && expiryAlertProductDetails && expiryAlertProductDetails.length">
+                        <div class="">
+                          <h3>Expiry Alert Products</h3>
+                          <div class="form-group p-1">
+                            <div class="box-search">
+                              <input class="form-control inline-form topSerachInput"  placeholder="Search Expiry Alert Products" type="text" [(ngModel)]="searchTerm"
+                                (keyup)="searchProductForExpiry()" [disabled]="isLoading">
+                              <button class="btn-search btn" (click)="searchProductForExpiry()"  [disabled]="isLoading"><i class="fa fa-search"
+                                  aria-hidden="true" ></i></button>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="row" style="font-size:20px; color: #721c24; width: 100%;" *ngIf="expmessage">
+                          <div class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+                            <p class="alert text-center"><strong>{{expmessage}}</strong></p>
+                          </div>
+                        </div>
+                        <div class="row no-space expiryDetailsBox" *ngIf="!expmessage">
+                          <div class="col-sm-6 no-space"
+                            *ngFor="let expiryPro of filterExpItems; let i=index">
+                            <div class="productBoxItem">
+                              <div class="product-header  row scroll-vertically">
+                                <div class="text-left "><span class="">{{expiryPro.Name}}</span></div>
+
+                              </div>
+                              <div class="row no-space pro-box ">
+                                <div class="col-sm-3 product-img-box">
+                                  <div class="product-img">
+
+
+                                    <img [src]="expiryPro.ImagePathUrl" class="img-responsive"
+                                      onerror="this.onerror=null;this.src='assets/images/Product_placeholder.jpg';">
+                                  </div>
+                                </div>
+                                <div class="col-sm-9 product-details scroll-vertically">
+                                  <div class="prodCode"><span>Product Code:</span><span>{{expiryPro.ProductCode}}</span>
+                                  </div>
+                                  <div class="">
+                                    <span>Batch/Lot No: </span><span>{{expiryPro.BatchnoLotNo }}</span>
+                                  </div>
+                                  <div class="" *ngIf="expiryPro.ManufacturerName">
+                                    <span>Brand Name: </span><span>{{expiryPro.ManufacturerName }}</span>
+                                  </div>
+                                  <div class="">
+                                    <span>Manufacture DATE: </span><span>{{expiryPro.Manufacturedate | date : 'mediumDate'}}</span>
+                                  </div>
+                                  <div class="">
+                                    <span>EXPIRY DATE: </span><span>{{expiryPro.Expdate | date : 'mediumDate'}}</span>
+                                  </div>
+                                  <div >
+                                    <span>Available Qty: </span><span>{{expiryPro.Total_Packed_Quantity}}:{{expiryPro.Total_Loose_Quantity}}</span>
+                                  </div>
+                                  <div class="capsuleBox redCapsule" [ngClass]="getStatusClasses(expiryPro.Status)">
+                                    <span>STATUS: </span><span>{{expiryPro.Status}}</span>
+                                  </div>
+
+
+                                </div>
+                              </div>
+                              <div class="details-btn "><span class="pull-left details-btn-text">Details</span><span
+                                  class="pull-right btn-icon pointer" (click)="onClickExpiryProduct(expiryPro)"
+                                  href="javascript:void(0)">
+
+                                  <img src="assets/images/right-arrow.png" class="img-responsive">
+                                </span></div>
+                            </div>
+                          </div>
+
+
+                        </div>
+                        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#inventoryModal"
+                          data-backdrop="static" hidden #inventoryDetailsBtn>
+                        </button>
+                        <div class="">
+                          <div class="modal fade" role="dialog" id="inventoryModal" tabindex="-1">
+                            <div class="modal-dialog inventory-modal">
+
+                              <div class="modal-content all-modal-content inventory-modal-content"
+                                >
+                                <div class="modal-header all-modal-header">
+                                  <h4 class="modal-title " *ngIf="inventoryDetailObj"> {{inventoryDetailObj.ProductName}}</h4>
+
+                                  <button type="button" class="close all-modal-closeBtn" data-dismiss="modal"
+                                    (click)="closeExpiryDetailsModal()"  #inventoryCloseBtn>&times;</button>
+
+                                </div>
+                                <div class="all-modal-body" *ngIf="inventoryDetailObj">
+                                  <div class="">
+                                    <div class="" *ngIf="inventoryDetailObj.HSNCode"><span>HSNCode:
+                                      </span><span>{{inventoryDetailObj.HSNCode}}</span></div>
+                                    <div class="item-qty">
+                                      <!--   <div class="capsuleBox yellowCapsule">Quantity:    <img src="assets/images/Green.png" class="img-responsive" width="10px"> {{inventoryDetailObj.Total_Packed_Quantity}} : {{inventoryDetailObj.Total_Loose_Quantity}}&nbsp;&nbsp;&nbsp;&nbsp;
+                            <img src="assets/images/Yellow.png" class="img-responsive" width="10px"> {{inventoryDetailObj.TotalIntransit_Packed_Quantity}} : {{inventoryDetailObj.TotalIntransit_Loose_Quantity}} Left</div> -->
+                                    </div>
+                                  </div>
+                                  <div class="inventory-warehouse-box">
+
+
+                                    <div class="inventory-warehouse"
+                                      *ngFor="let warehouse of inventoryDetailObj.WarehouseDetails; let i= index ">
+                                      <div class="row warehouse-details">
+                                        <div class="col-sm-2 ">
+                                          <div class="warehouse-logo">
+                                            <div class="" >W</div>
+                                          </div>
+                                        </div>
+                                        <div class="col-sm-10 ">
+                                          <div class="warehouse-address">
+
+                                            <div>
+                                              <div class="">
+                                                <span class="warehouse-name"
+                                                  *ngIf="warehouse.WarehouseName"><strong>{{warehouse.WarehouseName}}</strong></span>
+                                                <span class="warehouse-name" *ngIf="!warehouse.WarehouseName">Warehouse
+                                                  unavailable</span>
+                                              </div>
+                                              <div class="">
+                                                <!-- <span class="warehouse-batch"> Batch No: {{warehouse.BatchId}} </span> -->
+                                                <div *ngIf="warehouse.BatchLotNos">
+                                                  <div *ngFor="let Batch of warehouse.BatchLotNos">
+                                                    <div *ngIf="warehouse.Warehouse_ID  == Batch.Batch_WarehouseId">
+                                                      <span class="warehouse-batch"> Batch/Lot No: {{Batch.BatchnoLotNo}}, Qty: {{Batch.PurchaseDetail_Quantity}} </span>
+                                                    </div>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                            </div>
+                                            <div class="sub-small-text">
+                                              <span><i class="fa fa-map-marker" aria-hidden="true"></i></span>
+                                              <span
+                                                *ngIf="warehouse.WarehouseAddress.Address1">{{warehouse.WarehouseAddress.Address1}},
+                                                {{warehouse.WarehouseAddress.Address2}},
+                                                {{warehouse.WarehouseAddress.CityName}},
+                                                Pin: {{warehouse.WarehouseAddress.Pin}}</span>
+                                              <span *ngIf="!warehouse.WarehouseAddress.Address1">Address
+                                                unavailable</span>
+                                            </div>
+                                            <div class="sub-small-text">
+                                              <span><i aria-hidden="true" class="fa fa-envelope"></i></span><span
+                                                *ngIf="warehouse.WarehouseEmailId">{{warehouse.WarehouseEmailId}}</span>
+                                              <span *ngIf="!warehouse.WarehouseEmailId">eMail
+                                                unavailable</span>&nbsp;&nbsp;&nbsp;&nbsp;
+                                              <span> <i class="fa fa-phone" aria-hidden="true"></i></span><span
+                                                *ngIf="warehouse.WarehouseContactNo">{{warehouse.WarehouseContactNo}}</span>
+                                              <span *ngIf="!warehouse.WarehouseContactNo">Contact unavailable</span>
+                                            </div>
+                                            <div *ngIf="warehouse.BatchLotNos && warehouse.Warehouse_ID  != 0 && warehouse.IsShowBar">
+                                              <div style=" border-top: 2px solid #004580; width: 100%; ">
+                                                <div><span class="warehouse-name" >Warehouse unavailable</span></div>
+                                              </div>
+                                              <div *ngFor="let Batch of warehouse.BatchLotNos">
+                                                <div *ngIf="Batch.Batch_WarehouseId  == 0">
+                                                  <span class="warehouse-batch"> Batch/Lot No: {{Batch.BatchnoLotNo}}, Qty: {{Batch.PurchaseDetail_Quantity}} </span>
+                                                </div>
+                                              </div>
+                                            </div>
+                                            <div>
+                                              <span class="qty">
+                                                Quantity: {{warehouse.TotalReceive_Packed_Quantity}} :
+                                                {{warehouse.TotalReceive_Loose_Quantity}} </span> <span
+                                                class="price">{{currency}}
+                                                {{warehouse.PackedSalePrice | number : '1.2-2'}}</span>
+                                            </div>
+                                          </div>
+
+                                             
+                                        </div>
+                                      </div>
+                                      <div class="inventory-product">
+                                        <div class="" *ngIf="warehouse.RackName">
+                                          <div class="product-name">
+                                            <span class="sub-title-text"> <strong>{{warehouse.RackName}}</strong></span>
+
+                                          </div>
+                                          <div class="product-details">
+                                            <span class="sub-title-text">Column: {{warehouse.Rack_Column}}</span>
+                                            <span *ngIf="!warehouse.Rack_Column">Rack column
+                                              unavailable</span>&nbsp;&nbsp;&nbsp;&nbsp;
+                                            <span class="sub-title-text"> Row: {{warehouse.Rack_Row}}</span>
+                                            <span *ngIf="!warehouse.Rack_Row">Rack row unavailable</span>
+                                          </div>
+                                        </div>
+                                        <div class="" *ngIf="!warehouse.RackName">
+                                          <div class="product-name">
+                                            <span class="sub-title-text"> <strong>Rack unavailable</strong></span>
+
+                                          </div>
+                                        </div>
+
+
+                                      </div>
+                                    </div>
+                                  </div>
+
+
+                                </div>
+
+                              </div>
+                            </div>
+
+
+
+
+                          </div>
+                        </div>
+
+                      </div>
+
+
+
+
+
+                    </div>
+                  </div>
+                </div>
+
+                <!--
+                   PieChart Box
+            <div style="display: block;">
+                <canvas baseChart
+                  [data]="pieChartData"
+                  [labels]="pieChartLabels"
+                  [chartType]="pieChartType"
+                  [options]="pieChartOptions"
+                  [plugins]="pieChartPlugins"
+                  [legend]="pieChartLegend">
+                </canvas>
+              </div>
+            -->
+
+
+              </div>
+            </div>
+            <div class="" *ngIf="!(bestProductDetails && bestProductDetails.length > 0)">
+              <div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+                <div class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+                  <p class="alert text-center"><strong>No Record Found</strong></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--   Upload Image modal -->
+    <div class="modal fade" role="dialog" id="upload-profile-img">
+      <div class="modal-dialog " style="max-width: 1000px;">
+
+        <!-- Modal content-->
+        <div class="modal-content all-modal-content  uplpadImage-modal-content">
+          <div class="modal-header all-modal-header">
+            <h4 class="modal-title ">Upload User Image</h4>
+            <button type="button" class="close all-modal-closeBtn" data-dismiss="modal"
+              #closeUploadImgBtn>&times;</button>
+
+          </div>
+          <!-- Modal body -->
+          <div class="modal-body">
+            <img-upload (onUpload)='onUploadImage($event)' [fileUploadProgress]='fileUploadProgress'
+              [IsProgress]="IsProgress"></img-upload>
+          </div>
+
+          <!-- Modal footer -->
+          <!--
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+        </div>
+    -->
+        </div>
+      </div>
+    </div>
+    <!--   Confirm org data modal -->
+    <div class="modal fade" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel" aria-hidden="true" id="update-org-data">
+      <div class="modal-dialog modal-sm" style="width: fit-content;">
+        <div class="modal-content">
+          <div class="modal-header" style="background-color: snow;">
+            <!-- <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button> -->
+           <div>
+           <h4 class="modal-title" id="myModalLabel" style="width: 100%; height: 120px;
+            color: black;"> Do you want to continue the organization editing?</h4>
+             <button type="button" class="close all-modal-closeBtn" data-dismiss="modal" style="display: none !important;"
+             #closeopenUpdateOrgBtn hidden>&times;</button>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-primary" id="modal-btn-no" (click)="onCancelUpdateOrg()">Skip</button>
+            <button type="button" class="btn btn-default" id="modal-btn-si" (click)="onConfirmUpdateOrg()">Continue</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

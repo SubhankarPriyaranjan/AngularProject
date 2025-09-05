@@ -1,0 +1,171 @@
+<div class="box-content">
+    <div class="tab-content">
+      <div role="tabpanel" class="" id="gstr2Details">
+        <div class="row row-top-action webportal-top ">
+          <div class="col-12 col-sm-12 col-md-6 col-lg-12">
+            <h2>GSTR2 Details </h2>
+          </div>
+          <div class="col-12 col-sm-12 col-md-12 col-lg-12 ">
+            <div class="from-generation" >
+              <form class="form-inline">
+  
+                <div class="form-group m-b-10">
+                  <select class="form-control" (change)="onChangeDate(selectDate.value)" #selectDate
+                    [disabled]="isLoading" [(ngModel)]="selectDateValue" [ngModelOptions]="{standalone: true}">
+                    <option value="today">Today</option>
+                    <option value="yearToDate">YTD (Year to Date)</option>
+                    <option value="lastOneMonth">Last 1 Month</option>
+                    <option value="lastThreeMonth">Last 3 Month</option>
+                    <option value="lastSixMonth">Last 6 Month</option>
+                    <option value="lastOneYear">Last 1 Year</option>
+                    <option value="currentFiscalYear">Current Fiscal Year</option>
+                    <option value="selectDateFromCalender">Custom dates</option>
+                  </select>
+                </div>
+                <div class="form-group" *ngIf="IsUserSelectDate">
+                  From:- <app-datepicker [startDate]='today' [maxDate]='maxFromDate'
+                    (dateChangeEmitter)="onChooseDate($event,'from')"></app-datepicker>
+                </div>
+                <div class="form-group" *ngIf="IsUserSelectDate">
+                  To:- <app-datepicker [startDate]='today' [maxDate]="today"
+                    (dateChangeEmitter)="onChooseDate($event,'to')" [minDate]="minToDate"></app-datepicker>
+                </div>
+  
+                <div class="form-group" *ngIf="IsUserSelectDate">
+                  <button class="btn" (click)="goToChooseDate()" [disabled]="isLoading">Go</button>
+                </div>
+              </form>
+            </div>
+          </div> 
+          
+          <div class="form-group  col-md-12 bg-light text-right">
+            <button class="btn" (click)="exportExcel()" [disabled]="isLoading || !(GSTR2Details && GSTR2Details.lstGSTR2Details.length)">Export Excel</button>
+            <!--
+            <button class="btn" (click)="exportJson()" [disabled]="isLoading">Export JSON</button> -->
+               <!-- <button class="btn" (click)="exportCSV()"  [disabled]="isLoading || !GSTR2Details" >Export CSV</button>  -->
+          </div>
+
+
+        </div>
+
+        <div class="gstrUI gstr2UI">
+          <div class="row" *ngIf="message">
+            <div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+              <div class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+                <p class="alert text-center"><strong>{{message}}</strong></p>
+              </div>
+            </div>
+
+          </div>
+          <div class="row no-space" *ngIf="!message && GSTR2Details">
+            <div class=" w-100">
+            <my-tabs>
+              <my-tab [tabTitle]="'GSTR-2  -  Voucher Register'" >
+                <div class=" row no-space">
+                  <div class=""  *ngIf=" GSTR2Details.lstGSTR2Details.length">
+                   <div class="">
+                     <p><strong>{{GSTR2Details.Name}}</strong></p>
+                     <p>{{GSTR2Details.Address1}}</p>
+                     <p>{{GSTR2Details.Address2}}</p>
+                     <p>CIN: {{GSTR2Details.CINNumber}}</p>
+                   </div>
+                   <div class="">
+                    <p class="table-header">GSTR-2  -  Voucher Register</p>
+                     <p>{{startDate | date : 'dd-MMM-yy'}} to {{endDate | date : 'dd-MMM-yy'}}</p>
+                   </div>
+                   <div class="row">
+                    <div class="col-12 col-sm-12 col-md-4 col-lg-3">Vouchers of :</div>
+                    <div class="col-12 col-sm-12 col-md-4 col-lg-3">B2B Invoices - 3, 4A</div>
+                    <div class="col-12 col-sm-12 col-md-4 col-lg-6">
+                      <div class="text-center">{{startDate | date : 'dd-MMM-yy'}} to {{endDate | date : 'dd-MMM-yy'}}</div></div>
+                   </div>
+                    <div class="row"
+                     >
+                      <div class="">
+
+                      </div>
+                      <div class="responsiveTable maxsizeTable">
+
+                        <table>
+                          <thead>
+                            <tr >
+                              <th>Supplier Name</th>
+                              <th>Supplier GSTIN/UIN</th>
+                              <th>Invoice No.</th>
+                              <th class="Invoicedate">Invoice date</th>
+                              <th>Invoice Value</th>
+                              <th class="place">Place Of Supply</th>
+                              <th>Status</th>
+                              <th>Total Taxable Amount</th>
+                              <th>Integrated Tax Amount</th>
+                              <th>
+                                    <div class="">ITC Available</div>
+                                    <div class="">Integrated Tax</div>
+                                   </th>
+                              <th>Central Tax Amount</th>
+                              <th>
+                                    <div class="">ITC Available</div>
+                                    <div class="">Central Tax </div>
+                                    </th>
+                                <th>State Tax Amount</th>
+                                <th>
+                                  <div class="">ITC Available</div>
+                                  <div class="">State Tax </div>
+                                  </th>
+                                <th>Cess Amount</th>
+
+                                <th>
+                                        <div class="">ITC Available</div>
+                                        <div class="">Cess</div>
+                                    </th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                          <tr *ngFor ="let gstr2Details of GSTR2Details.lstGSTR2Details; let i = index">
+                            <td>{{gstr2Details.SupplierName}}</td>
+                            <td>{{gstr2Details.GSTNo}}</td>
+                            <td>{{gstr2Details.BillNo}}</td>
+                            <td>{{gstr2Details.BillDate | date : 'dd-MMM-yy'}}</td>
+                            <td>{{currency}} {{gstr2Details.TotalInvoiceValue | number : '1.2-2'}}</td>
+                            <td>{{gstr2Details.PlaceOfSupply}}</td>
+                            <td>{{gstr2Details.Status}}</td>
+                            <td>{{currency}} {{gstr2Details.TotalTaxableAmount | number : '1.2-2'}}</td>
+                            <td>{{currency}} {{gstr2Details.IntegreatedTaxAmount | number : '1.2-2'}}</td>
+                            <td>{{currency}} {{gstr2Details.ITCAvailableIntegreatedTax | number : '1.2-2'}}</td>
+                            <td>{{currency}} {{gstr2Details.CentralTaxAmount | number : '1.2-2'}}</td>
+                            <td>{{currency}} {{gstr2Details.ITCAvailableCentralTax | number : '1.2-2'}}</td>
+                            <td>{{currency}} {{gstr2Details.StateTaxAmount | number : '1.2-2'}}</td>
+                            <td>{{currency}} {{gstr2Details.ITCAvailableStatetax | number : '1.2-2'}}</td>
+                            <td>{{currency}} {{gstr2Details.Cess | number : '1.2-2'}}</td>
+                            <td>{{currency}} {{gstr2Details.ITCAvailableCessAmount | number : '1.2-2'}}</td>
+                          </tr>
+                          </tbody>
+                        </table>
+                      </div>
+
+                    </div>
+                  </div>
+                  <div class=""
+                  *ngIf="!( GSTR2Details.lstGSTR2Details.length)"
+                  style="font-size:20px; color: #721c24; width: 100%;">
+                  <div class="text-center" >
+                    <p class="alert text-center"><strong>No Data Available</strong></p>
+                  </div>
+                </div>
+                
+                </div>
+            
+              </my-tab>
+
+
+
+
+            </my-tabs>
+          </div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </div>

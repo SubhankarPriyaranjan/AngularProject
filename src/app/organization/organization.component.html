@@ -1,0 +1,265 @@
+<section id="organisationUI" class="login_page " style="padding: 0px;background-color: #e3f1fd;">
+    <article>
+        <div class="">
+
+            <div class="box-forms form-organizationSubscription row m-0" *ngIf="IsSelectPackage" id="orgDiv">
+   
+                <!-- <div class="col-lg-12 col-md-12 pt-1 member-bg mb-3"> -->
+                  <div class="box-thankYou" *ngIf="IsValid">
+                    <div class="row" >
+                        <div class=" mr-auto"  [ngClass]="{'col-sm-12':!IsPaymentError, 
+                        'col-sm-6' : IsPaymentError }" *ngIf="!IsPaymentInitialise">
+                            <div class="container" *ngIf="IsFreeTrail || IsOrderPaid">
+                                <p><img src="assets/images/icon-check.png" alt="" title="" /></p>
+                                <h3>Thank You for Registration</h3>
+                                <h6>Check Your Email &amp; Activate your Account</h6>
+                            </div>
+                            <div class="text-center">
+                                <div class="p-10">
+                                    <div *ngIf="!IsFreeTrail && !IsOrderPaid" class="text-left">
+                                        <p class="text-bold">Selected Package : {{packageDetails.SubscriptionText}}</p>
+                                        
+                                        <p class="text-bold" *ngIf="payAmount">Price Per Month : {{currency}} {{packageDetails.SubscriptionPrice | number:'1.2-2'}} + 18 % gst</p>
+                                        <p class="text-bold">Billing Cycle for {{packageDetails.activationTimeInMonth}} month</p>
+                                        <p class="text-bold" *ngIf="payAmount">Final Checkout Price for  {{packageDetails.activationTimeInMonth}} month(including tax) : {{currency}} {{payAmount | number:'1.2-2'}}</p>
+                                      <!--
+                                        <button type="button" *ngIf="!isOnlinePaymentLoading" class="btn btn-primary"
+                                            (click)="onClickFreeTrail()">
+                                            <span>Free Trail(30 Days)</span></button>
+                                    -->
+                                        <button *ngIf="payAmount" type="button" [disabled]="isOnlinePaymentLoading" (click)="PayOnline()"
+                                            class="btn btn-primary ">
+                                            <span>Pay {{currency}} {{payAmount | number:'1.2-2'}}</span></button>
+                                            
+                                    </div>
+                                    <div class="text-left" *ngIf="paymentResponseDetails">
+                                        <div class="row">
+                                            <div class="col-sm-6">
+                                                <div class="" *ngIf="paymentResponseDetails.OrderDetails">
+                                                    <h3 class="">Order Details</h3>
+                                                    <div class="row">
+                                                        <div class="col-sm-4 ">Order Id:</div>
+                                                        <div class="col-sm-8">{{paymentResponseDetails.OrderDetails.orderId}}
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-sm-4 ">Order Status:</div>
+                                                        <div class="col-sm-8">{{paymentResponseDetails.OrderDetails.status}}
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-sm-4 ">Order Message:</div>
+                                                        <div class="col-sm-8">{{paymentResponseDetails.OrderDetails.message}}
+                                                        </div>
+                                                    </div>
+                                                    <div class="row" *ngIf="paymentResponseDetails.OrderDetails.errorText">
+                                                        <div class="col-sm-4 ">Order Message:</div>
+                                                        <div class="col-sm-8">{{paymentResponseDetails.OrderDetails.errorText}}
+                                                        </div>
+                                                    </div>
+                                                    <div class="row"
+                                                        *ngIf="paymentResponseDetails.OrderDetails.activePaymentMethod">
+                                                        <div class="col-sm-4 ">Payment Method:</div>
+                                                        <div class="col-sm-8">
+                                                            {{paymentResponseDetails.OrderDetails.activePaymentMethod}}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <div class="" *ngIf="paymentResponseDetails.TransactionDetails != null && paymentResponseDetails.TransactionDetails.transactionId != null">
+                                                    <h3 class="">Transaction Details</h3>
+                                                    <div class="row">
+                                                        <div class="col-sm-4 ">Transaction Id:</div>
+                                                        <div class="col-sm-8">
+                                                            {{paymentResponseDetails.TransactionDetails.transactionId}}</div>
+                                                    </div>
+        
+                                                    <div class="row" *ngIf="IsOrderPaid">
+                                                        <div class="col-sm-4 ">Transaction Amount:</div>
+                                                        <div class="col-sm-8">{{currency}}
+                                                            {{paymentResponseDetails.TransactionDetails.transactionAmount |
+                                                            number:'1.2-2'}}</div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-sm-4 ">Transaction Status:</div>
+                                                        <div class="col-sm-8">
+                                                            {{paymentResponseDetails.TransactionDetails.txStatus}}</div>
+                                                    </div>
+                                                    <!--
+                                                    <div class="row">
+                                                        <div class="col-sm-6 text-right">Transaction Message:</div>
+                                                        <div class="col-sm-6">
+                                                            {{paymentResponseDetails.TransactionDetails.txMsg}}</div>
+                                                    </div>
+                                                -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                      
+                                       
+                                    </div>
+                                    <p *ngIf="IsFreeTrail && IsOrderPaid" class="text-success text-bold">Your account has been
+                                        activated for 14 Days.</p>
+                                    <p *ngIf="!IsFreeTrail && IsOrderPaid" class="text-success text-bold">{{packageDetails.activatedMessage}}</p>
+                                </div>
+
+
+                            </div>
+
+                        </div>
+                        <div class=""  [ngClass]="{'col-sm-12':!IsPaymentError, 
+                        'col-sm-6' : IsPaymentError }" *ngIf="!IsOrderPaid">
+                            <div class=" text-center">
+                                <online-payment #onlinePaymentEleRef></online-payment>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+                <div class="container col-lg-12 col-md-12 pt-1 member-bg mb-3" *ngIf="IsResOrg">
+                    <div class="row d-flex justify-content-center ">
+                      <div id="FirDivBookDmo" class="col-lg-7 col-md-6 col-sm-12"
+                      style="background: #FFF;box-shadow: 0px 2px 30px #ccc6;border-radius: 15px;color: black;margin-right: 2%;/* margin-bottom: 15px; *//* height: max-content; */margin-top: 4px;">
+                
+                        <div class="row">
+                          <p class="text-justify text-left" style="
+                                                    width: 80%;
+                                                    font-size: 1.0rem;
+                                                    line-height: 1.8; 
+                                                    color: #090a3e;
+                                                    padding: 2%;
+                                                    margin: 5%;
+                                                    border-bottom: 4px solid darkgrey;
+                                                    font-weight: 500;
+                                                    font-family: 'Ubuntu', sans-serif;
+                                                "><span style="font-size: 1.3rem;"> Subscribe to Smaket and unlock the power of simplified Billing & Accounting!</span> <br><br>Smaket
+                            is an all-in-one cloud-based Billing & Accounting platform that simplifies your accounting needs. With Smaket, you
+                            can access your business from anywhere and any device effortlessly. No prior accounting knowledge is required. From
+                            GST-compliant accounting to inventory tracking, business report analysis, auto backup, receivable/payable accounts
+                            management, and faster payment collection, Smaket covers it all and many more. Streamline your processes and grow
+                            your business. Join us now!
+                          </p>
+                        
+                        </div>
+
+                        <div class="row" >
+                          <div class="fw-bold" style="width: 100%;padding-left: 22px;">
+                            <h5><u>Awards & Recognitions :</u></h5>
+                          </div>
+            
+                          <div class="col-lg-3 col-md-6 col-sm-12 footer-info text">
+                            <a href="https://www.softwaresuggest.com/award_logo/best-usability-2023.png" target="”_blank”"
+                              title="Software Suggest best usability">
+                              <img src="assets/images/award_software_suggest.png" style="height: auto; width: 137px;" alt="Award Software Suggest">
+                            </a>
+                          </div>
+                          <div class="col-lg-3 col-md-6 col-sm-12 footer-info text">
+                            <a href="https://startupodisha.org.in/fundstack2/" target="”_blank”"
+                              title="Fund Stack-2">
+                              <img src="assets/images/FUNDSTACK2.png" style="height: auto; width: 220px;padding-top: 30px;" alt="Fund Stack 2.0">
+                            </a>
+                          </div>
+            
+            
+                        </div>
+                       
+                      </div>
+                      <div id="SecDivBookDmo" class="col-lg-4 col-md-6 col-sm-12 "
+                      style="
+                      color: black;
+                      background: #FFF;
+                      border-radius: 15px;
+                      /* height: 505px; */
+                      /* padding: 8px; */
+                      /* margin-bottom: 5px; */
+                      ">
+                       <a (click)="goToPrice()" class="goToPriceBtn pull-right">&lt;&lt;Go to Price</a>
+                        <h1 class="form-h2 text-center" style="margin-bottom: 4%; margin-top: 22px;
+                        font-size: 23px;text-decoration: underline;">Organization Subscription</h1>
+                        <form [formGroup]="form " (ngSubmit)="registerOrganization()" novalidate>
+                          <div class="form-group .gap-10px." >
+                            <label class="textSize-Sub" for="name" style="font-weight: 500;">Organization Name <span style="color: red;">*</span></label>
+                            <input id="name" class="form-control  h-auto" placeholder="Organization Name" type="text"
+                              style="border-radius: 10px;    border: 1px solid #e4e4e4;
+                              background-color: #f8f8f8;" name="Name"
+                              [(ngModel)]="model.Name" formControlName="Name" maxlength="100" required>
+                            <div class='error err-msg errors' *ngIf="form.controls.Name.touched">
+                              <div *ngIf="form.controls.Name.hasError('required')"> Organization Name is required.</div>
+                              <div *ngIf="form.controls.Name.hasError('invalidOrgName')"> Organization Name is invalid.</div>
+                            </div>
+                          </div>
+                          
+                          <div class="form-group">
+                            <label class="textSize-Sub" for="FirstName" style="font-weight: 500;">First Name <span style="color: red;">*</span></label>
+                            <input id="FirstName" class="form-control  h-auto" style="border-radius: 10px; border: 1px solid #e4e4e4;
+                              background-color: #f8f8f8;" placeholder="First Name" type="text" [(ngModel)]="model.FirstName" formControlName="FirstName" required>
+                            <div class='error err-msg errors' *ngIf="form.controls.FirstName.touched">
+                              <div *ngIf="form.controls.FirstName.hasError('required')">First Name is required.</div>
+                              <div *ngIf="form.controls.FirstName.hasError('invalidName')">First Name is invalid.</div>
+                            </div>
+                          </div>
+
+                          <div class="form-group">
+                            <label class="textSize-Sub" for="LastName" style="font-weight: 500;">Last Name <span style="color: red;">*</span></label>
+                            <input id="LastName" class="form-control  h-auto" style="border-radius: 10px; border: 1px solid #e4e4e4; background-color: #f8f8f8;" 
+                            placeholder="Last Name" type="text" [(ngModel)]="model.LastName" formControlName="LastName" required>
+                            <div class='error err-msg errors' *ngIf="form.controls.LastName.touched">
+                              <div *ngIf="form.controls.LastName.hasError('required')">Last Name is required.</div>
+                              <div *ngIf="form.controls.LastName.hasError('invalidName')">Last Name is invalid.</div>
+                            </div>
+                          </div>
+                          <div class="form-group">
+                            <label class="textSize-Sub" for="inputPhone" style="font-weight: 500;">Phone No <span style="color: red;">*</span></label>
+                            <input type="text" id="inputPhone" class="form-control h-auto" style="border-radius: 10px;    border: 1px solid #e4e4e4;
+                              background-color: #f8f8f8;" type="text" class="form-control" maxlength="10" placeholder="Phone no"
+                               name="Phone" [(ngModel)]="model.Phone" formControlName="Phone" digitOnly required>
+            
+                            <div class='error errors err-msg' *ngIf="form.controls.Phone.touched">
+                              <div *ngIf="form.controls.Phone.hasError('required')">Phone No. is required.</div>
+                              <div *ngIf="form.controls.Phone.hasError('invalidNumber')">Phone No. is invalid.</div>
+                              <div *ngIf="form.controls.Phone.hasError('notexist')">Already exist.</div>
+                            </div>
+                          </div>
+                          <div class="form-group">
+                            <label class="textSize-Sub" for="inputEmail" style="font-weight: 500;">Email Id <span style="color: red;">*</span></label>
+                            <input type="text" id="inputEmail" class="form-control  h-auto" style="border-radius: 10px; border: 1px solid #e4e4e4;
+                              background-color: #f8f8f8;" placeholder="Your eMail id" name="EmailId" [(ngModel)]="model.EmailId"
+                               formControlName="EmailId" maxlength="50" required>
+            
+                            <div class='err-msg errors error' *ngIf='form.controls.EmailId.touched'>
+                              <div *ngIf="form.controls.EmailId.hasError('required')">EmailId is required.
+                              </div>
+                              <div *ngIf="form.controls.EmailId.hasError('invalidEmail')">Email is invalid.
+                              </div>
+                              <div *ngIf="form.controls.EmailId.hasError('emailexist')">Email already exist..
+                              </div>
+                            </div>
+                          </div>
+            
+                          <button type="submit" class="form-control mt-3 btn" style="    margin-bottom: 5%;
+                          font-family: Raleway,sans-serif;
+                          font-weight: 600;
+                          font-size: 17px;
+                          color: #fff;
+                          background: #fbbd31;"
+                          [disabled]="!(form.valid && !IsLoading)">CREATE ACCOUNT</button>
+                        </form>
+                      </div>
+            
+                      <br>
+                    </div>
+            
+                  </div>
+                <!-- </div> -->
+            </div>
+            <div class="" *ngIf="!IsSelectPackage">
+                <app-price-new (onSelectPackage)="onSelectPackage($event)"></app-price-new>
+            </div>
+
+
+        </div>
+    </article>
+  </section>
+

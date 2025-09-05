@@ -1,0 +1,29 @@
+  
+      <div class="inner-content">
+  <div class="p-50 termPrivacyDiv">
+<div class="text-center"><h3>{{termConditionHeader}}</h3></div>
+  <div class="termConditions p-10">
+    <div>
+      <termConditionTemplet></termConditionTemplet>
+    </div>
+    <div class="p-10"> Read our <a href="javascript:void(0)" (click)="onNavigate()">Privacy Policy</a></div>
+    <div class="p-10">
+        <input type="checkbox" (change)="onCheckTermCondition($event)"> By clicking here, you agree to our  privacy policy and terms & conditions.
+    </div>
+    <div class="p-10">
+      <button type="button" class="btn" data-dismiss="modal" (click)="onBack()">Back</button>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      
+      <button [disabled]="!IsTermConditionChecked" class="btn" (click)="onClickAgree()"> I AGREE.</button>
+    </div>
+    
+</div>
+</div>
+
+
+</div>
+
+ 
+

@@ -1,0 +1,161 @@
+<section class="section-gap FAQ" id="faq">
+  <h2>FAQ</h2>
+  <div class="container">
+    <div>
+      <p class="faqBtn" (click)="obj.faq1 = !obj.faq1">
+        <a class="btn btn-primary faqCollapseBtn" data-toggle="collapse" href="#faq1" role="button" aria-expanded="false" aria-controls="collapseExample">
+          <span> What is Smaket?</span>
+          <span *ngIf="!obj.faq1" [class.disabled]="!obj.faq1"><i class="material-icons icon-up-down-collapse">keyboard_arrow_down</i></span>
+          <span *ngIf="obj.faq1"  [class.disabled]="obj.faq1"><i class="material-icons icon-up-down-collapse">keyboard_arrow_up</i></span>
+        </a>
+      </p>
+      <div class="collapse" id="faq1">
+        <div class="card card-body">Smaket is an all-in-one business management software that offers solutions for accounting, inventory, payments, and more, tailored to streamline operations.</div>
+      </div>
+    </div>
+    
+    <div>
+      <p class="faqBtn" (click)="obj.faq2 = !obj.faq2">
+        <a class="btn btn-primary faqCollapseBtn" data-toggle="collapse" href="#faq2" role="button" aria-expanded="false" aria-controls="collapseExample">
+          <span> Is SMAKET retail suitable for small businesses?</span>
+          <span *ngIf="!obj.faq2" [class.disabled]="!obj.faq2"><i class="material-icons icon-up-down-collapse">keyboard_arrow_down</i></span>
+          <span *ngIf="obj.faq2"  [class.disabled]="obj.faq2"><i class="material-icons icon-up-down-collapse">keyboard_arrow_up</i></span>
+        </a>
+      </p>
+      <div class="collapse" id="faq2">
+        <div class="card card-body">Absolutely, Smaket retail is designed to cater to the needs of small businesses, offering scalable solutions to support growth.</div>
+      </div>
+    </div>
+    
+    <div>
+      <p class="faqBtn" (click)="obj.faq3 = !obj.faq3">
+        <a class="btn btn-primary faqCollapseBtn" data-toggle="collapse" href="#faq3" role="button" aria-expanded="false" aria-controls="collapseExample">
+          <span> How does Smaket retail billing software help small businesses?</span>
+          <span *ngIf="!obj.faq3" [class.disabled]="!obj.faq3"><i class="material-icons icon-up-down-collapse">keyboard_arrow_down</i></span>
+          <span *ngIf="obj.faq3"  [class.disabled]="obj.faq3"><i class="material-icons icon-up-down-collapse">keyboard_arrow_up</i></span>
+        </a>
+      </p>
+      <div class="collapse" id="faq3">
+        <div class="card card-body">It simplifies the billing process, supports GST compliance, and provides insights into sales trends, aiding in better financial management.</div>
+      </div>
+    </div>
+    
+    <div>
+      <p class="faqBtn" (click)="obj.faq4 = !obj.faq4">
+        <a class="btn btn-primary faqCollapseBtn" data-toggle="collapse" href="#faq4" role="button" aria-expanded="false" aria-controls="collapseExample">
+          <span> How does Smaket accounting software help to save money?</span>
+          <span *ngIf="!obj.faq4" [class.disabled]="!obj.faq4"><i class="material-icons icon-up-down-collapse">keyboard_arrow_down</i></span>
+          <span *ngIf="obj.faq4"  [class.disabled]="obj.faq4"><i class="material-icons icon-up-down-collapse">keyboard_arrow_up</i></span>
+        </a>
+      </p>
+      <div class="collapse" id="faq4">
+        <div class="card card-body">By automating financial processes, reducing errors, and providing real-time financial data, Smaket helps businesses cut costs and make informed decisions.</div>
+      </div>
+    </div>
+    
+    <div>
+      <p class="faqBtn" (click)="obj.faq5 = !obj.faq5">
+        <a class="btn btn-primary faqCollapseBtn" data-toggle="collapse" href="#faq5" role="button" aria-expanded="false" aria-controls="collapseExample">
+          <span> Is Smaket gst compliant?</span>
+          <span *ngIf="!obj.faq5" [class.disabled]="!obj.faq5"><i class="material-icons icon-up-down-collapse">keyboard_arrow_down</i></span>
+          <span *ngIf="obj.faq5"  [class.disabled]="obj.faq5"><i class="material-icons icon-up-down-collapse">keyboard_arrow_up</i></span>
+        </a>
+      </p>
+      <div class="collapse" id="faq5">
+        <div class="card card-body">Yes, Smaket is GST compliant, ensuring that all financial transactions adhere to the latest tax regulations.</div>
+      </div>
+    </div>
+    
+    <div>
+      <p class="faqBtn" (click)="obj.faq6 = !obj.faq6">
+        <a class="btn btn-primary faqCollapseBtn" data-toggle="collapse" href="#faq6" role="button" aria-expanded="false" aria-controls="collapseExample">
+          <span> How can I enter a product into Smaket?</span>
+          <span *ngIf="!obj.faq6" [class.disabled]="!obj.faq6"><i class="material-icons icon-up-down-collapse">keyboard_arrow_down</i></span>
+          <span *ngIf="obj.faq6"  [class.disabled]="obj.faq6"><i class="material-icons icon-up-down-collapse">keyboard_arrow_up</i></span>
+        </a>
+      </p>
+      <div class="collapse" id="faq6">
+        <div class="card card-body">You can enter a product by navigating to the product management section, clicking to add a product, and filling in the product details.</div>
+      </div>
+    </div>
+    
+    <div>
+      <p class="faqBtn" (click)="obj.faq7 = !obj.faq7">
+        <a class="btn btn-primary faqCollapseBtn" data-toggle="collapse" href="#faq7" role="button" aria-expanded="false" aria-controls="collapseExample">
+          <span> How do I access the GST report in Smaket?</span>
+          <span *ngIf="!obj.faq7" [class.disabled]="!obj.faq7"><i class="material-icons icon-up-down-collapse">keyboard_arrow_down</i></span>
+          <span *ngIf="obj.faq7"  [class.disabled]="obj.faq7"><i class="material-icons icon-up-down-collapse">keyboard_arrow_up</i></span>
+        </a>
+      </p>
+      <div class="collapse" id="faq7">
+        <div class="card card-body">Access the GST report through the reports section, where you can generate and download the necessary tax documents.</div>
+      </div>
+    </div>
+    
+    <div>
+      <p class="faqBtn" (click)="obj.faq8 = !obj.faq8">
+        <a class="btn btn-primary faqCollapseBtn" data-toggle="collapse" href="#faq8" role="button" aria-expanded="false" aria-controls="collapseExample">
+          <span> What infrastructure is required to run the Smaket application?</span>
+          <span *ngIf="!obj.faq8" [class.disabled]="!obj.faq8"><i class="material-icons icon-up-down-collapse">keyboard_arrow_down</i></span>
+          <span *ngIf="obj.faq8"  [class.disabled]="obj.faq8"><i class="material-icons icon-up-down-collapse">keyboard_arrow_up</i></span>
+        </a>
+      </p>
+      <div class="collapse" id="faq8">
+        <div class="card card-body">Smaket requires minimal infrastructure: a stable internet connection and a compatible device (computer or smartphone).</div>
+      </div>
+    </div>
+    
+    <div>
+      <p class="faqBtn" (click)="obj.faq9 = !obj.faq9">
+        <a class="btn btn-primary faqCollapseBtn" data-toggle="collapse" href="#faq9" role="button" aria-expanded="false" aria-controls="collapseExample">
+          <span> Is Smaket a free software to use?</span>
+          <span *ngIf="!obj.faq9" [class.disabled]="!obj.faq9"><i class="material-icons icon-up-down-collapse">keyboard_arrow_down</i></span>
+          <span *ngIf="obj.faq9"  [class.disabled]="obj.faq9"><i class="material-icons icon-up-down-collapse">keyboard_arrow_up</i></span>
+        </a>
+      </p>
+      <div class="collapse" id="faq9">
+        <div class="card card-body">Yes, Smaket’s Android app is completely free, offering a full range of business management tools at no cost. Premium features are available via subscription.</div>
+      </div>
+    </div>
+    
+    <div>
+      <p class="faqBtn" (click)="obj.faq10 = !obj.faq10">
+        <a class="btn btn-primary faqCollapseBtn" data-toggle="collapse" href="#faq10" role="button" aria-expanded="false" aria-controls="collapseExample">
+          <span> How much does it cost for subscription?</span>
+          <span *ngIf="!obj.faq10" [class.disabled]="!obj.faq10"><i class="material-icons icon-up-down-collapse">keyboard_arrow_down</i></span>
+          <span *ngIf="obj.faq10"  [class.disabled]="obj.faq10"><i class="material-icons icon-up-down-collapse">keyboard_arrow_up</i></span>
+        </a>
+      </p>
+      <div class="collapse" id="faq10">
+        <div class="card card-body">Smaket offers a variety of subscription plans to fit your business needs, starting at just Rs - 699. Each plan is designed to provide value and support your growth. For more details on the full range of plans and what they include, please visit the Smaket pricing page.</div>
+      </div>
+    </div>
+    
+    <div>
+      <p class="faqBtn" (click)="obj.faq11 = !obj.faq11">
+        <a class="btn btn-primary faqCollapseBtn" data-toggle="collapse" href="#faq11" role="button" aria-expanded="false" aria-controls="collapseExample">
+          <span> Will you assist us in application installation and post-installation?</span>
+          <span *ngIf="!obj.faq11" [class.disabled]="!obj.faq11"><i class="material-icons icon-up-down-collapse">keyboard_arrow_down</i></span>
+          <span *ngIf="obj.faq11"  [class.disabled]="obj.faq11"><i class="material-icons icon-up-down-collapse">keyboard_arrow_up</i></span>
+        </a>
+      </p>
+      <div class="collapse" id="faq11">
+        <div class="card card-body">Yes, Smaket provides customer support for both installation and post-installation queries and issues.</div>
+      </div>
+    </div>
+    
+    <div>
+      <p class="faqBtn" (click)="obj.faq12 = !obj.faq12">
+        <a class="btn btn-primary faqCollapseBtn" data-toggle="collapse" href="#faq12" role="button" aria-expanded="false" aria-controls="collapseExample">
+          <span> Is it possible to import and export data to and from other accounting software?</span>
+          <span *ngIf="!obj.faq12" [class.disabled]="!obj.faq12"><i class="material-icons icon-up-down-collapse">keyboard_arrow_down</i></span>
+          <span *ngIf="obj.faq12"  [class.disabled]="obj.faq12"><i class="material-icons icon-up-down-collapse">keyboard_arrow_up</i></span>
+        </a>
+      </p>
+      <div class="collapse" id="faq12">
+        <div class="card card-body">Yes, Smaket offers data import and export, facilitating easy migration and data management.</div>
+      </div>
+    </div>
+    
+  </div>
+</section>

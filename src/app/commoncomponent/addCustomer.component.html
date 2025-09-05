@@ -1,0 +1,182 @@
+<div class="">
+    <button type="button" class="close pull-right pull-right btn" data-dismiss="modal" aria-label="Close"
+        (click)="resetCustomerModel()"  #closeCustomerModal hidden>
+        <span aria-hidden="true">&times;</span>
+    </button>
+    <h3><span *ngIf="!IsUpdateCustomer">Add Customer</span><span *ngIf="IsUpdateCustomer">Update Customer</span></h3>
+    <form [formGroup]="Customerform" (ngSubmit)="AddCustomer()" >
+        <div class="box-profile-content box-profile-form">
+            <div class="row-profile">
+                <div for="FirstName">First Name</div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group ">
+                            <input type="text" class="form-control inline-form"
+                                placeholder="First Name" name="FirstName"
+                                [(ngModel)]="customerModel.FirstName" formControlName="FirstName"
+                                 />
+                            <div class='error sel-wid' *ngIf="Customerform.controls.FirstName.touched">
+                                <div *ngIf="Customerform.controls.FirstName.hasError('required')">
+                                  First Name is
+                                    required.</div>
+                                <div *ngIf="Customerform.controls.FirstName.hasError('invalidName')">
+                                  First Name is
+                                    invalid.</div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row-profile">
+              <div for="LastName">Last Name</div>
+              <div class="row">
+                  <div class="col-md-8">
+                      <div class="form-group ">
+                          <input type="text" class="form-control inline-form"
+                              placeholder="Last Name" name="LastName"
+                              [(ngModel)]="customerModel.LastName" formControlName="LastName"
+                               />
+                          <div class='error sel-wid' *ngIf="Customerform.controls.LastName.touched">
+                              <div *ngIf="Customerform.controls.LastName.hasError('required')">
+                                Last Name is
+                                  required.</div>
+                              <div *ngIf="Customerform.controls.LastName.hasError('invalidName')">
+                                Last Name is
+                                  invalid.</div>
+
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+            <div class="row-profile">
+                <div for="EmailId">PAN No</div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group ">
+                            <input type="text" class="form-control inline-form" placeholder="ABCTY1234D"
+                                name="PAN_No" [(ngModel)]="customerModel.PAN_No" formControlName="PAN_No"
+                                (keyup)="onChangePanNo()" [ngClass]="[IsPanInvalid ? 'ng-invalid' : 'ng-valid']" maxlength="10" />
+                            <div class='error sel-wid' *ngIf="Customerform.controls.PAN_No.touched">
+                                <!-- <div *ngIf="Customerform.controls.PAN_No.hasError('required')">
+                                    PAN No is
+                                    required.</div> -->
+                                <div *ngIf="Customerform.controls.PAN_No.hasError('invalidpanortan') || IsPanInvalid">
+                                    PAN No is invalid.</div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row-profile">
+                <div for="GSTNo">GSTNo</div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group ">
+                            <input type="text" class="form-control inline-form" placeholder="29CBCDE1234F2Z5"
+                                name="GSTNo" [(ngModel)]="customerModel.GSTNo" formControlName="GSTNo"
+                                (keyup)="onChangeGSTno()" [ngClass]="[IsGSTInvalid ? 'ng-invalid' : 'ng-valid']"
+                                maxlength="15"  />
+                            <div class='error sel-wid' *ngIf="Customerform.controls.GSTNo.touched">
+                                <div *ngIf="Customerform.controls.GSTNo.hasError('required')">
+
+                                  GST No is required.</div>
+                                <div *ngIf=" IsGSTInvalid">
+
+                                  GST No is invalid.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row-profile" *ngIf="customerModel.GSTNo && (customerModel.GSTNo.length == 15) && !IsGSTInvalid">
+                <div for="GSTTypeID">GST Type</div>
+                <div class="row">
+                  <div class="col-md-8">
+                    <div class="form-group">
+                      <select class="form-control drp-wid" id="GSTTypeID" name="GSTTypeID"
+                        placeholder="Select Gst Type" [(ngModel)]="customerModel.GSTTypeID" formControlName="GSTTypeID"
+                        >
+                        <option disabled hidden>GstType
+                        </option>
+                        <option *ngFor="let GstType of getGstRegUnreg" [ngValue]="GstType.GSTType_ID">{{GstType.GSTType}}</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            <div class="row-profile">
+                <div for="CompanyName">Company Name</div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group ">
+                            <input type="text" class="form-control inline-form"
+                                placeholder="Company Name" name="CmpName"
+                                [(ngModel)]="customerModel.CompanyName" [ngModelOptions]="{standalone: true}"/>                         
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row-profile">
+                <div for="Mobile_No">Mobile No</div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group ">
+                            <input type="text" class="form-control inline-form " placeholder="Contact No"
+                                name="Mobile_No" [(ngModel)]="customerModel.Mobile_No" maxlength="13"
+                                formControlName="Mobile_No"  digitOnly required />  
+                                <div class='error sel-wid' *ngIf="Customerform.controls.Mobile_No.touched">  <div *ngIf="Customerform.controls.Mobile_No.hasError('required')">Mobile No is
+                                    required.</div></div>
+                            <div class='error sel-wid' *ngIf="customerModel.Mobile_No">
+                                <div *ngIf="Customerform.controls.Mobile_No.hasError('required')">Mobile No is
+                                    required.</div>
+                                <div *ngIf="Customerform.controls.Mobile_No.hasError('invalidNumber')">Mobile No
+                                    is invalid</div>
+                                    <div
+                                    *ngIf="Customerform.controls.Mobile_No.hasError('notexist')">
+
+                                    This Mobile No exist.</div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row-profile">
+                <div for="EmailId">Email Id</div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group ">
+                            <input type="text" class="form-control inline-form" placeholder="EmailId"
+                                name="EmailId" [(ngModel)]="customerModel.EMail" formControlName="EMail"
+                                 (keyup)="onChangeCustomerMail()" [ngClass]="[IsEmailInvalid ? 'ng-invalid' : 'ng-valid']" />
+                            <div class='error sel-wid' *ngIf="Customerform.controls.EMail.touched">
+                                <div *ngIf="Customerform.controls.EMail.hasError('required')">
+                                    EmailId is
+                                    required.</div>
+                                <div *ngIf="Customerform.controls.EMail.hasError('invalidEmail') || IsEmailInvalid">
+                                    Email Id is invalid.</div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class=" ">
+              <div class="">
+               <div class="pull-right p-10">  <button type="submit" [disabled]="!(Customerform.valid && !isLoading && !IsGSTInvalid && !IsEmailInvalid  && !IsPanInvalid)"
+                  class="btn btn-primary " (click)="onClickSubmit()"><span *ngIf="!IsUpdateCustomer" >ADD</span><span *ngIf="IsUpdateCustomer">UPDATE</span></button></div>
+                <div class="pull-right p-10">
+                  <button type="button" class="btn" data-dismiss="modal" [disabled]="isLoading">Cancel</button></div>
+              </div>
+
+
+            </div>
+        </div>
+    </form>
+</div>

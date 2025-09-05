@@ -1,0 +1,245 @@
+<div class="creditDebitNoteForm">
+
+  <div class="">
+    <button type="button" class="close pull-right pull-right btn" data-dismiss="modal" aria-label="Close"
+      #closeReturnModalCloseBtn>
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+
+  <div class="row no-space">
+    <form [formGroup]="form">
+      <div class="box-profile-content box-profile-form">
+
+
+        <div class="row-profile">
+          <div class="col-lg-4 col-md-5 col-sm-4">
+            <div for="ReturnMode">Return Mode<span style="color: red;">*</span></div>
+          </div>
+          <div class="col-lg-5 col-md-7 col-sm-8">
+            <div class="form-group">
+              <select class="form-control drp-wid" name="ReturnMode" formControlName="ReturnModeId">
+                <option disabled hidden>Return Mode
+                </option>
+                <option *ngFor="let c of returnModes; let i=index" [ngValue]="i">{{c.Name}}
+                </option>
+              </select>
+            </div>
+
+            <div class='error sel-wid' *ngIf="form.controls.ReturnModeId.touched">
+              <div *ngIf="form.controls.ReturnModeId.hasError('required')">
+                Return Mode Required
+              </div>
+
+
+            </div>
+          </div>
+        </div>
+        <div class="row-profile">
+          <div class="col-lg-4 col-md-5 col-sm-4">
+            <div for="ReturnTypeId">Return Type<span style="color: red;">*</span></div>
+          </div>
+          <div class="col-lg-5 col-md-7 col-sm-8">
+            <div class="form-group">
+              <select class="form-control drp-wid" name="ReturnTypeId" formControlName="ReturnTypeId" required>
+                <option disabled hidden>ReturnType
+                </option>
+                <option *ngFor="let c of returnTypes" [ngValue]="c.Id">{{c.Name}}
+                </option>
+              </select>
+            </div>
+
+            <div class='error sel-wid' *ngIf="form.controls.ReturnTypeId.touched">
+              <div *ngIf="form.controls.ReturnTypeId.hasError('required')">
+                Return Type Required
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+        <div>
+
+          <div formArrayName="ReturnBilldetails">
+            <div *ngFor="let billDetails of ReturnBilldetails.controls; let i=index">
+              <div [formGroupName]="i">
+                <div class="row-profile" *ngIf="NoteReturnType === NoteReturn.Purchase">
+                  <div class="col-md-4">
+                    <div for="InvoiceNo">Invoice No</div>
+                  </div>
+                  <div class="col-md-8">
+                    <div class="form-group ">
+                      <input type="text" class="form-control inline-form" placeholder="Invoice No" id="InvoiceNo"
+                        name="InvoiceNo" formControlName="InvoiceNo" />
+                    </div>
+
+
+                  </div>
+                </div>
+                <div class="row-profile" *ngIf="NoteReturnType === NoteReturn.Sales">
+                  <div class="col-md-4">
+                <div for="TransactionId">Transaction Id<span style="color: red;">*</span></div>
+                  </div>
+                  <div class="col-md-8">
+                    <div class="form-group ">
+                      <input type="text" class="form-control inline-form" placeholder="Transaction Id" id="TransactionId"
+                        name="TransactionId" formControlName="TransactionId" />
+                    </div>
+
+                    <div class='error sel-wid' *ngIf="billDetails.get('TransactionId').touched">
+                      <div *ngIf="billDetails.get('TransactionId').hasError('required')">
+                        Transaction Id Required
+                      </div>
+
+                    </div>
+
+                  </div>
+                </div>
+                <div class="row-profile">
+                  <div class="col-md-4">
+              <div for="DebitorCreditNoteAmount">Amount<span style="color: red;">*</span></div>
+                  </div>
+                  <div class="col-md-8">
+                    <div class="form-group ">
+                      <input type="text" class="form-control inline-form" placeholder="Debit Credit Note Amount"
+                        id="DebitorCreditNoteAmount" name="DebitorCreditNoteAmount"
+                        formControlName="DebitorCreditNoteAmount" />
+                    </div>
+
+                    <div class='error sel-wid' *ngIf="billDetails.get('DebitorCreditNoteAmount').touched">
+                      <div *ngIf="billDetails.get('DebitorCreditNoteAmount').hasError('required')">
+                        Amount Required
+                      </div>
+                      <div *ngIf="billDetails.get('DebitorCreditNoteAmount').hasError('invalidPositiveNumeric')">
+                        Invalid Amount
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+                <div class="row-profile">
+                  <div class="col-md-4">
+                    <div for="GSTPercentage">GST Percentage</div>
+                  </div>
+                  <div class="col-md-8">
+                    <div class="form-group ">
+                      <input type="text" class="form-control inline-form" placeholder="GST Percentage" id="GSTPercentage"
+                        name="GSTPercentage" formControlName="GSTPercentage" />
+                    </div>
+
+                    <div class='error sel-wid' *ngIf="billDetails.get('GSTPercentage').touched">
+                      <div *ngIf="billDetails.get('GSTPercentage').hasError('required')">
+                        GST Percentage Required
+                      </div>
+                      <div *ngIf="billDetails.get('GSTPercentage').hasError('invalidPositiveNumeric')">
+                        Invalid GST Percentage
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+                <div class="row-profile">
+                  <div class="col-md-4">
+                    <div for="GSTAmount">GST Amount</div>
+                  </div>
+                  <div class="col-md-8">
+                    <div class="form-group ">
+                      <input type="text" class="form-control inline-form" placeholder="GST Amount" id="GSTAmount"
+                        name="GSTAmount" formControlName="GSTAmount" />
+                    </div>
+
+                    <div class='error sel-wid' *ngIf="billDetails.get('GSTAmount').touched">
+                      <div *ngIf="billDetails.get('GSTAmount').hasError('required')">
+                        GST Amount Required
+                      </div>
+                      <div *ngIf="billDetails.get('GSTAmount').hasError('invalidPositiveNumeric')">
+                        Invalid GST Amount
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+                <div class="row-profile">
+                  <div class="col-md-4">
+                    <div for="Description">Description</div>
+                  </div>
+                  <div class="col-md-8">
+                    <div class="form-group ">
+                      <input type="text" class="form-control inline-form" placeholder="Description" id="Description"
+                        name="Description" formControlName="Description" />
+                    </div>
+
+                    <div class='error sel-wid' *ngIf="billDetails.get('Description').touched">
+                      <div *ngIf="billDetails.get('Description').hasError('required')">
+                        Description Required
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+                <div class="row-profile">
+                  <div class="col-md-4">
+                    <div for="FirstName">First Name</div>
+                  </div>
+                  <div class="col-md-8">
+                    <div class="form-group ">
+                      <input type="text" class="form-control inline-form" placeholder="First Name" id="FirstName"
+                        name="FirstName" formControlName="FirstName" />
+                    </div>
+
+                    <div class='error sel-wid' *ngIf="billDetails.get('FirstName').touched">
+                      <div *ngIf="billDetails.get('FirstName').hasError('required')">
+                        First Name Required
+                      </div>
+
+                    </div>
+
+                  </div>
+                </div>
+                <div class="row-profile">
+                  <div class="col-md-4">
+                    <div for="LastName">LastName</div>
+                  </div>
+                  <div class="col-md-8">
+                    <div class="form-group ">
+                      <input type="text" class="form-control inline-form" placeholder="Last Name" id="LastName"
+                        name="LastName" formControlName="LastName" />
+                    </div>
+
+                    <div class='error sel-wid' *ngIf="billDetails.get('LastName').touched">
+                      <div *ngIf="billDetails.get('LastName').hasError('required')">
+                        Last Name Required
+                      </div>
+
+                    </div>
+
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+
+      <p class="p-10 text-center">
+        <button type="submit" (click)="onSubmit()" [disabled]="form.invalid || IsLoading"
+          class="btn btn-primary">Submit</button>
+      </p>
+
+    </form>
+  </div>
+
+</div>

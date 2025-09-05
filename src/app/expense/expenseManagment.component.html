@@ -1,0 +1,196 @@
+<div class="box-content">
+  <div class="tab-content">
+    <div role="tabpanel" class="tab-pane active" id="expensesManagment">
+      <div class="row row-top-action webportal-top">
+        <div class="col-12 col-sm-12 col-md-4 ">
+          <h2>Expense Management</h2>
+        </div>
+        <div class="col-12 col-sm-12 col-md-8">
+          <div class="form-inline pull-right">
+            <div class="form-group">
+              <div class="form-group">
+                <div class="box-search">
+                  <input class="form-control inline-form topSerachInput" value="" placeholder="Search Expenses"
+                    type="text" #searchExpense (keyup)="SearchExpenses(searchExpense.value)" [disabled]="IsLoading">
+                  <button class="btn-search btn" (click)="SearchExpenses(searchExpense.value)" [disabled]="IsLoading">
+                    <i class="fa fa-search" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+            <div class="form-group">
+              <button class="btn" data-dismiss="modal" data-target="#add-ExpensesCategory" data-toggle="modal" title="ADD"
+               data-backdrop="static">
+                <i class="fa fa-plus" aria-hidden="true"></i> Add Category</button>
+            </div>
+            <div class="form-group">
+              <button class="btn" data-dismiss="modal" data-target="#add-Expenses" data-toggle="modal" title="ADD"
+                (click)="openAddExpenseModel()" data-backdrop="static">
+                <i class="fa fa-plus" aria-hidden="true"></i> Add Expense</button>
+            </div>
+          
+
+          </div>
+        </div>
+      </div>
+
+
+
+      <div class="row no-space">
+        <div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+          <div *ngIf="message" class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+            <p class="alert"><strong>{{message}}</strong></p>
+          </div>
+        </div>
+        <div class="transactionUI" *ngIf="ExpenseDetails && !message">
+          <div class="row no-space">
+            <div class="col-sm-12 col-md-6 col-lg-4 no-space midiumScreenCard"
+              *ngFor="let Expense of pagedItems; let index= index;">
+              <div class="transactions-box " [ngClass]="[Expense.IsNewData  ? 'newEntryBoxBody' : '']">
+                <div class="transaction-details">
+                  <div class="transaction-leftDiv no-space scroll-vertically">
+                    <div class="editButtonDiv">
+                      <div class="">
+                        <a title="edit credit score" class="text-link dropdown-item" data-dismiss="modal"
+                          data-toggle="modal" data-target="#add-Expenses" (click)="EditExpense(Expense)"
+                          data-backdrop="static"> <i aria-hidden="true" class="fa fa-pencil-square-o"></i></a>
+                      </div>
+
+                    </div>
+                    <p class="no-space"><span class="text-bold">ID: </span>{{Expense.Expense_ID}} </p>
+                    <p class="no-space"><span class="text-bold">Expense Name: </span>{{Expense.Exp_Name}}<span style="color: red;">*</span> </p>
+                    <p class="no-space" *ngIf="Expense.Date"><span class="text-bold">Expense Date: </span>{{Expense.Date | date : 'mediumDate'}} </p>
+                    <p class="no-space"><span class="text-bold">category: </span>{{Expense.Category_Name}}</p>
+                    <p class="no-space"><span class="text-bold">Payment Mode: </span>{{Expense.Payment_Mode_Name}}</p>
+                    <div class="product-description sub-small-text " *ngIf="Expense.Note">
+                      <div class="" #detailDiv>
+                        <span class="text-bold">Note: </span>{{Expense.Note}}
+                      </div>
+                      <div [ngClass]="[!(Expense.Note && Expense.Note.length > 100) ? 'none' : '']">
+                        <a href="javascript:void(0)" (click)="readMore(index)" class="readMoreDiv" #readMoreDiv>Read
+                          More...</a>
+                      </div>
+
+                    </div>
+                  </div>
+                  <!--
+                  <div class="transaction-rightDiv no-space">
+                    <div class="transaction-qrcode blue-border-stroke">
+                      <qrcode [qrdata]="Expense.Id" [size]="100" [level]="'M'" [colordark]="'#111'"
+                        [colorlight]="'#ffe'">
+                      </qrcode>
+
+                    </div>
+
+                  </div>
+                -->
+                </div>
+                <div class="transaction-balanceDiv">
+                  <div class="row no-space">
+                    <div class="col-sm-12 no-space">
+                      <div class="text-left balanceLeftDiv"><span class="text-bold">Cost:
+                        </span><span><strong>{{currency}}
+                            {{Expense.Amount | number : '1.2-2'}}</strong> </span></div>
+                    </div>
+
+                  </div>
+                </div>
+
+
+
+              </div>
+            </div>
+          </div>
+          <div class="row no-space  paginationDiv">
+            <ul *ngIf="pager.pages && pager.pages.length" class="pagination">
+              <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+                <a class="page-link" (click)="setPage(1)">First</a>
+              </li>
+              <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+                <a class="page-link" (click)="setPage(pager.currentPage - 1)">Previous</a>
+              </li>
+              <li class="page-item" *ngFor="let page of pager.pages" [ngClass]="{active:pager.currentPage === page}">
+                <a class="page-link" (click)="setPage(page)">{{page}}</a>
+              </li>
+              <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+                <a class="page-link" (click)="setPage(pager.currentPage + 1)">Next</a>
+              </li>
+              <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+                <a class="page-link" (click)="setPage(pager.totalPages)">Last</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+
+      </div>
+
+    </div>
+
+
+
+    <div class="modal fade model-form model-sm" id="add-Expenses" tabindex="-1" role="dialog"
+      aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-body">
+            <add-expense (updateExpenseDetails)="updateExpenseDetails($event)" #addExpenseEleRef></add-expense>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade model-form model-sm" id="add-ExpensesCategory" tabindex="-1" role="dialog"
+      aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-body">
+            <div class="">
+              <button type="button" class="close pull-right pull-right" data-dismiss="modal" aria-label="Close"
+                  (click)="resetCategoryform()" #closeExpenseCategoryModalBtn>
+                  <span aria-hidden="true">&times;</span>
+              </button>
+              <h3><span >Add </span>Expense Category</h3>
+              <form [formGroup]="form" novalidate>
+                  <div class="box-profile-content box-profile-form">
+                      <div class="row-profile">
+                        <div for="Name">Category Name<span style="color: red;">*</span></div>
+                          <div class="row">
+                              <div class="col-md-8">
+                                  <div class="form-group ">
+                                      <input type="text" class="form-control " placeholder="Expense Name" name="Name"
+                                          [(ngModel)]="categoryModel.Name" formControlName="Name" maxlength="30" required />
+                                  </div>
+                              </div>
+                          </div>
+                          <div class='error sel-wid error-msgDiv' *ngIf="form.controls.Name.touched">
+                              <div *ngIf="form.controls.Name.hasError('required')">
+                                  Name is required.
+                              </div>
+                              <div *ngIf="form.controls.Name.hasError('invalidAlphanumeric')">
+                                  Name is invalid.
+                              </div>
+                          </div>
+                      </div>
+          
+                      <div class="text-center submitBtnDiv">
+                          <button class="btn btn-primary" type="submit" [disabled]="!(form.valid && !IsAddCategory)"
+                              (click)="addExpenseCategory()"><span >Add</span>
+                          </button>
+          
+                      </div>
+                  </div>
+          
+              </form>
+          
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+  </div>
+</div>

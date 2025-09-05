@@ -1,0 +1,374 @@
+<div >
+  <aside class="main-sidebar sidebar-dark-primary elevation-4 bg-1d2345">
+    <!-- Brand Logo
+      assets/adminLTE/adminltedist/img/logo-icon.png 
+    -->
+    <a  class="brand-link bg-1d2345" >
+      <div class="" *ngIf="!orgDetailsObj">
+      <img src="assets/images/Imageplacholder.png" alt="Org Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
+      <span class="brand-text font-weight-light d-none">Employee Admin</span>
+      </div>
+      <div class="" *ngIf="orgDetailsObj">
+        <img [src]="orgDetailsObj.LogoImageUrl"  onerror="this.onerror=null;this.src='assets/images/Imageplacholder.png';" 
+        alt="org logo Pic"
+        title="Org LOGO" class="brand-image img-circle elevation-3" style="width:40px; height:40px; max-height: 40px;">
+        <span class="brand-text font-weight-light">{{orgDetailsObj.Name}}</span>
+        </div>
+    </a>
+  
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <!-- Sidebar user panel (optional)-->
+      <div class="user-panel mt-3 pb-3 mb-3 d-flex" [routerLink]="['disProfile']" title="Profile">
+        <div class="image" *ngIf="!userDetailsObj">
+          <img src="assets/images/User_placeholder.jpg" class="img-circle elevation-2" alt="User Image" width="44" height="44">
+        </div>
+        <div class="image" *ngIf="userDetailsObj">
+          <img title="user-profile"
+          [src]="userDetailsObj.UserImageUrl"
+          onerror="this.onerror=null;this.src='assets/images/User_placeholder.jpg';"
+           class="img-circle elevation-2" alt="User Image" style="width:40px; height:40px;">
+        </div>
+        <div class="info">
+          <a  class="d-block" ><span *ngIf="userDetailsObj">
+            {{userDetailsObj.FirstName}}</span></a>
+        </div>
+      </div>
+
+      <!-- SidebarSearch Form -->
+      <!--
+      <div class="form-inline">
+        <div class="input-group" data-widget="sidebar-search">
+          <input class="form-control form-control-sidebar" type="search" placeholder="Search" aria-label="Search">
+          <div class="input-group-append">
+            <button class="btn btn-sidebar">
+              <i class="fas fa-search fa-fw"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    -->
+      <!-- Sidebar Menu -->
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+          <!-- Add icons to the links using the .nav-icon class
+               with font-awesome or any other icon font library -->
+          <li class="nav-item">
+            <a  class="nav-link"  [routerLink]="['disDashboard']" title="dashboard">
+              <i class="nav-icon fas fa-tachometer-alt"></i>
+              <p>Dashboard</p>              
+            </a>           
+          </li>
+          <li class="nav-item">
+            <a  class="nav-link" [routerLink]="['disUsermanagement']" >
+              <i class="nav-icon fas fa-users"></i>
+              <p>
+                User Management
+              </p>
+            </a>
+          </li>	
+          <li class="nav-item">
+            <a  class="nav-link" (click)="toggleNavTree($event)">
+              <i class="nav-icon fa fa-list-alt"></i>
+              <p>
+                Product Management
+                <i class="fas fa-angle-left right"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a  class="nav-link"  [routerLink]="['disProduct']" title="Product Management">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>PRODUCT</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a  class="nav-link"   [routerLink]="['disServiceDetails']" title="Service Management">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>SERVICES</p>
+                </a>
+              </li>
+            </ul>
+          </li>	
+          <li class="nav-item">
+                  <a  class="nav-link" [routerLink]="['disExpenseManagment']" title="Expense Managment">
+                    <i class="fa fa-money nav-icon"></i>
+                   <p>Expenses</p>
+                 </a>
+               </li>
+       
+          <li class="nav-item">
+            <a  class="nav-link" (click)="toggleNavTree($event)">
+              <i class="nav-icon fas  fa-file-invoice-dollar"></i>
+              <p>
+                Sales
+                <i class="right fas fa-angle-left"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a  class="nav-link"  [routerLink]="['Account']" title="Account transaction">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Sales Invoice</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a  class="nav-link"  [routerLink]="['disSalesDraft']" title="Sales Draft">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Sales Draft</p>
+                </a>
+              </li>
+              <!-- <li class="nav-item">
+              <li class="nav-item">
+                <a  class="nav-link" [routerLink]="['disExpenseManagment']" title="Expense Managment">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Expense</p>
+                </a>
+              </li> -->
+              <li class="nav-item">
+                <a  class="nav-link"  [routerLink]="['ProformaInvoice']" title="ProformaInvoice">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Proforma Invoice</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a  class="nav-link"  [routerLink]="['DeliveryChallanDetails']" title="DeliveryChallanDetails">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Delivery Challan</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a  class="nav-link"  [routerLink]="['disMakePayment']" title="MakePayment">
+                  <!-- <i class="nav-icon fas fa-money-check"></i> -->
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>
+                    Payment In
+                  </p>
+                </a>
+          </li>			  
+              <!--
+              <li class="nav-item">
+                <a  class="nav-link"  >
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Sales Return</p>
+                </a>
+              </li>
+            -->
+              <li class="nav-item">
+                <a  class="nav-link"  [routerLink]="['creditNote']" title="CreditNotes">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Return/Credit Notes</p>
+                </a>
+              </li>		  
+            </ul>
+          </li>
+          <!--
+          <li class="nav-item">
+            <a  class="nav-link" >
+              <i class="nav-icon fas fa-cart-plus"></i>
+              <p>
+                Purchase
+                <i class="fas fa-angle-left right"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a  class="nav-link"  [routerLink]="['PurchaseInvoice']" title="Purchase Invoice">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Purchase Invoice</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a  class="nav-link"  [routerLink]="['PO']" title="PurchaseOrders Management">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Purchase Order</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a  class="nav-link" >
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Purchase Return</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a  class="nav-link"   [routerLink]="['debitNote']" title="DebitNotes">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Debit Notes</p>
+                </a>
+              </li>
+            </ul>
+          </li>
+        -->
+
+
+        <!-- <li class="nav-item">
+          <a  class="nav-link"  [routerLink]="['DistributorOrder']" title="Distributor order" >
+            <i class="nav-icon fas fa-money-bill-alt"></i>
+            <p>Distributor Order</p>             
+          </a>
+    </li>	 -->
+
+    
+    <!--
+        <li class="nav-item">
+            <a  class="nav-link" >
+              <i class="nav-icon fas fa-money-bill-alt"></i>
+              <p>Expenses</p>             
+            </a>
+      </li>	
+          <li class="nav-item">
+            <a  class="nav-link" >
+              <i class="nav-icon fas fa-book"></i>
+              <p>Cash Book & Bank Book</p>
+            </a>
+          </li>  
+        -->
+          <!--
+          <li class="nav-item">
+            <a  class="nav-link"  [routerLink]="['disSupplier']" title="Suppliers">
+              <i class="nav-icon fas fa-store"></i>
+              <p>Supplier</p>             
+            </a>
+      </li>	 
+    -->         
+          <li class="nav-item">
+            <a  class="nav-link" (click)="toggleNavTree($event)">
+              <i class="nav-icon fas fa-chart-pie"></i>
+              <p>
+                Report
+                <i class="fas fa-angle-left right"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a  class="nav-link"  [routerLink]="['disReport']" title="Sales Ledger">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Sales Ledger</p>
+                </a>
+              </li>
+              <!--
+              <li class="nav-item">
+                <a  class="nav-link"  [routerLink]="['disPurchaseInvoiceReport']" title="Purchase Invoice Report">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Purchase Ledger</p>
+                </a>
+              </li>
+            -->
+              <li class="nav-item">
+                <a  class="nav-link"  [routerLink]="['disRetailerLedger']" title="Retailer Ledger">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Retailer Ledger</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a  class="nav-link"  [routerLink]="['disSupplierLedger']" title="Supplier Ledger">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Supplier Ledger</p>
+                </a>
+              </li>
+        <li class="nav-item">
+                <a  class="nav-link"  [routerLink]="['disEmployeeLedger']" title="Employee Ledger">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Employee Ledger</p>
+                </a>
+              </li>
+              <!--
+        <li class="nav-item">
+                <a  class="nav-link"   [routerLink]="['disRevenueReport']" title="Revenue Report">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Revenue Ledger</p>
+                </a>
+              </li>
+            
+        <li class="nav-item" id="navTreeView">
+                <a  class="nav-link" >
+                  <i class="far fa-circle"></i>
+                  <p>GST Report</p>
+          <i class="fas fa-angle-left right"></i>
+        </a>	
+          <ul class="nav nav-treeview">
+            <li class="nav-item">
+              <a  class="nav-link"  [routerLink]="['disGstr1']" title="GSTR1">
+              <i class="far fa-circle nav-icon"></i>
+                <p>GSTR1 Report</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a  class="nav-link"  [routerLink]="['disGstr2']" title="GSTR2">
+              <i class="far fa-circle nav-icon"></i>
+                <p>GSTR2 Report</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a  class="nav-link"  [routerLink]="['disGstr3b']" title="GSTR3B">
+              <i class="far fa-circle nav-icon"></i>
+                <p>GSTRB3 Report</p>
+              </a>
+            </li>
+          </ul>	
+        </li>	
+      -->    
+      </ul>	
+          </li>	
+          <li class="nav-item">
+            <a  class="nav-link" (click)="toggleNavTree($event)">
+              <i class="nav-icon fas fa-box"></i>
+              <p>
+                Inventory Managment
+                <i class="fas fa-angle-left right"></i>
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a  class="nav-link"  [routerLink]="['disInventory']" title="InventoryManagement">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Inventory</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a  class="nav-link"   [routerLink]="['disWarehouse']" title="Warehouse Management">
+                  <i class="far fa-circle nav-icon"></i>
+                  <p>Warehouse</p>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <!--	
+          <li class="nav-item user-panel">
+            <a  class="nav-link"  [routerLink]="['disPendingPO']" title="Pending PO">
+              <i class="nav-icon fas fa-exclamation-circle"></i>
+              <p>Pending Approval</p>             
+            </a>
+      </li>		
+    -->	  
+    <!--
+          <li class="nav-item">
+            <a  class="nav-link" >
+              <i class="nav-icon fas fa-cog"></i>
+              <p>Settings</p>
+            </a>
+          </li>
+      
+          <li class="nav-item">
+            <a  class="nav-link" >
+              <i class="nav-icon fas fa-question-circle"></i>
+              <p>Help & Support</p>
+            </a>
+          </li>		  
+        -->
+        </ul>
+      </nav>
+      <!-- /.sidebar-menu -->
+    </div>
+    <!-- /.sidebar -->
+  </aside>
+  <div class="content-wrapper iframe-mode " data-widget="iframe" data-auto-dark-mode="true" data-loading-screen="750">
+  <div class="adminModule">
+  <div class="" id="rightContentBox"  ><!-- style="margin-left:250px"  -->
+    
+    <router-outlet>
+    </router-outlet>
+    </div>
+  </div>
+  </div>
+

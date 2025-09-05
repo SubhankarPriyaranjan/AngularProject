@@ -1,0 +1,634 @@
+<div class="box-content">
+  <div class="tab-content">
+    <div role="tabpanel" class="tab-pane active" id="warehousRackUI">
+      <div class="row row-top-action">
+        <div class="col-12 col-sm-12 col-md-4">
+          <span *ngIf="!IsRackDetailsOpen">
+            <h2>WareHouse Management</h2>
+          </span>
+          <span *ngIf="IsRackDetailsOpen">
+            <h2 *ngIf="selectedWarehouseDetails">{{selectedWarehouseDetails.WareHouseName}} / Rack Management</h2>
+          </span>
+        </div>
+        <div class="col-12 col-sm-12 col-md-8">
+          <div class="form-inline pull-right">
+            <div class="form-group">
+              <div class="box-search" *ngIf="!IsRackDetailsOpen">
+                <input class="form-control inline-form topSerachInput" value="" placeholder="Search Warehouse" type="text" #searchWarehouse
+                  (keyup)=" SearchWareHouse(searchWarehouse.value)" [disabled]="IsLoading">
+                <button class="btn-search" (click)=" SearchWareHouse(searchWarehouse.value)" [disabled]="isLoading"><i class="fa fa-search"
+                    aria-hidden="true"></i></button>
+              </div>
+              <div class="box-search" *ngIf="IsRackDetailsOpen">
+                <input class="form-control inline-form" value="" placeholder="Search Rack" type="text" #searchWarehouseRack
+                  (keyup)=" SearchWareHouseRack(searchWarehouseRack.value)" [disabled]="IsLoading">
+                <button class="btn-search" (click)="SearchWareHouseRack(searchWarehouseRack.value)"><i
+                    class="fa fa-search" aria-hidden="true" ></i></button>
+              </div>
+            </div>
+            
+            <div class="form-group" *ngIf="IsAddWarehouseVisible">
+              <button class="btn" data-dismiss="modal" data-target="#model-warehouse" data-toggle="modal" title="ADD"
+                (click)="openWareHouse()" data-backdrop="static">
+                <i class="fa fa-plus" aria-hidden="true"></i> ADD WareHouse</button>
+            </div>
+            <div class="form-group" *ngIf="IsAddWarehouseVisible">
+              <button class="btn" data-dismiss="modal" data-target="#model-rack" data-toggle="modal" title="ADD"
+                data-backdrop="static" (click)="openRack()" [disabled]="!WareHouseDetails.length">
+                <i class="fa fa-plus" aria-hidden="true"></i> ADD Rack</button>
+            </div>
+          
+            <div class="form-group" *ngIf="IsRackDetailsOpen">
+              <button class="btn-search closeRackBtn" (click)="closeRackDetails()">
+                <span aria-hidden="true" style="font-size:25px;">x</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row no-space">
+         
+      <div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+        <div *ngIf="(!IsRackDetailsOpen && warehouseMessage)" class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+          <p class="alert text-center"><strong>{{warehouseMessage}}</strong></p>
+        </div>
+      </div>
+      <div *ngIf="!IsRackDetailsOpen" style="width: 100%;"> 
+        <div class="warehouseUI">
+          <div class="row">
+            <div class="col-sm-12 col-md-6 col-lg-4 no-space midiumScreenCard" *ngFor="let warehouse of pagedItems; let index = index ">
+              <div class="warehouseCard" >
+                <div class="po-logo warehouse-header row scroll-vertically" >
+                  <div class="po-text col-md-8 col-sm-6 no-space text-left">
+                    <p>{{warehouse.WareHouseName | uppercase }}</p>
+                  </div>
+                  <div class="po-icon-btn  col-md-4 col-sm-6 no-space text-right">
+                    <ul *ngIf="IsAddWarehouseVisible">
+                      <a title="edit" class="text-link" (click)="EditWareHouse(warehouse)" data-dismiss="modal"
+                        data-target="#model-warehouse" data-toggle="modal" href="javascript:void(0)"
+                        data-backdrop="static">
+                        <li><i class="fa fa-pencil-square-o" aria-hidden="true"></i></li>
+                      </a>
+                      <!-- 
+                      <a title="Delete" class="text-link" (click)="DeleteWarehouseDetail(warehouse.ID)"
+                        href="javascript:void(0)" data-backdrop="static">
+                        <li><i class="fa fa-trash-o" aria-hidden="true"></i></li>
+                      </a>
+                    -->
+                    </ul>
+                  </div>
+                </div>
+                <div class="warehouseCard-body" [ngClass]="[warehouse.IsNewWarehouse  ? 'newEntryBoxBody' : '']">
+                  <div class="po-content warehouse-content" title="View-details" href="javascript:void(0)">
+                    <div class=" warehouse-content-left no-space">
+                      <div class="warehouse-imgDiv">
+                        <div class="warehouse-logo" (onLongPress)="onLongPressProductImage(index)" long-press>
+                          <div class="logo-img">
+                            <div class="edit-imageDiv edit-warehouseImageDiv" *ngIf="warehouse.IsDbClick">
+                              <span class="">
+                                <a title="edit" class="text-link" [attr.data-target]="'#editWarehouseImg-' + index"
+                                  href="javascript:void(0)" data-toggle="modal" data-backdrop="static">
+                                  <i aria-hidden="true" class="fa fa-pencil-square-o"></i>
+                                </a>
+                              </span>
+                            </div>
+                            <img [src]="warehouse.WarehouseImageUrl" 
+                            onerror="this.onerror=null;this.src='assets/images/warehouse_placeholder.png';" class="img-responsive">
+                           
+                          </div>
+                          <div class=" text-center">{{warehouse.ID}}</div>
+                        </div>
+
+
+                      </div>
+                    </div>
+                    <div class=" warehouse-content-right no-space">
+                      <p *ngIf="warehouse.ContactPersonName"><span class="sub-title">Contact Person: </span><span
+                          class="sub-small-text">{{warehouse.ContactPersonName}}</span></p>
+                      <p> <span class="sub-title">Email Id: </span><span
+                          class="sub-small-text">{{warehouse.EmailId}}</span></p>
+                      <p><span class="sub-title">Phone No: </span><span class="sub-small-text">+91-
+                          {{warehouse.ContactNo}}</span></p>
+                      <div class="sub-title">Address: </div>
+                      <p class="sub-small-text">{{warehouse.Address.Address1}}, {{warehouse.Address.Address2}}</p>
+                      <p class="sub-small-text">{{warehouse.Address.CityName}}, {{warehouse.Address.DistrictName}},
+                        {{warehouse.Address.StateName}} -{{warehouse.Address.Pin}}, {{warehouse.Address.CountryName}}
+                      </p>
+                    </div>
+                  </div>
+                  <div class="warehouseStatusDiv">
+                    <div class="warehouse-status">
+                      <span>Status:</span>
+                    </div>
+                    <div class="status-bar"> <span
+                        [ngClass]="(warehouse.IsActive)?'active-status':'active-status'"></span></div>
+                    <!--[ngStyle]="{'background-color':warehouse.IsActive  ? 'green' : 'red' }"  -->
+
+                    <div class="warehouse-detailsBtn link" (click)="onClickWarehouseDetail(warehouse)">
+                      <span>Details </span><span class="right-arrow-img"> <img src="assets/images/right-arrow.png"
+                          class="img-responsive"></span>
+                    </div>
+
+
+                  </div>
+                </div>
+              </div>
+
+              <!--   Upload Image modal -->
+
+              <div class="modal fade" role="dialog" [attr.id]="'editWarehouseImg-' + index">
+                <div class="modal-dialog ">
+
+
+                  <!-- Modal content-->
+
+                  <div class="modal-content all-modal-content  uplpadImage-modal-content">
+                    <div class="modal-header all-modal-header">
+                      <h4 class="modal-title ">Upload Warehouse Image Id:-{{warehouse.ID}}</h4>
+                      <button type="button" class="close all-modal-closeBtn" data-dismiss="modal" #uploadImgCloseBtn>&times;</button>
+
+                    </div>
+
+                    <!-- Modal body -->
+
+                    <div class="modal-body">
+                      <img-upload (onUpload)='onUploadImage($event,warehouse.ID)'
+                        [fileUploadProgress]='fileUploadProgress' [IsProgress]="IsProgress">
+                      </img-upload>
+                    </div>
+
+                    <!-- Modal footer -->
+                    <!--
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-danger" data-dismiss="modal" [disabled]="fileUploadProgress">Close</button>
+                    </div>
+                  -->
+
+                  </div>
+                </div>
+              </div>
+
+
+
+            </div>
+          </div>
+        </div>
+        <div class="row no-space  paginationDiv">
+        <ul *ngIf="pager.pages && pager.pages.length" class="pagination ">
+          <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+            <a class="page-link" (click)="setPage(1)">First</a>
+          </li>
+          <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+            <a class="page-link" (click)="setPage(pager.currentPage - 1)">Previous</a>
+          </li>
+          <li class="page-item" *ngFor="let page of pager.pages" [ngClass]="{active:pager.currentPage === page}">
+            <a class="page-link" (click)="setPage(page)">{{page}}</a>
+          </li>
+          <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+            <a class="page-link" (click)="setPage(pager.currentPage + 1)">Next</a>
+          </li>
+          <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+            <a class="page-link" (click)="setPage(pager.totalPages)">Last</a>
+          </li>
+        </ul>
+        </div>
+      </div>
+
+     
+        <div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+          <div *ngIf="(IsRackDetailsOpen && rackMessage)" class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+            <p class="alert"><strong>{{rackMessage}}</strong></p>
+          </div>
+        </div>
+        <div *ngIf="IsRackDetailsOpen" style="width: 100%;">
+        <div class="warehouseUI">
+          <div class="row" >
+            <div class="col-sm-12 col-md-6 col-lg-4 no-space midiumScreenCard" *ngFor="let rack of rackPagedItems; let index = index">
+              <div class="warehouseCard">
+                <div class="po-logo warehouse-header row  scroll-vertically">
+                  <div class="po-text  col-md-8 col-sm-6 no-space text-left">
+                    <p>{{rack.Rackname | uppercase}}</p>
+                  </div>
+                  <div class="po-icon-btn  col-md-4 col-sm-6 no-space text-right">
+                    <ul *ngIf="IsAddWarehouseVisible">
+                      <a class="text-link" title="Edit Rack" href="javascript:void(0)" data-dismiss="modal"
+                       data-target="#model-rack" data-toggle="modal" 
+                      data-backdrop="static" (click)="EditWarehouseRack(rack)">
+                      <li ><i class="fa fa-pencil-square-o" aria-hidden="true"></i></li>
+                        </a>
+                        <!--
+                      <a title="Delete" class="text-link" href="javascript:void(0)" (click)="DeleteRackdetails(rack.Rackid)">
+                        <li><i class="fa fa-trash-o" aria-hidden="true"></i></li>
+                      </a>
+                    -->
+                    </ul>
+                  </div>
+                </div>
+                <div class="warehouseCard-body">
+                  <div class="po-content warehouse-content" title="View-details" href="javascript:void(0)"
+                    style="height:140px !important; border-bottom:none !important;">
+                    <div class=" warehouse-content-left no-space">
+                      <div class="warehouse-imgDiv">
+                        <div class="warehouse-logo">
+                          <div class="logo-img">
+
+                            <img src="assets/images/rack_placeholder.jpg" class="img-responsive">
+                            <div class="logo-img-id text-center">{{rack.Rackid}}</div>
+                          </div>
+
+                        </div>
+
+
+                      </div>
+                    </div>
+                    <div class=" warehouse-content-right no-space" style="padding-top:20px !important">
+                      <p style="padding-bottom:10px !important"><span class="sub-title">No. of Rows: </span>
+                        <span class="sub-small-text">{{rack.NoofRows}}</span></p>
+                      <p> <span class="sub-title">No. of Columns: </span><span
+                          class="sub-small-text">{{rack.NoofColumns}}</span></p>
+
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row no-space  paginationDiv">
+        <ul *ngIf="rackPager.pages && rackPager.pages.length" class="pagination">
+          <li class="page-item" [ngClass]="{disabled:rackPager.currentPage === 1}">
+            <a class="page-link" (click)="setPageForRack(1)">First</a>
+          </li>
+          <li class="page-item" [ngClass]="{disabled:rackPager.currentPage === 1}">
+            <a class="page-link" (click)="setPageForRack(rackPager.currentPage - 1)">Previous</a>
+          </li>
+          <li class="page-item" *ngFor="let page of rackPager.pages"
+            [ngClass]="{active:rackPager.currentPage === page}">
+            <a class="page-link" (click)="setPageForRack(page)">{{page}}</a>
+          </li>
+          <li class="page-item" [ngClass]="{disabled:rackPager.currentPage === rackPager.totalPages}">
+            <a class="page-link" (click)="setPageForRack(rackPager.currentPage + 1)">Next</a>
+          </li>
+          <li class="page-item" [ngClass]="{disabled:rackPager.currentPage === rackPager.totalPages}">
+            <a class="page-link" (click)="setPageForRack(rackPager.totalPages)">Last</a>
+          </li>
+        </ul>
+</div>
+      </div>
+</div>
+
+    </div>
+  </div>
+
+<div *ngIf="IsAddWarehouseVisible">
+  <div class="modal fade model-form model-sm" id="model-warehouse" tabindex="-1" role="dialog"
+    aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-body">
+          <button type="button" class="close pull-right" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true" (click)="closeWarehouseModal()" #closeBtn>&times;</span>
+          </button>
+          <h3>WareHouse Management</h3>
+          <form [formGroup]="form" (ngSubmit)="AddWareHouse()" novalidate>
+            <div class="box-profile-content box-profile-form form-absolute">
+              <div class="row-profile">
+                <div for="WareHouseName">WareHouseName<span style="color: red;">*</span></div>
+                <div class="row">
+                  <div class="col-md-8">
+                    <div class="form-group">
+                      <input type="text" class="form-control inline-form" placeholder="WareHouse Name"
+                        name="WareHouseName" [(ngModel)]="model.WareHouseName" formControlName="WareHouseName"
+                        required />
+                      <div class='error sel-wid' *ngIf="form.controls.WareHouseName.touched">
+                        <div *ngIf="form.controls.WareHouseName.hasError('required')">WareHouse Name is required.</div>
+                        <div *ngIf="form.controls.WareHouseName.hasError('invalidOrgName')">       
+                          WareHouse Name is invalid.</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row-profile">
+                <div for="ContactPersonName">Contact Person Name</div>
+                <div class="row">
+                  <div class="col-md-8">
+                    <div class="form-group">
+                      <input type="text" class="form-control inline-form" placeholder="Contact person Name"
+                        name="ContactPersonName" [(ngModel)]="model.ContactPersonName"
+                        formControlName="ContactPersonName" />
+                      <div class='error sel-wid' *ngIf="form.controls.ContactPersonName.touched">
+                        <div *ngIf="form.controls.ContactPersonName.hasError('required')">person Name is required.</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row-profile">
+                <div for="ContactNo">Contact No<span style="color: red;">*</span></div>
+                <div class="row">
+                  <div class="col-md-8">
+                    <div class="form-group">
+                      <input type="text"   maxlength="13"class="form-control inline-form" placeholder="Contact No" name="ContactNo"
+                        [(ngModel)]="model.ContactNo" formControlName="ContactNo" digitOnly required />
+                      <div class='error sel-wid' *ngIf="form.controls.ContactNo.touched">
+                        <div *ngIf="form.controls.ContactNo.hasError('required')">Contact No is required.</div>
+                        <div *ngIf="form.controls.ContactNo.hasError('invalidNumber')">
+                                
+                          Invalid Contact No.</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row-profile">
+                <div for="EmailId">Email Id<span style="color: red;">*</span></div>
+                <div class="row">
+                  <div class="col-md-8">
+                    <div class="form-group">
+                      <input type="text" class="form-control inline-form" placeholder="Email Id" name="EmailId"
+                        [(ngModel)]="model.EmailId" formControlName="EmailId" required />
+                      <div class='error sel-wid' *ngIf="form.controls.EmailId.touched">
+                        <div *ngIf="form.controls.EmailId.hasError('required')">Email id is required.</div>
+                        <div *ngIf="form.controls.EmailId.hasError('invalidEmail')">
+                          Email Id is invalid.</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div [formGroup]="address">
+                <div class="row-profile">
+                  <div for="Address1">Address1<span style="color: red;">*</span></div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group">
+                        <input type="text" class="form-control inline-form" placeholder="Address1" name="Address1"
+                          [(ngModel)]="model.Address.Address1" formControlName="Address1" required />
+                        <div class='error sel-wid' *ngIf='address.controls.Address1.touched'>
+                          <div *ngIf="form.controls.Address.controls.Address1.hasError('required')">
+                            Address1 is required.</div>
+                          <div *ngIf="form.controls.Address.controls.Address1.hasError('invalidAddress')">
+                            Address1 is invalid.</div>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row-profile">
+                  <div for="Address2">Address2</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group">
+                        <input type="text" class="form-control inline-form" placeholder="Address2" name="Address2"
+                          [(ngModel)]="model.Address.Address2" formControlName="Address2"  />
+                        <div class='error sel-wid' *ngIf='address.controls.Address2.touched'>
+                          <div *ngIf="form.controls.Address.controls.Address2.hasError('required')">
+                            Address2 is required.</div>
+                          <div *ngIf="form.controls.Address.controls.Address2.hasError('invalidAddress')">
+                            invalid Address Name.</div>
+                        </div>
+
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row-profile">
+                  <div for="CountryId">Country<span style="color: red;">*</span></div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group">
+                        <select class="form-control drp-wid" (change)="onChangeCountry()" name="CountryId"
+                          [(ngModel)]="model.Address.CountryId" formControlName="CountryId" required>
+                          <option disabled hidden>Country
+                          </option>
+                          <option *ngFor="let c of country" [ngValue]="c.Id">
+                            {{c.Name}}
+                          </option>
+                        </select>
+                        <div class='error sel-wid ' *ngIf='address.controls.CountryId.touched'>
+                          <div *ngIf="form.controls.Address.controls.CountryId.hasError('required')">
+                            Country is
+                              required.</div>
+                              <div *ngIf="form.controls.Address.controls.CountryId.hasError('invalidOption')">
+                                Invalid Country.</div>
+                      </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row-profile">
+                  <div for="StateId">State</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group">
+                        <select class="form-control drp-wid" id="StateId" name="StateId" (change)="onChangeState()"
+                          placeholder="Select State" [(ngModel)]="model.Address.StateId" formControlName="StateId"
+                          required>
+                          <option disabled hidden>State<span style="color: red;">*</span>
+                          </option>
+                          <option *ngFor="let s of state" [ngValue]="s.Id">{{s.Name}}
+                          </option>
+                        </select>
+                        <div class='error sel-wid ' *ngIf='address.controls.StateId.touched'>
+                          <div *ngIf="form.controls.Address.controls.StateId.hasError('required')">
+                            State is
+                              required.</div>
+                              <div *ngIf="form.controls.Address.controls.StateId.hasError('invalidOption')">
+                                Invalid State.</div>
+                      </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row-profile">
+                  <div for="District">District<span style="color: red;">*</span></div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group">
+                        <select class="form-control drp-wid" id="District" name="District" (change)="onChangeDistrict()"
+                          placeholder="Select District" [(ngModel)]="model.Address.DistrictId"
+                          formControlName="District" required>
+                          <option disabled hidden>
+                            District
+                          </option>
+                          <option *ngFor="let s of district" [ngValue]="s.Id">
+                            {{s.Name}}
+                          </option>
+                        </select>
+                        <div class='error sel-wid' *ngIf='address.controls.District.touched'>
+                          <div *ngIf="form.controls.Address.controls.District.hasError('required')">
+                              District is
+                              required.</div>
+                              <div *ngIf="form.controls.Address.controls.District.hasError('invalidOption')">
+                                Invalid District.</div>
+                      </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row-profile">
+                  <div for="City">City<span style="color: red;">*</span></div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group">
+                        <select class="form-control drp-wid" id="City" name="City" placeholder="Select City"
+                          [(ngModel)]="model.Address.City" formControlName="City" (change)="onChangeCity()" required>
+                          <option disabled hidden>City
+                          </option>
+                          <option *ngFor="let s of city" [ngValue]="s.Id">{{s.Name}}
+                          </option>
+                        </select>
+                        <div class='error sel-wid ' *ngIf='address.controls.City.touched'>
+                          <div *ngIf="form.controls.Address.controls.City.hasError('required')">
+                            City is
+                              required.</div>
+                              <div *ngIf="form.controls.Address.controls.City.hasError('invalidOption')">
+                                Invalid City.</div>
+                      </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row-profile">
+                  <div for="Pin">Pin<span style="color: red;">*</span></div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group">
+                        <input type="text" name="Pin"  class="form-control inline-form" placeholder="Pin " name="Pin"
+                          [(ngModel)]="model.Address.Pin" maxlength="6" formControlName="Pin" digitOnly required />
+
+                        <div class='error sel-wid' *ngIf='address.controls.Pin.touched'>
+                          <div *ngIf="form.controls.Address.controls.Pin.hasError('required')">
+                            Pin is
+                            required.</div>
+                          <div *ngIf="form.controls.Address.controls.Pin.hasError('invalidPin')">
+                            Invalid Pin no.</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+              
+              <div class="text-center submitBtnDiv">
+                <button type="submit" [disabled]="!(form.valid && !IsLoading)" class="btn btn-primary ">
+                  <span *ngIf="IsWareHouse">Submit</span> <span *ngIf="IsUpdate">Update</span>
+                </button>
+              </div>
+             
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade model-form" id="model-rack" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-body">
+          <button type="button" class="close pull-right" data-dismiss="modal" aria-label="Close" (click)="closeAddRackModal()" #rackform>
+            <span aria-hidden="true">&times;</span>
+          </button>
+          <h3><span *ngIf="IsAddRack">Add</span><span *ngIf="IsUpdateRack">Update</span> Rack</h3>
+          
+          <form [formGroup]="form1" novalidate>
+            <div class="box-profile-content box-profile-form form-absolute">
+            
+              <div class="row-profile">
+                <div for="WarehouseName">WareHouse Name<span style="color: red;">*</span></div>
+                <div class="row">
+                  <div class="col-md-8">
+                    <div class="form-group ">
+                      
+                        <select class="form-control drp-wid" name="WarehouseID" [(ngModel)]="modelrack.WarehouseID"
+                          formControlName="WarehouseID" required>
+                          <option disabled hidden>
+                            Warehouse Name
+                          </option>
+                          <option *ngFor="let w of WareHouseDetails" [ngValue]="w.ID">
+                            {{w.WareHouseName}}
+                          </option>
+                        </select>
+                      
+                    
+                      <div class='error sel-wid' *ngIf="form1.controls.WarehouseID.touched">
+                        <div *ngIf="form1.controls.WarehouseID.hasError('required')">Warehouse Name is required.</div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="row-profile">
+                <div for="Rackname">Rack Name<span style="color: red;">*</span></div>
+                <div class="col-md-8">
+                  <div class="form-group ">
+                    <input type="text" class="form-control" placeholder="Rackname" name="Rackname"
+                      [(ngModel)]="modelrack.Rackname" formControlName="Rackname" required />
+                    <div class='error sel-wid' *ngIf="form1.controls.Rackname.touched">
+                      <div *ngIf="form1.controls.Rackname.hasError('required')">Rack Name is required.</div>
+                      <div *ngIf="form1.controls.Rackname.hasError('invalidAlphanumeric')">Rack Name is invalid.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row-profile">
+                <div for="NoofColumns">No of Columns<span style="color: red;">*</span></div>
+                <div class="col-md-8">
+                  <div class="form-group ">
+                    <input type="number" class="form-control" name="NoofColumns" placeholder="No of Column"
+                      [(ngModel)]="modelrack.NoofColumns" formControlName="NoofColumns" required digitOnly min="0"/>
+                    <div class='error sel-wid' *ngIf="form1.controls.NoofColumns.touched">
+                      <div *ngIf="form1.controls.NoofColumns.hasError('required')">No of Rack Column is required.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row-profile">
+                <div for="NoofRows">No of Row<span style="color: red;">*</span></div>
+                <div class="col-md-8">
+                  <div class="form-group ">
+
+                    <input type="number" class="form-control" name="NoofRows" placeholder="No of Rows"
+                      [(ngModel)]="modelrack.NoofRows" formControlName="NoofRows" required digitOnly min="0" />
+                    <div class='error sel-wid' *ngIf="form1.controls.NoofRows.touched">
+                      <div *ngIf="form1.controls.NoofRows.hasError('required')">No of Rows is required.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            <div class="text-center submitBtnDiv">
+              <div class="" *ngIf="IsUpdateRack">
+               <button  class="btn"
+                  [disabled]="!(form1.valid && !IsAddRackLoading)"  (click)="updateRack()">
+                 
+                  <span  >Update Rack</span>
+                </button>
+                </div>
+                <div class="" *ngIf="IsAddRack" >
+                  <button  class="btn"
+                  [disabled]="!(form1.valid && !IsAddRackLoading)"  (click)="AddRack()">
+                 
+                  <span >Add Rack</span>
+                </button>
+                </div>
+                
+            </div>
+
+          </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>

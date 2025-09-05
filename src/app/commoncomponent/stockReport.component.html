@@ -1,0 +1,204 @@
+<div class="box-content">
+  <div class="tab-content">
+    <div role="tabpanel" class="" id="customerLaserReport">
+      <div class="row row-top-action webportal-top ">
+        <div class="col-12 col-sm-12 col-md-6 col-lg-4">
+          <h2>Stock Summary</h2>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-8">
+          <div class="form-inline pull-right">
+            <div class="form-group" *ngIf="stockProductDetails.length">
+              <button class="btn" (click)="exportStockReport()" [disabled]="isLoading ">Export Pdf</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="row">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 ">
+          <div class="from-generation">
+            <form class="form-inline">
+              <div class="form-group m-b-10">
+                <div class="" style="width: 300px;">
+                  <div  class="in-put-show">
+                    <div class="selectIndustryDiv" *ngIf="SelectedBrandName?.length > 0; else noBrandName">
+                      <div style="display: inline-block;" *ngFor="let BrandName of SelectedBrandName">
+                        <span class="ml-1">{{BrandName}},</span>
+                      </div>
+                    </div>
+                    
+                    <ng-template #noBrandName>
+                      <div class="searchPrompt">
+                       Search by Brand Name
+                      </div>
+                    </ng-template>
+                    <span class="in-put-dropdown-show"  style="right:30px;" (click)="clearBrandnameData()">
+                      <i class="fa fa-times text-danger" aria-hidden="true"></i></span>
+                    <span class="in-put-dropdown-show" (click)="toggleBrandNameSearchBox()">
+                      <i [ngClass]="IsSelectBrandNameSearch ? 'fa fa-angle-up icon-style' : 
+                      'fa fa-angle-down icon-style'" aria-hidden="true"></i>
+  
+                    </span>
+                      
+                  </div>
+                  <div *ngIf="IsSelectBrandNameSearch" class="in-put-dropdown-showDiv">
+                    <div class="in-put-dropdown-showBox" style="top:4px !important;" #brandNamesearch>
+                      <div class="in-put-dropdown-showBox-search">
+                        <div class="box-search">
+                          <input id="brandsearch" class="form-control inline-form topSerachInput" placeholder="Search brand name" type="text"
+                          [(ngModel)]="brandnamesearchTerm" (keyup)="SearchBrandname()" [disabled]="isLoading"  [ngModelOptions]="{standalone: true}" >
+                          
+                          <button class="btn-search btn" (click)="SearchBrandname()" [disabled]="isLoading">
+                            <i class="fa fa-search" aria-hidden="true"></i>
+                          </button>
+                        </div>
+                      </div>
+                      <div *ngFor="let s of filterBrandNamData; let i=index;">
+                          <div class="indTypeBox"
+                          [ngClass]="[s.IsSelected ? 'selectedDataShow' : '']"><span
+                              class="checkBox"><input type="checkbox" [checked]="s.IsSelected"
+                                  (click)="onSelectBrandName(s,$event)"></span><span
+                              class="indNameBox">{{s.Name}}</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group m-b-10">
+                <div class="box-search">
+                  <input class="form-control inline-form topSerachInput" placeholder="Item/Brand name " type="text"
+                    (keyup)="getStockDetails()" [(ngModel)]="searchTerm" [disabled]="isLoading"
+                    [ngModelOptions]="{standalone: true}">
+                  <button class="btn-search btn" (click)="getStockDetails()" [disabled]="isLoading"><i
+                      class="fa fa-search" aria-hidden="true"></i></button>
+                </div>
+              </div>
+
+              <div class="form-group m-b-10">
+                <select class="form-control" (change)="getStockDetails()" name="HighLow" [(ngModel)]="sortOrder">
+
+                  <!-- </select> (change)="onChangeDate(selectDate.value)" #selectDate
+                    [disabled]="isLoading"> -->
+                  <option value="ASC">Low To High</option>
+                  <option value="DESC">High To Low</option>
+                </select>
+              </div>
+
+
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="laserReportUI">
+        <div class="row laserReportDetails ">
+          <div class="row no-space retailOrgDetails" *ngIf="!message">
+            <div class="col-md-6 col-lg-7 ">
+              <div class="row">
+                <div class="orgDetails" *ngIf="orgDetails && stockProductDetails.length && !message">
+                  <div class="row">
+                    <div class="col-sm-2" *ngIf="orgDetails.LogoImagePath">
+                      <div class="">
+                        <div class="orgLogoDiv">
+                          <img [src]="orgDetails.LogoImageUrl"
+                            onerror="this.onerror=null;this.src='assets/images/orglogo.jpg';" style="border-radius:50%;"
+                            width="50px" height="50px">
+                        </div>
+                      </div>
+
+                    </div>
+                    <div [ngClass]="{'col-sm-10':orgDetails.LogoImagePath , 'col-sm-12' : !orgDetails.LogoImagePath }">
+                      <div class="">
+                        <h4>{{orgDetails.Name}}</h4>
+                      </div>
+                      <div class="">
+                        <span *ngIf="orgDetails.Address.Address1">,{{orgDetails.Address.Address1}}</span>
+                        <span *ngIf="orgDetails.Address.Address2">,{{orgDetails.Address.Address2}}</span>
+                        <span *ngIf="orgDetails.Address.CityName">,{{orgDetails.Address.CityName}}</span>
+                        </div>
+                      <div class="">
+                        <span *ngIf="orgDetails.Address.DistrictName">{{orgDetails.Address.DistrictName}},</span>
+                        <span *ngIf="orgDetails.Address.StateName">{{orgDetails.Address.StateName}}</span>
+                        <span *ngIf="orgDetails.Address.Pin">-{{orgDetails.Address.Pin}}</span>
+                      </div>
+                      <div class="" *ngIf="orgDetails.GSTNo">GSTNo: {{orgDetails.GSTNo}}</div>
+                      <div class="">Contact No: {{orgDetails.Phone}}</div>
+                      <div class="">Email Id: {{orgDetails.EmailId}}</div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-5">
+              <div class="">
+                <div class="row" style="padding-top: 18px;" *ngIf="stockProductDetails.length && !message">
+                  <div class="col-sm-6 text-right t-bold">Total Stock Value :</div>
+                  <div class="col-sm-6 text-right t-bold">{{currency}}{{stockReportDetails[0].totalStockValue.TotalStockValue}}
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+          <div class="transactionDetails">
+            <div class="" *ngIf="stockProductDetails.length && !message">
+              <!-- <div class="" *ngIf="stockProductDetails"> -->
+                <div class="">
+                  <div class="p-10">
+                    <h3>Stock Details:</h3>
+                  </div>
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th scope="col">Sr.</th>
+                        <th scope="col">Product Name</th>
+                        <th scope="col">Product Code</th>
+                        <th scope="col">Brand Name</th>
+                        <th scope="col" *ngIf="IsIndTypeJewellery">Nt. Wt.</th>
+                        <th scope="col" *ngIf="IsIndTypeJewellery">Gr. Wt.</th>
+                        <th scope="col">Qty</th>
+                        <th scope="col">Low Stock Level</th>
+                        <th scope="col">Stock Status</th>
+                        <th scope="col" class="text-right">Stock Value</th>
+                      </tr>
+                    </thead>
+                    <tbody *ngFor="let stockDetail of stockProductDetails; let i=index">
+                      <tr [ngStyle]="{backgroundColor: getColor(stockDetail.LowStockStatus)}">
+                        <th scope="row">{{i +1}}</th>
+                        <td>{{stockDetail.ProductName}}</td>
+                        <td>{{stockDetail.ProductCode}}</td>
+                        <td>{{stockDetail.ManufacturerName}}</td>
+                        <td *ngIf="IsIndTypeJewellery">{{stockDetail.Net_weight}}</td>
+                        <td *ngIf="IsIndTypeJewellery">{{stockDetail.Gross_weight}}</td>
+                        <td>{{stockDetail.StockQuantity}}</td>
+                        <td>{{stockDetail.LowStock_Levels}}</td>
+                        <td>{{stockDetail.LowStockStatus}}</td>
+                        <td class="text-right">{{currency}}{{stockDetail.StockValue}}</td>
+                      </tr>
+
+                    </tbody>
+                  </table>
+                </div>
+
+              <!-- </div> -->
+
+            </div>
+
+            <div class="" *ngIf="message">
+              <div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+                <div class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+                  <p class="alert text-center"><strong>{{message}}</strong></p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+    <!-- </div> -->
+  </div>

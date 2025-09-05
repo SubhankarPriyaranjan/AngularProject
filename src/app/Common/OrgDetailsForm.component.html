@@ -1,0 +1,349 @@
+<!-- <div class="" style="background: linear-gradient(270deg,#8eb8f4,#dee2e2,#b3c7ff);height: 100vh;">
+    <article>
+        <div class="container-fluid px-1 py-5 mx-auto" >
+            <div class="row d-flex justify-content-center">
+                <div class="col-xl-7 col-lg-8 col-md-9 col-11 text-center">
+                    <h2 style="color:#000">Setup your Smaket profile</h2>
+                    <p class="blue-text">Fill the form to setup your organization account. Any time you can change these details in profile settings.</p>
+                    <div class="card">
+                        <form class="form-card" [formGroup]="form" (ngSubmit)="submitOrgDetails()" novalidate>
+                             <div class="row justify-content-between ">
+                                <div class="form-group col-6 flex-column d-flex text-left">
+                                    <label class="form-label">Country</label>
+                                    <select class="form-control" name="CountryId"
+                                   formControlName="CountryId">
+                           
+                                        <option >{{country}}
+                                        </option>
+                                    </select>
+                                    
+                                </div>
+                                 <div class="form-group col-6 flex-column d-flex text-left">
+                                    <label class="form-label">State<span style="color: red; font-family: monospace;">&#42;</span> </label>
+                                    <select class="form-control" id="StateId" name="StateId"
+                                     placeholder="Select State" 
+                                    [(ngModel)]="model.StateId" formControlName="StateId" required>
+                                    <option disabled hidden>State</option>
+                                    <option *ngFor="let s of state" [ngValue]="s.Id">{{s.Name}}</option>
+                                </select>
+                                    <div class='error errors err-msg'
+                                        *ngIf='form.controls.StateId.touched'>
+                                        <div *ngIf="form.controls.StateId.hasError('required')">
+                                            State is
+                                            required.</div>
+                                    </div>
+                                </div> 
+
+                            </div> 
+
+                             <div class="row justify-content-between ">
+                                <div class="form-group col-sm-6 flex-column d-flex text-left">
+                                     <label
+                                    class="form-label">Industry Type<span style="color: red; font-family: monospace;">&#42;</span></label>
+                         
+                                <div (click)="toggleMultiSelectIndustryBox()" class="pointer">
+                                    <div class=" selectIndustryDiv" style="border:1px solid #e0e0e0;">
+                                        <div style="display: inline-block;" *ngFor="let indType of selectedInds">
+                                            <span *ngIf="indType.IsSelected"
+                                                style="margin-left:5px;">{{indType.Name}},</span></div>
+
+                                    </div>
+                                    <span class="input-group-addon down-arrow " style="
+                                    top: 25px !important;right: 6px;"><i class="fa fa-angle-down"
+                                            aria-hidden="true"></i></span>
+                                </div>
+                                <div *ngIf="IsSelectIndustryType" class="multi-selectionDiv">
+                                    <div class="multi-selectionBox">
+
+                                        <div *ngFor="let s of industryTypes; let i=index;" class="form-border">
+                                            <div class="indTypeBox"
+                                                [ngClass]="[s.IsSelected ? 'selectedIndStyle' : '']"><span
+                                                    class="checkBox"><input type="checkbox" [checked]="s.IsSelected"
+                                                        (click)="onSelectDemoIndustryType(s,$event,i)"></span><span
+                                                    class="indNameBox">{{s.Name}}</span></div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                                <div class="form-group col-sm-6 flex-column d-flex text-right" *ngIf="IsDemoOtherIndustry">
+                                    <label class="form-label text-left"> Other Industry Name </label>
+
+                                    <input type="text" class="form-control form-input" maxlength="100"
+                                        name="OtherIndustryName" [(ngModel)]="model.OtherIndustryName" 
+                                        style="background-color: #fff;color: black;"  formControlName="OtherIndustryName">
+                                </div>
+                            </div>
+                            <div class="row justify-content-between px-3">
+                                <label class="form-label text-left col-9 ">Is your bussiness GST registered ?</label>
+                            
+                            <span class="custom-control custom-switch col-3 text-right">
+                                <input type="checkbox" class="custom-control-input" id="customSwitch1" [(ngModel)]="IsGSTFlag"
+                                (change)="onCheckgst()" [ngModelOptions]="{standalone: true}">
+                                <label class="custom-control-label text-success" for="customSwitch1" *ngIf="IsGSTFlag">Yes</label>
+                                <label class="custom-control-label text-danger" for="customSwitch1" *ngIf="!IsGSTFlag">No</label>
+                            </span>
+                            </div>
+                            <br>
+                         
+                            <div class="row justify-content-between " *ngIf="IsGSTFlag">
+                                <div class="form-group col-6 flex-column d-flex text-left">
+                                    <label class="form-label">GST No.</label>
+                                    <input type="text" class="form-control" maxlength="15" placeholder="29ABCDE1234F2Z5"
+                                        name="GSTNo" [(ngModel)]="model.GSTNo" formControlName="GSTNo" 
+                                        (keyup)="onChangeGST()" [ngClass]="[InvalideGst ? 'ng-invalid' : 'ng-valid']">
+                                    <div class='error errors err-msg' *ngIf='form.controls.GSTNo.touched'>
+                                        <div *ngIf="InvalideGst">
+                                            Invalid Gst No
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                                 <div class="form-group col-6 flex-column d-flex text-left" *ngIf="model.GSTNo && (model.GSTNo.length == 15) && !InvalideGst">
+                                    <label class="form-label">GST Type </label>
+                                    <select class="form-control my-2" id="GSTTypeID" name="GSTTypeID"
+                                    placeholder="Select Gst Type" [(ngModel)]="model.GSTTypeID" formControlName="GSTTypeID">
+                                    <option disabled hidden>GstType
+                                    </option>
+                                    <option *ngFor="let GstType of getGstRegUnreg" [ngValue]="GstType.GSTType_ID">{{GstType.GSTType}}</option>
+                                  </select>
+                                </div> 
+
+                            </div> 
+
+                            <div class="row justify-content-center">
+                                <div class="form-group col-sm-3">
+                                    <button type="submit" class="btn-block btn-primary" style="height: 76%;"
+                                        [disabled]="!(form.valid && IsSelectedIndustry)">Submit</button>
+                                </div>
+                            </div>
+                         
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </article>
+</div> -->
+
+<!-- new page -->
+<section class="login_page " style="padding: 0px;background-color: #e3f1fd;">
+    <article>
+        <div class="">
+
+            <div class="box-forms form-organizationSubscription row m-0"  id="orgDiv">
+   
+                
+                <div class="container col-lg-12 col-md-12 pt-1 member-bg mb-3" >
+                    <div class="row d-flex justify-content-center ">
+                      <div id="FirDivBookDmo" class="col-lg-7 col-md-6 col-sm-12"
+                      style="background: #FFF;box-shadow: 0px 2px 30px #ccc6;border-radius: 15px;color: black;margin-right: 2%;/* margin-bottom: 15px; *//* height: max-content; */margin-top: 4px;">
+                
+                        <div class="row">
+                          <p class="text-justify text-left" style="
+                                                    width: 80%;
+                                                    font-size: 1.0rem;
+                                                    line-height: 1.8; 
+                                                    color: #090a3e;
+                                                    padding: 2%;
+                                                    margin: 5%;
+                                                    border-bottom: 4px solid darkgrey;
+                                                    font-weight: 500;
+                                                    font-family: 'Ubuntu', sans-serif;
+                                                "><span style="font-size: 1.3rem;"> Subscribe to Smaket and unlock the power of simplified Billing & Accounting!</span> <br><br>Smaket
+                            is an all-in-one cloud-based Billing & Accounting platform that simplifies your accounting needs. With Smaket, you
+                            can access your business from anywhere and any device effortlessly. No prior accounting knowledge is required. From
+                            GST-compliant accounting to inventory tracking, business report analysis, auto backup, receivable/payable accounts
+                            management, and faster payment collection, Smaket covers it all and many more. Streamline your processes and grow
+                            your business. Join us now!
+                          </p>
+                        
+                        </div>
+
+                        <div class="row" >
+                          <div class="fw-bold" style="width: 100%;padding-left: 22px;">
+                            <h5><u style="font-size: 1.25rem;">Awards & Recognitions :</u></h5>
+                          </div>
+                          <div class="col-lg-3 col-md-6 col-sm-12 footer-info text">               
+                            <img src="assets/images/ISO1n.png" style="height: auto; width: 137px;padding-top: 22px;" alt="Smaket ISO 9001:2015">   
+                        </div>
+                          <div class="col-lg-3 col-md-6 col-sm-12 footer-info text">
+                            <a href="https://www.softwaresuggest.com/award_logo/best-usability-2023.png" target="”_blank”"
+                              title="Software Suggest best usability">
+                              <img src="assets/images/award_software_suggest.png" style="height: auto; width: 137px;" alt="Award Software Suggest">
+                            </a>
+                          </div>
+                          <div class="col-lg-3 col-md-6 col-sm-12 footer-info text">
+                            <a href="https://startupodisha.org.in/fundstack2/" target="”_blank”"
+                              title="Fund Stack-2">
+                              <img src="assets/images/FUNDSTACK2.png" style="height: auto; width: 220px;padding-top: 30px;" alt="Fund Stack 2.0">
+                            </a>
+                          </div>
+            
+            
+                        </div>
+                       
+                      </div>
+                      <div id="SecDivBookDmo" class="col-lg-4 col-md-6 col-sm-12 "
+                      style="
+                      color: black;
+                      background: #FFF;
+                      border-radius: 15px;
+                      /* height: 505px; */
+                      /* padding: 8px; */
+                      /* margin-bottom: 5px; */
+                      ">
+                   
+                        <h1 class="form-h2 text-center" style="margin-bottom: 4%; margin-top: 22px;
+                        font-size: 23px;text-decoration: underline;">Setup your Smaket profile</h1>
+                        <form [formGroup]="form " (ngSubmit)="submitOrgDetails()" novalidate>
+                          <div class="form-group .gap-10px." >
+                            <label class="form-label">Country</label>
+                            <select class="form-control" name="CountryId"
+                           formControlName="CountryId" style="border-radius: 10px;">
+                                <option >{{country}}
+                                </option>
+                            </select>
+                          </div>
+                          
+                          <div class="form-group">
+                            <label class="form-label">State<span style="color: red; font-family: monospace;">&#42;</span> </label>
+                            <select class="form-control" id="StateId" name="StateId"
+                             placeholder="Select State" style="border-radius: 10px;"
+                            [(ngModel)]="model.StateId" formControlName="StateId" required>
+                            <option disabled hidden>State</option>
+                            <option *ngFor="let s of state" [ngValue]="s.Id">{{s.Name}}</option>
+                        </select>
+                            <div class='error errors err-msg'
+                                *ngIf='form.controls.StateId.touched'>
+                                <div *ngIf="form.controls.StateId.hasError('required')">
+                                    State is
+                                    required.</div>
+                            </div>
+                          </div>
+                          <div class="form-group">
+                            <label
+                            class="form-label">Industry Type<span style="color: red; font-family: monospace;">&#42;</span></label>
+                 
+                        <div (click)="toggleMultiSelectIndustryBox()" class="pointer">
+                            <div class=" selectIndustryDiv" style="border:1px solid #e0e0e0;">
+                                <div style="display: inline-block;" *ngFor="let indType of selectedInds">
+                                    <span *ngIf="indType.IsSelected"
+                                        style="margin-left:5px;">{{indType.Name}},</span></div>
+
+                            </div>
+                            <span class="input-group-addon down-arrow " style="
+                            top: 25px !important;right: 6px;"><i class="fa fa-angle-down"
+                                    aria-hidden="true"></i></span>
+                        </div>
+                        <div *ngIf="IsSelectIndustryType" class="multi-selectionDiv">
+                            <div class="multi-selectionBox">
+
+                                <div *ngFor="let s of industryTypes; let i=index;" class="form-border">
+                                    <div class="indTypeBox"
+                                        [ngClass]="[s.IsSelected ? 'selectedIndStyle' : '']"><span
+                                            class="checkBox"><input type="checkbox" [checked]="s.IsSelected"
+                                                (click)="onSelectDemoIndustryType(s,$event,i)"></span><span
+                                            class="indNameBox">{{s.Name}}</span></div>
+
+                                </div>
+                            </div>
+                        </div> 
+                        </div>
+                        <div class="form-group" *ngIf="IsDemoOtherIndustry">
+                            <label class="form-label text-left"> Other Industry Name<span style="color: red; font-family: monospace;">&#42;</span></label>
+                        
+                            <input type="text" class="form-control form-input" maxlength="100" name="OtherIndustryName"
+                                [(ngModel)]="model.OtherIndustryName" style="background-color: #fff;color: black;"
+                                formControlName="OtherIndustryName">
+                            <!-- <div class='error sel-wid errorDiv' *ngIf="form.controls.OtherIndustryName.touched">
+                                <div *ngIf="form.controls.OtherIndustryName.hasError('required')">
+                                    Other industry name is
+                                    required.</div>
+                            </div> -->
+                            <div class='error errors err-msg' *ngIf='form.controls.OtherIndustryName.touched'>
+                                <div *ngIf="form.controls.OtherIndustryName.hasError('required')">
+                                    Other industry name is required.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="">
+                                <div class="row align-items-center">
+                                    <div class="col">
+                                         <label
+                            class="form-label">Is your bussiness GST registered ?</label>             
+                                    </div>
+                                    <div class="col-auto">
+                                      <!-- Default switch -->
+                                        <div class="custom-control custom-switch" style="bottom: 18px;">
+                                            <input type="checkbox" class="custom-control-input" id="customSwitch1" [(ngModel)]="IsGSTFlag"
+                                (change)="onCheckgst()" [ngModelOptions]="{standalone: true}">
+                                 <label class="custom-control-label text-success font-weight-bold" for="customSwitch1" *ngIf="IsGSTFlag">Yes</label>
+                                <label class="custom-control-label text-danger font-weight-bold" for="customSwitch1" *ngIf="!IsGSTFlag">No</label>
+                                            <!-- <input type="checkbox"  class="custom-control-input" id="strictModeCheckbox" [(ngModel)]="IsStrictMode" (change)="onChangeStrictMode()"> -->
+                                            <!-- <label class="custom-control-label" for="strictModeCheckbox"></label> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- <div class="row">
+                            <label class="form-label col-lg-7">Is your bussiness GST registered ?</label>
+                            <input type="checkbox" class="custom-control-input col-lg-3" id="customSwitch1" [(ngModel)]="IsGSTFlag"
+                                (change)="onCheckgst()" [ngModelOptions]="{standalone: true}">
+                                <label class="custom-control-label text-success" for="customSwitch1" *ngIf="IsGSTFlag">Yes</label>
+                                <label class="custom-control-label text-danger" for="customSwitch1" *ngIf="!IsGSTFlag">No</label>
+                            </div> -->
+                            
+                            <!-- <div class="col-auto">
+                                <div class="custom-control custom-switch">
+                                    <input type="checkbox" class="custom-control-input" id="customSwitch1" [(ngModel)]="IsGSTFlag"
+                                (change)="onCheckgst()" [ngModelOptions]="{standalone: true}">
+                                <label class="custom-control-label text-success" for="customSwitch1" *ngIf="IsGSTFlag">Yes</label>
+                                <label class="custom-control-label text-danger" for="customSwitch1" *ngIf="!IsGSTFlag">No</label>
+                                </div>
+                            </div> -->
+                        </div>
+                          <div class="form-group" *ngIf="IsGSTFlag">
+                            <label class="form-label">GST No.</label>
+                                    <input type="text" class="form-control" maxlength="15" placeholder="29ABCDE1234F2Z5"
+                                        name="GSTNo" [(ngModel)]="model.GSTNo" formControlName="GSTNo" 
+                                        (keyup)="onChangeGST()" [ngClass]="[InvalideGst ? 'ng-invalid' : 'ng-valid']">
+                                    <div class='error errors err-msg' *ngIf='form.controls.GSTNo.touched'>
+                                        <div *ngIf="InvalideGst">
+                                            Invalid Gst No
+                                        </div>
+                                    </div>
+                          </div>
+                          <div class="form-group" *ngIf="model.GSTNo && (model.GSTNo.length == 15) && !InvalideGst">
+                            <label class="form-label">GST Type </label>
+                                    <select class="form-control my-2" id="GSTTypeID" name="GSTTypeID"
+                                    placeholder="Select Gst Type" [(ngModel)]="model.GSTTypeID" formControlName="GSTTypeID">
+                                    <option disabled hidden>GstType
+                                    </option>
+                                    <option *ngFor="let GstType of getGstRegUnreg" [ngValue]="GstType.GSTType_ID">{{GstType.GSTType}}</option>
+                                  </select>
+                          </div>
+           
+                          <button type="submit" class="form-control mt-3 btn" style="    margin-bottom: 5%;
+                          font-family: Raleway,sans-serif;
+                          font-weight: 600;
+                          font-size: 17px;
+                          color: #fff;
+                          background: #fbbd31;"
+                          [disabled]="!(form.valid && IsSelectedIndustry)">Submit</button>
+                        </form>
+                      </div>
+            
+                      <br>
+                    </div>
+            
+                  </div>
+              
+            </div>
+
+        </div>
+    </article>
+  </section>
+

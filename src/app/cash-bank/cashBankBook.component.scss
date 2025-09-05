@@ -1,0 +1,130 @@
+.topHeading{
+    color: #000;
+    font-weight: bold;
+}
+.cash-bank-tab {
+    padding-top:10%;
+        margin-top: -8%;
+    }
+    .cash-bank-tab #tabs{
+        background: #007b5e;
+        color: #eee;
+    }
+    .cash-bank-tab #tabs h6.section-title{
+        color: #eee;
+    }
+    .cash-bank-tab #tabs .nav-tabs .nav-item.show .nav-link, .nav-tabs .nav-link.active {
+        color: #0062cc;
+        background-color: transparent;
+        border-color: transparent transparent #f3f3f3;
+        border-bottom: 3px solid !important;
+        font-size: 16px;
+        font-weight: bold;
+    }
+    .cash-bank-tab .nav-link {
+        border: 1px solid transparent;
+        border-top-left-radius: .25rem;
+        border-top-right-radius: .25rem;
+        color: #0062cc;
+        font-size: 16px;
+        font-weight: 600;
+    }
+    .cash-bank-tab .nav-link:hover {
+        border: none;
+    }
+    .cash-bank-tab thead{
+        background: #f3f3f3;
+        color: #333;
+    }
+    .cash-bank-tab a{
+        text-decoration: none;
+        color: #333;
+        font-weight: 600;
+    }
+    .no-border{
+        padding: 0;
+        border: none;
+        background: none;
+    }
+    
+    .right{
+        float:right
+    }
+    
+    /* -- quantity box -- */
+    
+    .quantity {
+        display: inline-block; }
+       
+       .quantity .input-text.qty {
+        width: 435px;
+        height: 39px;
+        padding: 0 5px;
+        text-align:left !important;
+        background-color: transparent;
+        border: 1px solid #b3b2b2;
+       }
+       
+       .quantity.buttons_added {
+        text-align: left;
+        position: relative;
+        white-space: nowrap;
+        vertical-align: top; }
+       
+       .quantity.buttons_added input {
+        display: inline-block;
+        margin: 0;
+        vertical-align: top;
+        box-shadow: none;
+       }
+       
+       .quantity.buttons_added .minus,
+       .quantity.buttons_added .plus {
+        padding: 7px 10px 8px;
+        width:30px;
+        height: 41px;
+        background-color: #ffffff;
+        color:rgb(168, 5, 5);
+        border: 1px solid #b3b2b2;
+        cursor:pointer;}
+       
+       .quantity.buttons_added .minus {
+        border-radius: 0px;
+        height: 34px;
+        border-right: 0;
+        padding: 0px;
+        }
+       .modeBtn{
+        color: #000 !important;
+        width: 120px;
+        font-size: 16px;
+        height: 40px;
+        line-height: 40px;
+        padding-right: 30px;
+        background-color: #ede9e9 !important;
+        border-color: #fff;
+       }
+       
+       .activeMode{
+        border-color: #1537b1;
+       }
+       .quantity.buttons_added .plus {
+        border-left: 0; }
+       
+       .quantity.buttons_added .minus:hover,
+       .quantity.buttons_added .plus:hover {
+        background: #eeeeee; }
+       
+       .quantity input::-webkit-outer-spin-button,
+       .quantity input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        margin: 0; }
+        
+        .quantity.buttons_added .minus:focus,
+       .quantity.buttons_added .plus:focus {
+        outline: none; }
+    
+        .modal-textarea{
+        border: 1px solid #b3b2b2;
+        }

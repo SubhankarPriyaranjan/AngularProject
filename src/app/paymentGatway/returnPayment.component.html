@@ -1,0 +1,39 @@
+<div class="paymentDetailsBox" >
+
+
+<div class="" *ngIf="!message && paymentDetails">
+    <h2>Payment Details</h2>
+    <div class="card">
+        <div class="card-details">
+        <h3 class="text-center " [ngClass]="{'success-header': paymentDetails.order_status === 'PAID', 
+        'failure-header' :  paymentDetails.order_status != 'PAID' }">{{paymentStatusMsg}}</h3>
+        <div class="label">
+            <span>Payment Reference Id: </span>
+            <span>{{paymentDetails.cf_order_id}}</span>
+        </div>
+        <div class="label">
+            <span>Payment Date: </span>
+            <span>{{paymentDetails.created_at | date : 'medium' }}</span>
+        </div>
+        <div class="label">
+            <span>Payment Amount: </span>
+            <span>{{currency}} {{paymentDetails.order_amount }}</span>
+        </div>
+        <div class="label">
+            <span>Order Id: </span>
+            <span>{{paymentDetails.order_id }}</span>
+        </div>
+        <div class="label">
+            <span>Payment Status: </span>
+            <span>{{paymentDetails.order_status}}</span>
+        </div>
+        </div>
+    </div>
+</div>
+<div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+    <div *ngIf="message" class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+      <p class="alert"><strong>{{message}}</strong></p>
+    </div>
+  </div>
+  <div class="" *ngIf="!message && !paymentDetails">This Page is Not Accessible.</div>
+</div>

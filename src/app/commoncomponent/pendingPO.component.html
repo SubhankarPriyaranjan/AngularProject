@@ -1,0 +1,539 @@
+<div class="box-content">
+    <div class="tab-content">
+        <div role="tabpanel" class="pending-po" id="pendingPurchaseOrder">
+            <div class="row row-top-action">
+                <div class="col-12 col-md-6 ">
+                    <h2>Pending Approval</h2>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="form-inline pull-right">
+
+                      <div class="form-group">
+                        <div class="box-search">
+                          <input class="form-control inline-form topSerachInput" value="" placeholder="Search Pending PO " type="text"
+                            (keyup)="SearchPendingPO()" [(ngModel)]="searchTerm" [disabled]="isLoading">
+                          <button class="btn-search btn" (click)="SearchPendingPO()" [disabled]="isLoading"><i class="fa fa-search"
+                              aria-hidden="true" ></i></button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+            </div>
+
+
+
+            <div class='row no-space'>
+
+                <div class="pending-po-content blue-border-stroke" style="width: 100%;">
+                    <div class="top-pending-card blue-dark-background">
+                        <!--
+                        <div class="pending-card-icon pull-right">
+                            <span><i class="fa fa-ellipsis-v" aria-hidden="true"></i></span></div>
+                        -->
+                    </div>
+                    <div class="row" style="font-size:20px; color: #721c24;">
+                        <div *ngIf="message" class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+                            <p class="alert"><strong>{{message}}</strong></p>
+                        </div>
+                    </div>
+                    <div class="pending-items">
+                        <div *ngFor="let d of pagedItems; let index = index">
+                            <div class="row pending-card light-gray-thick-top-border-stock">
+                                <div class="col-sm-2 no-space">
+                                    <div class="pending-card-img">
+                                    <div class="pending-item-img"><img [src]="d.ProductImageUrl"
+                                            onerror="this.onerror=null;this.src='assets/images/Product_placeholder.jpg';"
+                                            >
+                                    </div>
+                                    <div class="pending-item-id sub-small-text">{{d.ProductCode}}</div>
+                                </div>
+                                </div>
+                                <div class="col-sm-4 no-space" style="word-break: break-all;">
+                                    <div class="pending-card-item">
+                                    <div class="sub-small-title">
+                                        <strong>{{d.ProductName}}</strong></div>
+                                        <div class="sub-small-title" *ngIf="d.HSNCode">
+                                            <strong>HSNCode: {{d.HSNCode}}</strong></div>
+                                    <div class="pending-card-item-details sub-small-text">
+                                        {{d.ProductDesc}}
+
+                                    </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-sm-4 no-space">
+                                    <div class="purchase-order">
+                                    <span class="sub-small-title">
+                                        <strong>
+                                            Purchase order:{{d.Orderno}}</strong></span>
+                                    <div class="purchase-order-details sub-small-text">
+                                      <div> Bill No: {{d.BillNo }}</div>
+                                       <div> Buying Cost: {{currency}} <span *ngIf="IsInclusive">{{d.BuyingCost | number : '1.2-2'}}</span>
+                                        <span *ngIf="!IsInclusive">{{d.buying_BaseCost | number : '1.2-2'}}</span> </div>
+                                       <div>Packed Cost: {{currency}} <span *ngIf="IsInclusive">{{d.PackedCost | number : '1.2-2'}}</span>
+                                                                      <span *ngIf="!IsInclusive">{{d.Purchase_BaseCost | number : '1.2-2'}}</span></div>
+                                      <div>  Receive qty: {{d.Total_Packed_Quantity}} : {{d.Total_Loose_Quantity}} </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                                <div class="col-sm-2 no-space  text-right ">
+                                    <div class="pending-approve-button">
+                                    <button type="button" class="btn-text-size" data-toggle="modal"
+                                        data-backdrop="static" data-target="#pendingPo"
+                                        (click)="onOpenApprovModal(d,index)" #poApproveButton  >Approve</button>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+
+    <div class="row no-space  paginationDiv">
+    <ul *ngIf="pager.pages && pager.pages.length" class="pagination">
+        <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+            <a class="page-link" (click)="setPage(1)">First</a>
+        </li>
+        <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+            <a class="page-link" (click)="setPage(pager.currentPage - 1)">Previous</a>
+        </li>
+        <li class="page-item" *ngFor="let page of pager.pages" [ngClass]="{active:pager.currentPage === page}">
+            <a class="page-link" (click)="setPage(page)">{{page}}</a>
+        </li>
+        <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+            <a class="page-link" (click)="setPage(pager.currentPage + 1)">Next</a>
+        </li>
+        <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+            <a class="page-link" (click)="setPage(pager.totalPages)">Last</a>
+        </li>
+    </ul>
+    </div>
+    </div>
+    </div>
+    </div>
+    <div class="modal fade" id="pendingPo" role="dialog" *ngIf="IsOpenModal">
+        <div class="modal-dialog approve-po-popUp">
+
+            <!-- Modal content-->
+            <div class="modal-content approve-po-main">
+                <div class="">
+                    <!--
+                    <div class="approve-po-header modal-header">
+                        <div class="modal-title">
+
+                        </div>
+                        <div class="">
+
+                                &times;
+                            </button>
+                        </div>
+
+                    </div>
+                -->
+                    <div class="approve-po-content">
+
+                        <div class="approve-po-card">
+                            <div class="customModal-close-btnDiv"> <button type="button" class="customModal-circular-close-btn" data-dismiss="modal" (click)="closeModal()" #closeBtn>&times;</button>
+                            </div>
+                            <div class="approve-item row">
+                                <div class="col-sm-3 col-md-3 col-lg-2 approve-card-img no-space">
+                                    <div class="approve-item-img"><img
+                                            [src]="selectedPendingPOData.ProductImageUrl"
+                                            onerror="this.onerror=null;this.src='assets/images/Product_placeholder.jpg';"
+                                            height="40" weigth="40">
+                                    </div>
+                                </div>
+                                <div class="col-sm-5 col-md-5 col-lg-6 text-left no-space" >
+                                    <div>
+                                        <strong>Product Code: {{selectedPendingPOData.ProductCode}}</strong>
+                                    </div>
+                                    <div>
+                                        <strong>Product Name: {{selectedPendingPOData.ProductName}}</strong>
+                                    </div>
+                                    </div>
+                                <div class="col-sm-4 col-md-4 col-lg-4 text-right rightText">
+                                    <div>Packed Price: {{currency}} <span *ngIf="IsInclusive">{{selectedPendingPOData.PackedCost | number : '1.2-2'}}</span>
+                                                        <span *ngIf="!IsInclusive">{{selectedPendingPOData.Purchase_BaseCost | number : '1.2-2'}}</span></div>
+                                        <div>Item Price: {{currency}} <span *ngIf="IsInclusive">{{selectedPendingPOData.ItemCost | number : '1.2-2'}}</span>
+                                         <span *ngIf="!IsInclusive"> {{selectedPendingPOData.Purchase_BaseCostPerUnit | number : '1.2-2'}}</span></div>
+                                    </div>
+
+                            </div>
+                            <div class="text-center">*Profit/Loss And Discount  is calculated on Packed Price</div>
+                            <div class="approve-item-details">
+                                <div class="text-left heading">
+                                    <strong>
+                                        Profit and loss Type</strong>
+                                </div>
+
+                                <div class="profit-loss-details row">
+                                    <div class="col-sm-12">
+
+                                        <ul (change)="onSelectProfitLoss($event)" >
+                                            <li class="radioBtn ">
+                                                <input type="radio" name="plDetails" id="plInAmount" [value]="1" [(ngModel)]="PLRadioBtnValue"><label
+                                                    for="plInAmount">In Amount</label>
+                                            </li>
+                                            <li class="radioBtn ">
+                                                <input type="radio" name="plDetails" id="plInPercentage" [value]="2" [(ngModel)]="PLRadioBtnValue" > <label
+                                                    for="plInPercentage"> In Percentage</label>
+                                            </li>
+
+
+<!--
+                                            <li class="radioBtn " *ngIf="!(selectedPendingPOData.Isbargening)">
+                                                <input type="radio" name="plDetails" id="plInBtnAmount" [value]="3" [(ngModel)]="PLRadioBtnValue"><label
+                                                    for="plInBtnAmount">In Between Amount</label>
+                                            </li>
+                                            <li class="radioBtn " *ngIf="!(selectedPendingPOData.Isbargening)">
+                                                <input type="radio" name="plDetails" id="plInBtnPercentage" [value]="4" [(ngModel)]="PLRadioBtnValue"><label
+                                                    for="plInBtnPercentage">In Between Percentage</label>
+                                            </li>
+                                        -->
+                                            <li class="radioBtn ">
+                                                <input type="radio" name="plDetails" id="plNone" [value]="0" [(ngModel)]="PLRadioBtnValue"><label
+                                                    for="none">None</label>
+                                            </li>
+                                        </ul>
+
+                                        <div #plContents>
+
+                                            <div class="pl-in-percentage optional-bg none" id="plInPercentage">
+
+                                                        <div class="percent-select" style="margin:12px 5px 5px 20px;">
+                                                            <input type="number" placeholder="0"
+                                                                (change)="onChangeInputValue(plPer.value,plPer.id)"
+                                                                id="plPer" #plPer digitOnly min="0" decimal="true" ><span>%</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                <span>{{currency}}</span><span class="opt-amount" #plPerValue>0</span>
+                                                        </div>
+
+
+
+
+                                                </div>
+
+
+
+                                            <div class="pl-in-amount optional-bg none"
+                                                id="plInAmount">
+                                                <div class="opt-amount1 text-center">
+                                                    <input type="number" placeholder="0"
+                                                        (change)="onChangeInputValue(plAmount.value,plAmount.id)"
+                                                        id="plAmount" #plAmount digitOnly min="0" decimal="true"></div>
+
+                                            </div>
+
+
+
+
+                                            <div class="row pl-btw-percentage optional-bg none" id="plInBtnPercentage">
+
+                                                            <div class="col-sm-6">
+                                                                <div class="opt-text">Min Percentage</div>
+                                                                <div>
+                                                                    <span class="percent-select" >
+                                                                        <input type="number" placeholder="0"
+                                                                            (change)="onChangeInputValue(plMinPer.value,plMinPer.id)"
+                                                                            id="plMinPer" #plMinPer digitOnly min="0" decimal="true"></span><span>%</span>&nbsp;
+                                                                            &nbsp;&nbsp;&nbsp;<span>{{currency}}</span><span class="opt-amount"#plMinPerValue>0</span>
+                                                                </div>
+
+                                                            </div>
+                                                            <div class="col-sm-6">
+                                                                <div class="opt-text">Max percentage</div>
+                                                                <div>
+                                                                    <span class="percent-select" >
+                                                                        <input type="number" placeholder="0"
+                                                                            (change)="onChangeInputValue(plMaxPer.value,plMaxPer.id)"
+                                                                            id="plMaxPer" #plMaxPer digitOnly min="0" decimal="true"></span><span>%
+                                                                    </span>&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                   <span>{{currency}}</span><span class="opt-amount" #plMaxPerValue>0</span>
+                                                                </div>
+                                                            </div>
+
+
+                                            </div>
+
+
+                                            <div class="pl-btw-amount optional-bg none" id="plInBtnAmount">
+                                                <div class="row">
+                                                    <div class="col-sm-6">
+                                                        <div class="opt-text">Min Amount</div>
+                                                        <div class="opt-amount1"><input type="number" placeholder="0"
+                                                                (change)="onChangeInputValue(plMinAmount.value,plMinAmount.id)"
+                                                                id="plMinAmount" #plMinAmount digitOnly min="0" decimal="true"></div>
+                                                    </div>
+                                                    <div class="col-sm-6 ">
+                                                        <div class="opt-text">Max Amount</div>
+                                                        <div class="opt-amount1"><input type="number" placeholder="0"
+                                                                (change)="onChangeInputValue(plMaxAmount.value,plMaxAmount.id)"
+                                                                id="plMaxAmount" #plMaxAmount digitOnly min="0" decimal="true"></div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+
+                                        </div>
+
+                                    </div>
+                                    <!--
+                                    <div class="col-sm-2">
+                                        <div class="item-price-box">
+                                            <strong>Sales Price</strong><br>
+                                            <p> Excluding Tax</p>
+                                            <div class="amount">{{currency}} 3700</div>
+                                        </div>
+                                    </div>
+                                -->
+                                </div>
+
+                            </div>
+                            <!--
+                            <div *ngIf="IsDiscountOpen">
+                                <div class="heading text-left">
+                                    <strong>
+                                        Discount Type
+                                    </strong> </div>
+
+                                <div class="discountType">
+
+
+                                        <ul (change)="dtDetails($event)" >
+                                            <li class="radioBtn ">
+                                                <input type="radio"  id="dtInAmount" name="dtDetails" [value]="1" [(ngModel)]="dtRadioBtnValue">
+                                                <label for="dtInAmount">In Amount</label>
+                                            </li>
+                                            <li class="radioBtn ">
+                                                <input type="radio"  id="dtInPercentage" name="dtDetails" [value]="2" [(ngModel)]="dtRadioBtnValue">
+                                            <label for="dtInPercentage">
+                                                In Percentage</label>
+                                            </li>
+
+
+
+                                            <li class="radioBtn " *ngIf="(!(selectedPendingPOData.Isbargening) && (IsInBetweenOpen))">
+                                                <input type="radio"  id="dtInBtnAmount" name="dtDetails" [value]="3" [(ngModel)]="dtRadioBtnValue">
+                                                <label for="dtInBtnAmount">In Between Amount</label>
+                                            </li>
+                                            <li class="radioBtn " *ngIf="(!(selectedPendingPOData.Isbargening) && (IsInBetweenOpen))">
+                                                <input type="radio"  id="dtInBtnPercentage" name="dtDetails" [value]="4" [(ngModel)]="dtRadioBtnValue">
+                                                <label for="dtInBtnPercentage">In Between Percentage</label>
+                                            </li>
+                                            <li class="radioBtn ">
+                                                <input type="radio" id="dtNone" name="dtDetails" [value]="0" [(ngModel)]="dtRadioBtnValue">
+                                                <label for="none">None</label>
+                                            </li>
+                                        </ul>
+
+                                    <div #dtContents>
+
+
+
+                                        <div class=" dt-in-percentage  optional-bg none" id="dtInPercentage">
+                                            <div class="percent-select" style="margin:12px 5px 5px 20px;">
+                                                <input type="number" placeholder="5"
+                                                (change)="onChangeInputValue(disPer.value,disPer.id)" id="disPer" #disPer><span>%</span>&nbsp;
+                                                &nbsp;&nbsp;&nbsp;<span> {{currency}}</span><span class="opt-amount">{{minDiscountPerAmount | number : '1.2-2'}}</span>
+                                            </div>
+
+                                        </div>
+                                        <div class="dt-in-amount optional-bg none" id="dtInAmount" >
+
+
+                                                <div class=" opt-amount1 text-center" >
+                                                    <input type="number" placeholder="0"
+                                                        (change)="onChangeInputValue(disAmount.value,disAmount.id)"
+                                                        id="disAmount" #disAmount></div>
+
+
+                                        </div>
+
+                                        <div class="row optional-bg dt-btw-percentage none" id="dtInBtnPercentage" >
+                                                        <div class="col-sm-6 no-space">
+                                                            <div class="opt-text">Min Percentage</div>
+                                                            <div>
+                                                                <span class="percent-select" >
+                                                                    <input type="number" placeholder="0"
+                                                                        (change)="onChangeInputValue(disMinPer.value,disMinPer.id)"
+                                                                        id="disMinPer" #disMinPer></span><span>%</span>&nbsp;
+                                                                        &nbsp;&nbsp;&nbsp;<span>{{currency}}</span>
+                                                                <span class="opt-amount"
+                                                                    >{{minDiscountPerAmount | number : '1.2-2'}}</span>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-sm-6 no-space">
+                                                            <div class="opt-text">Max percentage</div>
+                                                            <div>
+                                                                <span class="percent-select" >
+                                                                    <input type="number" placeholder="0"
+                                                                        (change)="onChangeInputValue(disMaxPer.value,disMaxPer.id)"
+                                                                        id="disMaxPer" #disMaxPer></span><span>%</span>
+                                                                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span>{{currency}}</span>
+                                                                <span class="opt-amount"
+                                                                    >{{maxDiscountPerAmount | number : '1.2-2'}}</span>
+                                                            </div>
+                                                        </div>
+
+
+                                        </div>
+
+                                        <div class="row dt-btw-amount optional-bg none" id="dtInBtnAmount" >
+
+                                                        <div class="col-sm-6">
+                                                            <div class="opt-text">Min. Amount</div>
+                                                            <div><span class="opt-amount1"><input type="number"
+                                                                        placeholder="0"
+                                                                        (change)="onChangeInputValue(disMinAmount.value,disMinAmount.id)"
+                                                                        id="disMinAmount" #disMinAmount></span> </div>
+                                                        </div>
+                                                        <div class="col-sm-6">
+                                                            <div class="opt-text">Max Amount</div>
+                                                            <div><span class="opt-amount1"><input type="number"
+                                                                        placeholder="0"
+                                                                        (change)="onChangeInputValue(disMaxAmount.value,disMaxAmount.id)"
+                                                                        id="disMaxAmount" #disMaxAmount></span></div>
+                                                        </div>
+
+
+
+                                        </div>
+
+
+
+
+
+                                    </div>
+
+
+                                </div>
+                            </div>
+                          -->
+
+                            <div class="sales-price">
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <div *ngIf="((!selectedPendingPOData.Isbargening) && (dtInBtweenOpen || plInBtweenOpen))">
+                                            <div class="heading text-left"><strong>Sales Price</strong></div>
+                                            <div class="row" style="padding-left:10px;"
+                                                (change)="calculateMinMaxSalePrice()">
+                                                <div class="radioBtn col-sm-2">
+                                                    <input type="radio" id="minValue" [value]="0" [(ngModel)]="minmaxRadioBtnValue" name="minmax">
+                                                    <label for="minValue"></label>
+                                                    <strong>Min</strong></div>
+                                                <div class="radioBtn col-sm-2">
+                                                    <input type="radio" id="maxValue" name="minmax" [value]="1" [(ngModel)]="minmaxRadioBtnValue">
+                                                    <label for="maxValue"></label>
+                                                    <strong>Max</strong>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="totalPrice col-sm-8 ">
+                                        <div class="row a ">
+                                            <div class="col-sm-4  amountLable no-space text-right"><strong>Taxable:</strong></div>
+                                            <div class="col-sm-8 text-right amountValueOnly no-space">
+                                                <strong>{{currency}} {{SubTotal | number : '1.2-2'}} </strong></div>
+                                        </div>
+                                      <!--
+                                        <div class="row b " *ngIf="selectedPendingPOData.GstTypeId != 4 && selectedPendingPOData.GstTypeId != 5">
+
+                                          <div class="col-sm-4 text-right amountLable no-space"><strong>SGST:</strong></div>
+                                            <div class="col-sm-2 text-right amountPer no-space">
+                                                <strong>{{selectedPendingPOData.SGSTPercentage | number : '1.2-2'}}%</strong></div>
+                                            <div class="col-sm-6 text-right amountValue no-space"><strong>{{currency}} {{SGST | number : '1.2-2'}}</strong></div>
+                                        </div>
+                                        <div class="row c " *ngIf="selectedPendingPOData.GstTypeId != 4 && selectedPendingPOData.GstTypeId != 5">
+                                            <div class="col-sm-4 text-right amountLable no-space"><strong>CGST:</strong></div>
+                                            <div class="col-sm-2 text-right amountPer no-space">
+                                                <strong>{{selectedPendingPOData.CGSTPercentage | number : '1.2-2'}}%</strong></div>
+                                            <div class="col-sm-6 text-right amountValue no-space">
+                                                <strong>{{currency}} {{CGST | number : '1.2-2'}} </strong></div>
+                                        </div>
+                                        <div class="row d" *ngIf="selectedPendingPOData.GstTypeId != 4 && selectedPendingPOData.GstTypeId != 5">
+                                            <div class="col-sm-4 text-right amountLable no-space"><strong>IGST:</strong></div>
+                                            <div class="col-sm-2 text-right amountPer no-space">
+                                                <strong>{{selectedPendingPOData.IGSTPercentage | number : '1.2-2'}}%</strong></div>
+                                            <div class="col-sm-6 text-right amountValue no-space"> <strong>{{currency}} {{IGST | number : '1.2-2'}}</strong></div>
+                                        </div>
+                                      -->
+                                        <div class="row d" *ngIf="selectedPendingPOData.GstTypeId != 4 && this.selectedPendingPOData.IsTaxable &&  GST">
+                                            <div class="col-sm-4 text-right amountLable no-space"><strong>GST:</strong></div>
+                                            <div class="col-sm-2 text-right amountPer no-space">
+                                                <strong>{{selectedPendingPOData.GSTPercentage | number : '1.2-2'}}%</strong></div>
+                                            <div class="col-sm-6 text-right amountValue no-space"> <strong>{{currency}} {{GST | number : '1.2-2'}}</strong></div>
+                                        </div>
+                                        <div class="row d" *ngIf="selectedPendingPOData.GstTypeId == 4 && this.selectedPendingPOData.IsTaxable">
+                                            <div class="col-sm-4 text-right amountLable no-space"><strong>Tax:</strong></div>
+                                            <div class="col-sm-2 text-right amountPer no-space">
+                                                <strong>{{selectedPendingPOData.NonGst_Tax | number : '1.2-2'}}%</strong></div>
+                                            <div class="col-sm-6 text-right amountValue no-space"> <strong>{{currency}} {{NonGstTax | number : '1.2-2'}}</strong></div>
+                                        </div>
+                                        <div class="row d" *ngIf=" this.selectedPendingPOData.IsTaxable && Cess">
+                                            <div class="col-sm-4 text-right amountLable no-space"><strong>Cess:</strong></div>
+                                            <div class="col-sm-2 text-right amountPer no-space">
+                                                <strong>{{selectedPendingPOData.Cess | number : '1.2-2'}}%</strong></div>
+                                            <div class="col-sm-6 text-right amountValue no-space"> <strong>{{currency}} {{Cess | number : '1.2-2'}}</strong></div>
+                                            
+                                        </div>
+
+                                        <!--
+                                        <div class="row d">
+                                            <div class="col-sm-4 text-right amountLable no-space"><strong>Discount:</strong></div>
+
+                                            <div class="col-sm-8 text-right amountValueOnly no-space"> <strong>- {{currency}} {{Discount | number : '1.2-2'}}</strong></div>
+                                        </div>
+                                      -->
+
+                                        <div class="row ">
+                                            <div class="col-sm-4 text-right amountLable no-space" >
+                                                <input type="checkbox" (change)="onClickRoundOff($event)"  [(ngModel)]="flagCheckbox" checked=true><strong>Auto Round Off:</strong>
+                                             </div>
+                                             <div class="col-sm-8 text-right amountValueOnly no-space" >   
+                                                <input type="text" class="roundoff-checkbox-NumberInput" [disabled]="flagRoundOff" (change)="onClickRoundOff($event, RoundOff)" [(ngModel)]="RoundOff"
+                                                digitOnly decimal="true" IsNegative="true" >
+                                             </div>  
+                                            <div class="col-sm-4 text-right amountLable no-space"> <strong>Sales Price:</strong>
+
+                                            </div>
+                                            <div class="col-sm-8 text-right amountValueOnly no-space"> <strong>{{currency}} {{SalePrice | number : '1.2-2'}}</strong>
+                                                <p class="small-text"> <strong> Amount Incl. Tax</strong></p>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+
+                            </div>
+                            <div class="save-details-btn text-right">
+                                <span><button type="submit" class="saveBtn btn" (click)="onSavePendingPOApproval()" [disabled]="isLoading">Approve</button></span>
+                                <span>
+                                    <button type="button" class="cancelBtn btn" data-dismiss="modal" [disabled]="isLoading">
+                                        Cancel </button></span>
+                                        <div class="" *ngIf="isLoading">Please wait...</div>
+                            </div>
+                            <div class="text-bold p-10" *ngIf="selectedPendingPOData.GstTypeId == 5 && ReverseTax > 0">
+                             <p>  NOTE :This bill contains reverse  GST(@ {{selectedPendingPOData.GSTPercentage | number : '1.2-2'}}%)  charge of {{currency}} {{ReverseTax | number : '1.2-2'}} . Its the customers responsibility to pay the reverse charge to the Govt.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+</div>

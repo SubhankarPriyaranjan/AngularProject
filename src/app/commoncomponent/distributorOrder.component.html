@@ -1,0 +1,247 @@
+<div class="box-content">
+  <div class="tab-content">
+    <div role="tabpanel" class="" id="distributorOrder">
+      <div class="" *ngIf="!isDOdetails">
+        <div class="row row-top-action webportal-top">
+          <div class="col-12 col-md-4">
+            <h2>Distributor Order</h2>
+          </div>
+          <div class="col-12 col-md-8">
+            <div class="form-inline pull-right">
+              <div class="form-group">
+                <div class="box-search">
+                  <input class="form-control inline-form topSerachInput" value="" placeholder="Search DO" type="text"
+                  #searchDO (keyup)="SearchDistributorOrder(searchDO.value)" [disabled]="isLoading">
+                  <button class="btn-search" [disabled]="isLoading"><i class="fa fa-search"
+                      aria-hidden="true"></i></button>
+                </div>
+              </div>
+              <div class="form-group">
+                <a class="btn" [routerLink]="['../createDO']">
+                  <i class="fa fa-plus" aria-hidden="true"></i> Generate DO</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="">
+          <div class="row" style="font-size:20px; color: #721c24; margin:0px;">
+            <div *ngIf="message" class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+              <p class="alert"><strong>{{message}}</strong></p>
+            </div>
+          </div>
+          <div class="row" style="margin-bottom:20px; margin:0px ; ">
+            <div class="row no-space" style="width: 100%;">
+              <div class="col-sm-12  col-lg-4 midiumScreenCard" *ngFor="let c of pagedItems; let index = index"
+                style="padding:4px 3px;">
+                <div class="text-content ">
+                  <div class="po-logo">
+                    <div class="po-text text-left">
+                      <a title="View-details" class="text-link" (click)="getDoDetails(c)" href="javascript:void(0)">
+                        <h3>Distributor Order : {{c.DistributorOrderId}}
+                        </h3>
+                      </a>
+                      <h3><span class="s-text-1"> <i class="fa fa-calendar date-cl" aria-hidden="true"></i>
+                          {{c.OrderDate | date : 'medium'}}
+                          <!--   {{c.OrderDate | date: 'dd/MM/yyyy'}}  {{c.ModifiedOn | date : 'medium'}} --></span>
+                      </h3>
+
+                    </div>
+                    <div class="po-icon-btn text-right">
+                      <ul>
+                        <li><i class="fa fa-pencil-square-o" aria-hidden="true"></i></li>
+                        <li><i class="fa fa-print" aria-hidden="true"></i>
+                        </li>
+                        <li><i class="fa fa-download" aria-hidden="true"></i></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="po-content" title="View-details" [hidden]="c.hideMe" href="javascript:void(0)">
+                    <div class="po-content-left">
+                      <div class="supplier-div">
+                        <div class="supplier-logo">
+                          <div class="logo-img"><img src="assets/images/purchase order_placeholder.jpg"
+                              class="img-responsive"></div>
+                        </div>
+                        <div class="supplier-name"><span class="sub-title">{{c.DistributorName}}</span></div>
+                      </div>
+                      <div class="sub-title">Last Modified By: <span class="s-text">{{c.ModifiedBy| uppercase}}</span>
+                      </div>
+                    </div>
+                    <div class="po-content-right">
+                      <p><span class="sub-title">Total:</span><span>{{c.TotalDOPrice | number : '1.2-2'}}</span></p>
+                      <p> <span class="sub-title">Items:</span><span>{{c.TotalQty}}</span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="detail-btn" [attr.data-target]="'#poList-' + index" (click)="c.hideMe = !c.hideMe"
+                    [attr.aria-expanded]="false" [attr.aria-controls]="'poList-' + index" href="javascript:void(0)">
+
+
+                    <div title="Close-details" [hidden]="!c.hideMe">
+                      <strong>{{c.DistributorName}}</strong>
+                      <span class="float-right"><i class="fa fa-times-circle-o" aria-hidden="true"></i></span>
+                    </div>
+                    <div title="View-supplier-details" [hidden]="c.hideMe">
+                      <strong>Details</strong>
+                      <span class="float-right"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                    </div>
+
+
+                  </div>
+                  <!--
+                  <div [attr.id]="'poList-' + index" class="container collapse out po-detail" style="padding: 1px 6px;">
+                    -->
+                  <div [attr.id]="'poList-' + index" class="container po-detail" style="padding: 1px 6px;"
+                    [hidden]="!c.hideMe">
+                   
+                    <span class="s-text"><i class="fa fa-map-marker" aria-hidden="true"></i>&nbsp;
+                      {{c.Address.Address1}},{{c.Address.CityName}},{{c.Address.StateName}},{{c.Address.Pin}}
+                    </span>
+
+                    <div class="row s-text" style="padding: 0px;">
+                      <div class=" col-5 text-left">
+                        <i class="fa fa-phone-square" aria-hidden="true"></i>&nbsp; {{c.Mobile}}</div>
+                      <div class=" col-7 text-right">
+                        <i class="fa fa-envelope" aria-hidden="true"></i>&nbsp; {{c.EmailId}}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row no-space paginationDiv">
+              <ul *ngIf="pager.pages && pager.pages.length" class="pagination">
+                <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+                  <a class="page-link" (click)="setPage(1)">First</a>
+                </li>
+                <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+                  <a class="page-link" (click)="setPage(pager.currentPage - 1)">Previous</a>
+                </li>
+                <li class="page-item" *ngFor="let page of pager.pages" [ngClass]="{active:pager.currentPage === page}">
+                  <a class="page-link" (click)="setPage(page)">{{page}}</a>
+                </li>
+                <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+                  <a class="page-link" (click)="setPage(pager.currentPage + 1)">Next</a>
+                </li>
+                <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+                  <a class="page-link" (click)="setPage(pager.totalPages)">Last</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="" *ngIf="isDOdetails" role="tabpanel" class="AddToInventory">
+        <div class="row">
+          <div class="col-12 col-md-4">
+            <h2>Distributor Order Details</h2>
+          </div>
+          <div class="col-12 col-md-8">
+            <div class="form-inline pull-right">
+
+
+              <div class="form-group">
+                <button class="btn-search" (click)="closeDoList()">
+                  <span aria-hidden="true" style="font-size:25px;"> x</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--   =======================================================
+                  ------------------------------------------------------------>
+
+        <div class="row margin-0">
+          <div class="card purchase_items">
+            <div class="card-header row">
+              <div class=" col-sm-6 col-md-6 col-lg-6 no-space float-left p{-order sub-line-height">
+                <div><span class="sub-title-text">Distributor Order:
+                    {{DistributorOrderDetails.DistributorOrderId}}</span>
+                  <div class="sub-small-text "><i class="fa fa-calendar" aria-hidden="true"></i>
+                    <span>{{DistributorOrderDetails.OrderDate | date : 'medium'}}</span></div>
+                  <div class="sub-small-text ">Last
+                    Modified By: {{DistributorOrderDetails.ModifiedBy}}</div>
+                </div>
+              </div>
+              <div class=" col-sm-6 col-md-6 col-lg-6 no-space  p-details ">
+                <div class="s-details">
+                  <div class="row no-space ">
+                    <div class="col-sm-12 col-md-12 col-lg-2 no-space p-0 sp-logo-box ">
+                      <span class="sp-logo">
+                        <img [src]="DistributorOrderDetails.DistributorImageUrl"
+                          onerror="this.onerror=null;this.src='assets/images/User_placeholder.jpg';"
+                          style="border-radius:50%;" width="50px" height="50px"></span>
+                    </div>
+                    <div class="col-sm-12 col-md-12 col-lg-10 no-space">
+                      <div class="s-add">
+                        <div class="sub-title-text  mt-2 ">{{DistributorOrderDetails.DistributorName}}</div>
+                        <div>
+                          <div class="sub-small-text">
+                            <i class="fa fa-address-card" aria-hidden="true"></i>
+                            {{DistributorOrderDetails.Address.StateName}},{{DistributorOrderDetails.Address.DistrictName}}, {{DistributorOrderDetails.Address.CityName}}, {{DistributorOrderDetails.Address.Pin}}
+                          </div>
+                          <div class="sub-small-text"> <i class="fa fa-phone-square" aria-hidden="true"></i>
+                            {{DistributorOrderDetails.Mobile}}</div>
+                          <div class="sub-small-text"> <i class="fa fa-envelope" aria-hidden="true"></i>
+                            {{DistributorOrderDetails.EmailId}}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="card-body">
+                <div class="item-list-con">
+                  <div class="item-container inventoty_bg doDetailsBox "
+                    *ngFor="let d of DoproductDetails; let index=index">
+
+
+                    <div class="row">
+                      <div class=" col-sm-2 ">
+                        <div style="padding-bottom:5px;" class="text-center"><span
+                            class="t-text sub-title-text ">{{d.ProductName}}</span></div>
+                        <div class="img-icon text-center"><img [src]="d.ProductImageUrl"
+                            onerror="this.onerror=null;this.src='assets/images/Product_placeholder.jpg';"
+                            class="mx-auto d-block" width="60" height="60">
+
+                        </div>
+                        <div class=" t-bold sub-small-text text-center">{{d.ProductCode}}</div>
+                      </div>
+                      <div class="col-sm-3">
+                        <div class="">
+                          <span class="label-text sub-title-text">Order Qty:</span>
+                          <span class="sub-small-text">{{d.PackedByDOCreated}} : {{d.LooseByDOCreated}} </span></div>
+                      </div>
+                      <div class="col-sm-2">
+                        <div><span class="label-text sub-title-text">Sold Qty:</span>
+                          <span class="sub-small-text"><strong>{{d.PackedByTotalSoldQty}} : {{d.LooseByTotalSoldQty}} </strong></span></div>
+                      </div>
+                      <div class="col-sm-3">
+                        <div><span class="label-text sub-title-text">Available Qty:</span>
+                          <span class="sub-small-text"><strong>{{d.PackedByAvailable}} : {{d.LooseByAvailable}} </strong></span></div>
+                      </div>
+                      <div class="col-sm-2">
+                        <div><span class="label-text sub-title-text">Return Qty:</span>
+                          <span class="sub-small-text"><strong>{{d.PackedByReturnToInventory}} : {{d.LooseByReturnToInventory}} </strong></span></div>
+                      </div>
+
+                    </div>
+                  </div>
+
+
+
+
+
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

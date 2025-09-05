@@ -1,0 +1,402 @@
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="topHeading">Cash Book & Bank Book</h1>
+            </div>
+            <!-- <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active">Cash Book & Bank Book</li>
+                </ol>
+            </div> -->
+        </div>
+    </div><!-- /.container-fluid -->
+</section>
+<section class="">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="callout callout-info">
+                    <div class="row">
+                        <div class="col-4"><br>
+                            <button type="button" class="btn btn-danger" data-toggle="modal"
+                                data-target="#withdrawMoney" (click)="openWithdrawModal()">Withdraw
+                                Money</button>&nbsp;&nbsp;
+                            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addMoney"
+                                (click)="openDepositeModal()">Add Money</button>
+                        </div>
+                       
+                        <div class="col-md-8">
+                            <h4 class="text-right">Select Date</h4>
+                            <div class="from-generation pull-right" >
+                                <form class="form-inline pull-right">
+                  
+                                  <div class="form-group m-b-10">
+                                    <select class="form-control" (change)="onChangeDate(selectDate.value)" #selectDate
+                                      [disabled]="IsLoading" [(ngModel)]="selectDateValue" [ngModelOptions]="{standalone: true}">
+                                      <option value="yearToDate">YTD (Year to Date)</option>
+                                      <option value="today">Today</option>
+                                      <option value="lastOneMonth">Last 1 Month</option>
+                                      <option value="lastThreeMonth">Last 3 Month</option>
+                                      <option value="lastSixMonth">Last 6 Month</option>
+                                      <option value="lastOneYear" selected>Last 1 Year</option>
+                                      <option value="currentFiscalYear">Current Fiscal Year</option>
+                                      <option value="selectDateFromCalender">Custom dates</option>
+                                    </select>
+                                  </div>
+                                  <div class="form-group" *ngIf="IsUserSelectDate">
+                                    <!--
+                                                <div class="box-datetimepicker">
+                                                    <input class="form-control input-date"  placeholder="From" type="date" />
+                                                </div>
+                                            -->
+                                    From:- <app-datepicker [startDate]='today' [maxDate]='maxFromDate'
+                                      (dateChangeEmitter)="onChooseDate($event,'from')"></app-datepicker>
+                                  </div>
+                                  <div class="form-group" *ngIf="IsUserSelectDate">
+                                    <!--
+                                                <div class="box-datetimepicker">
+                                                    <input class="form-control input-date"  placeholder="To" type="date" />
+                                                </div>
+                                            -->
+                                    To:- <app-datepicker [startDate]='today' [maxDate]="today"
+                                      (dateChangeEmitter)="onChooseDate($event,'to')" [minDate]="minToDate"></app-datepicker>
+                                  </div>
+                  
+                                  <div class="form-group" *ngIf="IsUserSelectDate">
+                                    <button class="btn" (click)="goToChooseDate()" [disabled]="isLoading" >Go</button>
+                                  </div>
+                                </form>
+                              </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- Main content -->
+<div class="invoice p-3 mb-3">
+
+    <div class="col-md-12">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+
+                Cash Book & Bank Book
+            </div>
+            <div class="panel-body">
+
+                <div class="row no-space">
+                    <div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+                      <div *ngIf="message" class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+                        <p class="alert"><strong>{{message}}</strong></p>
+                      </div>
+                    </div>
+                    <div  *ngIf="cashBankAllDetils && cashBankAllDetils.TotalCashBank && cashBankAllDetils.TotalCashBank.length && !message">
+                <section id="tabs" class="cash-bank-tab">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <nav>
+                                    <div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">
+                                        <a class="nav-item nav-link active" id="nav-cash-tab" data-toggle="tab"
+                                            href="#nav-cash" role="tab" aria-controls="nav-cash"
+                                            aria-selected="true">Cash in hand &nbsp;&nbsp; ({{this.currency}} {{this.cashBankAllDetils.TotalDetails.Cash | number : '1.2-2'}}) </a>
+                                        <a class="nav-item nav-link" id="nav-bank-tab" data-toggle="tab"
+                                            href="#nav-bank" role="tab" aria-controls="nav-bank"
+                                            aria-selected="false">Bank &nbsp;&nbsp; ({{this.currency}} {{this.cashBankAllDetils.TotalDetails.Bank | number : '1.2-2'}})</a>
+                                        <a class="nav-item nav-link" id="nav-total-tab" data-toggle="tab"
+                                            href="#nav-total" role="tab" aria-controls="nav-total"
+                                            aria-selected="false">Total &nbsp;&nbsp; ({{this.currency}} {{this.cashBankAllDetils.TotalDetails.Total | number : '1.2-2'}})</a>
+                                    </div>
+                                </nav>
+
+
+                                <div class="tab-content" id="nav-tabContent">
+                                    <div class="tab-pane fade show active" id="nav-cash" role="tabpanel"
+                                        aria-labelledby="nav-cash-tab">
+                                        <table class="table" cellspacing="0">
+                                            <thead>
+                                                <tr>
+                                                    <th>Date</th>
+                                                    <th>Txn Type</th>
+                                                    <th>Txn No</th>
+                                                    <th>Party</th>
+                                                    <th>Note</th>
+                                                    <th>Txn Mode</th>
+                                                    <th>Paid Amt</th>
+                                                    <th>Received Amt</th>
+                                                    <th>Balance Amt</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="table-row" data-href="#" *ngFor="let cashDetails of cashDetails">
+                                                    <td>{{cashDetails.Date | date : 'mediumDate'}}</td>
+                                                    <td>{{cashDetails.AccountName}}</td>
+                                                    <td>{{cashDetails.Transaction_Id}}</td>
+                                                    <td>{{cashDetails.Party}}</td>
+                                                    <td><div  class="ellipse-text">{{cashDetails.Narration}}</div></td>
+                                                    <td>{{cashDetails.Payment_Mode_Name}}</td>
+                                                    <td>{{currency}}{{cashDetails.Paid | number : '1.2-2'}}</td>
+                                                    <td>{{currency}}{{cashDetails.Received | number : '1.2-2'}}</td>
+                                                    <td>{{currency}}{{cashDetails.Balance | number : '1.2-2'}}</td>
+                                                </tr>
+                                              
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="tab-pane fade" id="nav-bank" role="tabpanel"
+                                        aria-labelledby="nav-bank-tab">
+                                        <table class="table" cellspacing="0">
+                                            <thead>
+                                                <tr class="table-row" data-href="#">
+                                                    <th>Date</th>
+                                                    <th>Txn Type</th>
+                                                    <th>Txn No</th>
+                                                    <th>Party</th>
+                                                    <th>Note</th>
+                                                    <th>Txn Mode</th>
+                                                    <th>Paid Amt</th>
+                                                    <th>Received Amt</th>
+                                                    <th>Balance Amt</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                               
+                                                <tr class="table-row" data-href="#" *ngFor="let bankDetails of bankDetails">
+                                                    <td>{{bankDetails.Date | date : 'mediumDate'}}</td>
+                                                    <td>{{bankDetails.AccountName}}</td>
+                                                    <td>{{bankDetails.Transaction_Id}}</td>
+                                                    <td>{{bankDetails.Party}}</td>
+                                                    <td><div  class="ellipse-text">{{bankDetails.Narration}}</div></td>
+                                                    <td>{{bankDetails.Payment_Mode_Name}}</td>
+                                                    <td>{{currency}}{{bankDetails.Paid | number : '1.2-2'}}</td>
+                                                    <td>{{currency}}{{bankDetails.Received | number : '1.2-2'}}</td>
+                                                    <td>{{currency}}{{bankDetails.Balance | number : '1.2-2'}}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="tab-pane fade" id="nav-total" role="tabpanel"
+                                        aria-labelledby="nav-totl-tab">
+                                        <table class="table" cellspacing="0">
+                                            <thead>
+                                                <tr class="table-row" data-href="#">
+                                                    <th>Date</th>
+                                                    <th>Txn Type</th>
+                                                    <th>Txn No</th>
+                                                    <th>Party</th>
+                                                    <th>Note</th>
+                                                    <th>Txn Mode</th>
+                                                    <th>Paid Amt</th>
+                                                    <th>Received Amt</th>
+                                                    <th>Balance Amt</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                               
+                                                <tr class="table-row" data-href="#" *ngFor="let cashBankDetails of cashBankAllDetils.TotalCashBank">
+                                                    <td>{{cashBankDetails.Date | date : 'mediumDate'}}</td>
+                                                    <td>{{cashBankDetails.AccountName}}</td>
+                                                    <td>{{cashBankDetails.Transaction_Id}}</td>
+                                                    <td>{{cashBankDetails.Party}}</td>
+                                                    <td><div  class="ellipse-text">{{cashBankDetails.Narration}}</div></td>
+                                                    <td>{{cashBankDetails.Payment_Mode_Name}}</td>
+                                                    <td>{{currency}}{{cashBankDetails.Paid | number : '1.2-2'}}</td>
+                                                    <td>{{currency}}{{cashBankDetails.Received | number : '1.2-2'}}</td>
+                                                    <td>{{currency}}{{cashBankDetails.Balance | number : '1.2-2'}}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row no-print">
+                                <div class="col-12">
+                                    <button type="button" class="btn btn-primary " (click)="exportCashBankReport('print')"><i class="fas fa-print"></i>
+                                        Print</button>&nbsp;&nbsp;&nbsp;&nbsp;
+                                    <button type="button" class="btn btn-primary float-right"
+                                        style="margin-right: 5px;" (click)="exportCashBankReport('download')">
+                                        <i class="fas fa-download"></i> Generate PDF
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+<div class="modal fade" id="withdrawMoney" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Withdraw Money</h4>
+                <button type="button" class="close" data-dismiss="modal" (click)="resetWithdrawModel()"
+                    #withdrawmodalBtn hidden>&times;</button>
+            </div>
+            <div class="modal-body text-center text-bold f-20" *ngIf="IsCurrentBalanceLoading">Please Wait...</div>
+           
+            <div class="modal-body" *ngIf="!IsCurrentBalanceLoading">
+                <p>Withdraw money from</p>
+                <div class="col-sm-12">
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <button type="button" class="modeBtn rounded-pill" (click)="onClickWithdrawCash()"
+                                [ngClass]="{'activeMode': withdrawModel.Payment_Mode === 1}">Cash</button>
+                        </div>
+                        <div class="col-sm-4">
+                            <button type="button" class="modeBtn rounded-pill" (click)="onClickWithdrawBank()"
+                                [ngClass]="{'activeMode': withdrawModel.Payment_Mode === 2}">Bank</button>
+                        </div>
+                    </div>
+                </div><br>
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p>Current Balance</p>
+                            <p>{{currency}} {{currentBalance}}</p>
+                        </div>
+
+                        <div class="col-md-4">
+                            <p>Date</p>
+
+
+
+                            <div class="input-group">
+                                <input type="date" class="form-control form-control" [(ngModel)]="withdrawModel.Date"
+                                    placeholder="Select Date" [max]="maxDate">
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div><br>
+                <div class="col-md-12">
+                    <div class="row">
+                        Enter Amount:
+                        <div class="quantity buttons_added">
+                            <input type="button" value="-" class="minus form-control">
+                            <input type="number" min="1" name="amount" title="amount"
+                                class="input-text  text form-control" [(ngModel)]="withdrawModel.Paid"
+                                (change)="onChangePaidAmount()" placeholder="0">
+                        </div>
+                    </div>
+                    <p>New Balance: {{newBalance | number : '1.2-2'}}</p>
+                </div><br>
+                <div class="col-lg-12">
+                    <div class="row">
+                        Note:
+                        <textarea class="form-control modal-textarea" [(ngModel)]="withdrawModel.Narration"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                
+                <button type="button" class="btn btn-secondary rounded-pill" data-dismiss="modal"
+                    (click)="resetWithdrawModel()" [disabled]="IsPostLoading">Cancel</button>
+                    <button type="button" class="btn btn-primary rounded-pill" (click)="onClickWithdraw()"
+                    [disabled]="IsPostLoading" *ngIf="!IsCurrentBalanceLoading">Save</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+<div class="modal fade" id="addMoney" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Add Money</h4>
+                <button type="button" class="close" data-dismiss="modal" (click)="resetDepositeModel()"
+                    #depositemodalBtn hidden>&times;</button>
+            </div>
+            <div class="modal-body text-center text-bold f-20" *ngIf="IsCurrentBalanceLoading">Please Wait...</div>
+           
+            <div class="modal-body" *ngIf="!IsCurrentBalanceLoading">
+                <p>Add money from</p>
+                <div class="col-sm-12">
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <button type="button" class="modeBtn rounded-pill" (click)="onClickDepositeInCash()"
+                                [ngClass]="{'activeMode': depositeModel.Payment_Mode === 1}">Cash</button>
+                        </div>
+                        <div class="col-sm-4">
+                            <button type="button" class="modeBtn rounded-pill" (click)="onClickDepositeInBank()"
+                                [ngClass]="{'activeMode': depositeModel.Payment_Mode === 2}">Bank</button>
+                        </div>
+                    </div>
+                </div><br>
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p>Current Balance</p>
+                            <p>{{currency}} {{currentBalance}}</p>
+                        </div>
+
+                        <div class="col-md-4">
+                            <p>Date</p>
+
+
+
+                            <div class="input-group">
+                                <input type="date" class="form-control form-control" [(ngModel)]="depositeModel.Date"
+                                    placeholder="Select Date" [max]="maxDate">
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div><br>
+                <div class="col-md-12">
+                    <div class="row">
+                        Enter Amount:
+                        <div class="quantity buttons_added">
+                            <input type="button" value="+" class="minus form-control">
+                            <input type="number" min="1" name="amount" title="amount"
+                                class="input-text  text form-control" [(ngModel)]="depositeModel.Received"
+                                (change)="onChangeReceiveAmount()" placeholder="0">
+                        </div>
+                    </div>
+                    <p>New Balance: {{newBalance | number : '1.2-2'}}</p>
+                </div><br>
+                <div class="col-lg-12">
+                    <div class="row">
+                        Note:
+                        <textarea class="form-control modal-textarea" [(ngModel)]="depositeModel.Narration"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary rounded-pill" data-dismiss="modal"
+                (click)="resetDepositeModel()" [disabled]="IsPostLoading">Cancel</button>
+                <button type="button" class="btn btn-primary rounded-pill" (click)="onClickDeposite()"
+                    [disabled]="IsPostLoading" *ngIf="!IsCurrentBalanceLoading">Save</button>
+               
+            </div>
+            
+        </div>
+
+    </div>
+</div>
+
+
+
+<!-- /.content -->

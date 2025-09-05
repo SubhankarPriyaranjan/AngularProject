@@ -1,0 +1,763 @@
+<div class="box-content">
+  <div class="tab-content">
+    <div role="tabpanel" class="" id="gstr1Details">
+      <div class="row row-top-action webportal-top ">
+        <div class="col-12 col-sm-12 col-md-6 col-lg-12">
+          <h2>GSTR1 Details </h2>
+        </div>
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 ">
+          <div class="from-generation" >
+            <form class="form-inline">
+
+              <div class="form-group m-b-10">
+                <select class="form-control" (change)="onChangeDate(selectDate.value)" #selectDate
+                  [disabled]="isLoading" [(ngModel)]="selectDateValue" [ngModelOptions]="{standalone: true}">
+                  <option value="today">Today</option>
+                  <option value="yearToDate">YTD (Year to Date)</option>
+                  <option value="lastOneMonth">Last 1 Month</option>
+                  <option value="lastThreeMonth">Last 3 Month</option>
+                  <option value="lastSixMonth">Last 6 Month</option>
+                  <option value="lastOneYear">Last 1 Year</option>
+                  <option value="currentFiscalYear">Current Fiscal Year</option>
+                  <option value="selectDateFromCalender">Custom dates</option>
+                </select>
+              </div>
+              <div class="form-group" *ngIf="IsUserSelectDate">
+                From:- <app-datepicker [startDate]='today' [maxDate]='maxFromDate'
+                  (dateChangeEmitter)="onChooseDate($event,'from')"></app-datepicker>
+              </div>
+              <div class="form-group" *ngIf="IsUserSelectDate">
+                To:- <app-datepicker [startDate]='today' [maxDate]="today"
+                  (dateChangeEmitter)="onChooseDate($event,'to')" [minDate]="minToDate"></app-datepicker>
+              </div>
+
+              <div class="form-group" *ngIf="IsUserSelectDate">
+                <button class="btn" (click)="goToChooseDate()" [disabled]="isLoading">Go</button>
+              </div>
+            </form>
+          </div>
+        </div>        
+
+        <div class="form-group col-md-12 bg-light text-right">
+          <button class="btn" (click)="exportExcel()" [disabled]="isLoading || !GSTR1Details">Export Excel</button>
+          <!--
+          <button class="btn" (click)="exportJson()" [disabled]="isLoading || !GSTR1Details">Export JSON</button>   -->
+            <!-- <button class="btn" (click)="exportCSV()"  [disabled]="isLoading || !GSTR1Details" >Export CSV</button> -->
+        </div>
+      </div>
+
+
+      <div class="gstrUI gstr1UI">
+        <div class="row" *ngIf="message">
+          <div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+            <div class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+              <p class="alert text-center"><strong>{{message}}</strong></p>
+            </div>
+          </div>
+
+        </div>
+        <div class="row no-space" *ngIf="GSTR1Details && !message">
+          <my-tabs>
+              <!--New Format Changes GSTR1  
+             <my-tab [tabTitle]="'b2b,sez,de'"> -->
+            <my-tab [tabTitle]="'b2b'">
+              <div class=" row no-space">
+                <div class="" *ngIf="GSTR1Details.objGSTReportDetailsB2B && GSTR1Details.objGSTReportDetailsB2B.length">
+                  <div class="tab-header"
+                    *ngIf="  GSTR1Details.objGSTReportDetailsB2B[0].objGSTFinalBillDetail">
+                      <!--New Format Changes GSTR1 
+                     <p class="table-header">Summary For B2B,SEZ,DE(4A,4B,6B,6C)</p> -->
+                    <p class="table-header">Summary For B2B</p>
+                    <div class="responsiveTable maxsizeTable">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>No. of Recipients</th>
+                            <th>No. of Invoices</th>
+                            <th>Total Invoice Value</th>
+                            <th>Total Taxable Value</th>
+                            <th>Total Cess</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>{{GSTR1Details.objGSTReportDetailsB2B[0].objGSTFinalBillDetail.NoofRecipients}}</td>
+                            <td>{{GSTR1Details.objGSTReportDetailsB2B[0].objGSTFinalBillDetail.NoOfInvoices}}</td>
+                            <td>
+                              {{currency}}{{GSTR1Details.objGSTReportDetailsB2B[0].objGSTFinalBillDetail.TotalInvoiceValue
+                              | number : '1.2-2'}}</td>
+                            <td>
+                              {{currency}}{{GSTR1Details.objGSTReportDetailsB2B[0].objGSTFinalBillDetail.TotalTaxableValue
+                              | number : '1.2-2'}}</td>
+                            <td>
+                              {{currency}}{{GSTR1Details.objGSTReportDetailsB2B[0].objGSTFinalBillDetail.Total_Cess_Amount
+                              | number : '1.2-2'}}</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div class="row no-space"
+                    *ngIf="GSTR1Details.objGSTReportDetailsB2B[0].lstGSTReturnDetails && GSTR1Details.objGSTReportDetailsB2B[0].lstGSTReturnDetails.length">
+                    <div class="">
+                      <!--New Format Changes GSTR1 
+                       <p class="table-header">B2B,SEZ,DE Details</p> -->
+                      <p class="table-header">B2B Details</p>
+                    </div>
+                    <div class="responsiveTable maxsizeTable">
+
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>GSTIN of Recipient</th>
+                            <th>Receiver Name</th>
+                            <th>Invoice Number</th>
+                            <th class="Invoicedate">Invoice date</th>
+                            <th>Invoice Value</th>
+                            <th class="place">Place Of Supply</th>
+                            <th>Reverse Charge</th>
+                            <th>Applicable % Tax Rate</th>
+                            <th>Invoice Type</th>
+                            <th>E-Commerce GSTIN</th>
+                            <th>Rate</th>
+                            <th>Taxable Value</th>
+                            <th>Cess Amount</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let b2bDetatils of GSTR1Details.objGSTReportDetailsB2B[0].lstGSTReturnDetails">
+                            <td>{{b2bDetatils.GSTNO}}</td>
+                            <td>{{b2bDetatils.ReceiverName | uppercase}}</td>
+                            <td>{{b2bDetatils.InvoiceNO}}</td>
+                            <td>{{b2bDetatils.InvoiceDate | date : 'dd-MMM-yy'}}</td>
+                            <td>{{b2bDetatils.InvoiceValue | number : '1.2-2'}}</td>
+                            <td>{{b2bDetatils.place}}</td>
+                            <td>{{b2bDetatils.Reversecharge}}</td>
+                            <td></td>
+                            <td>{{b2bDetatils.InvoiceType}}</td>
+                            <td></td>
+                            <td>{{b2bDetatils.Rate | number : '1.2-2'}}</td>
+                            <td>{{currency}}{{b2bDetatils.TaxableValue | number : '1.2-2'}}</td>
+                            <td>{{currency}}{{b2bDetatils.Cess_Amount | number : '1.2-2'}}</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                  </div>
+                </div>
+                <div class=""
+                  *ngIf="!(GSTR1Details.objGSTReportDetailsB2B && GSTR1Details.objGSTReportDetailsB2B.length)"
+                  style="font-size:20px; color: #721c24; width: 100%;">
+                  <div class="text-center" >
+                    <p class="alert text-center"><strong>No Data Available</strong></p>
+                  </div>
+                </div>
+              </div>
+            </my-tab>
+            <my-tab tabTitle="b2cl">
+              <div class="" *ngIf="GSTR1Details.objGSTReportDetailsB2CL && GSTR1Details.objGSTReportDetailsB2CL.length">
+                <div
+                  *ngIf="GSTR1Details.objGSTReportDetailsB2CL[0].objGSTFinalBillDetail">
+                  <div class="">
+                    <p class="table-header">Summary For B2CL</p>
+                  </div>
+                  <div class="responsiveTable maxsizeTable">
+                    <table>
+                      <thead>
+                        <tr>
+
+                          <th>No. of Invoices</th>
+                          <th>Total Invoice Value</th>
+                          <th>Taxable Value</th>
+                          <th>Cess Amount</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+
+                          <td>{{GSTR1Details.objGSTReportDetailsB2CL[0].objGSTFinalBillDetail.NoOfInvoices}}</td>
+                          <td>
+                            {{currency}}{{GSTR1Details.objGSTReportDetailsB2CL[0].objGSTFinalBillDetail.TotalInvoiceValue
+                            | number : '1.2-2'}}</td>
+                          <td>
+                            {{currency}}{{GSTR1Details.objGSTReportDetailsB2CL[0].objGSTFinalBillDetail.TotalTaxableValue
+                            | number : '1.2-2'}}</td>
+                          <td>
+                            {{currency}}{{GSTR1Details.objGSTReportDetailsB2CL[0].objGSTFinalBillDetail.Total_Cess_Amount
+                            | number : '1.2-2'}}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class=""
+                  *ngIf="GSTR1Details.objGSTReportDetailsB2CL[0].lstGSTReturnDetails && GSTR1Details.objGSTReportDetailsB2CL[0].lstGSTReturnDetails.length">
+                  <p class="table-header">B2CL Details</p>
+                  <div class="responsiveTable maxsizeTable">
+
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Invoice Number</th>
+                          <th class="Invoicedate">Invoice date</th>
+                          <th>Invoice Value</th>
+                          <th class="place">Place Of Supply</th>
+                          <th>Applicable % Tax Rate</th>
+                          <th>Rate</th>
+                          <th>Taxable Value</th>
+                          <th>Cess Amount</th>
+                          <th>E-Commerce GSTIN</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let b2cDetatils of GSTR1Details.objGSTReportDetailsB2CL[0].lstGSTReturnDetails">
+
+                          <td>{{b2cDetatils.InvoiceNO}}</td>
+                          <td>{{b2cDetatils.InvoiceDate | date : 'dd-MMM-yy'}}</td>
+                          <td>{{b2cDetatils.InvoiceValue | number : '1.2-2'}}</td>
+                          <td>{{b2cDetatils.place}}</td>
+
+                          <td></td>
+                          <td>{{b2cDetatils.Rate | number : '1.2-2'}}</td>
+                          <td>{{currency}} {{b2cDetatils.TaxableValue | number : '1.2-2'}}</td>
+                          <td>{{currency}} {{b2cDetatils.Cess_Amount | number : '1.2-2'}}</td>
+                          <td></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                </div>
+              </div>
+              <div class=""
+                *ngIf="!(GSTR1Details.objGSTReportDetailsB2CL && GSTR1Details.objGSTReportDetailsB2CL.length)"
+                style="font-size:20px; color: #721c24; width: 100%;">
+                <div class="text-center" >
+                  <p class="alert text-center"><strong>No Data Available</strong></p>
+                </div>
+              </div>
+            </my-tab>
+            <my-tab tabTitle="b2cs">
+              <div class="" *ngIf="GSTR1Details.objGSTReportDetailsB2CS && GSTR1Details.objGSTReportDetailsB2CS.length">
+                <div
+                  *ngIf="GSTR1Details.objGSTReportDetailsB2CS[0].objGSTFinalBillDetail">
+                  <div class="">
+                    <p class="table-header">Summary For B2CS</p>
+                  </div>
+                  <div class="responsiveTable maxsizeTable">
+                    <table>
+                      <thead>
+                        <tr>
+
+                          <th>Total Taxable Value</th>
+                          <th>Total Cess</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+
+                          <td>{{currency}}
+                            {{GSTR1Details.objGSTReportDetailsB2CS[0].objGSTFinalBillDetail.TotalTaxableValue | number :
+                            '1.2-2'}}</td>
+                          <td>{{currency}}
+                            {{GSTR1Details.objGSTReportDetailsB2CS[0].objGSTFinalBillDetail.Total_Cess_Amount | number :
+                            '1.2-2'}}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class=""
+                  *ngIf="GSTR1Details.objGSTReportDetailsB2CS[0].lstGSTReturnDetails && GSTR1Details.objGSTReportDetailsB2CS[0].lstGSTReturnDetails.length">
+                  <div class="">
+                    <p class="table-header">B2CS Details</p>
+                  </div>
+                  <div class="responsiveTable maxsizeTable">
+
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Type</th>
+
+                          <th>Place Of Supply</th>
+
+                          <th>Applicable % Tax Rate</th>
+
+
+                          <th>Rate</th>
+                          <th>Taxable Value</th>
+                          <th>Cess Amount</th>
+                          <th>E-Commerce GSTIN</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let b2cDetatils of GSTR1Details.objGSTReportDetailsB2CS[0].lstGSTReturnDetails">
+                          <td>{{b2cDetatils.Type}}</td>
+
+                          <td>{{b2cDetatils.place}}</td>
+
+                          <td></td>
+
+
+                          <td>{{b2cDetatils.Rate  | number : '1.2-2'}}</td>
+                          <td>{{currency}} {{b2cDetatils.TaxableValue | number : '1.2-2'}}</td>
+                          <td>{{currency}} {{b2cDetatils.Cess_Amount | number : '1.2-2'}}</td>
+                          <td></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                </div>
+              </div>
+              <div class=""
+                *ngIf="!(GSTR1Details.objGSTReportDetailsB2CS && GSTR1Details.objGSTReportDetailsB2CS.length)"
+                style="font-size:20px; color: #721c24; width: 100%;">
+                <div class="text-center" >
+                  <p class="alert text-center"><strong>No Data Available</strong></p>
+                </div>
+              </div>
+            </my-tab>
+            <my-tab tabTitle="cdnr">
+              <div class=" row no-space">
+                <div class="" *ngIf="GSTCDNRReportDetails && GSTCDNRReportDetails.objGSTCDNRReportDetailsReg.length">
+                  <div
+                    *ngIf=" GSTCDNRReportDetails.objGSTCDNRReportDetailsReg[0].objGSTFinalBillDetail">
+                    <p class="table-header">Summary For CDNR</p>
+                    <div class="responsiveTable maxsizeTable">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>No. of Recipients</th>
+                            <th>No. of Notes</th>
+                            <th>Total Note Value</th>
+                            <th>Total Taxable Value</th>
+                            <th>Total Cess </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>{{GSTCDNRReportDetails.objGSTCDNRReportDetailsReg[0].objGSTFinalBillDetail.NoofRecipients}}</td>
+                            <td>{{GSTCDNRReportDetails.objGSTCDNRReportDetailsReg[0].objGSTFinalBillDetail.NoOfNotes}}</td>
+                            <td>
+                              {{currency}}{{GSTCDNRReportDetails.objGSTCDNRReportDetailsReg[0].objGSTFinalBillDetail.TotalNoteValue
+                              | number : '1.2-2'}}</td>
+                            <td>
+                              {{currency}}{{GSTCDNRReportDetails.objGSTCDNRReportDetailsReg[0].objGSTFinalBillDetail.TotalTaxableValue
+                              | number : '1.2-2'}}</td>
+                            <td> {{currency}}{{GSTCDNRReportDetails.objGSTCDNRReportDetailsReg[0].objGSTFinalBillDetail.Total_CESS_Amount
+                              | number : '1.2-2'}} </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div class="row"
+                    *ngIf="GSTCDNRReportDetails.objGSTCDNRReportDetailsReg[0].lstGSTReturnDetails && GSTCDNRReportDetails.objGSTCDNRReportDetailsReg[0].lstGSTReturnDetails.length">
+                    <div class="">
+                      <h3>CDNR Details</h3>
+                    </div>
+                    <div class="responsiveTable maxsizeTable">
+
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>GSTIN of Recipient</th>
+                            <th>Receiver Name</th>
+                            <th>Note Number</th>
+                            <th class="Invoicedate">Note date</th>
+                            <th>Note Type</th>
+                            <th class="place">Place Of Supply</th>
+                            <th>Reverse Charge</th>
+                            <th>Note Supply Type</th>
+                            <th>Note Value</th>
+                            <th>Applicable % Tax Rate</th>
+                            <th>Rate</th>
+                            <th>Taxable Value</th>
+                            <th>Cess Amount</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let cdnrDetatils of GSTCDNRReportDetails.objGSTCDNRReportDetailsReg[0].lstGSTReturnDetails">
+                            <td>{{cdnrDetatils.GSTNO}}</td>
+                            <td>{{cdnrDetatils.ReceiverName | uppercase}}</td>
+                            <td>{{cdnrDetatils.NoteNO}}</td>
+                            <td>{{cdnrDetatils.NoteDate | date : 'dd-MMM-yy'}}</td>
+                            <td>{{cdnrDetatils.NoteType}}</td>
+                            <td>{{cdnrDetatils.place}}</td>
+                            <td>{{cdnrDetatils.Reversecharge}}</td>
+                            <td>{{cdnrDetatils.Note_Supply_Type}}</td>
+                            <td>{{cdnrDetatils.NoteValue | number : '1.2-2'}}</td>
+                            <td></td>
+                            <td>{{cdnrDetatils.Rate | number : '1.2-2'}}</td>
+                            <td>{{currency}}{{cdnrDetatils.TaxableValue | number : '1.2-2'}}</td>
+                            <td>{{currency}}{{cdnrDetatils.Cess_Amount | number : '1.2-2'}}</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                  </div>
+                </div>
+                <div class=""
+                  *ngIf="!(GSTCDNRReportDetails && GSTCDNRReportDetails.objGSTCDNRReportDetailsReg.length)"
+                  style="font-size:20px; color: #721c24; width: 100%;">
+                  <div class="text-center" >
+                    <p class="alert text-center"><strong>No Data Available</strong></p>
+                  </div>
+                </div>
+              </div>
+
+            </my-tab>
+            <my-tab tabTitle="cdnur">
+              <div class=" row no-space">
+                <div class=""  *ngIf="GSTCDNRReportDetails && GSTCDNRReportDetails.objGSTReportDetailsUnReg.length">
+                  <div
+                  *ngIf=" GSTCDNRReportDetails.objGSTReportDetailsUnReg[0].objGSTFinalBillDetail">
+                  <p class="table-header">Summary For CDNUR</p>
+                    <div class="responsiveTable maxsizeTable">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>No. of Notes</th>
+
+                            <th>Total Note Value</th>
+                            <th>Total Taxable Value</th>
+                            <th>Total Cess </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>{{GSTCDNRReportDetails.objGSTReportDetailsUnReg[0].objGSTFinalBillDetail.NoOfNotes}}</td>
+                            <td>
+                              {{currency}}{{GSTCDNRReportDetails.objGSTReportDetailsUnReg[0].objGSTFinalBillDetail.TotalNoteValue
+                              | number : '1.2-2'}}</td>
+                            <td>
+                              {{currency}}{{GSTCDNRReportDetails.objGSTReportDetailsUnReg[0].objGSTFinalBillDetail.TotalTaxableValue
+                              | number : '1.2-2'}}</td>
+                            <td>{{currency}}{{GSTCDNRReportDetails.objGSTReportDetailsUnReg[0].objGSTFinalBillDetail.Total_CESS_Amount
+                              | number : '1.2-2'}} </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div class="row"
+                  *ngIf="GSTCDNRReportDetails.objGSTReportDetailsUnReg[0].lstGSTReturnDetails && GSTCDNRReportDetails.objGSTReportDetailsUnReg[0].lstGSTReturnDetails.length">
+                  <div class="">
+                    <p class="table-header">CDNUR Details</p>
+                  </div>
+                  <div class="responsiveTable maxsizeTable">
+
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>UR Type</th>
+                          <th>Note Number</th>
+                          <th class="Invoicedate">Note date</th>
+                          <th>Note Type</th>
+                          <th class="place">Place Of Supply</th>
+                          <th>Note Value</th>
+                          <th>Applicable % Tax Rate</th>
+                          <th>Rate</th>
+                          <th>Taxable Value</th>
+                          <th>Cess Amount</th>
+
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let cdnurDetatils of GSTCDNRReportDetails.objGSTReportDetailsUnReg[0].lstGSTReturnDetails">
+                          <td></td>
+
+                          <td>{{cdnurDetatils.NoteNO}}</td>
+                          <td>{{cdnurDetatils.NoteDate | date : 'dd-MMM-yy'}}</td>
+                          <td>{{cdnurDetatils.NoteType}}</td>
+                          <td>{{cdnurDetatils.place}}</td>
+
+                          <td>{{cdnurDetatils.NoteValue | number : '1.2-2'}}</td>
+                          <td></td>
+                          <td>{{cdnurDetatils.Rate | number : '1.2-2'}}</td>
+                          <td>{{currency}}{{cdnurDetatils.TaxableValue | number : '1.2-2'}}</td>
+                          <td>{{currency}}{{cdnurDetatils.Cess_Amount | number : '1.2-2'}}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                </div>
+
+                </div>
+                <div class=""
+                *ngIf="!(GSTCDNRReportDetails && GSTCDNRReportDetails.objGSTReportDetailsUnReg.length)"
+                style="font-size:20px; color: #721c24; width: 100%;">
+                  <div class="text-center">
+                    <p class="alert text-center"><strong>No Data Available</strong></p>
+                  </div>
+                </div>
+              </div>
+
+
+
+            </my-tab>
+            <my-tab tabTitle="exp">
+
+              <div class=""style="font-size:20px; color: #721c24; width: 100%;">
+                <div class="text-center" >
+                  <p class="alert text-center"><strong>No Data Available</strong></p>
+                </div>
+              </div>
+            </my-tab>
+            <my-tab tabTitle="at">
+
+              <div class=""  style="font-size:20px; color: #721c24; width: 100%;">
+                <div class="text-center" >
+                  <p class="alert text-center"><strong>No Data Available</strong></p>
+                </div>
+              </div>
+            </my-tab>
+            <my-tab tabTitle="atadj">
+
+              <div class="" style="font-size:20px; color: #721c24; width: 100%;">
+                <div class="text-center" >
+                  <p class="alert text-center"><strong>No Data Available</strong></p>
+                </div>
+              </div>
+            </my-tab>
+
+            <my-tab tabTitle="exemp">
+              <div class="" *ngIf="GstExemptedReportDetails">
+               
+                <div class="tab-header"
+                *ngIf="GstExemptedReportDetails.exemptedSummries"
+                  >
+                  <p class="table-header">{{GstExemptedReportDetails.Summary}}</p>
+                  <div class="responsiveTable maxsizeTable">
+                    <table>
+                      <thead>
+                        <tr>
+                          
+                          <th>Total Nil Rated Supplies</th>
+                          <th>Total Exempted Supplies</th>
+                          <th>Total Non-GST Supplies</th>
+
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td> {{GstExemptedReportDetails.exemptedSummries.TotalNilRatedSupply }}</td>
+                          <td>{{GstExemptedReportDetails.exemptedSummries.TotalExemptedSupply }}</td>
+                          <td>{{GstExemptedReportDetails.exemptedSummries.TotalNonGstSupply}}</td>
+                          
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              
+                <div class="row no-space"
+                  *ngIf="GstExemptedReportDetails.lstGSTExempted && GstExemptedReportDetails.lstGSTExempted.length ">
+                  <div class="">
+                    <p class="table-header">Nil Rated/Exempted Details</p>
+                  </div>
+                  <div class="responsiveTable maxsizeTable">
+
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Description</th>
+                          <th>Nil Rated Supplies</th>
+                          <th>Exempted (other than nil rated/non GST supply )</th>
+
+                          <th>Non-GST Supplies</th>
+
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let gstExemptedDetails of GstExemptedReportDetails.lstGSTExempted">
+                          <td>{{ gstExemptedDetails.Description}}</td>
+                          <td>{{ gstExemptedDetails.TotalNilRated }}</td>
+                          <td>{{ gstExemptedDetails.TotalExempted}}</td>
+
+                          <td>{{ gstExemptedDetails.TotalNonGst}}</td>
+
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                </div>
+              </div>
+              <div class=""
+                *ngIf="!GstExemptedReportDetails"
+                style="font-size:20px; color: #721c24; width: 100%;">
+                <div class="text-center" >
+                  <p class="alert text-center"><strong>No Data Available</strong></p>
+                </div>
+              </div>
+            </my-tab>
+            <my-tab tabTitle="hsn">
+
+              <div class="" *ngIf="GstHsnDetailsReport && GstHsnDetailsReport.lstGSTHsndata && GstHsnDetailsReport.lstGSTHsndata.length">
+                
+                 <div class="tab-header"
+                   *ngIf="GstHsnDetailsReport.objGSTHSN">
+                   <p class="table-header">Summary For HSN(12)</p>
+                   <div class="responsiveTable maxsizeTable">
+                     <table>
+                       <thead>
+                         <tr>
+                           <th>No. of HSN</th>
+                           <th>Total Value</th>
+                           <th>Total Taxable Value</th>
+                             <th>Total Integrated Tax</th>
+                           <th>Total Central Tax</th>
+                           <th>Total State/UT Tax</th>
+                               <th>Total Cess</th>
+
+                         </tr>
+                       </thead>
+                       <tbody>
+                        
+                          <tr>
+                            <td>{{GstHsnDetailsReport.objGSTHSN.NoofHSN}}</td>
+                            <td>{{currency}} {{GstHsnDetailsReport.objGSTHSN.TotalValue | number : '1.2-2'}}</td>
+                            <td>{{currency}} {{GstHsnDetailsReport.objGSTHSN.TotalTaxableValue | number : '1.2-2'}}</td>
+                            <td>{{currency}} {{GstHsnDetailsReport.objGSTHSN.Total_IGST_Amount | number : '1.2-2'}}</td>
+                            <td>{{currency}} {{GstHsnDetailsReport.objGSTHSN.Total_CGST_Amount | number : '1.2-2'}}</td>
+                            <td>{{currency}} {{GstHsnDetailsReport.objGSTHSN.Total_SGST_Amount | number : '1.2-2'}}</td>
+                            <td>{{currency}} {{GstHsnDetailsReport.objGSTHSN.Total_CESS_Amount | number : '1.2-2'}}</td>
+                          </tr>
+                         
+                       </tbody>
+                     </table>
+                   </div>
+                 </div>
+               
+                 <div class="row no-space"
+                   *ngIf="GstHsnDetailsReport.lstGSTHsndata && GstHsnDetailsReport.lstGSTHsndata.length">
+                   <div class="">
+                     <p class="table-header">HSN Details</p>
+                   </div>
+                   <div class="responsiveTable maxsizeTable">
+
+                     <table>
+                       <thead>
+                         <tr>
+                           <th>HSN</th>
+                           <th>Description</th>
+                           <th>UQC</th>
+                           <th>Total Quantity</th>
+                           <th>Total Value</th>
+                           <th>Rate</th>
+                           <th>Taxable Value</th>
+                           <th>Integrated Tax Amount</th>
+                           <th>Central Tax Amount</th>
+                           <th>State/UT Tax Amount</th>
+                           <th>Cess Amount</th>
+
+                         </tr>
+                       </thead>
+                       <tbody>
+                         <tr *ngFor="let gstHsnDetails of GstHsnDetailsReport.lstGSTHsndata">
+                           <td>{{gstHsnDetails.HSNCode}}</td>
+                           <td>{{gstHsnDetails.Description }}</td>
+                           <td>{{gstHsnDetails.UQC | uppercase}}</td>
+                           <td>{{gstHsnDetails.TotalQuantity}}</td>
+                           <td>{{currency}} {{gstHsnDetails.TotalValue | number : '1.2-2'}}</td>
+                           <td>{{gstHsnDetails.Rate}}</td>
+                           <td>{{currency}} {{gstHsnDetails.TaxableValue | number : '1.2-2'}}</td>
+                           <td>{{currency}} {{gstHsnDetails.Total_IGST | number : '1.2-2'}}</td>
+                           <td>{{currency}} {{gstHsnDetails.Total_CGST | number : '1.2-2'}}</td>
+                           <td>{{currency}} {{gstHsnDetails.Total_SGST | number : '1.2-2'}}</td>
+                           <td>{{currency}} {{gstHsnDetails.Total_CESS | number : '1.2-2'}}</td>
+                         </tr>
+                       </tbody>
+                     </table>
+                   </div>
+
+                 </div>
+               </div>
+               <div class=""
+                 *ngIf="!(GstHsnDetailsReport && GstHsnDetailsReport.lstGSTHsndata && GstHsnDetailsReport.lstGSTHsndata.length)"
+                 style="font-size:20px; color: #721c24; width: 100%;">
+                 <div class="text-center" >
+                   <p class="alert text-center"><strong>No Data Available</strong></p>
+                 </div>
+               </div>
+            </my-tab>
+            <my-tab tabTitle="docs">
+              <!-- st -->
+              <div class=""
+                *ngIf="GstDocReportDetails && GstDocReportDetails.lstInvoiceOutwardSupply && GstDocReportDetails.lstInvoiceOutwardSupply.length">
+            
+                <div class="tab-header" *ngIf="GstDocReportDetails">
+                  <p class="table-header">{{GstDocReportDetails.Summry}}</p>
+                  <div class="responsiveTable maxsizeTable">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Total Number</th>
+                          <th>Total Cancelled</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+            
+                        <tr>
+                          <td>{{GstDocReportDetails.TotalAmount}}</td>
+                          <td>{{GstDocReportDetails.TotalCanceled}}</td>
+                        </tr>
+            
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+            
+                <div class="row no-space"
+                  *ngIf="GstDocReportDetails.lstInvoiceOutwardSupply && GstDocReportDetails.lstInvoiceOutwardSupply.length">
+                  <div class="">
+                    <p class="table-header">Doc Details</p>
+                  </div>
+                  <div class="responsiveTable maxsizeTable">
+            
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Nature of Document</th>
+                          <th>Sr. No. From</th>
+                          <th>Sr. No. To</th>
+                          <th>Total Number</th>
+                          <th>Cancelled</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let gstDocDetails of GstDocReportDetails.lstInvoiceOutwardSupply">
+                          <td>{{gstDocDetails.NatureOfDocument}}</td>
+                          <td>{{gstDocDetails.SrNoFrom }}</td>
+                          <td>{{gstDocDetails.SrNoTo}}</td>
+                          <td>{{gstDocDetails.TotalNumber}}</td>
+                          <td>{{gstDocDetails.Canceled}}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+            
+                </div>
+              </div>
+              <!-- en -->
+              <div class=""
+                *ngIf="!(GstDocReportDetails && GstDocReportDetails.lstInvoiceOutwardSupply && GstDocReportDetails.lstInvoiceOutwardSupply.length)"
+                style="font-size:20px; color: #721c24; width: 100%;">
+                <div class="text-center">
+                  <p class="alert text-center"><strong>No Data Available</strong></p>
+                </div>
+              </div>
+            </my-tab>
+          </my-tabs>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</div>

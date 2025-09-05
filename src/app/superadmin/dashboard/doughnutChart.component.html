@@ -1,0 +1,12 @@
+<div style="display: block">
+    <canvas baseChart
+     [data]="doughnutChartData"
+        [labels]="doughnutChartLabels"
+         [chartType]="doughnutChartType"
+        [plugins]="doughnutChartPlugins"
+         [colors]="donutColors"
+        [options]="doughtnutChartOptions"
+        (chartClick)="doughtnutchartClicked($event)"
+        (chartHover)="doughnutchartHovered($event)"
+        ></canvas>
+</div>

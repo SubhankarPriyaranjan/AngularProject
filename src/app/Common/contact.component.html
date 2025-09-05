@@ -1,0 +1,133 @@
+<div class="publicModule">
+    <div class="pages-forms body-header-box " style="background: #e3f1fd;">
+        <div class="box-forms">
+            <article>
+                <div class="container my-4 px-4">
+                    <div class="row">
+                        <div class="col-md-6 ">
+                            <div class="px-5">
+                                <h2 class="text-dark">Contact us</h2>
+                                <p>For inquiries or support related to Smaket, please use the contact form on this page. 
+                                    Alternatively, you can reach us directly via the provided email address and phone number.</p>
+                                <div class="contact-detail">
+                                    <div class="contact-icon-Bg">
+                                        <i class="fa fa-envelope-o"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="pb-1">Email</h5>
+                                        <p class="p-0">
+                                            <a href="mailto:support@smaket.ai"
+                                                title="support@smaket.ai">support@smaket.ai</a>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="contact-detail">
+                                    <div class="contact-icon-Bg">
+                                        <i class="fa fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="pb-1">Phone</h5>
+                                        <p class="p-0">
+                                            <a href="tel:+91 63716 21090" title="+91 63716 21090">+91 63716 21090</a>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="contact-detail">
+                                    <div class="contact-icon-Bg">
+                                        <i class="fa fa-map-marker"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="pb-1">Address</h5>
+                                        <p class="p-0 text-blue">BHUBANESWAR, INDIA</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 ">
+                            <div class="p-4 contact-form-Bg mx-4">
+                                <!-- <h2>Email Us Below </h2> -->
+                                <div class="">
+                                    <form [formGroup]="form" (ngSubmit)="SendEmailToUs()" novalidate>
+                                        <div class="row">
+                                            <div class="form-group col-md-12">
+                                                <p class="p-0" for="Name">Name <span class="text-danger">*</span></p>
+                                                <input id="Name" class="form-control" placeholder="Your name "
+                                                    type="text" maxlength="20" [(ngModel)]="model.Name"
+                                                    formControlName="Name" required />
+                                                <div class='error err-msg' *ngIf="form.controls.Name.touched">
+                                                    <div *ngIf="form.controls.Name.hasError('required')"> Name is
+                                                        required.
+                                                    </div>
+                                                    <div *ngIf="form.controls.Name.hasError('invalidName')"> Name is
+                                                        invalid.</div>
+                                                </div>
+                                                <!-- <span class="input-group-addon">
+                                                    <i class="fa fa-user"></i>
+                                                </span> -->
+                                            </div>
+                                            <div class="form-group col-md-12">
+                                                <p class="p-0" for="OrgName">Organization Name</p>
+                                                <input id="OrgName" class="form-control" placeholder="Organization Name "
+                                                    type="text" [(ngModel)]="model.OrgName"
+                                                    formControlName="OrgName" />
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <p class="p-0" for="Phone">Phone <span class="text-danger">*</span></p>
+                                                <input id="Phone" type="text" class="form-control" name="Phone" maxlength="10"
+                                                    placeholder="Contact number"
+                                                    [(ngModel)]="model.Phoneno" formControlName="Phone" digitOnly
+                                                    required />
+
+                                                <div class='error err-msg' *ngIf="form.controls.Phone.touched">
+                                                    <div *ngIf="form.controls.Phone.hasError('required')">Phone No. is
+                                                        required.</div>
+                                                    <div *ngIf="form.controls.Phone.hasError('invalidNumber')">Phone No.
+                                                        is
+                                                        invalid.
+                                                    </div>
+                                                </div>
+                                                <!-- <span class="input-group-addon">
+                                                    <i class="fa fa-phone" aria-hidden="true"></i>
+                                                </span> -->
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <p class="p-0" for="EmailId">Email <span class="text-danger">*</span></p>
+                                                <input id="EmailId" type="email" class="form-control" name="EmailId"
+                                                    placeholder="Your eMail id" [(ngModel)]="model.Emailid"
+                                                    formControlName="EmailId" required />
+                                                <div class='err-msg' *ngIf="form.controls.EmailId.touched">
+                                                    <div *ngIf="form.controls.EmailId.hasError('required')">Email Id is
+                                                        required.</div>
+                                                    <div *ngIf="form.controls.EmailId.hasError('invalidEmail')">Email Id
+                                                        is
+                                                        invalid.</div>
+                                                </div>
+                                                <!-- <span class="input-group-addon">
+                                                    <i class="fa fa-envelope" aria-hidden="true"></i>
+                                                </span> -->
+                                            </div>
+                                            <div class="form-group col-md-12">
+                                                <p class="p-0" for="Message">Message </p>
+                                                <textarea id="Message" class="form-control" placeholder="Message" name="Message"
+                                                    [(ngModel)]="model.Message" formControlName="Message"
+                                                    rows="4"></textarea>
+                                                <!-- <span class="input-group-addon">
+                                                    <i class="fa fa-pencil" aria-hidden="true"></i>
+                                                </span> -->
+                                            </div>
+                                            <div class="">
+                                                <button type="submit" [disabled]="!(form.valid && !IsLoading)"
+                                                    class="btn btn-primary"
+                                                    style="color: #ffffff; background-color: #000000;">Submit</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</div>

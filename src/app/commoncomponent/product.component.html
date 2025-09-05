@@ -1,0 +1,444 @@
+<div class="box-content">
+  <div class="tab-content">
+    <div role="tabpanel" class="tab-pane active" id="productManagment">
+      <div class="row row-top-action webportal-top">
+        <div class="col-12 col-sm-12 col-md-4 ">
+          <h2>Product Management</h2>
+        </div>
+        <div class="col-12 col-sm-12 col-md-8">
+          <div class="form-inline pull-right">
+            <div class="form-group">
+              <div class="box-search">
+                <input type="text"  placeholder="Search Product " (keyup)=searchProduct() [(ngModel)]="searchTerm"
+                  class="form-control inline-form topSerachInput"  [disabled]="isLoading">
+                <button class="btn-search" (click)="searchProduct()" [disabled]="isLoading">
+                  <i aria-hidden="true" class="fa fa-search"></i>
+                </button>
+              </div>
+            </div>
+            <div class="form-group" *ngIf="this.prodDetails && this.prodDetails.length">
+              <div class="printerOptBox">
+                       <div class="dropdown">
+                         <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
+                           <i class="las la-print"></i>Export Product Code
+                         </button>
+                         <div class="dropdown-menu" >
+                           <a class="dropdown-item"  (click)="generateProductCodePdf('qrCode')">QR Code</a>
+                           <a class="dropdown-item"  (click)="generateProductCodePdf('barCode')">Bar Code</a>
+
+                         </div>
+                       </div>
+                     </div>
+                     <!--
+             <button class="btn pointer" [disabled]="isLoading " title="Export Product code" (click)="generateProductCodePdf()">
+                Export Product Code</button> -->
+           </div>
+            <div class="form-group">
+              <button class="btn"
+                (click)="SetupSearchProductModel()" [disabled]="isLoading">
+                <i class="fa fa-plus" aria-hidden="true"></i> ADD</button>
+            </div>
+           
+          </div>
+        </div>
+      </div>
+      <div class="row no-space">
+      <div class="productUI" style="width: 100%;">
+        <div class="row" style="font-size:20px; color: #721c24;">
+          <div *ngIf="message" class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+            <p class="alert"><strong>{{message}}</strong></p>
+          </div>
+        </div>
+        <div *ngIf="!message">
+          <div class="row no-space">
+            <div class="col-sm-12 col-md-6 col-lg-4 productBox midiumScreenCard" *ngFor="let c of pagedItems; let index = index">
+              <div class="productBoxItem">
+                <div class="product-header row scroll-vertically" >
+                  <div class="text-left col-md-8 col-sm-6 no-space card-title po-text" style="font-weight: bold; font-size: 18px !important;"><span
+                      class="">{{c.Name | uppercase}}</span></div>
+                  <div class="po-icon-btn col-sm-6 col-md-4  no-space text-right">
+                  <!--
+                  <span class="product-edit-btn" >
+                    <a title="edit" class="text-link" href="javascript:void(0)" (click)="onSelectProduct(c)">
+                      <i aria-hidden="true" class="fa fa-pencil-square-o"></i>
+                    </a>
+
+                  </span>
+                    <span class="product-delete-btn">
+
+                      <a title="Delete" class="text-link" href="javascript:void(0)">
+                        <i aria-hidden="true" class="fa fa-trash-o"></i>
+                      </a></span>
+                    -->
+                    <div class="printerOptBox"  >
+                      <div class="dropdown">
+                        <a class=""  data-toggle="modal" data-target="#model-deleteproduct" title="Delete"  href="javascript:void(0)" (click)="onSetDeleteProduct(c)">
+                          <i aria-hidden="true"
+                          class="fa fa-trash-o "></i>
+                        </a>
+                        <a class="" title="edit"  href="javascript:void(0)" (click)="onSelectProduct(c)">
+                          <i aria-hidden="true"
+                          class="fa fa-pencil-square-o"></i>
+                        </a>
+                        <!-- <div class="dropdown-menu" >
+                          <a title="edit product cost" class="text-link dropdown-item"
+                          title="edit"  href="javascript:void(0)" (click)="onSelectProduct(c)" ><span>Edit Product Cost</span></a>
+                         <a class="dropdown-item text-link"  title="edit"  href="javascript:void(0)" (click)="onAddStock(c)" ><span>Add Stock</span></a>
+                        </div> -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row product-body " [ngClass]="[c.IsNewProduct ? 'newEntryBoxBody' : '']">
+                  <div class="col-sm-3 product-img-box">
+                    <div class="product-img" (onLongPress)="onLongPressProductImage(index)" long-press>
+                      <div class="edit-imageDiv edit-productImageDiv" *ngIf="c.IsDbClick">
+                        <span class="product-edit-btn">
+                          <a title="edit" class="text-link" [attr.data-target]="'#editProductImg-' + index"
+                            href="javascript:void(0)" data-toggle="modal" data-backdrop="static">
+                            <i aria-hidden="true" class="fa fa-pencil-square-o"></i>
+                          </a>
+                        </span>
+                      </div>
+                      <img [src]="c.ProductImageUrl" class="img-responsive"
+                        onerror="this.onerror=null;this.src='assets/images/Product_placeholder.jpg';">
+                    </div>
+                  </div>
+                  <div class="col-sm-9 product-details scroll-vertically">
+                    <div class="product-code sub-title-text"><span>Product Code:</span><span>{{c.ProductCode}}</span>
+                    </div>
+                    <div class="" *ngIf="c.HSNCode"><span>HSNCode:</span><span>{{c.HSNCode}}</span>
+                    </div>
+                    <div class="" *ngIf="c.ManufactureName"><span>Brand Name: </span><span>{{c.ManufactureName}}</span></div>
+                    <div class="" *ngIf="c.ModelNo"><span>Model / Catlog No:</span><span>{{c.ModelNo}}</span></div>
+                      <div class="" *ngIf="c.ProductSize"><span>Product Size:</span><span>{{c.ProductSize}}</span></div>
+                        <div class="" *ngIf="c.ProductColour"><span>Product Color:</span><span>{{c.ProductColour}}</span></div>
+                    <div class="purchase-cost sub-small-text">
+                      <span>Purchase Cost: </span><span>{{currency}} {{c.PurchaseCost | number : '1.2-2'}}</span>
+                    </div>
+                    
+                    <div class="product-sell-cost sub-small-text">
+                      <span>Purchase Base Price: </span><span>{{currency}} {{c.BasePrice | number : '1.2-2'}}</span>
+                    </div>
+                    <div class="product-sell-cost sub-small-text">
+                      <span>Sell Price: </span><span>{{currency}} {{c.SellPrice | number : '1.2-2'}}</span>
+                    </div>
+                  
+                    <div class="product-description sub-small-text "  >
+                      <div class="" #detailDiv>
+                      <span *ngIf="c.Description">  {{c.Description}}</span>
+                      </div>
+                       <div  [ngClass]="[!(c.Description && c.Description.length > 100) ? 'none' : '']">
+                         <a href="javascript:void(0)" (click)="readMore(index)" class="readMoreDiv" #readMoreDiv>Read More...</a>
+                      </div>
+
+                    </div>
+
+                  </div>
+                </div>
+                <div class="details-btn "><span class="pull-left details-btn-text">Details</span><span
+                  class="pull-right btn-icon pointer"
+                  data-target="#model-productDetails"  href="javascript:void(0)"
+                  data-toggle="modal" data-backdrop="static" (click)="openProductDetailModal(c)">
+
+                  <img src="assets/images/right-arrow.png" class="img-responsive">
+              </span></div>
+              </div>
+
+ <!--   Upload Image modal -->
+ <div class="modal fade" role="dialog" [attr.id]="'editProductImg-' + index">
+  <div class="modal-dialog">
+
+    <!-- Modal content-->
+    <div class="modal-content all-modal-content uplpadImage-modal-content">
+      <div class="modal-header all-modal-header">
+        <h4 class="modal-title ">Upload Product Image Id:-{{c.ProductCode}}</h4>
+        <button type="button" class="close all-modal-closeBtn" data-dismiss="modal"
+          #uploadImgCloseBtn>&times;</button>
+
+      </div>
+      <!-- Modal body -->
+      <div class="modal-body">
+        <img-upload (onUpload)='onUploadImage($event,c.ProductId)'
+          [fileUploadProgress]='fileUploadProgress' [IsProgress]="IsProgress"></img-upload>
+      </div>
+
+      <!-- Modal footer -->
+      <!--
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger btn-text-size btn-style"
+          data-dismiss="modal" [disabled]="fileUploadProgress">Close</button>
+      </div>
+    -->
+
+    </div>
+  </div>
+</div>
+
+
+            </div>
+          </div>
+          <div class="row no-space  paginationDiv">
+          <ul *ngIf="pager.pages && pager.pages.length" class="pagination">
+            <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+              <a class="page-link" (click)="setPage(1)">First</a>
+            </li>
+            <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+              <a class="page-link" (click)="setPage(pager.currentPage - 1)">Previous</a>
+            </li>
+            <li class="page-item" *ngFor="let page of pager.pages" [ngClass]="{active:pager.currentPage === page}">
+              <a class="page-link" (click)="setPage(page)">{{page}}</a>
+            </li>
+            <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+              <a class="page-link" (click)="setPage(pager.currentPage + 1)">Next</a>
+            </li>
+            <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+              <a class="page-link" (click)="setPage(pager.totalPages)">Last</a>
+            </li>
+          </ul>
+          </div>
+          <!--
+          <div class="pending-product" *ngIf="pagedItemsForPendingProd">
+            <div class="pending-product-header">
+              <h3> Local Products </h3>
+            </div>
+            <div class=" horizontal-scrolling pending-product-body">
+              <div class=" horizontal-card productBox " *ngFor="let c of pagedItemsForPendingProd; let index = index">
+                <div class="productBoxItem">
+                  <div class="product-header row light-gray-background">
+                    <div class="text-left col-sm-9 product-name card-title" style="font-weight: bold;"><span
+                        class="">{{c.Name}}</span></div>
+                    <div class="text-right col-sm-3 product-header-btn">
+
+                      <span class="product-edit-btn">
+                        <a title="edit" class="text-link" href="javascript:void(0)">
+                          <i aria-hidden="true" class="fa fa-pencil-square-o"></i>
+                        </a>
+
+                      </span>
+                      <span class="product-delete-btn">
+
+                        <a title="Delete" class="text-link" href="javascript:void(0)">
+                          <i aria-hidden="true" class="fa fa-trash-o"></i>
+                        </a></span>
+
+                    </div>
+                  </div>
+                  <div class="row product-body">
+                    <div class="col-sm-3 product-img-box">
+                      <div class="product-img" (click)="onDblClickProductImage(index)">
+                        <div class="edit-imageDiv edit-productImageDiv" *ngIf="c.IsDbClick">
+                          <span class="product-edit-btn">
+                            <a title="edit" class="text-link" [attr.data-target]="'#editProductImg-' + index"
+                              href="javascript:void(0)" data-toggle="modal" data-backdrop="static">
+                              <i aria-hidden="true" class="fa fa-pencil-square-o"></i>
+                            </a>
+                          </span>
+                        </div>
+                        <img [src]="c.ProductImageUrl" class="img-responsive"
+                          onerror="this.onerror=null;this.src='assets/images/Product_placeholder.jpg';">
+                      </div>
+                    </div>
+                    <div class="col-sm-9 product-details">
+
+                      <div class="product-code sub-title-text"><span>Product Code:</span><span>{{c.ProductCode}}</span>
+                      </div>
+
+
+                      <div class="product-description sub-small-text">
+                        <span>
+                          {{c.Description}}
+                        </span>
+
+                      </div>
+                      <div class="purchase-cost sub-small-text">
+                        <span>PurchaseCost: </span><span>{{currency}} {{c.PurchaseCost}}</span>
+                      </div>
+                      <div class="product-sell-cost sub-small-text">
+                        <span>SellPrice: </span><span>{{currency}} {{c.SellPrice}}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button class="btn-display-left pending-slider-btn slider-btn"
+                (click)="setPageForPendingProd(pagerForPendingProd.currentPage - 1)">&#10094;</button>
+              <button class="btn-display-right slider-btn pending-slider-btn"
+                (click)="setPageForPendingProd(pagerForPendingProd.currentPage + 1)">&#10095;</button>
+
+            </div>
+          </div>
+        -->
+        </div>
+      </div>
+</div>
+
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" role="dialog" id="model-productDetails" tabindex="-1" >
+    <div class="modal-dialog inventory-modal width-total" >
+
+        <!-- Modal content-->
+        <div class="modal-content all-modal-content inventory-modal-content" *ngIf="productDetailObj">
+            <div class="modal-header all-modal-header ">
+                <h4 class="modal-title ">{{productDetailObj.Name | uppercase}}</h4>
+                <button type="button" class="close all-modal-closeBtn"
+                    data-dismiss="modal" #productCloseBtn>&times;</button>
+
+            </div>
+            <div class=" supplier-details-modal-body">
+                <div class="inventory-warehouse-box supplier-detail-modalBox product-detail-modalBox">
+                    <div class="supplier-detail-content">
+                        <div class="row ">
+                            <div class="col-sm-3 ">
+                                <div class="supplier-detail-img">
+                                    <img
+                                        class="img-responsive person-img"
+                                        [src]="productDetailObj.ProductImageUrl"
+                                                onerror="this.onerror=null;this.src='assets/images/Product_placeholder.jpg';">
+                                </div>
+                                <div class="text-center text-bold">{{productDetailObj.ProductCode}}</div>
+
+
+                            </div>
+                            <div class="col-sm-6 ">
+                              <div class="" *ngIf="productDetailObj.ModelNo"><span>Model No:</span><span>{{productDetailObj.ModelNo}}</span></div>
+                              <div class="" *ngIf="productDetailObj.ProductSize"><span>Product Size:</span><span>{{productDetailObj.ProductSize}}</span></div>
+                                <div class="" *ngIf="productDetailObj.ProductColour"><span>Product Color:</span><span>{{productDetailObj.ProductColour}}</span></div>
+                                <div class="text-bold" *ngIf="productDetailObj.HSNCode"><span>
+                                  HSNCode:</span><span>{{productDetailObj.HSNCode}}</span>
+                              </div>
+                                <div class="text-bold">
+                                  <span>Purchase Cost: </span><span>{{currency}} {{productDetailObj.PurchaseCost | number : '1.2-2'}}</span>
+                                </div>
+                                
+                                <div class="text-bold">
+                                  <span>Purchase Base Price: </span><span>{{currency}} {{productDetailObj.BasePrice | number : '1.2-2'}}</span>
+                                </div>
+                                <div class="text-bold">
+                                  <span>Sell Price: </span><span>{{currency}} {{productDetailObj.SellPrice | number : '1.2-2'}}</span>
+                                </div>
+                              
+                                <div class="details">
+                                    <div class="">
+                                      {{productDetailObj.Description}}
+                                    </div>
+
+
+
+
+                                </div>
+                            </div>
+                            <div class="col-sm-3 text-right">
+                                <div class="qrCode-img">
+                                    <qrcode [qrdata]="productDetailObj.ProductCode" [size]="130" [level]="'M'"
+                                        [colordark]="'#111'" [colorlight]="'#ffe'">
+                                    </qrcode>
+                                </div>
+                                <div class="barCode-img">
+
+                                 <ngx-barcode [bc-value]="productDetailObj.ProductCode" [bc-display-value]="true"></ngx-barcode>
+                                </div>
+
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                      <div class="text-left">
+                        <button (click)="printBarCode(productDetailObj)">Print BarCode</button>&nbsp;&nbsp;
+                        <!-- <button (click)="printBarCode(productDetailObj.ProductCode)">Print BarCode</button>&nbsp;&nbsp; -->
+                        <button (click)="printQrCode(productDetailObj.ProductCode)">Print QrCode</button>
+                      </div>
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+    </div>
+
+
+
+
+</div>
+<!-- <div class="modal fade" role="dialog" id="model-deleteproduct" tabindex="-1" >
+  <div class="modal-dialog inventory-modal width-total" >
+    <div class="modal-content all-modal-content inventory-modal-content" >
+      
+      <h1>hefhefbhfbfuhfbhfbf</h1>
+      <button class="btn" (click)="onDeleteProduct()">proceed</button>
+      <div class="row">
+
+        <div class="col-md-6 text-left">
+          <button type="button " (click)="onDisagreeCreditWarning()" class="btn btn-danger logoutBtn"
+            data-dismiss="modal">Cancel</button>
+        </div>
+        <div class="col-md-6 text-right">
+          <button type="button " (click)="onDeleteProduct()" class="btn btn-success proceed"
+            data-dismiss="modal">Proceed</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div> -->
+<div class="modal" tabindex="-1" role="dialog" id="model-deleteproduct">
+  <div class="modal-dialog" role="document">
+    <div class="modal-dialog modal-md  creditWarning-dialog" style="width: 60%;">
+      <div class="modal-content">
+        <div class="modal-body">
+          <!-- <button type="button" class="close" data-dismiss="modal" aria-label="Close"> -->
+            <!-- <span aria-hidden="true">&times;</span>
+          </button> -->
+          <div *ngIf="IsGlobalProduct">
+            <div class="text-center text-bold" style="font-style: italic;">
+              <p>Global product can't be deleted.</p>
+              <p> To delete Please contact your admin  </p>
+            
+            </div>
+          
+              <div class="text-center pt-1">
+                <button type="button" class="btn" data-dismiss="modal" aria-label="Close">
+                Ok
+                </button>
+              </div>
+          </div>
+          <div *ngIf="!IsGlobalProduct">
+          <div class="text-center text-bold" style="font-style: italic;">
+            <p>Do you want to delete this product? </p>
+          </div>  
+        
+          <div class="row">
+            <div class="col-md-6 text-left">
+              <button type="button" class="btn" data-dismiss="modal" aria-label="Close">
+              No
+              </button>
+            </div>
+            <div class="col-md-6 text-right">
+              <button type="button " (click)="onDeleteProduct()" class="btn btn-success proceed"
+                data-dismiss="modal">Yes</button>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<add-product (updateProdctList)="updateProdctList()"  [IsProductDataAvailable]="IsProductDataAvailable"  #addProductChildComRef></add-product>
+<!--------------------------------------------------------------->
+
+
+</div>

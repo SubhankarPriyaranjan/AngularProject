@@ -1,0 +1,793 @@
+<div class="box-content">
+    <div class="tab-content">
+      <div role="tabpanel" class="" id="customerLaserReport">
+        <div class="row row-top-action webportal-top ">
+          <div class="col-12 col-sm-12 col-md-6 col-lg-4">
+            <h2>Profit & Loss Statement</h2>
+          </div>
+          <div class="col-12 col-sm-12 col-md-6 col-lg-8">
+            <div class="form-inline pull-right">
+              <div class="form-group"
+                *ngIf="ProfitLossReportDetails">
+                <button class="btn" (click)="exportLaserReport()" [disabled]="isLoading ">Export Pdf</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="row">
+          <div class="col-12 col-sm-12 col-md-12 col-lg-12 ">
+            <div class="from-generation" >
+              <form class="form-inline">
+
+                <div class="form-group m-b-10">
+                  <select class="form-control" (change)="onChangeDate(selectDate.value)" #selectDate
+                    [disabled]="isLoading">
+                    <option value="today">Today</option>
+                    <option value="yearToDate">YTD (Year to Date)</option>
+                    <option value="lastOneMonth">Last 1 Month</option>
+                    <option value="lastThreeMonth">Last 3 Month</option>
+                    <option value="lastSixMonth">Last 6 Month</option>
+                    <option value="lastOneYear">Last 1 Year</option>
+                    <option value="currentFiscalYear">Current Fiscal Year</option>
+                    <option value="selectDateFromCalender">Custom dates</option>
+                  </select>
+                </div>
+                <div class="form-group" *ngIf="IsUserSelectDate">
+                  <!--
+                              <div class="box-datetimepicker">
+                                  <input class="form-control input-date"  placeholder="From" type="date" />
+                              </div>
+                          -->
+                  From:- <app-datepicker [startDate]='today' [maxDate]='maxFromDate'
+                    (dateChangeEmitter)="onChooseDate($event,'from')"></app-datepicker>
+                </div>
+                <div class="form-group" *ngIf="IsUserSelectDate">
+                  <!--
+                              <div class="box-datetimepicker">
+                                  <input class="form-control input-date"  placeholder="To" type="date" />
+                              </div>
+                          -->
+                  To:- <app-datepicker [startDate]='today' [maxDate]="today"
+                    (dateChangeEmitter)="onChooseDate($event,'to')" [minDate]="minToDate"></app-datepicker>
+                </div>
+
+                <div class="form-group" *ngIf="IsUserSelectDate">
+                  <button class="btn" (click)="goToChooseDate()" [disabled]="isLoading" >Go</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="laserReportUI">
+          <div class="row laserReportDetails ">
+            <div class="row no-space retailOrgDetails" *ngIf="ProfitLossReportDetails && !message">
+              <div class="col-md-6 col-lg-7 ">
+                <div class="row">
+                  <div class="orgDetails" *ngIf="orgDetails">
+                    <div class="row">
+                      <div class="col-sm-2" *ngIf="orgDetails.LogoImagePath">
+                        <div class="" >
+                            <div class="orgLogoDiv">
+                                <img [src]="orgDetails.LogoImageUrl"
+                                onerror="this.onerror=null;this.src='assets/images/orglogo.jpg';"
+                                style="border-radius:50%;" width="50px" height="50px">
+                            </div>
+                        </div>
+
+                    </div>
+                    <div [ngClass]="{'col-sm-10':orgDetails.LogoImagePath , 'col-sm-12' : !orgDetails.LogoImagePath }">
+                      <div class="">
+                        <h4>{{orgDetails.Name}}</h4>
+                      </div>
+                      <div class="">
+                        <span *ngIf="orgDetails.Address.Address1">,{{orgDetails.Address.Address1}}</span>
+                         <span *ngIf="orgDetails.Address.Address2">,{{orgDetails.Address.Address2}}</span>
+                         <span *ngIf="orgDetails.Address.CityName">,{{orgDetails.Address.CityName}}</span>
+                      </div>
+                      <div class="">
+                        <span *ngIf="orgDetails.Address.DistrictName">{{orgDetails.Address.DistrictName}},</span>
+                        <span *ngIf="orgDetails.Address.StateName">{{orgDetails.Address.StateName}}</span>
+                        <span *ngIf="orgDetails.Address.Pin">-{{orgDetails.Address.Pin}}</span>
+                      </div>
+                      <div class="" *ngIf="orgDetails.GSTNo">GSTNo: {{orgDetails.GSTNo}}</div>
+                      <div class="">Contact No: {{orgDetails.Phone}}</div>
+                      <div class="">Email Id: {{orgDetails.EmailId}}</div>
+                    </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-5">
+              <div class="" >
+              <div class="row">
+                <div class="col-sm-6 text-right">Sold Cost :</div>
+                <div class="col-sm-6 text-right t-bold">{{currency}} {{ProfitLossReportDetails.SoldCost | number : '1.2-2' }}</div>
+              </div>
+              <div class="row">
+                <div class="col-sm-6 text-right">Purchase Cost :</div>
+                <div class="col-sm-6 text-right t-bold">{{currency}} {{ProfitLossReportDetails.PurchaseCost | number : '1.2-2' }}</div>
+              </div>
+              <!-- <div class="row">
+                <div class="col-sm-6 text-right">Damage Cost :</div>
+                <div class="col-sm-6 text-right t-bold">{{currency}} {{ProfitLossReportDetails.Damagecost | number : '1.2-2' }}</div>
+              </div> -->
+              <div class="row">
+                <div class="col-sm-6 text-right">Return Product Cost :</div>
+                <div class="col-sm-6 text-right t-bold">{{currency}} {{ProfitLossReportDetails.ReturnProductCost | number : '1.2-2' }}</div>
+              </div>
+              <div class="row">
+                <div class="col-sm-6 text-right">Total Expense :</div>
+                <div class="col-sm-6 text-right t-bold">{{currency}} {{ProfitLossReportDetails.TotalExpense | number : '1.2-2' }}</div>
+              </div>
+              <div class="row">
+                <div class="col-sm-6 text-right">Profit/Loss :</div>
+                <div class="col-sm-6 text-right t-bold">
+                  <div class="" *ngIf="ProfitLossReportDetails.Profit">{{currency}} {{ProfitLossReportDetails.Profit | number : '1.2-2' }}</div>
+                  <div class="" *ngIf="ProfitLossReportDetails.Loss">{{currency}} {{ProfitLossReportDetails.Loss | number : '1.2-2' }}</div>
+                </div>
+            </div>
+              <div class="row">
+                <div class="col-sm-6 text-right">Total Amnt Credited:</div>
+                <div class="col-sm-6 text-right t-bold">{{currency}} {{ProfitLossReportDetails.Collection | number : '1.2-2' }}</div>
+              </div>
+
+              </div>
+
+              </div>
+            </div>
+            <div class="transactionDetails">
+            <div class="" *ngIf="ProfitLossReportDetails && !message">
+              <div class="" *ngIf="ProfitLossReportDetails && ProfitLossReportDetails.lstTransactionDetails && ProfitLossReportDetails.lstTransactionDetails.length">
+              <div class=""
+                >
+              <div class="p-10"><h3>Transaction by Invoice</h3></div>
+              <div class="table-responsive-horizontalscroll">
+                <table class="table table-hover">
+                    <!-- Table Header -->
+                    <thead>
+                        <tr>
+                            <th scope="col">Sr.</th>
+                            <th scope="col">Transaction Id</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">CGST Amount</th>
+                            <th scope="col">SGST Amount</th>
+                            <th scope="col">IGST Amount</th>
+                            <th scope="col">Invoice Amount</th>
+                            <th scope="col">Amount Received</th>
+                            <th scope="col">Carried Balance</th>
+                            <th scope="col" class="text-right">Balance</th>
+                        </tr>
+                    </thead>
+                    <!-- Table Body -->
+                    <tbody>
+                        <tr *ngFor="let reportDetail of ProfitLossReportDetails.lstTransactionDetails; let i=index">
+                            <th scope="row">{{i +1}}</th>
+                            <td>{{reportDetail.TransactionId}}</td>
+                            <td>{{reportDetail.Date | date : 'medium'}}</td>
+                            <td>{{currency}}{{reportDetail.CGST_Amount | number : '1.2-2'}}</td>
+                            <td>{{currency}}{{reportDetail.SGST_Amount | number : '1.2-2'}}</td>
+                            <td>{{currency}}{{reportDetail.IGST_Amount | number : '1.2-2'}}</td>
+                            <td>{{currency}}{{reportDetail.TotalAmount | number : '1.2-2'}}</td>
+                            <td>{{currency}}{{reportDetail.AmountPaid | number : '1.2-2'}}</td>
+                            <td>{{currency}}{{reportDetail.Carried_Balance | number : '1.2-2'}}</td>
+                            <td class="text-right">{{currency}}{{reportDetail.Balance | number : '1.2-2'}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+              </div>
+              <div class=""
+              >
+             <div class="p-10"><h3>Final Bill Details</h3></div>
+              <table class="table table-hover">
+
+                <tbody>
+
+                  <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td colspan="2" class="text-right subHeader p-t-30">Taxable:</td>
+                    <td colspan="2" class="text-right subHeader p-t-30">{{currency}} {{ProfitLossReportDetails.FinalBillDetails.TotalTaxableAmt | number : '1.2-2'}} </td>
+                </tr>
+                <!-- <tr>
+                  <td ></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td colspan="2" class="text-right subHeader">Cash Discount:</td>
+                  <td colspan="2" class="text-right subHeader ">- {{currency}} {{ProfitLossReportDetails.FinalBillDetails.Discount_Amount | number : '1.2-2'}}</td>
+              </tr> -->
+                <tr>
+                    <td ></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td colspan="2" class="text-right subHeader ">SGST:</td>
+                    <td colspan="2" class="text-right subHeader ">{{currency}} {{ProfitLossReportDetails.FinalBillDetails.SGST_Amount | number : '1.2-2'}} </td>
+                </tr>
+                <tr>
+                    <td ></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td colspan="2" class="text-right subHeader ">CGST:</td>
+                    <td colspan="2" class="text-right subHeader ">{{currency}} {{ProfitLossReportDetails.FinalBillDetails.CGST_Amount | number : '1.2-2'}}</td>
+                </tr>
+                <tr>
+                    <td ></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td colspan="2" class="text-right subHeader ">IGST:</td>
+                    <td colspan="2" class="text-right subHeader ">{{currency}} {{ProfitLossReportDetails.FinalBillDetails.IGST_Amount | number : '1.2-2'}}</td>
+                </tr>
+                <tr>
+                  <td ></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td colspan="2" class="text-right subHeader ">GST:</td>
+                  <td colspan="2" class="text-right subHeader ">{{currency}} {{ProfitLossReportDetails.FinalBillDetails.GST_Amount | number : '1.2-2'}}</td>
+              </tr>
+                <tr *ngIf="ProfitLossReportDetails.FinalBillDetails.Cess_Amount">
+                  <td ></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td colspan="2" class="text-right subHeader ">CESS:</td>
+                  <td colspan="2" class="text-right subHeader ">{{currency}} {{ProfitLossReportDetails.FinalBillDetails.Cess_Amount | number : '1.2-2'}}</td>
+              </tr>           
+              <tr *ngIf="ProfitLossReportDetails.FinalBillDetails.Tax_Amount">
+                <td ></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td colspan="2" class="text-right subHeader ">NON-GST TAX:</td>
+                <td colspan="2" class="text-right subHeader ">{{currency}} {{ProfitLossReportDetails.FinalBillDetails.Tax_Amount | number : '1.2-2'}}</td>
+            </tr>             
+
+                <tr>
+                    <td ></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td colspan="2" class="text-right subHeader p-b-30">Round off:</td>
+                    <td colspan="2" class="text-right subHeader p-b-30">{{currency}} {{ProfitLossReportDetails.FinalBillDetails.Round_Off | number : '1.2-2'}}</td>
+                </tr>
+
+                <tr class="total-row">
+                    <td ></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td colspan="2" class="text-right subHeader p-t-30">Total:</td>
+                    <td colspan="2" class="text-right subHeader p-t-30">{{currency}} {{ProfitLossReportDetails.FinalBillDetails.Total | number : '1.2-2'}}</td>
+                </tr>
+                <tr class="text-left">
+                  <td colspan="10" class="text-left">
+                      <div class="subHeader">Total Tax Amount(in word): </div>
+                      <div class="subHeader">{{ProfitLossReportDetails.FinalBillDetails.GstInWords}}</div>
+                  </td>
+              </tr>
+
+                <tr class="text-left">
+                    <td colspan="10" class="text-left">
+                        <div class="subHeader">Total Billing Amount(in word): </div>
+                        <div class="subHeader">{{ProfitLossReportDetails.FinalBillDetails.TotalInWords}}</div>
+                    </td>
+                </tr>
+
+                </tbody>
+              </table>
+            </div>
+              </div>
+              <div class="" *ngIf="ProfitLossReportDetails && ProfitLossReportDetails.lstCancelTransactionDetails && ProfitLossReportDetails.lstCancelTransactionDetails.length">
+                <div class=""
+                  >
+                <div class="p-10"><h3>Cancel Transaction </h3></div>
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th scope="col">Sr.</th>
+                        <th scope="col">TransactionId</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">CGST Amount</th>
+                        <th scope="col">SGST Amount</th>
+                        <th scope="col">IGST Amount</th>
+                        <th scope="col">Invoice Amount</th>
+                        <!-- <th scope="col">Amount Received</th>
+                        <th scope="col">Carried Balance</th>
+                        <th scope="col" class="text-right">Balance</th> -->
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let reportDetail of ProfitLossReportDetails.lstCancelTransactionDetails; let i=index">
+                        <th scope="row">{{i +1}}</th>
+                        <td>{{reportDetail.TransactionId}}</td>
+                        <td>{{reportDetail.Date | date : 'medium'}}</td>
+                        <td>{{currency}}{{reportDetail.CGST_Amount | number : '1.2-2'}}</td>
+                        <td>{{currency}}{{reportDetail.SGST_Amount | number : '1.2-2'}}</td>
+                        <td>{{currency}}{{reportDetail.IGST_Amount | number : '1.2-2'}}</td>
+                        <td>{{currency}}{{reportDetail.TotalAmount | number : '1.2-2'}}</td>
+                        <!-- <td>{{currency}}{{reportDetail.AmountPaid | number : '1.2-2'}}</td>
+                        <td>{{currency}}{{reportDetail.Carried_Balance | number : '1.2-2'}}</td>
+                        <td class="text-right">{{currency}}{{reportDetail.Balance | number : '1.2-2'}}</td> -->
+
+                      </tr>
+
+
+                    </tbody>
+                  </table>
+                </div>
+                <div class=""
+                >
+               <div class="p-10"><h3>Final Cancel Bill Details</h3></div>
+                <table class="table table-hover">
+
+                  <tbody>
+
+                    <tr>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td colspan="2" class="text-right subHeader p-t-30">Taxable:</td>
+                      <td colspan="2" class="text-right subHeader p-t-30">{{currency}} {{ProfitLossReportDetails.FinalCancelBillDetails.TotalTaxableAmt | number : '1.2-2'}} </td>
+                  </tr>
+                  <!-- <tr>
+                    <td ></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td colspan="2" class="text-right subHeader">Cash Discount:</td>
+                    <td colspan="2" class="text-right subHeader ">- {{currency}} {{ProfitLossReportDetails.FinalCancelBillDetails.Discount_Amount | number : '1.2-2'}}</td>
+                </tr> -->
+                  <tr>
+                      <td ></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td colspan="2" class="text-right subHeader ">SGST:</td>
+                      <td colspan="2" class="text-right subHeader ">{{currency}} {{ProfitLossReportDetails.FinalCancelBillDetails.SGST_Amount | number : '1.2-2'}} </td>
+                  </tr>
+                  <tr>
+                      <td ></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td colspan="2" class="text-right subHeader ">CGST:</td>
+                      <td colspan="2" class="text-right subHeader ">{{currency}} {{ProfitLossReportDetails.FinalCancelBillDetails.CGST_Amount | number : '1.2-2'}}</td>
+                  </tr>
+                  <tr>
+                      <td ></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td colspan="2" class="text-right subHeader ">IGST:</td>
+                      <td colspan="2" class="text-right subHeader ">{{currency}} {{ProfitLossReportDetails.FinalCancelBillDetails.IGST_Amount | number : '1.2-2'}}</td>
+                  </tr>
+                  <tr>
+                    <td ></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td colspan="2" class="text-right subHeader ">GST:</td>
+                    <td colspan="2" class="text-right subHeader ">{{currency}} {{ProfitLossReportDetails.FinalCancelBillDetails.GST_Amount | number : '1.2-2'}}</td>
+                </tr>
+                <tr *ngIf="ProfitLossReportDetails.FinalCancelBillDetails.Cess_Amount">
+                  <td ></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td colspan="2" class="text-right subHeader ">CESS:</td>
+                  <td colspan="2" class="text-right subHeader ">{{currency}} {{ProfitLossReportDetails.FinalCancelBillDetails.Cess_Amount | number : '1.2-2'}}</td>
+              </tr>
+              <tr *ngIf="ProfitLossReportDetails.FinalCancelBillDetails.Tax_Amount">
+                <td ></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td colspan="2" class="text-right subHeader ">NON-GST TAX:</td>
+                <td colspan="2" class="text-right subHeader ">{{currency}} {{ProfitLossReportDetails.FinalCancelBillDetails.Tax_Amount | number : '1.2-2'}}</td>
+            </tr>
+               
+                  <tr>
+                      <td ></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td colspan="2" class="text-right subHeader p-b-30">Round off:</td>
+                      <td colspan="2" class="text-right subHeader p-b-30">{{currency}} {{ProfitLossReportDetails.FinalCancelBillDetails.Round_Off | number : '1.2-2'}}</td>
+                  </tr>
+
+                  <tr class="total-row">
+                      <td ></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td colspan="2" class="text-right subHeader p-t-30">Total:</td>
+                      <td colspan="2" class="text-right subHeader p-t-30">{{currency}} {{ProfitLossReportDetails.FinalCancelBillDetails.Total | number : '1.2-2'}}</td>
+                  </tr>
+                  <tr class="text-left">
+                    <td colspan="10" class="text-left">
+                        <div class="subHeader">Total Tax Amount(in word): </div>
+                        <div class="subHeader">{{ProfitLossReportDetails.FinalCancelBillDetails.GstInWords}}</div>
+                    </td>
+                </tr>
+
+                  <tr class="text-left">
+                      <td colspan="10" class="text-left">
+                          <div class="subHeader">Total Billing Amount(in word): </div>
+                          <div class="subHeader">{{ProfitLossReportDetails.FinalCancelBillDetails.TotalInWords}}</div>
+                      </td>
+                  </tr>
+
+                  </tbody>
+                </table>
+              </div>
+                </div>
+                <div class="" *ngIf="ProfitLossReportDetails && ProfitLossReportDetails.lstReturnTransactionDetails && ProfitLossReportDetails.lstReturnTransactionDetails.length">
+                  <div class=""
+                    >
+                  <div class="p-10"><h3>Return Transaction </h3></div>
+                    <table class="table table-hover">
+                      <thead>
+                        <tr>
+                          <th scope="col">Sr.</th>
+                          <th scope="col">TransactionId</th>
+                          <th scope="col">Date</th>
+                          <th scope="col">CGST Amount</th>
+                          <th scope="col">SGST Amount</th>
+                          <th scope="col">IGST Amount</th>
+                          <th scope="col">Invoice Amount</th>
+                          <!-- <th scope="col">Amount Received</th>
+                          <th scope="col">Carried Balance</th>
+                          <th scope="col" class="text-right">Balance</th> -->
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let reportDetail of ProfitLossReportDetails.lstReturnTransactionDetails; let i=index">
+                          <th scope="row">{{i +1}}</th>
+                          <td>{{reportDetail.TransactionId}}</td>
+                          <td>{{reportDetail.Date | date : 'medium'}}</td>
+                          <td>{{currency}}{{reportDetail.CGST_Amount | number : '1.2-2'}}</td>
+                          <td>{{currency}}{{reportDetail.SGST_Amount | number : '1.2-2'}}</td>
+                          <td>{{currency}}{{reportDetail.IGST_Amount | number : '1.2-2'}}</td>
+                          <td>{{currency}}{{reportDetail.TotalAmount | number : '1.2-2'}}</td>
+                          <!-- <td>{{currency}}{{reportDetail.AmountPaid | number : '1.2-2'}}</td>
+                          <td>{{currency}}{{reportDetail.Carried_Balance | number : '1.2-2'}}</td>
+                          <td class="text-right">{{currency}}{{reportDetail.Balance | number : '1.2-2'}}</td> -->
+
+                        </tr>
+
+
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class=""
+                  >
+                 <div class="p-10"><h3>Final Return Bill Details</h3></div>
+                  <table class="table table-hover">
+
+                    <tbody>
+
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader p-t-30">Taxable:</td>
+                        <td colspan="2" class="text-right subHeader p-t-30">{{currency}} {{ProfitLossReportDetails.FinalReturnBillDetails.TotalTaxableAmt | number : '1.2-2'}} </td>
+                    </tr>
+                    <!-- <tr>
+                      <td ></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td colspan="2" class="text-right subHeader">Cash Discount:</td>
+                      <td colspan="2" class="text-right subHeader ">- {{currency}} {{ProfitLossReportDetails.FinalReturnBillDetails.Discount_Amount | number : '1.2-2'}}</td>
+                  </tr> -->
+                    <tr>
+                        <td ></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader ">SGST:</td>
+                        <td colspan="2" class="text-right subHeader ">{{currency}} {{ProfitLossReportDetails.FinalReturnBillDetails.SGST_Amount | number : '1.2-2'}} </td>
+                    </tr>
+                    <tr>
+                        <td ></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader ">CGST:</td>
+                        <td colspan="2" class="text-right subHeader ">{{currency}} {{ProfitLossReportDetails.FinalReturnBillDetails.CGST_Amount | number : '1.2-2'}}</td>
+                    </tr>
+                    <tr>
+                        <td ></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader ">IGST:</td>
+                        <td colspan="2" class="text-right subHeader ">{{currency}} {{ProfitLossReportDetails.FinalReturnBillDetails.IGST_Amount | number : '1.2-2'}}</td>
+                    </tr>
+                    <tr>
+                      <td ></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td colspan="2" class="text-right subHeader ">GST:</td>
+                      <td colspan="2" class="text-right subHeader ">{{currency}} {{ProfitLossReportDetails.FinalReturnBillDetails.GST_Amount | number : '1.2-2'}}</td>
+                  </tr>
+                  <tr *ngIf="ProfitLossReportDetails.FinalReturnBillDetails.Cess_Amount">
+                    <td ></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td colspan="2" class="text-right subHeader ">CESS:</td>
+                    <td colspan="2" class="text-right subHeader ">{{currency}} {{ProfitLossReportDetails.FinalReturnBillDetails.Cess_Amount | number : '1.2-2'}}</td>
+                </tr>
+                <tr *ngIf="ProfitLossReportDetails.FinalReturnBillDetails.Tax_Amount">
+                  <td ></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td colspan="2" class="text-right subHeader ">NON-GST TAX:</td>
+                  <td colspan="2" class="text-right subHeader ">{{currency}} {{ProfitLossReportDetails.FinalReturnBillDetails.Tax_Amount | number : '1.2-2'}}</td>
+              </tr>
+                  
+                    <tr>
+                        <td ></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader p-b-30">Round off:</td>
+                        <td colspan="2" class="text-right subHeader p-b-30">{{currency}} {{ProfitLossReportDetails.FinalReturnBillDetails.Round_Off | number : '1.2-2'}}</td>
+                    </tr>
+
+                    <tr class="total-row">
+                        <td ></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader p-t-30">Total:</td>
+                        <td colspan="2" class="text-right subHeader p-t-30">{{currency}} {{ProfitLossReportDetails.FinalReturnBillDetails.Total | number : '1.2-2'}}</td>
+                    </tr>
+                    <tr class="text-left">
+                      <td colspan="10" class="text-left">
+                          <div class="subHeader">Total Tax Amount(in word): </div>
+                          <div class="subHeader">{{ProfitLossReportDetails.FinalReturnBillDetails.GstInWords}}</div>
+                      </td>
+                  </tr>
+
+                    <tr class="text-left">
+                        <td colspan="10" class="text-left">
+                            <div class="subHeader">Total Billing Amount(in word): </div>
+                            <div class="subHeader">{{ProfitLossReportDetails.FinalReturnBillDetails.TotalInWords}}</div>
+                        </td>
+                    </tr>
+
+                    </tbody>
+                  </table>
+                </div>
+                  </div>
+                  <!-- <div class="" *ngIf="ProfitLossReportDetails && ProfitLossReportDetails.lstDamageproductDetails && ProfitLossReportDetails.lstDamageproductDetails.length">
+                    <div class=""
+                      >
+                    <div class="p-10"><h3>Damage Product Details</h3></div>
+                      <table class="table table-hover">
+                        <thead>
+                          <tr>
+                            <th scope="col">Sr.</th>
+                            <th scope="col">Product Code</th>
+                            <th scope="col">Product Name</th>
+                            <th scope="col">Report Date</th>
+                            <th scope="col">Damage Qty</th>
+                            <th scope="col">Rate</th>
+
+                            <th scope="col">Invoice Amount</th>
+
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let damageProduct of ProfitLossReportDetails.lstDamageproductDetails; let i=index">
+                            <th scope="row">{{i +1}}</th>
+                            <td>{{damageProduct.ProductCode}}</td>
+                            <td>{{damageProduct.ProductName}}</td>
+                            <td>{{damageProduct.ReportDate | date : 'medium'}}</td>
+                            <td>{{damageProduct.damageqty }}</td>
+                            <td>{{currency}}{{damageProduct.PurchaseCostPerUnit| number : '1.2-2'}}</td>
+                            <td>{{currency}}{{damageProduct.TotalDamageCost | number : '1.2-2'}}</td>
+
+
+
+                          </tr>
+
+
+                        </tbody>
+                      </table>
+                    </div>
+
+                    </div> -->
+                  <div class="" *ngIf="ProfitLossReportDetails && ProfitLossReportDetails.lstItemWiseProfitLossDetails && ProfitLossReportDetails.lstItemWiseProfitLossDetails.length">
+                    <div class=""
+                      >
+                    <div class="p-10"><h3>Item Wise Profit/Loss Details</h3></div>
+                    <div class="table-responsive-horizontalscroll">
+                      <table class="table table-hover">
+                        <thead>
+                          <tr>
+                            <th scope="col">Sr.</th>
+                            <th scope="col">Item/
+                                Item Code</th>
+                            <th scope="col" *ngIf="IsIndTypeJewellery">Nt. Wt.
+                              (P)</th>
+                            <th scope="col" *ngIf="IsIndTypeJewellery">Gr. Wt.
+                              (P)</th>
+                            <th scope="col">QTY
+                              (P)</th>
+                            <th scope="col">CGST
+                              (P)</th>
+                            <th scope="col">SGST
+                              (P)</th>
+                            <th scope="col">IGST
+                                (P)</th>
+                            <th scope="col">GST
+                              (Purchase)</th>
+                            <th scope="col">Purchase
+                               Amount</th>
+                            <th scope="col">AVG PURCHASE PER ITEM</th>
+                            <th scope="col" *ngIf="IsIndTypeJewellery">Nt. Wt.
+                              (S)</th>
+                            <th scope="col" *ngIf="IsIndTypeJewellery">Gr. Wt.
+                              (S)</th>
+                            <th scope="col">QTY
+                              (S)</th>                           
+                            <th scope="col">CGST
+                              (S)</th>
+                            <th scope="col">SGST
+                              (S)</th>
+                              <th scope="col">IGST
+                                (S)</th>                         
+                            <th scope="col">GST  (Sales)</th>
+                            <th scope="col">SALES AMOUNT</th>
+                            <th scope="col">AVG SALES PER ITEM</th>
+                            <th scope="col">Item Profit/Loss</th>
+                            <th scope="col">AVG Profit/Loss</th>
+                           
+
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let itemprofitloss of ProfitLossReportDetails.lstItemWiseProfitLossDetails; let i=index">
+                            <th scope="row">{{i +1}}</th>
+                            <td>{{itemprofitloss.ProductName}},
+                              {{itemprofitloss.ProductCode}}</td>
+                            <td *ngIf="IsIndTypeJewellery">{{itemprofitloss.PurchaseNet_weight}}</td>
+                            <td *ngIf="IsIndTypeJewellery">{{itemprofitloss.PurchaseGross_weight}}</td>
+                            <td>{{itemprofitloss.Receiveqty}}</td>
+                            <td>{{currency}}{{itemprofitloss.PurchaseCGST_Amount| number : '1.2-2'}},
+                              {{itemprofitloss.PurchaseCGST_Percentage| number : '1.2-2'}}%</td>
+                            <td>{{currency}}{{itemprofitloss.PurchaseSGST_Amount| number : '1.2-2'}},
+                              {{itemprofitloss.PurchaseSGST_Percentage| number : '1.2-2'}}%</td>
+                            <td>{{currency}}{{itemprofitloss.PurchaseIGST_Amount| number : '1.2-2'}},
+                              {{itemprofitloss.PurchaseIGST_Percentag| number : '1.2-2'}}%</td>
+                            <td>{{currency}}{{itemprofitloss.PurchaseGSTAmount| number : '1.2-2'}},
+                              {{itemprofitloss.PurchaseGSTPercentage| number : '1.2-2'}}%</td>
+                            <td>{{currency}}{{itemprofitloss.PurchaseAmount | number : '1.2-2'}}</td>
+                            <td>{{currency}}{{itemprofitloss.AveragePurchasePerItem | number : '1.2-2'}},
+                              {{itemprofitloss.AveragePurchasePercentagePerItem| number : '1.2-2'}}%</td>
+                            <!-- <td>{{itemprofitloss.AveragePurchasePercentagePerItem| number : '1.2-2'}}</td> -->
+          
+                            <td *ngIf="IsIndTypeJewellery">{{itemprofitloss.SalesNet_weight}}</td>
+                            <td *ngIf="IsIndTypeJewellery">{{itemprofitloss.SalesGross_weight}}</td>
+                            <td>{{itemprofitloss.SalesQuantity}}</td>
+                            <td>{{currency}}{{itemprofitloss.SalesCGST_Amount | number : '1.2-2'}},
+                              {{itemprofitloss.SalesCGSTPercentage | number : '1.2-2'}}%</td>
+                            <td>{{currency}}{{itemprofitloss.SalesSGST_Amoun | number : '1.2-2'}},
+                              {{itemprofitloss.SalesSGSTPercentage | number : '1.2-2'}}%</td>
+                            <td>{{currency}}{{itemprofitloss.SalesIGST_Amount | number : '1.2-2'}},
+                              {{itemprofitloss.SalesIGSTPercentage | number : '1.2-2'}}%</td>
+                            <td>{{currency}}{{itemprofitloss.SalesGST_Amount | number : '1.2-2'}},
+                              {{itemprofitloss.SalesGSTPercentag| number : '1.2-2'}}%</td>
+                            <td>{{currency}}{{itemprofitloss.SalesAmount | number : '1.2-2'}}</td>
+                            <td>{{currency}}{{itemprofitloss.AverageSalesPerItem | number : '1.2-2'}},
+                              {{itemprofitloss.AvrageSalesPercentagePerItem | number : '1.2-2'}}%</td>
+                            <td>{{currency}}{{itemprofitloss.ItemProfitLos | number : '1.2-2'}},
+                              {{itemprofitloss.ProfitLossPercentage | number : '1.2-2'}}%</td>
+                            <td>{{currency}}{{itemprofitloss.AvgProfitLoss | number : '1.2-2'}},
+                              {{itemprofitloss.AvgProfitLossPercentage | number : '1.2-2'}}%
+                            </td>
+                          </tr>
+
+
+                        </tbody>
+                      </table>
+                    </div>
+                    </div>
+
+                    </div>
+  </div>
+
+              <div class="" *ngIf="message">
+                <div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+                  <div class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+                    <p class="alert text-center"><strong>{{message}}</strong></p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,68 @@
+﻿<div class="publicModule">
+<div class="pages-forms body-header-box">
+<article>
+    <div class="box-forms">
+        <div class="container">
+            <div class="form-innerbox">
+                <div class="sessionExpireDiv" *ngIf="IsSessionExpire"><p>Your Session is Expire !</p></div>
+                <div class="form-firstColumn">             
+                    <h2 class="m-b-30">Member Sign In</h2>
+                    <div class="login-form">
+                    <form [formGroup]="form" (ngSubmit)="loginUser()" novalidate>
+                        <div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" name="Username"
+                                placeholder="Username/Phone Number/eMail Id" [(ngModel)]="model.Username"
+                                formControlName="Username" required />
+                            <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                            <div class='error err-msg errors' *ngIf="form.controls.Username.touched">
+                                <div *ngIf="form.controls.Username.hasError('required')">Username/Phone Number/eMail Id is required.</div>
+                                <div *ngIf="form.controls.Username.hasError('cannotContainSpace')">Username/Phone Number/eMail Id is invalid.</div>
+                            </div> 
+                        </div>
+                       
+                    </div>
+                    <div>
+                        <div class="form-group">
+                            <input  [type]="showPassword ? 'text' : 'password'" class="form-control" name="Password" placeholder="Password"
+                                [(ngModel)]="model.Password" formControlName="Password" required />
+                         <!--   <span class="input-group-addon"><i class="fa fa-lock" aria-hidden="true"></i></span> -->
+                         <div class="eye-icon" (click)="onClickPassword()" ><span *ngIf="!showPassword"><i class="fa fa-eye" aria-hidden="true"></i></span><span *ngIf="showPassword"><i class="fa fa-eye-slash" aria-hidden="true"></i></span></div>
+                         <div class='error errors err-msg' *ngIf="form.controls.Password.touched">
+                            <div *ngIf="form.controls.Password.hasError('required')">Password is required.</div>
+                            <div *ngIf="form.controls.Password.hasError('cannotContainSpace')">Password is invalid.</div>
+                        </div> 
+                     
+                        </div>                  
+                    </div>
+                        <div class="form-group text-right">
+                            <a href="javascript:void(0)" title="Forget password?" class="text-link" routerLink="/forgotPassword" >Forgot password?</a>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" [disabled]="!(form.valid && !isLoading)" class="btn btn-primary">Sign In</button>
+                        </div>
+
+                    </form>
+                    </div>
+
+                </div>
+                <div class="form-secondColumn text-center">
+                    <div class="signin-user-icon">
+                        <i class="fa fa-user fa-5x" aria-hidden="true"></i>
+
+                    </div>
+                    <h2>Don’t Have an Account? </h2>
+                    <p class="m-b-30">Please contact your organization administrator</p>
+                    <!-- <p class="no-space"><a href="javascript:void(0)" class="btn btn-secondary btn-big" title="Click Here">Click Here <i class="fa fa-angle-right" aria-hidden="true"></i></a></p> -->
+                    <!-- <loaders-css [loader]="'square-spin'" [loaderClass]="'my-loader'"></loaders-css> -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <p id="back-top">
+        <a title="back to top" href="#top"><i class="fa fa-angle-up" aria-hidden="true"></i></a>
+        <span class="scroll-back-to-top-inner">Back To Top</span>
+    </p>
+</article>
+</div>
+</div>

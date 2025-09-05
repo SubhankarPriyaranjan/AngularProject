@@ -1,0 +1,426 @@
+<div class="orgSubscriptionUI" >
+    <div class="row no-space ">
+        <div class="col-12 col-sm-6 col-lg-4 no-space ">
+            <div class="subscriptionBox " [ngClass]="IsSubscriptionDisable(SubscriptionTypes.Basic) ? 'disabled':'' ">
+                <div class="sub-header">
+                    <div class="sub-header-section">
+                        <div class="sub-header-img"><img src="assets/images/sub-check-icon.png"><span id="0"
+                                #basic>{{Subscriptions.Basic}}</span></div>
+                                <!-- <div class="normal-price">{{currency}} {{SubscriptionPrice.NormalBasic}}/month</div> -->
+                                <!-- <div class="price-text">*Only {{currency}} {{SubscriptionPrice.Basic}}/month</div> -->
+                                <!-- <div class=""><span class="gstTax">(*exclusive price)</span></div> -->
+                                 <div class=" fw-bold">Choose the plan that fits your needs!</div>
+<div class="price-text text-muted">Flexible pricing options available.</div>
+
+                    </div>
+                    <div class="sub-header-text text-right">
+                       <p class="no-space"> Per Single User </p>
+
+                    </div>
+                </div>
+                <div class="sub-body">
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text"> Inventory Managment</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Order Managment</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Daily Report</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">GST Report</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Proforma Invoice</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Delivery Challan</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Expense</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Paymet In & Payment Out</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Cash & Bank</span>
+                    </div>
+                   
+                    <!--
+                          <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">M-POS(Mobile POS)</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Free Trail- 1Month</span>
+                    </div>
+                  -->
+                  <div class="deactive subBox-text">
+                    <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                    <span class="sub-text">Track Serial Number</span>
+                </div>
+                  <div class="deactive subBox-text">
+                    <span class="check-icon"><i class="fa fa-times" aria-hidden="true"></i></span>
+                    <span class="sub-text">QR/Bar Code Generate</span>
+                </div>
+                    <div class="deactive subBox-text">
+                        <span class="check-icon"><i class="fa fa-times" aria-hidden="true"></i></span>
+                        <span class="sub-text">Analytics & Reporting</span>
+                    </div>
+
+
+                    <div class="deactive subBox-text">
+                        <span class="check-icon"><i class="fa fa-times" aria-hidden="true"></i></span>
+                        <span class="sub-text">Vendor Managment</span>
+                    </div>
+
+
+
+                    <div class="deactive subBox-text">
+                        <span class="check-icon"><i class="fa fa-times" aria-hidden="true"></i></span>
+                        <span class="sub-text">Business Credit</span>
+                    </div>
+
+
+                    <div class="deactive subBox-text">
+                        <span class="check-icon"><i class="fa fa-times" aria-hidden="true"></i></span>
+                        <span class="sub-text">Product Branding</span>
+                    </div>
+                    <div class="deactive subBox-text">
+                        <span class="check-icon"><i class="fa fa-times" aria-hidden="true"></i></span>
+                        <span class="sub-text">Credit Managment</span>
+                    </div>
+
+                    <div class="deactive subBox-text">
+                        <span class="check-icon"><i class="fa fa-times" aria-hidden="true"></i></span>
+                        <span class="sub-text">Discount Managment</span>
+                    </div>
+                
+                    <!--
+                            <div class="deactive subBox-text">
+                        <span class="check-icon"><i class="fa fa-times" aria-hidden="true"></i></span>
+                        <span class="sub-text">Promotion Managment</span>
+                    </div>
+                    <div class="deactive subBox-text">
+                        <span class="check-icon"><i class="fa fa-times" aria-hidden="true"></i></span>
+                        <span class="sub-text">Fraud Protection</span>
+                    </div>
+                    <div class="deactive subBox-text">
+                        <span class="check-icon"><i class="fa fa-times" aria-hidden="true"></i></span>
+                        <span class="sub-text">Background Verification</span>
+                    </div>
+                -->
+
+                </div>
+                <div class="sub-footer">
+                    <div class="enroll-Btn text-center"><button class="btn" type="submit"
+                            (click)="onClickEnroll(basic)">
+                            {{subscriptionButtonText(SubscriptionTypes.Basic)}}
+                        </button>
+
+                        </div>
+                        <div class="footerContent text-right">
+                            <span class="check-icon">*</span>
+                             <span>Max 2 Users (Retail Only)</span>
+                             <p class="no-space"> </p>
+                        </div>
+                        <div class="tcDiv text-right"><span>*</span><span> T&C applied</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4 no-space ">
+            <div class="subscriptionBox"  [ngClass]="IsSubscriptionDisable(SubscriptionTypes.Premium) ? 'disabled':'' ">
+                <div class="sub-header">
+                    <div class="sub-header-section">
+                        <div class="sub-header-img"><img src="assets/images/sub-check-icon.png"><span id="1"
+                                #premium>{{Subscriptions.Premium}}</span></div>
+                                <!-- <div class="normal-price">{{currency}} {{SubscriptionPrice.NormalPremium}}/month</div> -->
+                                <!-- <div class="price-text">*Only {{currency}} {{SubscriptionPrice.Premium}}/month </div> -->
+                                <!-- <div class=""><span class="gstTax">(*exclusive price)</span></div> -->
+                                 <div class=" fw-bold">Choose the plan that fits your needs!</div>
+<div class="price-text text-muted">Flexible pricing options available.</div>
+
+                    </div>
+                    <div class="sub-header-text text-right">
+                        <p class="no-space">  Per Single User </p>
+
+
+                    </div>
+                </div>
+                <div class="sub-body">
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text"> Inventory Managment</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Order Managment</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Daily Report</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Analytics & Reporting</span>
+                    </div>
+                    <!--
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">M-POS(Mobile POS)</span>
+                    </div>
+                -->
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Vendor Managment</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">QR/Bar Code Generate</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">GST Report</span>
+                    </div>
+
+
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Business Credit</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Product Branding</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Credit Managment</span>
+                    </div>
+
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Discount Managment</span>
+                    </div>
+                    
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Proforma Invoice</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Delivery Challan</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Expense</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Paymet In & Payment Out</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Cash & Bank</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Track Serial Number</span>
+                    </div>
+                    <!--
+                        <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Promotion Managment</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Free Trail- 1 Month</span>
+                    </div>
+                      <div class="active subBox-text">
+                        <span class="pending-check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Fraud Protection (Upcoming)</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="pending-check-icon"><i class="fa fa-check " aria-hidden="true"></i></span>
+                        <span class="sub-text">Background Verification (Upcoming)</span>
+                    </div>
+                  -->
+                  
+
+                </div>
+                <div class="sub-footer">
+                    <div class="enroll-Btn text-center"><button class="btn" type="submit"
+                            (click)="onClickEnroll(premium)">
+                            {{subscriptionButtonText(SubscriptionTypes.Premium)}}  
+                        </button>
+
+                        </div>
+                        <div class="footerContent text-right">
+                            <span class="check-icon">*</span>
+                             <span>Max 3 Users (Retail Only)</span>
+
+                        </div>
+                        <div class="tcDiv text-right"><span>*</span><span>  T&C applied</span></div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-4 no-space ">
+            <div class="subscriptionBox"  [ngClass]="IsSubscriptionDisable(SubscriptionTypes.Gold)? 'disabled':'' ">
+                <div class="sub-header">
+                    <div class="sub-header-section">
+                        <div class="sub-header-img"><img src="assets/images/sub-check-icon.png"><span id="2"
+                                #gold>{{Subscriptions.Gold}}</span></div>
+                                <!-- <div class="normal-price">{{currency}} {{SubscriptionPrice.NormalGold}}/month</div> -->
+                                <!-- <div class="price-text">*Only {{currency}} {{SubscriptionPrice.Gold}}/month </div> -->
+                                <!-- <div class=""><span class="gstTax">(*exclusive price)</span></div> -->
+                                 <div class=" fw-bold">Choose the plan that fits your needs!</div>
+<div class="price-text text-muted">Flexible pricing options available.</div>
+
+                    </div>
+                    <div class="sub-header-text text-right">
+                       <p class="no-space">Unlimited Users </p>
+
+
+                    </div>
+                </div>
+                <div class="sub-body">
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text"> Inventory Managment</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Order Managment</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Daily Report</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Analytics & Reporting</span>
+                    </div>
+                    <!--
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">M-POS(Mobile POS)</span>
+                    </div>
+                -->
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Vendor Managment</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">QR/Bar Code Generate</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">GST Report</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Business Credit</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Product Branding</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Credit Managment</span>
+                    </div>
+
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Discount Managment</span>
+                    </div>
+                 
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Proforma Invoice</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Delivery Challan</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Expense</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Paymet In & Payment Out</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Cash & Bank</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Track Serial Number</span>
+                    </div>
+                    <!--
+                           <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Promotion Managment</span>
+                    </div>
+                        <div class="active subBox-text">
+                        <span class="check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Free Trail- 1 Month</span>
+                    </div>
+                      <div class="active subBox-text">
+                        <span class="pending-check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Fraud Protection (Upcoming)</span>
+                    </div>
+                    <div class="active subBox-text">
+                        <span class="pending-check-icon"><i class="fa fa-check" aria-hidden="true"></i></span>
+                        <span class="sub-text">Background Verification (Upcoming)</span>
+                    </div>
+                    -->
+
+                  
+
+
+                </div>
+                <div class="sub-footer">
+                    <div class="enroll-Btn text-center">
+                        <button class="btn" type="submit" (click)="onClickEnroll(gold)">
+                        {{subscriptionButtonText(SubscriptionTypes.Gold)}}    
+                        </button>
+
+                    </div>
+                    <div class="footerContent text-right">
+                        <span class="check-icon">*</span>
+                         <span>Unlimited User (Retail & Wholesale)</span>
+
+                         <p class="no-space cardBottomText"> <span>Best suit for wholesale</span></p>
+                    </div>
+                    <div class="tcDiv text-right"><span>*</span><span> T&C applied</span></div>
+
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+
+    <div class="p-10 text-center ">For More Information Contact Us at <span>
+        <i class="fa fa-envelope fa-2x" aria-hidden="true" style="font-size: 20px;"></i>
+    </span>&nbsp;&nbsp;<a href="mailto:sales@smaketsolutions.com"
+        title="sales@smaketsolutions.com">sales@smaketsolutions.com</a></div>
+</div>

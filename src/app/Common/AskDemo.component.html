@@ -1,0 +1,125 @@
+
+<div class="publicModule">
+  <div class="pages-forms body-header-box">
+    <article>
+<div class="content-area content-demoForm">
+    <div class="container">
+      <h2 class="text-center" style="padding-bottom: 10px;">Ask Live Demo</h2>
+      
+      <p style="text-align: center;">Request a live demo and let us show you how Smaket Solutions become digital
+        leaders.</p>
+      <form [formGroup]="form" (ngSubmit)="AskForDemo()" novalidate>
+        <div class="askForDemo-Form">
+          <div class="form-group">
+            <div class="form-field"><span>NAME</span><span class="field-star">*</span></div>
+            <input class="form-control" #demoText  id='demoText'  type="text" style="padding-right:40px;"
+              [(ngModel)]="model.GuestName" formControlName="Name" required>
+            <div class='error err-msg errors' *ngIf="form.controls.Name.touched">
+              <div *ngIf="form.controls.Name.hasError('required')"> Name is required.</div>
+              <div *ngIf="form.controls.Name.hasError('invalidName')"> Name is invalid.</div>
+            </div>
+            <span class="input-group-addon about-input-icon"><i class="fa fa-user"></i></span>
+          </div>
+          <div class="form-group">
+            <div class="form-field"><span>PHONE NO</span><span class="field-star">*</span></div>
+            <!--<input type="number" name="Phone" maxlength="10"> here maxlength attribute not working properly-->
+            <input type="tel" class="form-control" name="Phone" maxlength="10" [(ngModel)]="model.Phoneno"
+              formControlName="Phone" digitOnly required />
+            <div class='error errors err-msg' *ngIf="form.controls.Phone.touched">
+              <div *ngIf="form.controls.Phone.hasError('required')">Phone No. is required.</div>
+              <div *ngIf="form.controls.Phone.hasError('invalidNumber')">Phone No. is invalid.</div>
+            </div>
+            <span class="input-group-addon about-input-icon">
+              <i class="fa fa-phone"></i>
+            </span>
+          </div>
+          <div class="form-group">
+            <div class="form-field"><span>EMAIL</span><span class="field-star">*</span></div>
+            <input type="email" class="form-control" name="EmailId" [(ngModel)]="model.Emailid" style="padding-right:40px;"
+              formControlName="EmailId" required />
+            <div class='err-msg errors error' *ngIf="form.controls.EmailId.touched">
+              <div *ngIf="form.controls.EmailId.hasError('required')">Email Id is required.</div>
+              <div *ngIf="form.controls.EmailId.hasError('invalidEmail')">Email Id is invalid.</div>
+            </div>
+            <span class="input-group-addon about-input-icon"><i class="fa fa-envelope"></i></span>
+          </div>
+          <div class="form-group">
+            <div class="form-field"><span>ORGANIZATION NAME</span><span class="field-star">*</span></div>
+            <input class="form-control" type="text" [(ngModel)]="model.OrganizationName"
+              formControlName="Organization" style="padding-right:40px;" required>
+            <div class='err-msg errors error' *ngIf="form.controls.Organization.touched">
+              <div *ngIf="form.controls.Organization.hasError('required')"> Organization name is required.</div>
+              <div *ngIf="form.controls.Organization.hasError('invalidOrgName')">Organization name is invalid.</div>
+            </div>
+            <span class="input-group-addon about-input-icon"><i class="fa fa-users" aria-hidden="true"></i></span>
+          </div>
+          <div class="form-group"><!-- [ngClass]="[IsSelectedIndustry ? 'ng-valid' : 'ng-invalid']"  -->
+            <div class="form-field"><span>INDUSTRY TYPE</span><span class="field-star">*</span></div>
+           <!-- <input type="text" class="form-control " [ngStyle]="{'border':getBorderColor()}"  disabled /> -->
+           <div (click)="toggleMultiSelectIndustryBox()" class="pointer">
+            <div class=" selectIndustryDiv" [ngStyle]="{'border':getBorderColor()}">
+              <div style="display: inline-block;"  *ngFor="let indType of selectedInds"><span *ngIf="indType.IsSelected" style="margin-left:5px;">{{indType.Name}},</span></div>
+
+              
+            </div>
+           
+              <span class="input-group-addon down-arrow " ><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+            </div>
+            <div *ngIf="IsSelectIndustryType" class="multi-selectionDiv">
+            <div   class="multi-selectionBox"  >
+             
+              <div *ngFor="let s of industryTypes; let i=index;" >
+                <div class="indTypeBox"  [ngClass]="[s.IsSelected ? 'selectedIndStyle' : '']"><span class="checkBox"><input type="checkbox" [checked]="s.IsSelected" 
+                    (click)="onSelectDemoIndustryType(s,$event,i)" ></span><span class="indNameBox" >{{s.Name}}</span></div>
+
+              </div>
+            </div>
+            </div>
+            <!--
+            <select class="form-control sel-wid" (click)="onSelectDemoIndustryType()" id="IndsType" name="IndsType"
+              [(ngModel)]="model.Industryid" formControlName="IndsType" required multiple #demoIndustryTpe>
+              <option disabled hidden>Chose your industry type</option>
+              <option *ngFor="let s of common" [ngValue]="s.Id">{{s.Name}}</option>
+            </select>
+        
+            <div class='err-msg errors error' *ngIf='form.controls.IndsType.touched'>
+              <div *ngIf="form.controls.IndsType.hasError('required')">Please chose your industry type</div>
+            </div>
+              -->
+          </div>
+          <div class="form-group" *ngIf="IsDemoOtherIndustry">
+            <div class="form-field"><span>OTHER INDUSTRY NAME</span><span class="field-star">*</span></div>
+            <input class="form-control" placeholder="Other Industry Name " type="text" style="padding-right:40px;"
+              [(ngModel)]="model.OtherIndustryName" formControlName="OtherIndustryName">
+            <span class="input-group-addon about-input-icon"><i class="fa fa-user"></i></span>
+          </div>
+          <div class="form-group">
+            <div class="form-field"><span>QUERY</span></div>
+            <textarea class="form-control" placeholder="Please type your query here" name="GuestquestionDescription"
+              [(ngModel)]="model.GuestquestionDescription" formControlName="GuestquestionDescription" style="padding-right:35px;"
+              rows="5"></textarea>
+            <span class="input-group-addon about-input-icon">
+              <i class="fa fa-pencil" aria-hidden="true" style="top:65% !important"></i>
+            </span>
+            <div class='err-msg errors error' *ngIf="form.controls.GuestquestionDescription.touched">
+              <div *ngIf="form.controls.GuestquestionDescription.hasError('required')"> Please Add Query.</div>
+            </div>
+            <!-- <input class="form-control inline-form" placeholder="Please type your query here" type="text" [(ngModel)]="model.GuestquestionDescription"
+                name="GuestquestionDescription" formControlName="GuestquestionDescription">
+              <span class="input-group-addon"><i class="fa fa-user"></i></span> -->
+          </div>
+          <div class="form-group" id="showfield" style="display: none;">
+
+            <input type="text" class="form-control" placeholder="">
+          </div>
+          <div class="form-group text-center t-p-30" style="padding:0px; margin:0px">
+            <button type="submit" [disabled]="!(form.valid && !IsLoading && IsSelectedIndustry)"
+              class=" demo-submit-btn btn btn-primary">Submit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  </article>
+  </div>
+  </div>

@@ -1,0 +1,415 @@
+<div class="box-content">
+    <div class="tab-content">
+        <div role="tabpanel" class="" id="usermanagement">
+            <div class="row row-top-action">
+                <div class="col-12 col-sm-12 col-md-4">
+                    <h2>User Management</h2>
+                </div>
+                <div class="col-12 col-sm-12 col-md-8">
+                    <div class="form-inline pull-right" *ngIf="IsUserTypeClient != 3">
+                        <div class="form-group">
+                            <div class="box-search">
+                                <input class="form-control inline-form topSerachInput" value=""
+                                    placeholder="Search User" type="text" #searchUsers
+                                    (keyup)="SearchUser(searchUsers.value)" [disabled]="isLoading">
+                                <button class="btn-search btn" (click)="SearchUser(searchUsers.value)"
+                                    [disabled]="isLoading">
+                                    <i class="fa fa-search" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <!-- <button class="btn" data-dismiss="modal" data-target="#model-Add-Users" data-toggle="modal"
+                                title="ADD" (click)="onAdd()" data-backdrop="static" [disabled]="isLoading">
+                                <i class="fa fa-plus" aria-hidden="true"></i> ADD</button> -->
+                            <!-- <button class="btn" data-dismiss="modal"  data-target="#model-add-user"  data-toggle="modal"
+                                title="ADD"  (click)="addUserChildComRef.openAddUser()" data-backdrop="static" [disabled]="isLoading">
+                                <i class="fa fa-plus" aria-hidden="true"></i> ADD</button> -->
+                                <button *ngIf="canAddUser()" class="btn" data-dismiss="modal"  data-target="#model-add-user"  data-toggle="modal"
+                                title="ADD"  (click)="addUserChildComRef.openAddUser()" data-backdrop="static" [disabled]="isLoading">
+                                <i class="fa fa-plus" aria-hidden="true"></i> ADD</button>
+                        </div>
+                    </div>
+                    <div class="form-inline pull-right" *ngIf="IsUserTypeClient == 3">
+                        <div class="form-group">
+                            <div class="box-search">
+                                <input class="form-control inline-form topSerachInput" value=""
+                                    placeholder="Search Customer" type="text" #searchCustomer
+                                    (keyup)="SearchCustomer(searchCustomer.value)" [disabled]="isLoading">
+                                <button class="btn-search btn" (click)="SearchCustomer(searchCustomer.value)"
+                                    [disabled]="isLoading">
+                                    <i class="fa fa-search" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <button class="btn" data-dismiss="modal" 
+                                data-target="#add-customer" data-toggle="modal" title="ADD" (click)="openCustomerModel()" data-backdrop="static">
+                                <i class="fa fa-plus" aria-hidden="true"></i> ADD</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="border-bottom: 1px solid grey;">
+                <div class="button-container">
+                    <div  [ngClass]="(IsUserTypeClient == 1 )?'btnCapsule-checked mx-1': 'btnCapsule mx-1'" (click)="getUserTypeOther()" >Admin/Employee</div>
+                    <div  [ngClass]="(IsUserTypeClient == 2 )?'btnCapsule-checked mx-1': 'btnCapsule mx-1'" (click)="getUserTypeClient()">B2B  Customer</div>
+                    <div  [ngClass]="(IsUserTypeClient == 3 )?'btnCapsule-checked mx-1': 'btnCapsule mx-1'" (click)="getUserTypeB2cClient()">B2C  Customer</div>
+                </div>
+            </div>
+            <div class="row no-space" *ngIf="IsUserTypeClient != 3">
+                <div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+                    <div *ngIf="message" class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+                        <p class="alert text-center"><strong>{{message}}</strong></p>
+                    </div>
+                </div>
+
+                <div class="row no-space" style="width: 100%;">
+                    <div class="col-12 col-sm-6 col-md-6 col-lg-4 mar-top-5 no-space 
+                    midiumScreenCard" *ngFor="let c of pagedItems; let index = index">
+
+                        <div class="boxtransaction blue-border-stroke"
+                            [ngClass]="[c.IsNewUser  ? 'newEntryBoxBody' : '']">
+                            <div class="transactiontopbar">
+                                <div class="editButtonDiv" *ngIf="((loginUserType < distributorId) && !c.IsEmailVerified && (c.UserType >= loginUserType))">
+                                  <div class=""  *ngIf="c.UserType != retailerId">
+                                    <a title="edit credit score" class="text-link dropdown-item"
+                                    data-dismiss="modal" data-toggle="modal" data-target="#model-edit-user"
+                                    (click)="EditUser(c)" data-backdrop="static" > <i aria-hidden="true"
+                                    class="fa fa-pencil-square-o"></i></a>
+                                    </div>
+                                    <div class="printerOptBox"  *ngIf="c.UserType === retailerId">
+                                        <div class="dropdown">
+                                          <a class="" data-toggle="dropdown">
+                                            <i aria-hidden="true"
+                                            class="fa fa-pencil-square-o"></i>
+                                          </a>
+                                          <div class="dropdown-menu" >
+                                            <a title="edit credit score" class="text-link dropdown-item"
+                                            data-dismiss="modal" data-toggle="modal" data-target="#model-edit-user"
+                                            (click)="EditUser(c)" data-backdrop="static" > Edit Details</a>
+                                            <a class="dropdown-item text-link"  (click)="EditCreditScore(c)"  data-dismiss="modal" data-toggle="modal" data-target="#model-edit-user"
+                                            data-backdrop="static" >Edit Credit</a>
+                                        
+                                          </div>
+                                        </div>
+                                      </div>
+                                  </div>
+                              
+                                <!--  disabled-link -->
+                                <div class="row">
+                                    <div class="col-4 col-sm-4 col-md-4 text-center">
+
+                                        <div class="col-12 col-sm-12 col-md-12">
+                                            <div class="user-img-Div">
+                                                <!---->
+                                                <img title="" alt="" [src]="c.UserImageUrl"
+                                                    onerror="this.onerror=null;this.src='assets/images/User_placeholder.jpg';">
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-sm-12 col-md-12 userId">
+                                            <strong>{{c.UserId}}</strong>
+                                        </div>
+
+
+
+                                    </div>
+                                    <div class="col-8 col-sm-8 col-md-8 text-left no-space">
+                                        <div class="user-leftDiv scroll-vertically">
+                                            <p class="no-space card-header-title ">{{c.FirstName}} {{c.MiddleName}} {{c.LastName}}</p>
+                                            <p class="no-space card-header-subtitle">{{c.UserTypeValue}}</p>
+                                            <p class="no-space"><span class="card-body-subtitle "  *ngIf="c.EmailId">Email: </span>
+                                                <span class="">{{c.EmailId}}</span></p>
+                                            <p class="no-space"><span class="card-body-subtitle">Phone No:</span> <span
+                                                    class=""> +91 {{c.Mobile}}</span></p>
+                                            <p class="no-space"><span class="card-body-subtitle">Address:</span></p>
+                                            <p class="no-space "><span *ngIf="c.Address.Address1"
+                                                    class="card-body-text ">{{c.Address.Address1}}</span> </p>
+                                            <p class="no-space "><span
+                                                    class="card-body-text " *ngIf="c.Address.Address2">{{c.Address.Address2}}</span></p>
+                                            <p class="no-space "><span
+                                                class="card-body-text " *ngIf="c.Address.CityName">{{c.Address.CityName}},</span>
+                                                <span 
+                                                class="card-body-text " *ngIf="c.Address.DistrictName">{{c.Address.DistrictName}},</span>             
+                                                    <span
+                                                    class="card-body-text " *ngIf="c.Address.StateName">{{c.Address.StateName}}</span>
+                                                    <span
+                                                    class="card-body-text " *ngIf="c.Address.Pin">-{{c.Address.Pin}}</span>
+                                                    <span
+                                                    class="card-body-text " *ngIf="c.Address.CountryName">,{{c.Address.CountryName}}</span></p>
+                                            <!-- <p class="no-space"><span *ngIf="c.Address.Address1" class="card-body-text">{{c.Address.DistrictName}},
+                                                    {{c.Address.CityName}}, {{c.Address.StateName}}-{{c.Address.Pin}},
+                                                    {{c.Address.CountryName}}</span></p> -->
+                                            <div class="" *ngIf="((c.UserType === retailerId))">
+                                            <p class="no-space" *ngIf="c.CompanyName"><span class="card-body-subtitle">
+                                                    Company Name:</span> <span class="t-bold"> 
+                                                    {{c.CompanyName}}</span></p>
+                                            <p class="no-space" *ngIf="c.GSTNo"><span class="card-body-subtitle">
+                                                        GST No:</span> <span class="t-bold">
+                                                        {{c.GSTNo}}</span></p>
+                                            <p class="no-space" *ngIf="c.GSTType"><span class="card-body-subtitle">
+                                                        GST Type:</span> <span class="t-bold">
+                                                        {{c.GSTType}}</span></p>
+                                            <p class="no-space" *ngIf="c.OpeningBalance"><span class="card-body-subtitle">
+                                                        Opening Balance:</span> <span class="t-bold"> {{currency}}{{c.OpeningBalance | number : '1.2-2'}}</span></p>
+                                            <p class="no-space"><span class="card-body-subtitle">Credit
+                                                        Limit:</span> <span class="t-bold"> {{currency}}{{c.CreditLimit | number : '1.2-2'}}</span></p>
+                                                <p class="no-space" *ngIf="c.Additional_CreditLimit"><span class="card-body-subtitle">Additional
+                                                        Credit Limit:</span> <span class="t-bold"> {{currency}}{{c.Additional_CreditLimit | number : '1.2-2' }}</span></p>
+                                                <p class="no-space"><span class="card-body-subtitle">Total 
+                                                    Receivable:</span> <span class="text-red"> {{currency}}{{c.Balance_Used | number : '1.2-2'}}</span></p>
+                                                <p class="no-space"><span class="card-body-subtitle">Available
+                                                        Balance:</span> <span class="text-green"> {{currency}}{{c.Balance_Available | number : '1.2-2'}}</span></p>
+
+                                            </div>
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="row no-space  paginationDiv">
+                    <ul *ngIf="pager.pages && pager.pages.length" class="pagination">
+                        <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+                            <a class="page-link" (click)="setPage(1)">First</a>
+                        </li>
+                        <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+                            <a class="page-link" (click)="setPage(pager.currentPage - 1)">Previous</a>
+                        </li>
+                        <li class="page-item" *ngFor="let page of pager.pages"
+                            [ngClass]="{active:pager.currentPage === page}">
+                            <a class="page-link" (click)="setPage(page)">{{page}}</a>
+                        </li>
+                        <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+                            <a class="page-link" (click)="setPage(pager.currentPage + 1)">Next</a>
+                        </li>
+                        <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+                            <a class="page-link" (click)="setPage(pager.totalPages)">Last</a>
+                        </li>
+                    </ul>
+
+                </div>
+
+
+                <div class="row no-space" style="width:100%">
+                    <div class="row no-space" style="width: 100%;">
+                        <div class="col-12 col-sm-6 col-md-4 col-lg-3 no-space" *ngFor="let d of pagedItems1">
+                            <div class="boxtransaction blue-border-stroke">
+                                <div class="transactiontopbar">
+                                    <div class="row">
+                                        <div class="col-12 col-sm-12 col-md-12 text-center">
+
+
+                                            <!--<i class="fa fa-qrcode" style="font-size:150px; color:rgb(24, 4, 4)"></i>-->
+                                            <div style="padding: 15px 8% 10px 30%;">
+                                                <qrcode [qrdata]="d.UserId" [size]="130" [level]="'M'"
+                                                    [colordark]="'#111'" [colorlight]="'#ffe'"></qrcode>
+                                            </div>
+
+                                            <div> <a title="edit" class="text-link" data-dismiss="modal"
+                                                    data-toggle="modal" data-target="#model-edit-user"
+                                                    (click)="addUserChildComRef.EditUser(d)" style="font-size:30px;"
+                                                    data-backdrop="static"><strong>{{d.UserId}}</strong></a></div>
+
+                                        </div>
+
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="row no-space  paginationDiv">
+                        <ul *ngIf="pager1.pages && pager1.pages.length" class="pagination">
+                            <li class="page-item" [ngClass]="{disabled:pager1.currentPage === 1}">
+                                <a class="page-link" (click)="setPage1(1)">First</a>
+                            </li>
+                            <li class="page-item" [ngClass]="{disabled:pager1.currentPage === 1}">
+                                <a class="page-link" (click)="setPage1(pager1.currentPage - 1)">Previous</a>
+                            </li>
+                            <li class="page-item" *ngFor="let page of pager1.pages"
+                                [ngClass]="{active:pager1.currentPage === page}">
+                                <a class="page-link" (click)="setPage1(page)">{{page}}</a>
+                            </li>
+                            <li class="page-item" [ngClass]="{disabled:pager1.currentPage === pager1.totalPages}">
+                                <a class="page-link" (click)="setPage1(pager1.currentPage + 1)">Next</a>
+                            </li>
+                            <li class="page-item" [ngClass]="{disabled:pager1.currentPage === pager1.totalPages}">
+                                <a class="page-link" (click)="setPage1(pager1.totalPages)">Last</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+
+
+            </div>
+            <div class="row no-space" *ngIf="IsUserTypeClient == 3">
+                <div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+                    <div *ngIf="message" class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+                        <p class="alert text-center"><strong>{{message}}</strong></p>
+                    </div>
+                </div>
+
+                <div class="row no-space" style="width: 100%;">
+                    <div class="col-12 col-sm-6 col-md-6 col-lg-4 mar-top-5 no-space 
+                    midiumScreenCard" *ngFor="let c of pagedItemsCustomer; let index = index">
+
+                        <div class="boxtransaction blue-border-stroke"
+                        [ngClass]="[c.IsNewData  ? 'newEntryBoxBody' : '']">
+                            <div class="transactiontopbar">
+                                <div class="editButtonDiv" >
+                                    <div class=""  >
+                                      <a title="edit credit score" class="text-link dropdown-item"
+                                      data-dismiss="modal" data-toggle="modal" data-target="#add-customer"
+                                      (click)="EditCustomer(c)" data-backdrop="static" > <i aria-hidden="true"
+                                      class="fa fa-pencil-square-o"></i></a>
+                                      </div>
+                                      
+                                    </div>
+                                <div class="row">
+                                    <div class="col-4 col-sm-4 col-md-4 text-center">
+
+                                        <div class="col-12 col-sm-12 col-md-12">
+                                            <div class="user-img-Div">
+
+                                                <img title="" alt="" src='assets/images/User_placeholder.jpg'>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-sm-12 col-md-12 userId">
+                                            <strong>{{c.Id}}</strong>
+                                        </div>
+                                    </div>
+                                    <div class="col-8 col-sm-8 col-md-8 text-left no-space">
+                                        <div class="user-leftDiv scroll-vertically">
+                                            <p class="no-space card-header-title ">{{c.FirstName}} {{c.LastName}}</p>
+
+                                            <p class="no-space"><span class="card-body-subtitle " *ngIf="c.CompanyName">Company Name:
+                                                </span>
+                                                <span class="">{{c.CompanyName}}</span>
+                                            </p>
+                                            <p class="no-space"><span class="card-body-subtitle " *ngIf="c.EMail">Email:
+                                                </span>
+                                                <span class="">{{c.EMail}}</span>
+                                            </p>
+                                            <p class="no-space" *ngIf="c.Mobile_No"><span class="card-body-subtitle">Mobile No:</span> <span
+                                                    class=""> +91 {{c.Mobile_No}}</span></p>
+                                            <div class="" *ngIf="c.Address && c.Address.Address1">
+                                                <p class="no-space"><span class="card-body-subtitle">Address:</span></p>
+                                                <p class="no-space "><span
+                                                        class="card-body-text ">{{c.Address.Address1}}</span> </p>
+                                                <p class="no-space "><span class="card-body-text "
+                                                        *ngIf="c.Address.Address2">{{c.Address.Address2}}</span></p>
+                                                <p class="no-space"><span
+                                                        class="card-body-text">{{c.Address.DistrictName}},
+                                                        {{c.Address.CityName}},
+                                                        {{c.Address.StateName}}-{{c.Address.Pin}},
+                                                        {{c.Address.CountryName}}</span></p>
+
+                                            </div>
+                                            <p class="no-space" *ngIf="c.PAN_No"><span class="card-body-subtitle">
+                                                PAN No:</span> <span class="t-bold">
+                                                {{c.PAN_No}}</span></p>
+
+                                            <p class="no-space" *ngIf="c.GSTNo"><span class="card-body-subtitle">
+                                                    GST No:</span> <span class="t-bold">
+                                                    {{c.GSTNo}}</span></p>
+                                            <p class="no-space" *ngIf="c.GSTType"><span class="card-body-subtitle">
+                                                    GST Type:</span> <span class="t-bold">
+                                                    {{c.GSTType}}</span></p>
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="row no-space  paginationDiv">
+                    <ul *ngIf="pagerCustomer.pages && pagerCustomer.pages.length" class="pagination">
+                        <li class="page-item" [ngClass]="{disabled:pagerCustomer.currentPage === 1}">
+                            <a class="page-link" (click)="setPageCustomer(1)">First</a>
+                        </li>
+                        <li class="page-item" [ngClass]="{disabled:pagerCustomer.currentPage === 1}">
+                            <a class="page-link" (click)="setPageCustomer(pagerCustomer.currentPage - 1)">Previous</a>
+                        </li>
+                        <li class="page-item" *ngFor="let page of pagerCustomer.pages"
+                            [ngClass]="{active:pagerCustomer.currentPage === page}">
+                            <a class="page-link" (click)="setPageCustomer(page)">{{page}}</a>
+                        </li>
+                        <li class="page-item" [ngClass]="{disabled:pagerCustomer.currentPage === pagerCustomer.totalPages}">
+                            <a class="page-link" (click)="setPageCustomer(pagerCustomer.currentPage + 1)">Next</a>
+                        </li>
+                        <li class="page-item" [ngClass]="{disabled:pagerCustomer.currentPage === pagerCustomer.totalPages}">
+                            <a class="page-link" (click)="setPageCustomer(pagerCustomer.totalPages)">Last</a>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+
+
+           <!-- --------------------edit user model----------------------- -->
+            <div class="modal fade model-form model-sm" id="model-edit-user" tabindex="-1" role="dialog"
+                aria-labelledby="exampleModalLabel" aria-hidden="true" #userForm>
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content custom-modal-content blue-border-stroke">
+                        <div class="modal-body custom-modal-body  ">
+                            <add-user (updateUserList)="updateUserList($event)" (updateNotAssociateUsers)="updateNotAssociateUsers($event)" [IsUserDataAvailable]="IsUserDataAvailable" #addUserChildComRef></add-user>
+                         
+                    </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- -------------------Add User Model ----------------------------- -->
+            <div class="modal fade model-form model-sm" id="model-add-user" tabindex="-1" role="dialog"
+                aria-labelledby="exampleModalLabel" aria-hidden="true" #userForm>
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content custom-modal-content blue-border-stroke">
+                    <div class="modal-body custom-modal-body  ">
+                        <add-user (updateUserList)="updateUserList($event)" (updateNotAssociateUsers)="updateNotAssociateUsers($event)" [IsUserDataAvailable]="IsUserDataAvailable"  [UserType]="IsUserTypeAdd" #addUserChildComRef></add-user>
+                    </div>
+                    </div>
+                </div>
+            </div>
+            <!-- -------------------Add Customer Model ----------------------------- -->
+            <div class="modal fade model-form model-sm" id="add-customer" tabindex="-1" role="dialog"
+            aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <add-customer (updateCustomerDetails)="updateCustomerDetails($event)" #addCustomerEleRef></add-customer>
+                    </div>
+                </div>
+            </div>
+            </div>
+            
+        </div>

@@ -1,0 +1,188 @@
+
+.left_part {
+    background: #edeef7;
+    height: 100vh;
+}
+.login-form label {
+    margin-bottom: 8px;
+}
+.login-form .form-group {
+    margin-bottom: 20px;
+}
+.login_page  input[type="text"], input[type="password"] {
+    display: block;
+    width: 100%;
+    height: 44px;
+    box-sizing: border-box;
+    border-radius: 2px;
+    text-indent: 12px;
+    font-size: 16px;
+    outline: none;
+    padding-right: 12px;
+    transition: all .2s ease-in-out;
+    background: #f8f8f8;
+    margin-bottom: 20px;
+}
+.login_page{
+    input.ng-untouched,textarea.ng-untouched, .selectIndustryDiv{
+        border: 1px solid #E4E4E4;
+    }
+    input,textarea,.selectIndustryDiv{
+        background-color: #f8f8f8;
+    }
+} 
+.eyeIconDiv{
+    position: relative;
+    .eye-icon {
+      
+        top: -53px !important;
+    }
+}
+
+.login_page label {
+    margin-bottom: 10px;
+    font-weight: 400;
+}
+.textSize-Sub{
+    margin-bottom: 10px !important;
+    font-weight: 500 !important;
+  }
+
+.login_page button[type=submit] {
+    font-family: Raleway, sans-serif;
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: 1px;
+    display: inline-block;
+    padding: 0px 32px;
+    border-radius: 4px;
+    transition: .5s;
+    line-height: 1;
+    color: #fff;
+    -webkit-animation-delay: .8s;
+    animation-delay: .8s;
+    background: #fbbd31;
+}
+.login_page button[type=submit]:hover {
+    background: #fdc70c;
+    color: #fff!important;
+}
+.line_con {
+    position: absolute;
+    top: -8px;
+    text-align: center;
+    width: 100%;
+    margin: auto;
+}
+.line {
+    background-color: #ff98004d;
+    width: 100%;
+    height: 2px;
+    border-radius: 1px;
+    margin-bottom: 20px;
+    position: relative;
+}
+.member-bg {
+    background: url(".../../../../assets/images/bg.svg")no-repeat;
+    background-position: 50%;
+    background-size: cover;
+    position: relative;
+    min-height: 420px;
+}
+.member-bg:before {
+    content: "";
+    background-color: rgba(30,35,40,.6);
+    position: absolute;
+}
+.icon-box-1, .icon-box-2, .icon-box-3 {
+    margin-bottom: 67px;
+    padding: 10px;
+    border-radius: 6px;
+    position: relative;
+}
+.icon-box-1 i, .icon-box-2 i, .icon-box-3 i {
+    float: left;
+    color: #5c8eb0;
+    font-size: 40px;
+    line-height: 0;
+    color: #ffc451;
+    font-size: 33px;
+    position: absolute;
+    left: 0px;
+    top: 23px;
+}
+.icon-box-1 h4 a, .icon-box-2 h4 a, .icon-box-3 h4 a {
+    display: block;
+font-size: 16px;
+font-weight: 600;
+color: #323232;
+}
+.icon-box-1 h4 a:hover, .icon-box-2 h4 a:hover, .icon-box-3 h4 a:hover {
+color: #0d6efd;
+}
+.icon-box-1 h4, .icon-box-2 h4, .icon-box-3 h4 {
+    margin-left: 89px;
+    font-weight: 700;
+    margin-bottom: -12px;
+    font-size: 18px;
+    padding-left: 3px;
+    color: #000;
+    margin-bottom: 0;
+}
+.icon-box-1 p, .icon-box-2 p, .icon-box-3 p {
+    margin-left: 91px;
+    line-height: 24px;
+    font-size: 14px;
+}
+.icon-box-1 .la-laptop:before {
+    content: "\f109";
+    background: #fff;
+    border-radius: 69%;
+    padding: 27px 26px;
+    width: 200px;
+}
+
+
+ .icon-box-2 .la-question:before  {
+  content: "\f128";
+    background: #fff;
+    border-radius: 69%;
+    padding: 29px 34px;
+    width: 200px;
+}   
+
+    
+    
+    
+.icon-box-3 .la-file:before {
+    content: "\f15b";
+    background: #fff;
+    border-radius: 69%;
+    padding: 29px 34px;
+    width: 200px;
+}
+.form-h2{
+	display: block;
+	font-size: 24px;
+	font-weight: 600;
+	margin-bottom: 30px;
+	line-height: 30px;
+
+}
+.form-span{
+	display: block;
+	font-size: 16px;
+	font-weight: 500;
+	margin-bottom: 30px;
+	line-height: 30px;
+
+}
+.forgotPass{
+	display: block;
+	font-size: 16px;
+	font-weight: 500;
+	color: #323232;
+}
+.link{
+    cursor: pointer;
+}

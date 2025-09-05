@@ -1,0 +1,785 @@
+<div class="box-content">
+  <div class="tab-content">
+    <div role="tabpanel" class="" id="customerLaserReport">
+      <div class="row row-top-action webportal-top ">
+        <div class="col-12 col-sm-12 col-md-6 col-lg-4">
+          <h2>Retailer Ledger </h2>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-8">
+          <div class="form-inline pull-right">
+            <div class="form-group" *ngIf="ReportDetailsByRetailer">
+              <button class="btn" (click)="exportLaserReport()" [disabled]="isLoading">Export Pdf</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 ">
+          <div class="from-generation" *ngIf="(IsRetailerData && RetailorDetails)">
+            <form class="form-inline">
+
+              <div class="form-group m-b-10">
+                <select class="form-control" (change)="onChangeDate(selectDate.value)" #selectDate
+                  [disabled]="isLoading">
+                  <option value="today">Today</option>
+                  <option value="yearToDate">YTD (Year to Date)</option>
+                  <option value="lastOneMonth">Last 1 Month</option>
+                  <option value="lastThreeMonth">Last 3 Month</option>
+                  <option value="lastSixMonth">Last 6 Month</option>
+                  <option value="lastOneYear">Last 1 Year</option>
+                  <option value="currentFiscalYear">Current Fiscal Year</option>
+                  <option value="selectDateFromCalender">Custom dates</option>
+                </select>
+              </div>
+              <div class="form-group" *ngIf="IsUserSelectDate">
+                <!--
+                            <div class="box-datetimepicker">
+                                <input class="form-control input-date"  placeholder="From" type="date" />
+                            </div>
+                        -->
+                From:- <app-datepicker [startDate]='today' [maxDate]='maxFromDate'
+                  (dateChangeEmitter)="onChooseDate($event,'from')"></app-datepicker>
+              </div>
+              <div class="form-group" *ngIf="IsUserSelectDate">
+                <!--
+                            <div class="box-datetimepicker">
+                                <input class="form-control input-date"  placeholder="To" type="date" />
+                            </div>
+                        -->
+                To:- <app-datepicker [startDate]='today' [maxDate]="today"
+                  (dateChangeEmitter)="onChooseDate($event,'to')" [minDate]="minToDate"></app-datepicker>
+              </div>
+
+              <div class="form-group" *ngIf="IsUserSelectDate">
+                <button class="btn" (click)="goToChooseDate()" [disabled]="isLoading">Go</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="laserReportUI">
+        <div class="row laserReportDetails ">
+          <div class="row no-space retailOrgDetails">
+            <div class="col-md-6 col-lg-7 ">
+              <div class="row">
+                <div class="orgDetails" *ngIf="orgDetails">
+                  <div class="row">
+                    <div class="col-sm-2"*ngIf="orgDetails.LogoImagePath">
+                      <div class="" >
+                          <div class="orgLogoDiv">
+                              <img [src]="orgDetails.LogoImageUrl"
+                              onerror="this.onerror=null;this.src='assets/images/orglogo.jpg';"
+                              style="border-radius:50%;" width="50px" height="50px">
+                          </div>
+                      </div>
+
+                  </div>
+                  <div [ngClass]="{'col-sm-10':orgDetails.LogoImagePath , 'col-sm-12' : !orgDetails.LogoImagePath }">
+                    <div class="">
+                      <h4>{{orgDetails.Name}}</h4>
+                    </div>
+                    <div class="">
+                      <span *ngIf="orgDetails.Address.Address1">,{{orgDetails.Address.Address1}}</span>
+                      <span *ngIf="orgDetails.Address.Address2">,{{orgDetails.Address.Address2}}</span>
+                      <span *ngIf="orgDetails.Address.CityName">,{{orgDetails.Address.CityName}}</span>
+                     </div>
+                    <div class="">
+                      <span *ngIf="orgDetails.Address.DistrictName">{{orgDetails.Address.DistrictName}},</span>
+                        <span *ngIf="orgDetails.Address.StateName">{{orgDetails.Address.StateName}}</span>
+                        <span *ngIf="orgDetails.Address.Pin">-{{orgDetails.Address.Pin}}</span></div>
+                    <div class="" *ngIf="orgDetails.GSTNo">GSTNo: {{orgDetails.GSTNo}}</div>
+                    <div class="">Contact No: {{orgDetails.Phone}}</div>
+                    <div class="">Email Id: {{orgDetails.EmailId}}</div>
+                  </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-5">
+              <div class="form-group">
+                <div class="box-search">
+                  <input class="form-control inline-form topSerachInput" placeholder="Search Retailer " type="text"
+                    [(ngModel)]="searchRetailerTerm" (keyup)="searchRetailer()" [disabled]="isLoading">
+                  <button class="btn-search btn" (click)="searchRetailer()" [disabled]="isLoading"><i
+                      class="fa fa-search" aria-hidden="true"></i></button>
+                </div>
+              </div>
+              <div *ngIf="isflag" class="supplier-search-box"
+                style=" position:relative!important; width:95% !important; max-height: 180px !important;">
+                <div class="listSearch" *ngIf="!searchRetailerMessage">
+                  <div class="supplier-list" *ngFor="let user of SearchRetailersDetails">
+                    <a (click)="onSelectRetailer(user)">
+                      <div class="rowSearch">
+                        <div class="column1" style="color: #0a76ca;">
+                          <img [src]="user.UserImageUrl"
+                            onerror="this.onerror=null;this.src='assets/images/User_placeholder.jpg';">
+                        </div>
+                        <div class="column2" style="color: #0a76ca;">
+                          <div class="" *ngIf="user.CompanyName">
+                            <div class="">
+                              <h5>{{user.CompanyName}}</h5>
+                            </div>
+                            <div class="">{{user.FirstName}} {{user.MiddleName}} {{user.LastName}}</div>
+                          </div>
+                          <div class="" *ngIf="!user.CompanyName">
+                            <div class="">
+                              <h5>{{user.FirstName}} {{user.MiddleName}} {{user.LastName}}</h5>
+                            </div>
+                          </div>
+                          <p>{{user.Mobile}} </p>
+                          <p *ngIf="user.EmailId">{{user.EmailId}} </p>
+                        </div>
+                        <div class="column3" style="color: #0a76ca;">
+                          <h6>{{user.UserId}}</h6>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+
+                </div>
+                <div class="" *ngIf="searchRetailerMessage">
+                  <div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+                      <p class="alert"><strong>{{searchRetailerMessage}}</strong></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row  customer-details " *ngIf="(IsRetailerData && RetailorDetails)">
+                <div class="col-sm-3 ">
+                  <div class="billing3-person-imgBox">
+                    <div class="person-img">
+                      <img [src]="RetailorDetails.UserImageUrl"
+                        onerror="this.onerror=null;this.src='assets/images/User_placeholder.jpg';">
+                    </div>
+                    <div class="text-center">{{RetailorDetails.UserId}}</div>
+                  </div>
+                </div>
+
+                <div class="col-sm-9 no-space">
+                  <div class="billing3-person-details">
+                    <div class="card-item-title">
+                      <div class="" *ngIf="!RetailorDetails.CompanyName">
+                        <span>{{RetailorDetails.FirstName | uppercase}}</span>
+                        <span> {{RetailorDetails.MiddleName | uppercase}}</span>
+                        <span> {{RetailorDetails.LastName | uppercase}}</span>
+                      </div>
+                      <div class="" *ngIf="RetailorDetails.CompanyName">{{RetailorDetails.CompanyName}}</div>
+                    </div>
+                    <div class="person-add-details">
+                      <div class="" *ngIf="RetailorDetails.CompanyName">
+                        <span>{{RetailorDetails.FirstName | uppercase}}</span>
+                        <span> {{RetailorDetails.MiddleName | uppercase}}</span>
+                        <span> {{RetailorDetails.LastName | uppercase}}</span></div>
+                      <div class="" *ngIf="RetailorDetails.GSTNo"><strong>GST No:
+                        </strong><span>{{RetailorDetails.GSTNo}}</span></div>
+                      <div class="person-add1">
+                        <span *ngIf="RetailorDetails.Address.Address1">{{RetailorDetails.Address.Address1 | uppercase}},</span>
+                        <span *ngIf="RetailorDetails.Address.Address2">{{RetailorDetails.Address.Address2 | uppercase}},</span>
+                      </div>
+                      <div class="person-add2">
+                        <span *ngIf="RetailorDetails.Address.CountryName">{{RetailorDetails.Address.CountryName}},</span>
+                        <span *ngIf="RetailorDetails.Address.StateName">{{RetailorDetails.Address.StateName}}</span>
+                        <span *ngIf="RetailorDetails.Address.CityName">,{{RetailorDetails.Address.CityName | uppercase}}</span>,
+                        <span *ngIf="RetailorDetails.Address.DistrictName"> ,{{RetailorDetails.Address.DistrictName | uppercase}}</span>
+                        <span *ngIf="RetailorDetails.Address.Pin">-{{RetailorDetails.Address.Pin}},</span>
+                      </div>
+                      <div class="person-mob"><span><i class="fa fa-phone-square" aria-hidden="true"></i>
+                          {{RetailorDetails.Mobile}}</span></div>
+                      <div class="person-mail"><span><i class="fa fa-envelope-o" aria-hidden="true" *ngIf="RetailorDetails.EmailId"></i>
+                          {{RetailorDetails.EmailId|lowercase}}</span></div>
+                    </div>
+                  </div>
+
+
+                </div>
+
+              </div>
+              <div class="row" *ngIf="ReportDetailsByRetailer && ReportDetailsByRetailer.CollectionAndCreditByOrg">
+
+                <div class="collectionDetailsDiv">
+                  <div class="text-center">
+                    <h3>Credit And Receivable Details</h3>
+                  </div>
+                  <div class="row no-space">
+                    <div class="col-sm-6 no-space">Billed Amnt: {{currency}}
+                      {{ReportDetailsByRetailer.CollectionAndCreditByOrg.TotalBillAmount | number : '1.2-2'}}</div>
+                    <div class="col-sm-6 no-space">Total Amnt Credited: {{currency}}
+                      {{ReportDetailsByRetailer.CollectionAndCreditByOrg.TotalCollection | number : '1.2-2'}}</div>
+                  </div>
+                  <div class="row no-space">
+                    <div class="col-sm-6 no-space">Opening Balance: {{currency}}
+                      {{ReportDetailsByRetailer.CollectionAndCreditByOrg.OpeningBalance | number : '1.2-2'}}</div>
+                    <div class="col-sm-6 no-space">Total Credit Limit: {{currency}}
+                      {{ReportDetailsByRetailer.CollectionAndCreditByOrg.TotalCreditLimit | number : '1.2-2'}}</div>
+                  </div>
+                  <div class="row no-space">
+                    <div class="col-sm-6 no-space">Total Receivable:
+                      {{currency}}{{ReportDetailsByRetailer.CollectionAndCreditByOrg.UsedCreditBalance | number : '1.2-2'}}
+                    </div>
+                    <div class="col-sm-6 no-space">Available Balance: {{currency}}
+                      {{ReportDetailsByRetailer.CollectionAndCreditByOrg.AvailableBalance | number : '1.2-2'}}</div>
+                  </div>
+                  <div class="row no-space">
+                    <div class="col-sm-6 no-space">Amnt Received In Bank:
+                      {{currency}}{{ReportDetailsByRetailer.CollectionAndCreditByOrg.CollectedAmountIncheque | number : '1.2-2'}}
+                    </div>
+                    <div class="col-sm-6 no-space">Amnt Received In Cash: {{currency}}
+                      {{ReportDetailsByRetailer.CollectionAndCreditByOrg.CollectedAmountInCash | number : '1.2-2'}}</div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="transactionDetails">
+            <div class="" *ngIf="!message">
+
+              <div class=""
+                *ngIf="ReportDetailsByRetailer && ReportDetailsByRetailer.lstTransactionDetails && ReportDetailsByRetailer.lstTransactionDetails.length">
+                <div class="">
+                  <div class="p-10">
+                    <h3>Transaction by Invoice</h3>
+                  </div>
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th scope="col">Sr.</th>
+                        <th scope="col">Transaction Id</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">CGST Amount</th>
+                        <th scope="col">SGST Amount</th>
+                        <th scope="col">IGST Amount</th>
+                        <th scope="col">Invoice Amount</th>
+                        <th scope="col">Amount Received</th>
+                        <th scope="col">Carried Balance</th>
+                        <th scope="col" >Balance</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let reportDetail of ReportDetailsByRetailer.lstTransactionDetails; let i=index">
+                        <th scope="row">{{i +1}}</th>
+                        <td>{{reportDetail.TransactionId}}</td>
+                        <td>{{reportDetail.Date | date : 'medium'}}</td>
+                        <td>{{currency}}{{reportDetail.CGST_Amount | number : '1.2-2'}}</td>
+                        <td>{{currency}}{{reportDetail.SGST_Amount | number : '1.2-2'}}</td>
+                        <td>{{currency}}{{reportDetail.IGST_Amount | number : '1.2-2'}}</td>
+                        <td>{{currency}}{{reportDetail.TotalAmount | number : '1.2-2'}}</td>
+                        <td>{{currency}}{{reportDetail.AmountPaid | number : '1.2-2'}}</td>
+                        <td>{{currency}}{{reportDetail.Carried_Balance | number : '1.2-2'}}</td>
+                        <td class="text-right">{{currency}}{{reportDetail.Balance | number : '1.2-2'}}</td>
+
+                      </tr>
+
+                    </tbody>
+                  </table>
+                </div>
+                <div class="">
+                  <div class="p-10">
+                    <h3>Final Bill Details</h3>
+                  </div>
+                  <table class="table table-hover">
+
+                    <tbody>
+
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader p-t-30">Taxable:</td>
+                        <td colspan="2" class="text-right subHeader p-t-30">{{currency}}
+                          {{ReportDetailsByRetailer.FinalBillDetails.TotalTaxableAmt | number : '1.2-2'}} </td>
+                      </tr>
+                      <!-- <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader">Cash Discount:</td>
+                        <td colspan="2" class="text-right subHeader ">- {{currency}}
+                          {{ReportDetailsByRetailer.FinalBillDetails.Discount_Amount | number : '1.2-2'}}</td>
+                      </tr> -->
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader ">SGST:</td>
+                        <td colspan="2" class="text-right subHeader ">{{currency}}
+                          {{ReportDetailsByRetailer.FinalBillDetails.SGST_Amount | number : '1.2-2'}} </td>
+                      </tr>
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader ">CGST:</td>
+                        <td colspan="2" class="text-right subHeader ">{{currency}}
+                          {{ReportDetailsByRetailer.FinalBillDetails.CGST_Amount | number : '1.2-2'}}</td>
+                      </tr>
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader ">IGST:</td>
+                        <td colspan="2" class="text-right subHeader ">{{currency}}
+                          {{ReportDetailsByRetailer.FinalBillDetails.IGST_Amount | number : '1.2-2'}}</td>
+                      </tr>
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader ">GST:</td>
+                        <td colspan="2" class="text-right subHeader ">{{currency}}
+                          {{ReportDetailsByRetailer.FinalBillDetails.GST_Amount | number : '1.2-2'}}</td>
+                      </tr>
+                      <tr *ngIf="ReportDetailsByRetailer.FinalBillDetails.Cess_Amount">
+                        <td ></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader ">CESS:</td>
+                        <td colspan="2" class="text-right subHeader ">{{currency}} {{ReportDetailsByRetailer.FinalBillDetails.Cess_Amount | number : '1.2-2'}}</td>
+                    </tr>
+                    <tr *ngIf="ReportDetailsByRetailer.FinalBillDetails.Tax_Amount">
+                      <td ></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td colspan="2" class="text-right subHeader ">NON-GST TAX:</td>
+                      <td colspan="2" class="text-right subHeader ">{{currency}} {{ReportDetailsByRetailer.FinalBillDetails.Tax_Amount | number : '1.2-2'}}</td>
+                  </tr>
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader p-b-30">Round off:</td>
+                        <td colspan="2" class="text-right subHeader p-b-30">{{currency}}
+                          {{ReportDetailsByRetailer.FinalBillDetails.Round_Off | number : '1.2-2'}}</td>
+                      </tr>
+
+                      <tr class="total-row">
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader p-t-30">Total:</td>
+                        <td colspan="2" class="text-right subHeader p-t-30">{{currency}}
+                          {{ReportDetailsByRetailer.FinalBillDetails.Total | number : '1.2-2'}}</td>
+                      </tr>
+                      <tr class="text-left">
+                        <td colspan="10" class="text-left">
+                          <div class="subHeader">Total Tax Amount(in word): </div>
+                          <div class="subHeader">{{ReportDetailsByRetailer.FinalBillDetails.GstInWords}}</div>
+                        </td>
+                      </tr>
+
+                      <tr class="text-left">
+                        <td colspan="10" class="text-left">
+                          <div class="subHeader">Total Billing Amount(in word): </div>
+                          <div class="subHeader">{{ReportDetailsByRetailer.FinalBillDetails.TotalInWords}}</div>
+                        </td>
+                      </tr>
+
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+
+
+            <div class=""
+                *ngIf="ReportDetailsByRetailer && ReportDetailsByRetailer.lstCancelTransactionDetails && ReportDetailsByRetailer.lstCancelTransactionDetails.length">
+                <div class="">
+                  <div class="p-10">
+                    <h3>Cancel Transaction </h3>
+                  </div>
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th scope="col">Sr.</th>
+                        <th scope="col">Transaction Id</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">CGST Amount</th>
+                        <th scope="col">SGST Amount</th>
+                        <th scope="col">IGST Amount</th>
+                        <th scope="col">Invoice Amount</th>
+                        <!-- <th scope="col">Amount Received</th>
+                        <th scope="col">Carried Balance</th>
+                        <th scope="col" >Balance</th> -->
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let reportDetail of ReportDetailsByRetailer.lstCancelTransactionDetails; let i=index">
+                        <th scope="row">{{i +1}}</th>
+                        <td>{{reportDetail.TransactionId}}</td>
+                        <td>{{reportDetail.Date | date : 'medium'}}</td>
+                        <td>{{currency}}{{reportDetail.CGST_Amount | number : '1.2-2'}}</td>
+                        <td>{{currency}}{{reportDetail.SGST_Amount | number : '1.2-2'}}</td>
+                        <td>{{currency}}{{reportDetail.IGST_Amount | number : '1.2-2'}}</td>
+                        <td>{{currency}}{{reportDetail.TotalAmount | number : '1.2-2'}}</td>
+                        <!-- <td>{{currency}}{{reportDetail.AmountPaid | number : '1.2-2'}}</td>
+                        <td>{{currency}}{{reportDetail.Carried_Balance | number : '1.2-2'}}</td>
+                        <td class="text-right">{{currency}}{{reportDetail.Balance | number : '1.2-2'}}</td> -->
+
+                      </tr>
+
+                    </tbody>
+                  </table>
+                </div>
+                <div class="">
+                  <div class="p-10">
+                    <h3>Final Cancel Bill Details</h3>
+                  </div>
+                  <table class="table table-hover">
+
+                    <tbody>
+
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader p-t-30">Taxable:</td>
+                        <td colspan="2" class="text-right subHeader p-t-30">{{currency}}
+                          {{ReportDetailsByRetailer.FinalCancelBillDetails.TotalTaxableAmt | number : '1.2-2'}} </td>
+                      </tr>
+                      <!-- <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader">Cash Discount:</td>
+                        <td colspan="2" class="text-right subHeader ">- {{currency}}
+                          {{ReportDetailsByRetailer.FinalCancelBillDetails.Discount_Amount | number : '1.2-2'}}</td>
+                      </tr> -->
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader ">SGST:</td>
+                        <td colspan="2" class="text-right subHeader ">{{currency}}
+                          {{ReportDetailsByRetailer.FinalCancelBillDetails.SGST_Amount | number : '1.2-2'}} </td>
+                      </tr>
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader ">CGST:</td>
+                        <td colspan="2" class="text-right subHeader ">{{currency}}
+                          {{ReportDetailsByRetailer.FinalCancelBillDetails.CGST_Amount | number : '1.2-2'}}</td>
+                      </tr>
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader ">IGST:</td>
+                        <td colspan="2" class="text-right subHeader ">{{currency}}
+                          {{ReportDetailsByRetailer.FinalCancelBillDetails.IGST_Amount | number : '1.2-2'}}</td>
+                      </tr>
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader ">GST:</td>
+                        <td colspan="2" class="text-right subHeader ">{{currency}}
+                          {{ReportDetailsByRetailer.FinalCancelBillDetails.GST_Amount | number : '1.2-2'}}</td>
+                      </tr>
+                      <tr *ngIf="ReportDetailsByRetailer.FinalCancelBillDetails.Cess_Amount">
+                        <td ></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader ">CESS:</td>
+                        <td colspan="2" class="text-right subHeader ">{{currency}} {{ReportDetailsByRetailer.FinalCancelBillDetails.Cess_Amount | number : '1.2-2'}}</td>
+                    </tr>
+                    <tr *ngIf="ReportDetailsByRetailer.FinalCancelBillDetails.Tax_Amount">
+                      <td ></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td colspan="2" class="text-right subHeader ">NON-GST TAX:</td>
+                      <td colspan="2" class="text-right subHeader ">{{currency}} {{ReportDetailsByRetailer.FinalCancelBillDetails.Tax_Amount | number : '1.2-2'}}</td>
+                  </tr>
+                    
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader p-b-30">Round off:</td>
+                        <td colspan="2" class="text-right subHeader p-b-30">{{currency}}
+                          {{ReportDetailsByRetailer.FinalCancelBillDetails.Round_Off | number : '1.2-2'}}</td>
+                      </tr>
+
+                      <tr class="total-row">
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader p-t-30">Total:</td>
+                        <td colspan="2" class="text-right subHeader p-t-30">{{currency}}
+                          {{ReportDetailsByRetailer.FinalCancelBillDetails.Total | number : '1.2-2'}}</td>
+                      </tr>
+                      <tr class="text-left">
+                        <td colspan="10" class="text-left">
+                          <div class="subHeader">Total Tax Amount(in word): </div>
+                          <div class="subHeader">{{ReportDetailsByRetailer.FinalCancelBillDetails.GstInWords}}</div>
+                        </td>
+                      </tr>
+
+                      <tr class="text-left">
+                        <td colspan="10" class="text-left">
+                          <div class="subHeader">Total Billing Amount(in word): </div>
+                          <div class="subHeader">{{ReportDetailsByRetailer.FinalCancelBillDetails.TotalInWords}}</div>
+                        </td>
+                      </tr>
+
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class=""
+                *ngIf="ReportDetailsByRetailer && ReportDetailsByRetailer.lstReturnTransactionDetails && ReportDetailsByRetailer.lstReturnTransactionDetails.length">
+                <div class="">
+                  <div class="p-10">
+                    <h3>Return Transaction </h3>
+                  </div>
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th scope="col">Sr.</th>
+                        <th scope="col">Transaction Id</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">CGST Amount</th>
+                        <th scope="col">SGST Amount</th>
+                        <th scope="col">IGST Amount</th>
+                        <th scope="col">Invoice Amount</th>
+                        <!-- <th scope="col">Amount Received</th>
+                        <th scope="col">Carried Balance</th>
+                        <th scope="col" >Balance</th> -->
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let reportDetail of ReportDetailsByRetailer.lstReturnTransactionDetails; let i=index">
+                        <th scope="row">{{i +1}}</th>
+                        <td>{{reportDetail.TransactionId}}</td>
+                        <td>{{reportDetail.Date | date : 'medium'}}</td>
+                        <td>{{currency}}{{reportDetail.CGST_Amount | number : '1.2-2'}}</td>
+                        <td>{{currency}}{{reportDetail.SGST_Amount | number : '1.2-2'}}</td>
+                        <td>{{currency}}{{reportDetail.IGST_Amount | number : '1.2-2'}}</td>
+                        <td>{{currency}}{{reportDetail.TotalAmount | number : '1.2-2'}}</td>
+                        <!-- <td>{{currency}}{{reportDetail.AmountPaid | number : '1.2-2'}}</td>
+                        <td>{{currency}}{{reportDetail.Carried_Balance | number : '1.2-2'}}</td>
+                        <td class="text-right">{{currency}}{{reportDetail.Balance | number : '1.2-2'}}</td> -->
+
+                      </tr>
+
+                    </tbody>
+                  </table>
+                </div>
+                <div class="">
+                  <div class="p-10">
+                    <h3>Final Return Bill Details</h3>
+                  </div>
+                  <table class="table table-hover">
+
+                    <tbody>
+
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader p-t-30">Taxable:</td>
+                        <td colspan="2" class="text-right subHeader p-t-30">{{currency}}
+                          {{ReportDetailsByRetailer.FinalReturnBillDetails.TotalTaxableAmt | number : '1.2-2'}} </td>
+                      </tr>
+                      <!-- <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader">Cash Discount:</td>
+                        <td colspan="2" class="text-right subHeader ">- {{currency}}
+                          {{ReportDetailsByRetailer.FinalReturnBillDetails.Discount_Amount | number : '1.2-2'}}</td>
+                      </tr> -->
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader ">SGST:</td>
+                        <td colspan="2" class="text-right subHeader ">{{currency}}
+                          {{ReportDetailsByRetailer.FinalReturnBillDetails.SGST_Amount | number : '1.2-2'}} </td>
+                      </tr>
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader ">CGST:</td>
+                        <td colspan="2" class="text-right subHeader ">{{currency}}
+                          {{ReportDetailsByRetailer.FinalReturnBillDetails.CGST_Amount | number : '1.2-2'}}</td>
+                      </tr>
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader ">IGST:</td>
+                        <td colspan="2" class="text-right subHeader ">{{currency}}
+                          {{ReportDetailsByRetailer.FinalReturnBillDetails.IGST_Amount | number : '1.2-2'}}</td>
+                      </tr>
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader ">GST:</td>
+                        <td colspan="2" class="text-right subHeader ">{{currency}}
+                          {{ReportDetailsByRetailer.FinalReturnBillDetails.GST_Amount | number : '1.2-2'}}</td>
+                      </tr>
+                      <tr *ngIf="ReportDetailsByRetailer.FinalReturnBillDetails.Cess_Amount">
+                        <td ></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader ">CESS:</td>
+                        <td colspan="2" class="text-right subHeader ">{{currency}} {{ReportDetailsByRetailer.FinalReturnBillDetails.Cess_Amount | number : '1.2-2'}}</td>
+                    </tr>
+                    <tr *ngIf="ReportDetailsByRetailer.FinalReturnBillDetails.Tax_Amount">
+                      <td ></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td colspan="2" class="text-right subHeader ">NON-GST TAX:</td>
+                      <td colspan="2" class="text-right subHeader ">{{currency}} {{ReportDetailsByRetailer.FinalReturnBillDetails.Tax_Amount | number : '1.2-2'}}</td>
+                  </tr>
+                     
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader p-b-30">Round off:</td>
+                        <td colspan="2" class="text-right subHeader p-b-30">{{currency}}
+                          {{ReportDetailsByRetailer.FinalReturnBillDetails.Round_Off | number : '1.2-2'}}</td>
+                      </tr>
+
+                      <tr class="total-row">
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td colspan="2" class="text-right subHeader p-t-30">Total:</td>
+                        <td colspan="2" class="text-right subHeader p-t-30">{{currency}}
+                          {{ReportDetailsByRetailer.FinalReturnBillDetails.Total | number : '1.2-2'}}</td>
+                      </tr>
+                      <tr class="text-left">
+                        <td colspan="10" class="text-left">
+                          <div class="subHeader">Total Tax Amount(in word): </div>
+                          <div class="subHeader">{{ReportDetailsByRetailer.FinalReturnBillDetails.GstInWords}}</div>
+                        </td>
+                      </tr>
+
+                      <tr class="text-left">
+                        <td colspan="10" class="text-left">
+                          <div class="subHeader">Total Billing Amount(in word): </div>
+                          <div class="subHeader">{{ReportDetailsByRetailer.FinalReturnBillDetails.TotalInWords}}</div>
+                        </td>
+                      </tr>
+
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="" *ngIf="message">
+              <div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+                <div class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+                  <p class="alert text-center"><strong>{{message}}</strong></p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

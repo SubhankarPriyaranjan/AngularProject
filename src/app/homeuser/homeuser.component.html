@@ -1,0 +1,38 @@
+<style>
+    h3{
+        color:#000;
+    }
+    a{
+        color:#0f0;
+    }
+</style>
+<div class="publicModule">
+    <div class="pages-forms body-header-box">
+<div *ngIf="message" class="row no-space" style="font-size:20px; color: #721c24;">
+    <div  class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+        <p class="alert"><strong>{{message}}</strong></p>
+    </div>
+</div>
+<div class="col-md-10 col-md-offset-3 " *ngIf="!message">
+    
+    <div class="text-left">
+        <div style="font-size: 36px;font-family: 'Ubuntu',sans-serif;" *ngIf="OrgName">{{this.OrgName | uppercase}}
+        </div>
+        <div> <h2 *ngIf="IsOrgValid">Thank you for subscribe us.</h2>
+            <h2 *ngIf="IsUserValid">Thank you . Your Email is verified successfully.</h2>
+        
+        <div >
+            <h3>{{compStateMessage}}</h3>
+        <p *ngIf="CompletionState != 2"><button type="submit"  (click)="redirectToRegister()" class="btn btn-primary">
+            <span>{{compStateBtnText}}</span></button></p>
+        <p *ngIf="CompletionState == 2">  Please <a href="javascript:void(0)" routerLink="/login" title="Sign In">Sign In </a>or go to 
+                <a href="javascript:void(0)" routerLink="/home" title="Home">home</a> page.</p>
+        </div>    
+        
+    </div>
+    <div *ngIf="(!IsOrgValid && !IsUserValid)">
+        <h2>You are not authorized</h2>
+    </div>
+</div>
+</div>
+</div>

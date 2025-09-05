@@ -1,0 +1,62 @@
+<div class="">
+    <button type="button" class="close pull-right pull-right" data-dismiss="modal" aria-label="Close"
+        (click)="resetReturnPolicyForm()" #closeReturnPolicyBtn>
+        <span aria-hidden="true">&times;</span>
+    </button>
+    <h3><span *ngIf="!IsReturnPolicyUpdate">Add</span><span *ngIf="IsReturnPolicyUpdate">Update</span> Terms & Conditions</h3>
+    <form [formGroup]="ReturnPolicyForm" novalidate>
+        <div class="box-profile-content box-profile-form">
+            <div class="row-profile">
+                <div for="ReturnPolicy">Terms & Conditions</div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group ">
+
+                            <textarea rows="3" cols="50" placeholder="Terms & Conditions" class="form-control inline-form"
+                                name="ReturnPolicy" formControlName="ReturnPolicy"
+                                [(ngModel)]="ReturnPolicyModel.ReturnPolicy"></textarea>
+                            <div class='error sel-wid' *ngIf="ReturnPolicyForm.controls.ReturnPolicy.touched">
+                                <div *ngIf="ReturnPolicyForm.controls.ReturnPolicy.hasError('required')">
+                                    Terms & Conditions is required.
+                                </div>
+                                <div *ngIf="ReturnPolicyForm.controls.ReturnPolicy.hasError('invalidAlphanumeric')">
+                                    Terms & Conditions is invalid.
+                                </div>
+
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row-profile">
+                <div for="CustomMessage">Custom Message</div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group ">
+                            <textarea rows="3" cols="50" placeholder="CustomMessage" class="form-control inline-form"
+                                name="CustomMessage" formControlName="CustomMessage"
+                                [(ngModel)]="ReturnPolicyModel.CustomMessage"></textarea>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="text-center submitBtnDiv">
+
+                <button class="btn btn-primary" type="submit"
+                    [disabled]="!(ReturnPolicyForm.valid && !IsReturnPolicyLoading)"
+                    (click)="onSubmitReturnPolicy()"><span *ngIf="!IsReturnPolicyUpdate">Add</span>
+                    <span *ngIf="IsReturnPolicyUpdate">Update</span> Terms & Conditions
+
+                </button>
+
+            </div>
+        </div>
+
+    </form>
+
+</div>

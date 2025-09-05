@@ -1,0 +1,430 @@
+<div class="box-content">
+  <div class="tab-content">
+    <div role="tabpanel" class="" id="purchaseInvoiceReport">
+      <div class="row row-top-action webportal-top ">
+        <div class="col-12 col-sm-12 col-md-6 col-lg-4">
+          <h2>Purchase Invoice Ledger </h2>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-8">
+          <div class="form-inline pull-right">
+            <div class="form-group">
+              <div class="box-search">
+
+                <button class="btn" (click)="generatePdf()" [disabled]="!purchaseInvoiceReportDetails || !orgDetails">
+                    <i class="fa fa-download" aria-hidden="true"></i> Download Report
+                </button>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+      <div class="row">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 ">
+          <div class="from-generation">
+            <form class="form-inline">
+
+              <div class="form-group">
+                <select class="form-control" (change)="onChangeDate(selectDate.value)" #selectDate
+                  [disabled]="isLoading">
+                  <option value="today">Today</option>
+                  <option value="yearToDate">YTD (Year to Date)</option>
+                  <option value="lastOneMonth">Last 1 Month</option>
+                  <option value="lastThreeMonth">Last 3 Month</option>
+                  <option value="lastSixMonth">Last 6 Month</option>
+                  <option value="lastOneYear">Last 1 Year</option>
+                  <option value="currentFiscalYear">Current Fiscal Year</option>
+                  <option value="selectDateFromCalender">Custom dates</option>
+                </select>
+              </div>
+              <div class="form-group" *ngIf="IsUserSelectDate">
+
+                From:- <app-datepicker [startDate]='today' [maxDate]='maxFromDate'
+                  (dateChangeEmitter)="onChooseDate($event,'from')"></app-datepicker>
+              </div>
+              <div class="form-group" *ngIf="IsUserSelectDate">
+
+                To:- <app-datepicker [startDate]='today' [maxDate]="today"
+                  (dateChangeEmitter)="onChooseDate($event,'to')" [minDate]="minToDate"></app-datepicker>
+              </div>
+
+              <div class="form-group" *ngIf="IsUserSelectDate">
+                <button class="btn" (click)="goToChooseDate()" [disabled]="isLoading">Go</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="laserReportUI">
+        <div class="row laserReportDetails ">
+          <div class="row no-space retailOrgDetails">
+            <div class="col-md-6 col-lg-7 ">
+              <div class="row">
+                <div class="orgDetails" *ngIf="orgDetails ">
+                  <div class="row">
+                    <div class="col-sm-2" *ngIf="orgDetails.LogoImagePath">
+                      <div class="">
+                        <div class="orgLogoDiv">
+                          <img [src]="orgDetails.LogoImageUrl"
+                            onerror="this.onerror=null;this.src='assets/images/orglogo.jpg';" style="border-radius:50%;"
+                            width="50px" height="50px">
+                        </div>
+                      </div>
+
+                    </div>
+                    <div [ngClass]="{'col-sm-10':orgDetails.LogoImagePath , 'col-sm-12' : !orgDetails.LogoImagePath }">
+                      <div class="">
+                        <h4>{{orgDetails.Name}}</h4>
+                      </div>
+                      <div class="">
+                         <span *ngIf="orgDetails.Address.Address1">,{{orgDetails.Address.Address1}}</span>
+                         <span *ngIf="orgDetails.Address.Address2">,{{orgDetails.Address.Address2}}</span>
+                         <span *ngIf="orgDetails.Address.CityName">,{{orgDetails.Address.CityName}}</span>
+                        </div>
+                      <div class="">
+                        <span *ngIf="orgDetails.Address.DistrictName">{{orgDetails.Address.DistrictName}},</span>
+                        <span *ngIf="orgDetails.Address.StateName">{{orgDetails.Address.StateName}}</span>
+                        <span *ngIf="orgDetails.Address.Pin">-{{orgDetails.Address.Pin}}</span>
+                    </div>
+                      <div class="" *ngIf="orgDetails.GSTNo">GSTNo: {{orgDetails.GSTNo}}</div>
+                      <div class="">Contact No: {{orgDetails.Phone}}</div>
+                      <div class="">Email Id: {{orgDetails.EmailId}}</div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-5">
+
+
+
+
+
+            </div>
+          </div>
+          <div class="transactionDetails">
+            <div class="" *ngIf="purchaseInvoiceReportDetails && !message">
+
+
+              <div class=""
+                *ngIf="purchaseInvoiceReportDetails.lstDateWise && purchaseInvoiceReportDetails.lstDateWise.length">
+                <div class="">
+                  <div class="p-10">
+                    <h3>Purchase Invoice By Date </h3>
+                  </div>
+                  <div class="responsiveTable maxsizeTable">
+                    <table class="table table-hover">
+                      <thead>
+                        <tr>
+
+                          <th scope="col">Invoice No</th>
+                          <th scope="col">Bill No</th>
+                          <th scope="col">Order Id</th>
+                          <th scope="col">Bill Date</th>
+                          <th scope="col">Item</th>
+                          <th scope="col">Supplier Name</th>
+
+                          <th scope="col">TAX</th>
+                          <th scope="col" *ngIf="IsIndTypeJewellery">Nt. Wt.</th>
+                          <th scope="col" *ngIf="IsIndTypeJewellery">Gr. Wt.</th>
+                          <th scope="col">Receive Qty</th>
+                          <th scope="col">Order Qty</th>
+                          <th scope="col">Units</th>
+                          <th scope="col">Unit Price</th>
+
+                          <th scope="col" class="text-right">Total</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let orderDetail of purchaseInvoiceReportDetails.lstDateWise">
+
+                          <td>{{orderDetail.InvoiceNo}}</td>
+                          <td>{{orderDetail.Billno}}</td>
+                          <td>{{orderDetail.orderId}}</td>
+                          <td>{{orderDetail.BillDate | date : 'mediumDate'}}</td>
+                          <td>{{orderDetail.Item}}</td>
+                          <td>{{orderDetail.SupplierName}}</td>
+                          <td><span *ngIf="!orderDetail.Non_GstAmount">{{orderDetail.Gst}}</span>
+                            <span  *ngIf="orderDetail.Non_GstAmount">{{orderDetail.NonGst_Tax}}</span> %</td>
+                          <td *ngIf="IsIndTypeJewellery">{{orderDetail.Net_weight}}</td>
+                          <td *ngIf="IsIndTypeJewellery">{{orderDetail.Gross_weight}}</td>
+                          <td>{{orderDetail.ReceiveQty}}</td>
+                          <td>{{orderDetail.OrderQty}}</td>
+                          <td>{{orderDetail.MetricUnitShortName}}</td>
+                          <td>{{currency}} {{orderDetail.UnitPrice | number : '1.2-2'}}</td>
+
+                          <td class="text-right">
+                            
+                          <div class="t-bold"> {{currency}} {{orderDetail.Total | number : '1.2-2'}}</div>
+                          <div class="" *ngIf="orderDetail.Discount">Discount - {{currency}} {{orderDetail.Discount | number : '1.2-2'}}  </div> 
+                          
+                          </td>
+
+
+                        </tr>
+                        <tr>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td *ngIf="IsIndTypeJewellery"></td>
+                          <td *ngIf="IsIndTypeJewellery"></td>
+                         
+                          <td colspan="3" class="text-right subHeader p-t-30">Taxable:</td>
+                          <td colspan="3" class="text-right subHeader p-t-30">{{currency}} {{purchaseInvoiceReportDetails.SubtotalDetails.TotalTaxableAmt | number : '1.2-2'}} </td>
+                      </tr>
+                      <!-- <tr>
+                        <td></td>
+                        <td ></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                       
+                        <td colspan="3" class="text-right subHeader">Cash Discount:</td>
+                        <td colspan="3" class="text-right subHeader ">- {{currency}} {{purchaseInvoiceReportDetails.SubtotalDetails.Discount_Amount | number : '1.2-2'}}</td>
+                    </tr> -->
+                      <tr>
+                          <td></td>
+                          <td ></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td *ngIf="IsIndTypeJewellery"></td>
+                          <td *ngIf="IsIndTypeJewellery"></td>
+                          <td colspan="3" class="text-right subHeader ">SGST:</td>
+                          <td colspan="3" class="text-right subHeader ">{{currency}} {{purchaseInvoiceReportDetails.SubtotalDetails.SGST_Amount | number : '1.2-2'}} </td>
+                      </tr>
+                      <tr>
+                          <td></td>
+                          <td ></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td *ngIf="IsIndTypeJewellery"></td>
+                          <td *ngIf="IsIndTypeJewellery"></td>
+                          <td colspan="3" class="text-right subHeader ">CGST:</td>
+                          <td colspan="3" class="text-right subHeader ">{{currency}} {{purchaseInvoiceReportDetails.SubtotalDetails.CGST_Amount | number : '1.2-2'}}</td>
+                      </tr>
+                      <tr>
+                          <td></td>
+                          <td ></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td *ngIf="IsIndTypeJewellery"></td>
+                          <td *ngIf="IsIndTypeJewellery"></td>
+                          <td colspan="3" class="text-right subHeader ">IGST:</td>
+                          <td colspan="3" class="text-right subHeader ">{{currency}} {{purchaseInvoiceReportDetails.SubtotalDetails.IGST_Amount | number : '1.2-2'}}</td>
+                      </tr>
+                      <tr>
+                        <td></td>
+                        <td ></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td *ngIf="IsIndTypeJewellery"></td>
+                        <td *ngIf="IsIndTypeJewellery"></td>
+                        <td colspan="3" class="text-right subHeader ">GST:</td>
+                        <td colspan="3" class="text-right subHeader ">{{currency}} {{purchaseInvoiceReportDetails.SubtotalDetails.GST_Amount | number : '1.2-2'}}</td>
+                    </tr>
+                    <tr>
+                      <td></td>
+                      <td ></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td *ngIf="IsIndTypeJewellery"></td>
+                      <td *ngIf="IsIndTypeJewellery"></td>
+                      <td colspan="3" class="text-right subHeader ">TAX:</td>
+                      <td colspan="3" class="text-right subHeader ">{{currency}} {{purchaseInvoiceReportDetails.SubtotalDetails.Tax_Amount | number : '1.2-2'}}</td>
+                  </tr>
+                    <tr>
+                      <td></td>
+                      <td ></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td *ngIf="IsIndTypeJewellery"></td>
+                      <td *ngIf="IsIndTypeJewellery"></td>
+                      <td colspan="3" class="text-right subHeader ">CESS:</td>
+                      <td colspan="3" class="text-right subHeader ">{{currency}} {{purchaseInvoiceReportDetails.SubtotalDetails.Cess_Amount | number : '1.2-2'}}</td>
+                  </tr>
+
+                  
+                  
+                      <tr class="total-row">
+                          <td></td>
+                          <td ></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td *ngIf="IsIndTypeJewellery"></td>
+                          <td *ngIf="IsIndTypeJewellery"></td>
+                          <td colspan="3" class="text-right subHeader p-t-30">Round Off:</td>
+                          <td colspan="3" class="text-right subHeader p-t-30">{{currency}} {{purchaseInvoiceReportDetails.SubtotalDetails.RoundOff | number : '1.2-2'}}</td>
+                      </tr>
+                      <tr class="total-row">
+                          <td></td>
+                          <td ></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td *ngIf="IsIndTypeJewellery"></td>
+                          <td *ngIf="IsIndTypeJewellery"></td>
+                          <td colspan="3" class="text-right subHeader p-t-30">Total:</td>
+                          <td colspan="3" class="text-right subHeader p-t-30">{{currency}} {{purchaseInvoiceReportDetails.SubtotalDetails.Total | number : '1.2-2'}}</td>
+                      </tr>
+
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+              </div>
+              <div class=""
+                *ngIf="purchaseInvoiceReportDetails.lstHSNCOdeWise && purchaseInvoiceReportDetails.lstHSNCOdeWise.length">
+                <div class="">
+                  <div class="p-10">
+                    <h3>Purchase Invoice By HSNCode </h3>
+                  </div>
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+
+                        <th scope="col">HSNCode</th>
+                        <th scope="col">CGST Percentage</th>
+                        <th scope="col">CGST Amount</th>
+                        <th scope="col">SGST Percentage</th>
+                        <th scope="col">SGST Amount</th>
+                        <th scope="col">IGST Percentage</th>
+                        <th scope="col">IGST Amount</th>
+                        <th scope="col">Total Tax</th>
+
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let hsnDetail of purchaseInvoiceReportDetails.lstHSNCOdeWise">
+
+                        <td>{{hsnDetail.HSNCOde}}</td>
+                        <td>{{hsnDetail.CGSTPercentage}}</td>
+                        <td>{{currency}} {{hsnDetail.CGSTAmount | number : '1.2-2'}}</td>
+                        <td>{{hsnDetail.SGSTPercentage}}</td>
+                        <td>{{currency}} {{hsnDetail.SGSTAmount | number : '1.2-2'}}</td>
+                        <td>{{hsnDetail.IGSTPercentage}}</td>
+                        <td>{{currency}} {{hsnDetail.IGSTAmount | number : '1.2-2'}}</td>
+                        <td>{{currency}} {{hsnDetail.GSTAmount | number : '1.2-2'}}</td>
+
+
+                      </tr>
+
+                    </tbody>
+                  </table>
+                </div>
+
+              </div>
+
+              <div class=""
+                *ngIf="purchaseInvoiceReportDetails.lstTransactionWise && purchaseInvoiceReportDetails.lstTransactionWise.length">
+                <div class="">
+                  <div class="p-10">
+                    <h3>Purchase Invoice By Transaction </h3>
+                  </div>
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+
+                        <th scope="col">Invoice No</th>
+                        <th scope="col">Approved Date</th>
+                        <th scope="col">Total Amount</th>
+
+
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let transactionDetail of purchaseInvoiceReportDetails.lstTransactionWise">
+
+                        <td><span *ngIf="transactionDetail.InvoiceNo">{{transactionDetail.InvoiceNo}}</span></td>
+                        <td>{{transactionDetail.Approved_Date | date : 'medium'}}</td>
+                        <td>{{currency}} {{transactionDetail.TotalAmount | number : '1.2-2'}}</td>
+
+
+
+                      </tr>
+
+                    </tbody>
+                  </table>
+                </div>
+
+              </div>
+              <div class=""
+              *ngIf="purchaseInvoiceReportDetails.lstProductWise && purchaseInvoiceReportDetails.lstProductWise.length">
+              <div class="">
+                <div class="p-10">
+                  <h3>Purchase Invoice by Product</h3>
+                </div>
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+
+                      <th scope="col">Name</th>
+                      <th scope="col">Purchase Percentage</th>
+                      <th scope="col" *ngIf="IsIndTypeJewellery">Nt. Wt.</th>
+                      <th scope="col" *ngIf="IsIndTypeJewellery">Gr. Wt.</th>
+                      <th scope="col">Receive Qty</th>
+                      <th scope="col">Purchase Cost</th>
+
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let prodDetail of purchaseInvoiceReportDetails.lstProductWise">
+
+                      <td>{{prodDetail.Name}}</td>
+                      <td>{{prodDetail.SoldPercentage | number : '1.2-2'}} %</td>
+                      <td *ngIf="IsIndTypeJewellery">{{prodDetail.Net_weight}}</td>
+                      <td *ngIf="IsIndTypeJewellery">{{prodDetail.Gross_weight}}</td>
+                      <td>{{prodDetail.Receiveqty}}</td>
+                      <td>{{currency}} {{prodDetail.SoldCost | number : '1.2-2'}}</td>
+
+
+                    </tr>
+
+                  </tbody>
+                </table>
+              </div>
+
+            </div>
+            </div>
+
+            <div class="" *ngIf="message">
+              <div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+                <div class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+                  <p class="alert text-center"><strong>{{message}}</strong></p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</div>

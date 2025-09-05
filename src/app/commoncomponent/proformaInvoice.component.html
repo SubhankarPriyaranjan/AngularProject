@@ -1,0 +1,748 @@
+<div class="box-content">
+  <div class="tab-content">
+    <div role="tabpanel" class="" id="proformaInvoiceDetails">
+      <div class="row  row-top-action  webportal-top">
+        <div class="col-12 col-sm-12 col-md-4">
+          <h2 *ngIf="!transactionDetails">Proforma Invoice Details</h2>
+          <h2 *ngIf="transactionDetails">PROFORMA INVOICE</h2>
+        </div>
+        <div class="col-12 col-sm-12 col-md-8">
+          <div class="form-inline pull-right transaction-detail-btn" *ngIf="transactionDetails">
+
+
+
+            <div class="form-group">
+              <div class="box-search">
+                <button class="btn" title="Return" (click)="closeTransactionDetails()"><i class="las la-undo"></i>
+                  Back</button>
+              </div>
+            </div>
+
+
+            <div class="form-group">
+              <div class="printerOptBox">
+                <div class="dropdown">
+                  <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
+                    <i class="las la-print"></i>Print
+                  </button>
+                  <div class="dropdown-menu">
+                    <a class="dropdown-item" (click)="printInvoice(pageSize.SizeA4,'print')">PrintA4Size</a>
+                    <a class="dropdown-item" (click)="printInvoice(pageSize.SizeA5,'print')">PrintA5Size</a>
+                    <a class="dropdown-item" (click)="printInvoice(pageSize.Size58,'print')">Print58Size</a>
+                    <a class="dropdown-item" (click)="printInvoice(pageSize.SizeA4L,'print')">PrintA4LSize</a>
+
+                  </div>
+                </div>
+              </div>
+              <!--  <button class="btn" title="print" (click)="printInvoice('print')"><i class="las la-print"></i> Print</button> -->
+            </div>
+            <div class="form-group">
+              <!-- <button class="btn" title="export" (click)="printInvoice(pageSize.SizeA4,'download')"> <i
+                  class="las la-download"></i> Download</button> -->
+                  <div class="printerOptBox">
+                    <div class="dropdown">
+                      <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
+                        <i class="las la-print"></i>Download
+                      </button>
+                      <div class="dropdown-menu">
+                        <a class="dropdown-item" (click)="printInvoice(pageSize.SizeA4,'download')">DownloadA4Size</a>
+                        <a class="dropdown-item" (click)="printInvoice(pageSize.SizeA4L,'download')">DownloadA4LSize</a>
+                      </div>
+                    </div>
+                  </div>
+            </div>
+
+
+          </div>
+
+          <div class="" *ngIf="!transactionDetails">
+            <div class="from-generation transaction-select ">
+              <div class=" form-inline pull-right">
+                <div class="form-group">
+                  <div class="box-search">
+                    <input class="form-control inline-form topSerachInput " value="" placeholder="Search Invoice"
+                      type="text" #searchTransaction (keyup)="SearchTransaction(searchTransaction.value)"
+                      [disabled]="isLoading">
+                    <button class="btn-search" (click)="SearchTransaction(searchTransaction.value)"
+                      [disabled]="isLoading"><i class="fa fa-search" aria-hidden="true"></i></button>
+                  </div>
+                </div>
+                <div class="form-group " >
+                  <a class="btn" [routerLink]="['../CreateProformaInvoice']" title="CreateProformaInvoice">
+                    <i class="fa fa-plus" aria-hidden="true"></i>Create Proforma Invoice</a>
+                </div>
+              </div>
+              <div class="form-inline pull-right">
+                <div class="form-group">
+                  <form class="form-inline">
+
+
+                    <div class="form-group">
+
+                      From:- <app-datepicker [startDate]='today' [maxDate]='maxFromDate'
+                        (dateChangeEmitter)="onChooseDate($event,'from')" [IsDisabled]="isLoading"></app-datepicker>
+                    </div>
+                    <div class="form-group">
+
+                      To:- <app-datepicker [startDate]='today' [maxDate]="today"
+                        (dateChangeEmitter)="onChooseDate($event,'to')" [minDate]="minToDate" [IsDisabled]="isLoading">
+                      </app-datepicker>
+                    </div>
+
+                    <div class="form-group">
+                      <div class="box-search">
+                        <button class="btn calender-go-btn" (click)="goToChooseDate()" [disabled]="isLoading">Go</button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+      <div class="row no-space">
+        <div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+          <div *ngIf="message" class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+            <p class="alert"><strong>{{message}}</strong></p>
+          </div>
+        </div>
+        <div class="transactionUI" *ngIf="!transactionDetails && !message">
+          <div class="row no-space">
+            <div class="col-sm-12 col-md-6 col-lg-4 no-space midiumScreenCard"
+              *ngFor="let transaction of pagedItems; let index= index;">
+              <div class="transactions-box ">
+                <div class="transaction-details">
+                  <div class="transaction-leftDiv no-space scroll-vertically">
+                    <p class="no-space">Invoice ID: {{transaction.InvoiceId}} </p>
+                    <p class="no-space" *ngIf="transaction.CompanyName">Company Name: {{transaction.CompanyName}} </p>
+                    <p class="no-space" *ngIf="transaction.RetailerUserId">Retailer ID: {{transaction.RetailerUserId}}
+                    </p>
+                    <p class="no-space" *ngIf="transaction.CustomerId">Customer ID: {{transaction.CustomerId}} </p>
+                    <p class="no-space" *ngIf="transaction.CustomerId || transaction.RetailerUserId">
+                      <span *ngIf="transaction.CustomerId">Customer Name: </span>
+                      <span *ngIf="transaction.RetailerUserId">Retailer Name: </span> {{transaction.RetailerName}}
+                    </p>
+                    <p class="no-space">Date: {{transaction.InvoiceDate | date : 'medium'}}</p>
+                    <p class="no-space">Total Items: {{transaction.Total_Item}}</p>
+                    <p class="no-space">Generated By: {{transaction.DistributerName}}</p>
+
+                  </div>
+                  <div class="transaction-rightDiv no-space">
+                    <div class="transaction-qrcode blue-border-stroke">
+                      <qrcode [qrdata]="transaction.InvoiceId" [size]="100" [level]="'M'" [colordark]="'#111'"
+                        [colorlight]="'#ffe'">
+                      </qrcode>
+
+                    </div>
+
+                  </div>
+                </div>
+                <div class="transaction-balanceDiv">
+                  <div class="row no-space">
+                    <div class="col-sm-10 no-space">
+                      <div class="text-left balanceLeftDiv">Balance: <span><strong>{{currency}}
+                            {{transaction.TotalAmount | number : '1.2-2'}}</strong> </span></div>
+                    </div>
+                    <div class="col-sm-2 no-space">
+                      <div class="text-right link balanceRightDiv " (click)="onClickTransactionDetails(transaction)">
+                        <span class="right-arrow-img">
+                          <img src="assets/images/right-arrow.png" class="img-responsive" width="30px" height="20px">
+                          <!-- <i class="las la-arrow-right"></i> --></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+
+
+              </div>
+            </div>
+          </div>
+          <div class="row no-space  paginationDiv">
+            <ul *ngIf="pager.pages && pager.pages.length" class="pagination">
+              <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+                <a class="page-link" (click)="setPage(1)">First</a>
+              </li>
+              <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+                <a class="page-link" (click)="setPage(pager.currentPage - 1)">Previous</a>
+              </li>
+              <li class="page-item" *ngFor="let page of pager.pages" [ngClass]="{active:pager.currentPage === page}">
+                <a class="page-link" (click)="setPage(page)">{{page}}</a>
+              </li>
+              <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+                <a class="page-link" (click)="setPage(pager.currentPage + 1)">Next</a>
+              </li>
+              <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+                <a class="page-link" (click)="setPage(pager.totalPages)">Last</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="transaction-detailsUI" *ngIf="transactionDetails  && !message">
+          <div class="row">
+            <div class="col-sm-5  ">
+              <div class="orgDetailBox ">
+                <div class="row no-space">
+                  <div class="col-sm-8 no-space text-left">
+                    <div class="row no-space">
+                      <div class="col-sm-2 no-space text-left">
+                        <div class="retailer-left">
+                          <div class="retailerImgDiv">
+                              <img [src]="transactionProductDetails.ImageLogoPathUrl" class="img-responsive"
+                                  style="vertical-align: middle; width: 40px; height: 40px;border-radius: 50%;"
+                                  onerror="this.onerror=null;this.src='assets/images/User_placeholder.jpg';">
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-sm-10 no-space text-left">
+                        <div class="orgDetailLeft no-space">
+                          <p class="no-space"><strong> {{transactionProductDetails.OrgName}}</strong></p>
+                          <p class="no-space" *ngIf="transactionProductDetails.Org_GSTNo && transactionProductDetails.IsTaxable">GST NO:
+                            {{transactionProductDetails.Org_GSTNo}}</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="orgDetailLeft no-space">
+                      <p class="no-space"><strong>TransactionId: {{transactionProductDetails.InvoiceId}}</strong>
+                      </p>
+                      <p class="no-space"><i class="las la-calendar"></i>
+                        {{transactionProductDetails.InvoiceDate | date : 'medium' }}</p>
+                      <p class="no-space">{{transactionProductDetails.OrgAddress.Address1}},
+                        {{transactionProductDetails.OrgAddress.Address2}}</p>
+                      <p class="no-space">
+                        <span *ngIf="transactionProductDetails.OrgAddress.Address1">{{transactionProductDetails.OrgAddress.Address1}},</span>
+                          <span *ngIf="transactionProductDetails.OrgAddress.Address2">{{transactionProductDetails.OrgAddress.Address2}},</span>
+                      </p>
+                      <p class="no-space">
+                        <span *ngIf="transactionProductDetails.OrgAddress.CityName">,{{transactionProductDetails.OrgAddress.CityName}},</span>
+                        <span *ngIf="transactionProductDetails.OrgAddress.DistrictName">{{transactionProductDetails.OrgAddress.DistrictName}},</span>
+                        <span *ngIf="transactionProductDetails.OrgAddress.StateName">{{transactionProductDetails.OrgAddress.StateName}},</span>
+                        <span *ngIf="transactionProductDetails.OrgAddress.CountryName">{{transactionProductDetails.OrgAddress.CountryName}}</span>
+                        <span *ngIf="transactionProductDetails.OrgAddress.Pin">-{{transactionProductDetails.OrgAddress.Pin}}</span>
+                      </p>
+                      <p class="no-space"><span><i class="las la-mobile"></i> {{transactionProductDetails.OrgPhone}} ,
+                        </span><span> <i class="las la-envelope"></i> {{transactionProductDetails.OrgEmail}}</span> </p>
+                      <p class="no-space">Manager: {{transactionProductDetails.DistributerName}}</p>
+                    </div>
+                  </div>
+                  <div class="col-sm-4 no-space text-right">
+                    <div class="orgDetailRight no-space">
+                      <div class="invoiceqrcodeDiv">
+                        <qrcode [qrdata]="transactionProductDetails.InvoiceId" [size]="120" [level]="'M'"
+                          [colordark]="'#111'" [colorlight]="'#ffe'">
+                        </qrcode>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class=""
+                *ngIf="orgDetails.lstBankDetails && orgDetails.lstBankDetails.length">
+
+                <div *ngFor="let bank of orgBankDetailsToShow">
+                  <div class="blue-border-stroke p-10" *ngIf=" bank.IsActive">
+                    <!-- <div class="text-center">
+                      <h4>Organisation Bank Details</h4>
+                    </div> -->
+                    <div class="row">
+                      
+                      <div class="col-sm-8  ">
+                        <div class="text-right">
+                          <h4 style="padding-right: 43px;">Organisation Bank Details</h4>
+                        </div>
+                        </div>
+                        <div class="col-sm-4  ">
+                        <div class="bankdropdown"></div>
+                        <div class="dropdown">
+                          <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
+                          Chose Bank  
+                          </button>
+                          <div class="dropdown-menu">
+                          <a class="dropdown-item " style="color: rgb(49, 23, 23); padding: 10px;" *ngFor="let data of orgBankDetailsToShow"(click)="ChangebankDetails(data)">{{data.Bank_Name}} -- {{data.Account_Number}} </a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="">
+                      <div class="detail-text-div row">
+                        <div class="col-sm-7 ">
+                          <p class="no-space">Bank Name : {{bank.Bank_Name}}</p>
+                        </div>
+                        <div class="col-sm-5 no-space">
+                          <p class="no-space">Account Number : {{bank.Account_Number}}</p>
+                        </div>
+                      </div>
+                      <div class="detail-text-div row">
+                        <div class="col-sm-7 ">
+                          <p class="no-space">Account Holder : {{bank.Account_HolderName}}</p>
+                        </div>
+                        <div class="col-sm-5 no-space">
+                          <p class="no-space">IFSC Code : {{bank.IFSC_Code}}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="m-t-5"
+                *ngIf="orgDetails.lstUPIdetails && orgDetails.lstUPIdetails.length">
+
+                <div *ngFor="let upi of UpiDetailsToShow">
+                  <div class="blue-border-stroke p-10" *ngIf="upi.IsActive">
+
+                    <!-- <div class="text-center">
+                      <h4>UPI Details</h4>
+                    </div> -->
+                    <div class="row">
+                      
+                      <div class="col-sm-8  ">
+                        <div class="text-right">
+                          <h4 style="padding-right: 43px;">UPI Details</h4>
+                        </div>
+                        </div>
+                        <div class="col-sm-4  ">
+                        <div class="bankdropdown"></div>
+                        <div class="dropdown">
+                          <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
+                          Chose UPI 
+                          </button>
+                          <div class="dropdown-menu">
+                          <a class="dropdown-item " style="color: rgb(49, 23, 23); padding: 10px;" *ngFor="let data of UpiDetailsToShow"(click)="ChangeUpiDetails(data)">{{data.UPI_id}} </a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="">
+                      <div class="detail-text-div row">
+                        <div class="col-sm-12 text-center ">
+                       
+                        <p class="no-space f-10">Scan with UPI app to pay</p>
+                          <div class="invoiceqrcodeDiv div-center">
+                            <qrcode [qrdata]="upi.upiIdUrl" [size]="100" [level]="'M'"
+                              [colordark]="'#111'" [colorlight]="'#ffe'">
+                            </qrcode>
+                          </div>
+                          <p class="no-space text-center">{{upi.filerUpiId}}</p>
+                      
+                      </div>
+                    
+                    </div>
+                  </div>
+                </div>
+              </div>
+              </div>
+
+              </div>
+              <div class="retailerBox">
+                <div class="row no-space">
+                  <div class="col-sm-4 no-space">
+                    <div class="retailer-left">
+                      <div class="retailerImgDiv" *ngIf="transactionProductDetails.RetailerUserId">
+                        <img class="img-responsive" title="retailer-img" alt=""
+                          [src]='transactionProductDetails.RetailerImageUrl'
+                          onerror="this.onerror=null;this.src='assets/images/User_placeholder.jpg';">
+                      </div>
+                      <div class="retailerImgDiv" *ngIf="!transactionProductDetails.RetailerUserId">
+                        <img class="img-responsive" title="retailer-img" alt=""
+                          src="assets/images/User_placeholder.jpg">
+                      </div>
+                      <!-- [src]="c.UserImageUrl"  -->
+                    </div>
+                  </div>
+                  <div class="col-sm-8 no-space">
+                    <div class="retailer-right">
+                      <p class="no-space" *ngIf="!transactionProductDetails.CompanyName">
+                        <strong>{{transactionProductDetails.RetailerName}}</strong>
+                      </p>
+                      <div class="t-bold" *ngIf="transactionProductDetails.CompanyName">
+                        {{transactionProductDetails.CompanyName}}</div>
+                      <p class="no-space" *ngIf="transactionProductDetails.CompanyName">
+                        {{transactionProductDetails.RetailerName}}</p>
+                        <p class="no-space" *ngIf="transactionProductDetails.PAN_No && transactionProductDetails.IsTaxable">PAN NO:
+                          {{transactionProductDetails.PAN_No}}</p>
+                      <p class="no-space" *ngIf="transactionProductDetails.Retailer_GSTNo && transactionProductDetails.IsTaxable">GST NO:
+                        {{transactionProductDetails.Retailer_GSTNo}}</p>
+                      <!--     <p class="no-space" *ngIf="transactionProductDetails.OpeningBalance">Opening Balance: <strong>{{transactionProductDetails.OpeningBalance | number : '1.2-2'}}</strong></p> -->
+                      <p class="no-space" *ngIf="transactionProductDetails.RetailerUserId">
+                        <span *ngIf="transactionProductDetails.RetailerAddress.Address1">{{transactionProductDetails.RetailerAddress.Address1}},</span>
+                        <span *ngIf="transactionProductDetails.RetailerAddress.Address2">{{transactionProductDetails.RetailerAddress.Address2}},</span>
+                      </p>
+                      <p class="no-space" *ngIf="transactionProductDetails.RetailerUserId">
+                        <span *ngIf="transactionProductDetails.RetailerAddress.CityName">,{{transactionProductDetails.RetailerAddress.CityName}},</span>
+                          <span *ngIf="transactionProductDetails.RetailerAddress.DistrictName">{{transactionProductDetails.RetailerAddress.DistrictName}},</span>
+                          <span *ngIf="transactionProductDetails.RetailerAddress.StateName">{{transactionProductDetails.RetailerAddress.StateName}},</span>
+                          <span *ngIf="transactionProductDetails.RetailerAddress.CountryName">{{transactionProductDetails.RetailerAddress.CountryName}}</span>
+                          <span *ngIf="transactionProductDetails.RetailerAddress.Pin">-{{transactionProductDetails.RetailerAddress.Pin}}</span>
+                        </p>
+                      <p class="no-space" *ngIf="transactionProductDetails.placeOfSupply && transactionProductDetails.IsTaxable && transactionProductDetails.IsGstType">
+                        Place Of Supply: {{transactionProductDetails.placeOfSupply}}</p>
+                      <p class="no-space"><span><i class="las la-mobile"></i>
+                          {{transactionProductDetails.RetailerMobileNo}} </span> </p>
+                      <p class="no-space" *ngIf="transactionProductDetails.RetailerEmailId"><span> <i
+                            class="las la-envelope"></i>
+                          {{transactionProductDetails.RetailerEmailId}}</span></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="shipAddress blue-border-stroke p-10"
+                *ngIf="transactionProductDetails.ShipAddress && transactionProductDetails.ShipAddress.StateId">
+                <h3>Shipping Address</h3>
+                <div class="">
+                  <div class="">
+                    <div class="t-bold" *ngIf="!transactionProductDetails.CompanyName">
+                      {{transactionProductDetails.RetailerName}}</div>
+                    <div class="t-bold" *ngIf="transactionProductDetails.CompanyName">
+                      {{transactionProductDetails.CompanyName}}</div>
+
+                  </div>
+                  <div *ngIf="transactionProductDetails.ShipAddress.Address1"> {{transactionProductDetails.ShipAddress.Address1}}</div>
+                    <div *ngIf="transactionProductDetails.ShipAddress.Address2">{{transactionProductDetails.ShipAddress.Address2}}</div>
+                    <div>
+                      <span *ngIf="transactionProductDetails.ShipAddress.CityName"><strong>City: </strong>{{transactionProductDetails.ShipAddress.CityName}}</span>
+                      <span *ngIf="transactionProductDetails.ShipAddress.DistrictName"><strong>District: </strong>{{transactionProductDetails.ShipAddress.DistrictName}} ,</span>
+                      <span *ngIf="transactionProductDetails.ShipAddress.StateName"><strong> State: </strong> {{transactionProductDetails.ShipAddress.StateName}}</span>
+
+                    </div>
+                    <div>
+                      <span *ngIf="transactionProductDetails.ShipAddress.CountryName"><strong>Country: </strong>{{transactionProductDetails.ShipAddress.CountryName}}, </span>
+                      <span *ngIf="transactionProductDetails.ShipAddress.Pin != 0"><strong> Pin : </strong> {{transactionProductDetails.ShipAddress.Pin}}</span>
+                     
+                    </div>
+
+                </div>
+              </div>
+
+            </div>
+            <div class="col-sm-7">
+              <div class="productDescriptionDiv blue-border-stroke">
+                <div class="eachproductDetails cart-items">
+                  <div class="row no-space product-title">
+                    <!--   <div class="col-sm-1 no-space"></div> -->
+                    <div [ngClass]="productNameClass()">Name</div>
+
+                    <div class="col-sm-1 no-space text-center" *ngIf="isBrandUI">Brand</div>
+                    <div class="col-sm-1 no-space text-center" *ngIf="isModelNoUI">Mod/Cat No </div>
+                    <div class="col-sm-1 no-space text-center" *ngIf="isColorUI">Color</div>
+                    <div class="col-sm-1 no-space text-center" *ngIf="isSizeUI">Size</div>
+                    <div class="col-sm-1 no-space text-center" *ngIf="isMrpUI">MRP</div>
+                    <div class="col-sm-2 no-space text-center">Rate</div>
+                    <div class="col-sm-2 no-space text-center">Qty</div>
+                    <div class="col-sm-2 no-space text-right" style="padding-right:5px !important">Amount</div>
+                  </div>
+                  <div class="scroll-vertically" style="max-height: 180px; margin:10px 0px 5px;">
+                    <div class="row product-box pointer "
+                      *ngFor="let inventoryProduct of   transactionProductDetails.productDetails; let index=index">
+
+                      <div [ngClass]="productNameClass()" style="padding-right: 5px; ">
+                        <div class="">{{inventoryProduct.ProductName}}</div>
+                        <div class="" *ngIf="inventoryProduct.HSNCode && transactionProductDetails.IsTaxable">HSN Code: {{inventoryProduct.HSNCode}}</div>
+                        <!-- <div class="" *ngIf="inventoryProduct.BatchId"><span class="f-12">Batch/Lot No : {{inventoryProduct.BatchId}}</span></div>
+                        <div class="" *ngIf="inventoryProduct.BatchBarcode"><span class="f-12">Batch Id: {{inventoryProduct.BatchBarcode}}</span></div> -->
+                      </div>
+
+                      <div class="col-sm-1 no-space text-center" *ngIf="isBrandUI">
+                        <div>{{inventoryProduct.BrandName}}</div>
+                       
+                      </div>
+                      <div class="col-sm-1 no-space text-center" *ngIf="isModelNoUI">
+                        <div>{{inventoryProduct.ModelNo}}</div>
+                       
+                      </div>
+                      <div class="col-sm-1 no-space text-center" *ngIf="isColorUI">
+                        <div>{{inventoryProduct.ProductColour}}</div>
+                       
+                      </div>
+                      <div class="col-sm-1 no-space text-center" *ngIf="isSizeUI">
+                        <div>{{inventoryProduct.ProductSize}}</div>
+                      
+                      </div>
+                      
+                      <div class="col-sm-1 no-space text-center" *ngIf="isMrpUI">
+                        <div> {{currency}}{{inventoryProduct.MRP}}</div>
+                      </div>
+
+                      <div class="col-sm-2 no-space text-center">
+                        <div>{{currency}} <span>{{inventoryProduct.Rate | number : '1.2-2'}}</span>
+                        </div>
+                        <div *ngIf="transactionProductDetails.IsTaxable">
+                          <span *ngIf="inventoryProduct.GstTypeId != 4">{{currency}} {{inventoryProduct.GST_Amount |
+                            number : '1.2-2'}}</span>
+                          <span *ngIf="inventoryProduct.GstTypeId == 4">{{currency}} {{inventoryProduct.Tax_Amount |
+                            number : '1.2-2'}}</span>
+                        </div>
+                      </div>
+                 
+                      <div class="col-sm-2 no-space text-center">
+                        <div> {{inventoryProduct.Quantity}}<span *ngIf="inventoryProduct.FreeProdQty > 0">+&nbsp;{{inventoryProduct.FreeProdQty}}&nbsp;fr</span>&nbsp;{{inventoryProduct.MetricUnitShortName}}</div>
+                        <div class="text-right" *ngIf="transactionProductDetails.IsTaxable">
+                          <span *ngIf="inventoryProduct.GstTypeId != 4">@ {{inventoryProduct.GSTPercentage | number :
+                            '1.2-2' }}%</span>
+                          <span *ngIf="inventoryProduct.GstTypeId == 4">@ {{inventoryProduct.NonGstPercentage| number :
+                            '1.2-2' }}%</span>
+                        </div>
+                      </div>
+
+                      <div class="col-sm-2 no-space text-right" style="padding-right:5px !important">
+                        <div>{{currency}} {{inventoryProduct.Amount | number : '1.2-2'}}</div>
+                        <div class="text-right" *ngIf="inventoryProduct.Discount_Amount "><span>Discount- {{currency}}
+                            {{inventoryProduct.Discount_Amount | number : '1.2-2'}}</span></div>
+                      </div>
+                    </div>
+
+
+
+                  </div>
+                  <div class="scroll-vertically" style="max-height: 180px; margin:10px 0px 5px;">
+                    <div class=""
+                      *ngIf="transactionProductDetails.ServiceTypeDetails && transactionProductDetails.ServiceTypeDetails.length">
+                      <div class="t-bold">Additional Charges: </div>
+
+                      <div class="" *ngFor="let service of transactionProductDetails.ServiceTypeDetails; let i = index">
+                        <div class="row no-space">
+
+                          <div class="col-sm-4 no-space text-left">
+                            <div class=""> {{service.Service_Name}}</div>
+                            <div class="descDiv " *ngIf="service.Note">
+                              <div class=""><span class="text-bold">Note: </span>
+                                <span class="">{{service.Note}}</span>
+                              </div>
+
+
+                            </div>
+                          </div>
+                          <div class="col-sm-2 no-space">
+                            <div class="descDiv text-right" *ngIf="transactionProductDetails.IsTaxable"><span
+                                *ngIf="service.GSTPercentage">@{{service.GSTPercentage | number: '1.2-2'}}% </span>
+                            </div>
+                          </div>
+                          <div class="col-sm-3 no-space">
+                            <div class="descDiv text-center" *ngIf="transactionProductDetails.IsTaxable"><span
+                                *ngIf="service.GSTAmount">{{currency}} {{service.GSTAmount | number: '1.2-2'}}</span>
+                            </div>
+                          </div>
+                          <div class="col-sm-3 no-space text-right">
+                            <div class=""> <span class=""> {{currency}} {{service.Cost | number: '1.2-2'}}</span></div>
+
+                          </div>
+
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+
+                <!--         <div class="text-left" *ngIf="selectedProduct && selectedProduct.length"><button [disabled]="isLoading" class="btn " (click)="onClickReturn()">Return</button></div> -->
+
+                <div class="total-box text-right">
+                  <div class="totalTaxCostDiv">
+                    <div class="totalTaxDiv">
+                      <div class=" row">
+                        <div class=" text-left  col-sm-2 subtotal-box">
+                          <span class="pl-2"><strong>Total Item: </strong></span>
+                          <span class="pl-2"> {{ transactionProductDetails?.Total_Item}} </span>
+                          
+                        </div>
+                        <div class=" text-right  col-sm-2 subtotal-box">
+                          <div *ngIf="transactionProductDetails?.IsTaxable">
+                      
+                            <span><strong>Sub Total: </strong></span>
+                            <div>
+                              <span class=""><strong> {{currency}}
+                                  {{transactionProductDetails?.Sub_Total | number : '1.2-2'}}
+                                </strong></span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class=" text-right  col-sm-2 subtotal-box">
+                          <div *ngIf="transactionProductDetails?.IsTaxable">
+                            <span><strong>Item Disc: </strong></span>
+                            <div>
+                              <span class=""><strong> - {{currency}}
+                                  {{transactionProductDetails?.TotalDiscountOnProd | number : '1.2-2'}} </strong></span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class=" col-sm-6">
+                      <div class="total-box-heading">
+                        <div class="subtotal-box" *ngIf="transactionProductDetails.IsTaxable">
+                          <div>
+                            <p> </p>
+                          </div>
+                          <div class="">
+                            <span><strong>Taxable: </strong></span>
+                          </div>
+                          
+                          <div class="cgst-value "
+                            *ngIf="transactionProductDetails.IsGstType && transactionProductDetails.Total_CGST">
+                            <span>CGST: </span>
+                          </div>
+                          <div class="sgst-value"
+                            *ngIf="transactionProductDetails.IsGstType && transactionProductDetails.Total_SGST">
+                            <span>SGST: </span>
+                          </div>
+                          <div class="igst-value"
+                            *ngIf="transactionProductDetails.IsGstType && transactionProductDetails.Total_IGST">
+                            <span>IGST: </span>
+                          </div>
+                          <div class="gst-value" *ngIf="!transactionProductDetails.IsGstType && transactionProductDetails.Total_GST" ><span>GST: </span></div>
+                          <div class="gst-value" *ngIf="transactionProductDetails.IsGstType" ><span>GST: </span></div>
+                          <div class="sgst-value" *ngIf="!transactionProductDetails.IsGstType">
+                            <span>TAX: </span>
+                          </div>
+                          <div class="sgst-value" *ngIf="transactionProductDetails.Total_Cess">
+                            <span>CESS: </span>
+                          </div>
+                          <div class="discount-value" *ngIf="transactionProductDetails?.DiscountOnBill">
+                            <span>Discount on bill: </span>
+                          </div>
+                          <div class="sgst-value">
+                            <span>Round Off: </span>
+                          </div>
+
+                        </div>
+                        <div class="subtotal-box" *ngIf="!transactionProductDetails.IsTaxable">
+                          <div class="">
+                            <span><strong>SubTotal: </strong></span>
+                          </div>
+                          <div class="discount-value" *ngIf="transactionProductDetails?.Total_Discount">
+                            <span>Total Discount: </span>
+                          </div>
+                          <div class="sgst-value">
+                            <span>Round Off: </span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="total-box-price">
+                        <div class="subtotal-box" *ngIf="transactionProductDetails.IsTaxable">
+                          <div>
+                            <p> </p>
+                          </div>
+                          <div class="">
+                            <span class="price subtotal-price"><strong> {{currency}}
+                                {{transactionProductDetails.TotalTaxableAmt | number : '1.2-2'}}
+                              </strong></span>
+                          </div>
+                          
+                          <div class="cgst-value"
+                            *ngIf="transactionProductDetails.IsGstType && transactionProductDetails.Total_CGST">
+                            <span class="price"><strong>{{currency}}
+                                {{transactionProductDetails.Total_CGST | number : '1.2-2'}} </strong></span>
+                          </div>
+                          <div class="sgst-value"
+                            *ngIf="transactionProductDetails.IsGstType && transactionProductDetails.Total_SGST">
+                            <span class="price"><strong>{{currency}}
+                                {{transactionProductDetails.Total_SGST | number : '1.2-2'}} </strong></span>
+                          </div>
+                          <div class="igst-value"
+                            *ngIf="transactionProductDetails.IsGstType && transactionProductDetails.Total_IGST">
+                            <span class="price"><strong>{{currency}}
+                                {{transactionProductDetails.Total_IGST | number : '1.2-2'}} </strong></span>
+                          </div>
+                          <div class="gst-value" *ngIf="!transactionProductDetails.IsGstType && transactionProductDetails.Total_GST"> <span
+                              class="price"><strong>{{currency}}
+                                {{transactionProductDetails.Total_GST | number : '1.2-2'}} </strong></span>
+                          </div>
+                          <div class="gst-value" *ngIf="transactionProductDetails.IsGstType"> <span
+                            class="price"><strong>{{currency}}
+                              {{transactionProductDetails.Total_GST | number : '1.2-2'}} </strong></span>
+                        </div>
+                          <div class="gst-value" *ngIf="!transactionProductDetails.IsGstType"> <span
+                              class="price"><strong>{{currency}}
+                                {{transactionProductDetails.Total_NonGST_Tax | number : '1.2-2'}} </strong></span>
+                          </div>
+                          <div class="gst-value" *ngIf="transactionProductDetails.Total_Cess"> <span
+                              class="price"><strong>{{currency}}
+                                {{transactionProductDetails.Total_Cess | number : '1.2-2'}} </strong></span>
+                          </div>
+                          <div class="discount-value" *ngIf="transactionProductDetails?.DiscountOnBill"> <span class="price"><strong>- {{currency}}
+                            {{transactionProductDetails.DiscountOnBill | number : '1.2-2'}} </strong></span>
+                      </div>
+                          <div class="gst-value"> <span class="price"><strong>{{currency}}
+                            {{transactionProductDetails.Round_OFF | number : '1.2-2'}} </strong></span>
+                         </div>
+
+
+                        </div>
+                        <div class="subtotal-box" *ngIf="!transactionProductDetails.IsTaxable">
+                          <div class="">
+                            <span class="price subtotal-price"><strong> {{currency}}
+                                {{transactionProductDetails.Sub_Total | number : '1.2-2'}}
+                              </strong></span>
+                          </div>
+                          <div class="discount-value" *ngIf="transactionProductDetails?.Total_Discount"> <span class="price"><strong>- {{currency}}
+                                {{transactionProductDetails.Total_Discount | number : '1.2-2'}} </strong></span>
+                          </div>
+                          <div class="gst-value"> <span class="price"><strong>{{currency}}
+                            {{transactionProductDetails.Round_OFF | number : '1.2-2'}} </strong></span>
+                         </div>
+                        </div>
+                      </div>
+                    </div>
+                    </div>
+                    </div>
+                    <div class="totalCostDiv">
+                      <div class="total-box text-right">
+                        <div class="total-box-heading">
+
+                          <div class="total-feild">
+                            <span><strong>Total: </strong></span>
+                          </div>
+                        </div>
+                        <div class="total-box-price">
+                          <div class="total-feild-right">
+                            <span class="price total-price"><strong>{{currency}}
+                                {{transactionProductDetails.TotalAmount | number : '1.2-2'}}
+                              </strong></span>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+
+
+
+
+
+                  </div>
+
+                </div>
+
+              </div>
+
+
+              <div class="">
+                <div class="text-right pull-right p-10">
+                  <div class="signatureImage" *ngIf="transactionProductDetails.SignatureImage">
+                    <img [src]="transactionProductDetails.SignatureImageUrl" class="img-responsive signImage">
+                  </div>
+                  <div class="t-bold f-20">
+                    AUTHORIZED SIGNATORY
+                  </div>
+                </div>
+
+              </div>
+
+
+            </div>
+          </div>
+          <div class="text-left p-10 f-15" *ngIf="transactionProductDetails.OrgReturnPolicy">
+            <div class=""><strong> *Terms & Conditions: </strong> {{transactionProductDetails.OrgReturnPolicy}}</div>
+          </div>
+
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

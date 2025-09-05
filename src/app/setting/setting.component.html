@@ -1,0 +1,86 @@
+<section class="">
+    <div class="">
+        <h2 class="  page-title">Settings</h2>
+      <div class="row justify-content-center">
+    
+        <!-- /.col -->
+        <div class="col-12  col-lg-10 col-xl-8 mx-auto">
+          
+          <div class="card">
+            <div class="card-header p-2">
+              <ul class="nav nav-pills">
+                <li class="nav-item"><a class="nav-link active" href="#general" data-toggle="tab">General</a></li>
+             
+              </ul>
+            </div><!-- /.card-header -->
+            <div class="card-body">
+              <div class="tab-content">
+                   <!-- /.tab-pane -->
+                <div class="active tab-pane" id="general">
+                  <!-- Post -->
+                
+            <div class="list-group mb-5 shadow">
+                <div class="list-group-item">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <strong class="mb-2">Strict Mode</strong>
+                            <span class="badge badge-pill badge-danger" *ngIf="!IsStrictMode">Disabled</span>
+                            <span class="badge badge-pill badge-success" *ngIf="IsStrictMode">Enabled</span>
+                            <p class="text-muted mb-0" *ngIf="!IsStrictMode">User can switch Inventory from flexible  to strict Mode.</p>
+                            <p class="text-muted mb-0" *ngIf="IsStrictMode">User can switch Inventory from strict to flexible Mode.</p>
+                        </div>
+                        <div class="col-auto">
+                          <!-- Default switch -->
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox"  class="custom-control-input" id="strictModeCheckbox" [(ngModel)]="IsStrictMode" (change)="onChangeStrictMode()">
+                                <label class="custom-control-label" for="strictModeCheckbox"  ></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--
+                <div class="list-group-item">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <strong class="mb-2">2FA Authentication</strong>
+                            <span class="badge badge-pill badge-success">Enabled</span>
+                            <p class="text-muted mb-0">Maecenas sed diam eget risus varius blandit.</p>
+                        </div>
+                        <div class="col-auto">
+                            <button class="btn btn-primary btn-sm">Disable</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="list-group-item">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <strong class="mb-2">Activate Pin Code</strong>
+                            <p class="text-muted mb-0">Donec id elit non mi porta gravida at eget metus.</p>
+                        </div>
+                        <div class="col-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="pinCode">
+                                <span class="custom-control-label"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            -->
+            </div>
+                  <!-- /.post -->
+
+                </div>
+    
+                <!-- /.tab-pane -->
+              </div>
+              <!-- /.tab-content -->
+            </div><!-- /.card-body -->
+          </div>
+          <!-- /.card -->
+        </div>
+        <!-- /.col -->
+      </div>
+      <!-- /.row -->
+    </div><!-- /.container-fluid -->
+  </section>
+  <!-- /.content -->

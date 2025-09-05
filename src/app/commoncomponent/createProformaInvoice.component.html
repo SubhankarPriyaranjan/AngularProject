@@ -1,0 +1,1713 @@
+<div class="box-content">
+  <div class="tab-content">
+    <div role="tabpanel" class="" id="billing">
+      <div class="row row-top-action mb-1">
+        <div class="col-12 col-sm-12 col-md-6">
+          <h2>Proforma Invoice</h2>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6">
+          <!-- <div class="pull-right">
+            <span class="">Invoice Date:</span>
+            <span> <input type="date" class="form-control"
+              [(ngModel)]="BillingDetails.TransactionDate" [disabled]="IsCheckout"></span>
+          </div> -->
+        </div>
+
+      </div>
+
+
+      <div class="row no-space">
+        <div class="billingUI">
+          <div class="row no-space  taxableBox" *ngIf="!IsCheckout">
+
+            <ul class="listBox">
+              <li><input id="GST" type="radio" [value]="1" name="invoiceTypes" [(ngModel)]="InvoiceType"
+                  (click)="onChangeIsTaxable($event)"></li>
+              <li> <label for="GST">GST</label></li>
+              <li> <input id="NON_GST" type="radio" [value]="2" name="invoiceTypes" [(ngModel)]="InvoiceType"
+                  (click)="onChangeIsTaxable($event)"></li>
+              <li> <label for="NON_GST">NON GST</label></li>
+              <li> <input id="NON_TAXABLE" type="radio" [value]="3" name="invoiceTypes" [(ngModel)]="InvoiceType"
+                  (click)="onChangeIsTaxable($event)"></li>
+              <li> <label for="NON_TAXABLE">NON TAXABLE</label></li>
+            </ul>
+          </div>
+          <div class="row no-space">
+
+            <!-- <div class="col-lg-3 col-md-6 col-sm-12 col-12 no-space">
+              <div class="billing1-box billing-box-shadow">
+
+                <div class="billing1-header billing-header">
+                  <span>Most Recent</span>
+                </div>
+
+                <div class="billing1-body">
+                  <div class="text-center future-div">New Feature coming soon!!</div> -->
+                  <!--
+                    <div class="scroll-vertically billing1-items">
+                      <div class="row no-space billing1-item">
+                        <div class="col-sm-3 no-space">
+                          <div class="bill1-item-imgBox">
+                            <div class="bill1-item-img"><img src="assets/images/1.jpg"></div>
+                          </div>
+                        </div>
+  
+                        <div class="col-sm-9 no-space">
+                          <div class="bill1-item-details">
+                            <div class="card-item-title"><span><strong>Brat 4 26 Backpack</strong> </span></div>
+                            <div class="bill1-item-price"><span><strong>Price: Rs 300</strong></span></div>
+                          </div>
+                        </div>
+  
+                      </div>
+                      <div class="row no-space billing1-item">
+                        <div class="col-sm-3 no-space">
+                          <div class="bill1-item-imgBox">
+                            <div class="bill1-item-img"><img src="assets/images/1.jpg"></div>
+                          </div>
+                        </div>
+  
+                        <div class="col-sm-9 no-space">
+                          <div class="bill1-item-details">
+                            <div class="card-item-title"><span><strong>Brat 4 26 Backpack</strong> </span></div>
+                            <div class="bill1-item-price"><span><strong>Price: Rs 300</strong></span></div>
+                          </div>
+                        </div>
+  
+                      </div>
+                      <div class="row no-space billing1-item">
+                        <div class="col-sm-3 no-space">
+                          <div class="bill1-item-imgBox">
+                            <div class="bill1-item-img"><img src="assets/images/1.jpg"></div>
+                          </div>
+                        </div>
+  
+                        <div class="col-sm-9 no-space">
+                          <div class="bill1-item-details">
+                            <div class="card-item-title"><span><strong>Brat 4 26 Backpack</strong> </span></div>
+                            <div class="bill1-item-price"><span><strong>Price: Rs 300</strong></span></div>
+                          </div>
+                        </div>
+  
+                      </div>
+                      <div class="row no-space billing1-item">
+                        <div class="col-sm-3 no-space">
+                          <div class="bill1-item-imgBox">
+                            <div class="bill1-item-img"><img src="assets/images/1.jpg"></div>
+                          </div>
+                        </div>
+  
+                        <div class="col-sm-9 no-space">
+                          <div class="bill1-item-details">
+                            <div class="card-item-title"><span><strong>Brat 4 26 Backpack</strong> </span></div>
+                            <div class="bill1-item-price"><span><strong>Price: Rs 300</strong></span></div>
+                          </div>
+                        </div>
+  
+                      </div>
+                      <div class="row no-space billing1-item">
+                        <div class="col-sm-3 no-space">
+                          <div class="bill1-item-imgBox">
+                            <div class="bill1-item-img"><img src="assets/images/1.jpg"></div>
+                          </div>
+                        </div>
+  
+                        <div class="col-sm-9 no-space">
+                          <div class="bill1-item-details">
+                            <div class="card-item-title"><span><strong>Brat 4 26 Backpack</strong> </span></div>
+                            <div class="bill1-item-price"><span><strong>Price: Rs 300</strong></span></div>
+                          </div>
+                        </div>
+  
+                      </div>
+  
+                      <div class="row no-space billing1-item">
+                        <div class="col-sm-3 no-space">
+                          <div class="bill1-item-imgBox">
+                            <div class="bill1-item-img"><img src="assets/images/1.jpg"></div>
+                          </div>
+                        </div>
+  
+                        <div class="col-sm-9 no-space">
+                          <div class="bill1-item-details">
+                            <div class="card-item-title"><span><strong>Brat 4 26 Backpack</strong> </span></div>
+                            <div class="bill1-item-price"><span><strong>Price: Rs 300</strong></span></div>
+                          </div>
+                        </div>
+  
+                      </div>
+                      <div class="row no-space billing1-item">
+                        <div class="col-sm-3 no-space">
+                          <div class="bill1-item-imgBox">
+                            <div class="bill1-item-img"><img src="assets/images/1.jpg"></div>
+                          </div>
+                        </div>
+  
+                        <div class="col-sm-9 no-space">
+                          <div class="bill1-item-details">
+                            <div class="card-item-title"><span><strong>Brat 4 26 Backpack</strong> </span></div>
+                            <div class="bill1-item-price"><span><strong>Price: Rs 300</strong></span></div>
+                          </div>
+                        </div>
+  
+                      </div>
+                    </div>
+                  -->
+                <!-- </div>
+
+                <div class="billing1-down">
+                  <div class="billing1-down-header billing-header">
+                    <span>Most Popular</span>
+                  </div>
+                  <div class="text-center future-div">New Feature coming soon!!</div> -->
+                  <!--
+                    <div #imgSlideBox>
+                      <div class="row no-space">
+                        <div *ngFor="let item of pagedItems; let i= index" class="col-12 col-sm-6 no-space">
+                          <div class="itemSlide">
+  
+                            <div>
+                              <div class="billing1-down-body">
+                                <div class="bill1-item-imgBox">
+                                  <div class="bill1-item-img">
+                                    <img src="assets/images/1.jpg">
+                                  </div>
+                                </div>
+                                <div class="billing1-down-details"><span>Brat 4 26 Backpack</span></div>
+                                <div class="billing1-down-price"><span>Price: Rs {{item}}</span></div>
+                              </div>
+                            </div>
+  
+                          </div>
+                        </div>
+                      </div>
+  
+                      <button class="btn-display-left billing1-slider-btn"
+                        (click)="setPage(pager.currentPage - 1)">&#10094;</button>
+                      <button class="btn-display-right billing1-slider-btn"
+                        (click)="setPage(pager.currentPage + 1)">&#10095;</button>
+                    </div>
+                  -->
+                <!-- </div>
+
+
+
+              </div>
+
+            </div> -->
+            <div class="col-lg-4 col-md-6 col-sm-12 col-12 no-space" tabindex="-1" #secondTourDiv>
+              <div class="billing-box-shadow billing2-box">
+                <div class="billing2-header billing-header"><span>Last Selected</span></div>
+                <div class="billing2-box-body">
+                  <div class="billing2-upper-item  scroll-vertically" *ngIf="IsItemSelected">
+                    <div class="row no-space">
+                      <div class="col-sm-4 no-space">
+                        <div class="item-img-box">
+                          <div class="item-img"><img [src]="lastSelectedItem.ProductImageUrl"
+                              onerror="this.onerror=null;this.src='assets/images/Product_placeholder.jpg';"
+                              height="60px" width="60px">
+                            <div class="item-imgId"><strong>{{lastSelectedItem.ProductCode}}</strong></div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-sm-8 no-space">
+                        <div class="item-details">
+                          <div class="card-item-title"><span>{{lastSelectedItem.ProductName}}</span></div>
+                          <div class="" *ngIf="lastSelectedItem.HSNCode  && BillingDetails.IsTaxable">HSNCode: {{lastSelectedItem.HSNCode}}</div>
+                          <div class="card-item-desc">
+                            <div *ngIf="lastSelectedItem.ProductDesc" class="">
+                              <div class="desc-text-overflow-ellipsis" #detailDiv1>
+                                <span>{{lastSelectedItem.ProductDesc}}</span>
+                              </div>
+                              <div
+                                [ngClass]="[!(lastSelectedItem.ProductDesc && lastSelectedItem.ProductDesc.length > 100) ? 'none' : '']">
+                                <a href="javascript:void(0)" (click)="readMoreOfLastSelectedProd()" class="readMoreDiv"
+                                  style="color:#8035ca;" #readMoreDiv1>Read More...</a>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="item-price"><strong>Price: {{currency}} <span
+                                *ngIf="IsInclusive">{{lastSelectedItem.Rate | number : '1.2-2'}}</span>
+                              <span *ngIf="!IsInclusive">{{lastSelectedItem.Base_Rate | number :
+                                '1.2-2'}}</span></strong></div>
+                        </div>
+
+                      </div>
+
+                    </div>
+                  </div>
+                  <div class="searchBtn">
+                    <button type="button" class="btn btn-primary hide" data-toggle="modal" data-target="#tour1"
+                      data-backdrop="static" #tour1StartBtn>
+                    </button>
+                  </div>
+                  <!--
+                    <div class="searchBtn">
+  
+                    <button class="searchProByImage"data-toggle="modal" data-target="#SearchProducts" #searchProductBtn [disabled]="!IsSearchProduct" data-backdrop="static">
+                        Search by Image</button>
+                    </div>
+                  -->
+
+                  <div class=" searchInput">
+                    <input type="search" placeholder="Search product by name/code"
+                      (keyup)="searchInventoryProducts()" [disabled]="IsCheckout" [(ngModel)]="searchTerm">
+                    <button class="no-space btn1 insideInputBtn"><i class="fa fa-microphone"
+                        aria-hidden="true"></i></button>
+                    <button class="no-space btn2 insideInputBtn"><i class="fa fa-search"
+                        aria-hidden="true"></i></button>
+                  </div>
+
+
+                  <div class="billing2-box-items scroll-vertically">
+                    <div class="billing2-item " *ngFor="let item of inventorySearchProductList; let i= index">
+                      <div class="row no-space pointer" (click)="addItemToCart(item)">
+                        <div class="col-sm-4 no-space">
+                          <div class="item-img-box">
+                            <div class="item-img"><img [src]="item.ProductImageUrl"
+                                onerror="this.onerror=null;this.src='assets/images/Product_placeholder.jpg';"
+                                height="60px" width="60px">
+                              <!-- <div class="item-imgId">{{item.ProductCode}}</div> -->
+                            </div>
+
+
+                          </div>
+                        </div>
+
+                        <div class="col-sm-8 no-space">
+                          <div class="item-details">
+                            <div class="card-item-title"><span>{{item.ProductName}}</span></div>
+                            <div class="f-12">ProductCode: {{item.ProductCode}}</div>
+                            <!-- <div class="" *ngIf="item.BatchId"><span class="f-12">Batch/Lot No : {{item.BatchId}}</span></div>
+                            <div class="" *ngIf="item.BatchBarcode"><span class="f-12">Batch Id: {{item.BatchBarcode}}</span></div> -->
+                            <div class="" *ngIf="item.MetricUnitShortName"><span class="f-12">Unit: {{item.MetricUnitShortName}}</span></div>
+                            <div class="" *ngIf="item.HSNCode  && BillingDetails.IsTaxable">HSNCode: {{item.HSNCode}}</div>
+                            <div class="card-item-desc">
+                              <div>
+                                <div *ngIf="item.ProductDesc" class="desc-text-overflow-ellipsis" #detailDiv>
+                                  <span>{{item.ProductDesc}}</span>
+                                </div>
+                                <div [ngClass]="[!(item.ProductDesc && item.ProductDesc.length > 100) ? 'none' : '']">
+                                  <a href="javascript:void(0)" (click)="readMore(i)" class="readMoreDiv"
+                                    #readMoreDiv>Read More...</a>
+                                </div>
+                              </div>
+
+                            </div>
+                            <div class="item-price t-bold">Sale Price: {{currency}}
+                              <span *ngIf="IsInclusive">{{item.Sale_Price | number : '1.2-2'}}</span>
+                              <span *ngIf="!IsInclusive">{{item.Sale_BasePrice | number : '1.2-2'}}</span>
+                            </div>
+                            <!--   <div class="item-price"><strong>MRP: {{currency}} {{item.MRP | number : '1.2-2'}}</strong></div> -->
+                          </div>
+
+                        </div>
+
+                      </div>
+                    </div>
+                    <div *ngIf="(searchInventoryMessage && !inventorySearchProductList.length)">
+                      <div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+                          <p class="alert"><strong>{{searchInventoryMessage}}</strong></p>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+
+            <div class="col-lg-8 col-md-6 col-sm-12 col-12 no-space" tabindex="-1" #firstTourDiv>
+              <button data-toggle="modal" class="hide" data-target="#tour2" data-backdrop="static"
+                #tour2StartBtn></button>
+              <div class="billing-box-shadow billing3-box">
+                <div style="margin:10px">
+                  <div class="" *ngIf="!IsCheckout">
+                    <div class="row">
+                      <div class="col-sm-8">
+                        <ul class="listBox">
+                          <li> <input id="b2c" type="radio" [value]="2" name="customer" [(ngModel)]="CustomerType"
+                            (change)="onChangeCustomerType()"></li>
+                        <li> <label for="b2c">B2C Customer</label></li>
+                          <li><input id="b2b" type="radio" [value]="1" name="customer" [(ngModel)]="CustomerType"
+                              (change)="onChangeCustomerType()"></li>
+                          <li> <label for="b2b">B2B Customer</label></li>                
+                        </ul>
+                      </div>
+                      <div class="col-sm-4" *ngIf="(RetailorDetails || CustomerDetails)">
+                      <div class="" *ngIf="InvoiceType == 1">
+                        Place Of Supply<select class="form-control drp-wid" id="StateId" name="StateId"
+                          (change)="onChangePlaceOfSupply()" [disabled]="RetailorDetails" placeholder="Select State"
+                          [(ngModel)]="placeOfSupplyId">
+                          <option disabled hidden>State
+                          </option>
+                          <option *ngFor="let s of StatesforPlaceofSupply" [ngValue]="s.Id">
+                            {{s.Name}}
+                          </option>
+                        </select>
+                      </div>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-sm-4">
+                        <div class="pull-left">
+                          <ul class="listBox">
+                            <li class="text-right"><input id="inclusive" type="checkbox" class="shipToCheckbox"
+                                name="inclusive" [disabled]="!IsTaxable" [(ngModel)]="IsInclusive"
+                                (change)="onChangeInclusive()"></li>
+                            <li class="text-right"> <label for="inclusive">Tax Inclusive</label></li>
+                          </ul>
+                        </div>
+
+                      </div>
+                      <div class="col-sm-8">
+                        <div class="pull-right">
+                          <ul class="listBox">
+                            <li><input id="shipTo" type="checkbox" class="shipToCheckbox" name="shipTo"
+                                [(ngModel)]="IsShipAdd" (change)="onClickShipAddress()"></li>
+                            <li> <label for="shipTo">Different Shipping Address</label></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+
+                    <button class="btn" data-target="#model-shipAddress" data-toggle="modal" title="ADD"
+                      data-backdrop="static" (click)="openShipAddModel()" #addShipAddBtn hidden></button>
+                  </div>
+                  <div class="" *ngIf="CustomerType === BillingUserType.Retailer">
+                    <div class="" *ngIf="!IsCheckout">
+                      <div class=" searchInput">
+                        <input type="search" placeholder="Search Retailer  " (keyup)="searchRetailer(retailorId.value)"
+                          #retailorId>
+                        <button class="no-space insideInputBtn btn1 "><i class="fa fa-microphone"
+                            aria-hidden="true"></i></button>
+                        <button class="no-space insideInputBtn btn2" (click)="searchRetailer(retailorId.value)"><i
+                            class="fa fa-search" aria-hidden="true"></i></button>
+                      </div>
+                    </div>
+
+
+                    <div *ngIf="isflag && !IsCheckout" class="supplier-search-box"
+                      style=" position:relative!important; width:95% !important; max-height: 180px !important;">
+                      <div class="listSearch" *ngIf="!searchRetailerMessage">
+                        <div class="supplier-list" *ngFor="let user of SearchRetailersDetails">
+                          <a (click)="onSelectRetailer(user)">
+                            <div class="rowSearch">
+                              <div class="column1" style="color: #0a76ca;">
+                                <img [src]="user.UserImageUrl"
+                                  onerror="this.onerror=null;this.src='assets/images/User_placeholder.jpg';">
+                              </div>
+                              <div class="column2" style="color: #0a76ca;">
+                                <div class="" *ngIf="user.CompanyName">
+                                  <div class="">
+                                    <h5>{{user.CompanyName}}</h5>
+                                  </div>
+                                  <div class="">{{user.FirstName}} {{user.MiddleName}} {{user.LastName}}</div>
+                                </div>
+                                <div class="" *ngIf="!user.CompanyName">
+                                  <div class="">
+                                    <h5>{{user.FirstName}} {{user.MiddleName}} {{user.LastName}}</h5>
+                                  </div>
+                                </div>
+                                <p *ngIf="user.GSTNo && BillingDetails.IsTaxable">GST NO: {{user.GSTNo}}</p>
+                                <p><i class="fa fa-map-marker" aria-hidden="true"></i> {{user.Address.StateName}}</p>
+                                <p><i class="fa fa-phone-square" aria-hidden="true"></i> {{user.Mobile}} </p>
+                                <p *ngIf="user.EmailId"><i class="fa fa-envelope-o" aria-hidden="true"></i> {{user.EmailId}} </p>
+
+                              </div>
+                              <div class="column3" style="color: #0a76ca;">
+                                <h6>{{user.UserId}}</h6>
+                              </div>
+                            </div>
+                          </a>
+                        </div>
+                        <div class="p-10 text-center">
+                          <button data-dismiss="modal" data-target="#model-edit-user" data-toggle="modal" title="ADD"
+                            data-backdrop="static" (click)="addUserChildComRef.openAddUser()">Add Retailer</button>
+                        </div>
+                      </div>
+                      <div class="" *ngIf="searchRetailerMessage">
+                        <div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+                          <div class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+                            <p class="alert"><strong>{{searchRetailerMessage}}</strong></p>
+
+                          </div>
+                        </div>
+                      </div>
+                      <div class="p-10 text-center" *ngIf="searchRetailerMessage === 'No Data Available' ">
+                        <button data-dismiss="modal" data-target="#model-edit-user" data-toggle="modal" title="ADD"
+                          data-backdrop="static" (click)="addUserChildComRef.openAddUser()">Add Retailer</button>
+                      </div>
+                    </div>
+
+                    <div class="row no-space billing3-address scroll-vertically"
+                      *ngIf="(IsRetailerData && RetailorDetails)">
+                      <div class="col-sm-3 no-space">
+                        <div class="billing3-person-imgBox">
+                          <div class="person-img">
+                            <img [src]="RetailorDetails.UserImageUrl"
+                              onerror="this.onerror=null;this.src='assets/images/User_placeholder.jpg';">
+                          </div>
+                          <div class="text-center">{{RetailorDetails.UserId}}</div>
+                        </div>
+                      </div>
+
+                      <div class="col-sm-9 no-space">
+                        <div class="billing3-person-details">
+                          <div class="card-item-title">
+                            <div class="" *ngIf="!RetailorDetails.CompanyName">
+                              <span>{{RetailorDetails.FirstName | uppercase}}</span>
+                              <span> {{RetailorDetails.MiddleName | uppercase}}</span>
+                              <span> {{RetailorDetails.LastName | uppercase}}</span>
+                            </div>
+                            <div class="" *ngIf="RetailorDetails.CompanyName">{{RetailorDetails.CompanyName}}</div>
+                          </div>
+                          <div class="person-add-details">
+                            <div class="" *ngIf="RetailorDetails.CompanyName">
+                              <span>{{RetailorDetails.FirstName | uppercase}}</span>
+                              <span> {{RetailorDetails.MiddleName | uppercase}}</span>
+                              <span> {{RetailorDetails.LastName | uppercase}}</span>
+                            </div>
+                            <div class="" *ngIf="RetailorDetails.GSTNo && BillingDetails.IsTaxable"><strong>GST No:
+                              </strong><span>{{RetailorDetails.GSTNo}}</span></div>
+                            <div class="person-add1">
+                              <span *ngIf="RetailorDetails.Address.Address1">{{RetailorDetails.Address.Address1 | uppercase}},</span>
+                            <span *ngIf="RetailorDetails.Address.Address2">{{RetailorDetails.Address.Address2 | uppercase}},</span>
+                            </div>
+                            <div class="person-add2">
+                              <span >{{RetailorDetails.Address.CountryName}},</span>
+                            <span *ngIf="RetailorDetails.Address.StateName">{{RetailorDetails.Address.StateName}},</span>
+                              <span *ngIf="RetailorDetails.Address.CityName">{{RetailorDetails.Address.CityName | uppercase}},</span>
+                            <span *ngIf="RetailorDetails.Address.DistrictName"> {{RetailorDetails.Address.DistrictName | uppercase}},</span>
+                            <span *ngIf="RetailorDetails.Address.Pin ">-{{RetailorDetails.Address.Pin}},</span>
+                            </div>
+                            <div class="person-mob"><span><i class="fa fa-phone-square" aria-hidden="true"></i>
+                                {{RetailorDetails.Mobile}}</span></div>
+                            <div class="person-mail" *ngIf="RetailorDetails.EmailId"><span><i class="fa fa-envelope-o" aria-hidden="true"></i>
+                                {{RetailorDetails.EmailId|lowercase}}</span></div>
+                          </div>
+                        </div>
+
+                      </div>
+
+                    </div>
+                  </div>
+                  <div class="" *ngIf="CustomerType === BillingUserType.Custmer">
+                    <div class=" searchInput" *ngIf="!IsCheckout">
+                      <input type="search" placeholder="Search Customer  " [(ngModel)]="customerSearchTerm" (keyup)="searchCustomer()">
+                      <button class="no-space insideInputBtn btn1 "><i class="fa fa-microphone"
+                          aria-hidden="true"></i></button>
+                      <button class="no-space insideInputBtn btn2" (click)="searchCustomer()"><i class="fa fa-search"
+                          aria-hidden="true"></i></button>
+                    </div>
+                    <div>
+                      <div *ngIf="IsCustomerSearch && !IsCheckout" class="supplier-search-box"
+                        style=" position:relative!important; width:95% !important; max-height: 180px !important;">
+                        <div class="listSearch" *ngIf="!searchCustomerMessage">
+                          <div class="supplier-list" *ngFor="let user of searchCustomerDetails">
+                            <a (click)="onSelectCustomer(user)">
+                              <div class="rowSearch">
+                                <div class="column1" style="color: #0a76ca;">
+                                  <img src="assets/images/User_placeholder.jpg">
+                                </div>
+                                <div class="column2" style="color: #0a76ca;">
+                                  <h5>{{user.FirstName}} {{user.LastName}}</h5>
+                                  <p *ngIf="user.PAN_No && BillingDetails.IsTaxable">PAN No: {{user.PAN_No}}</p>
+                                  <p *ngIf="user.GSTNo && BillingDetails.IsTaxable">GST No: {{user.GSTNo}}</p>
+                                  <p><i class="fa fa-phone-square" aria-hidden="true"></i> {{user.Mobile_No}} </p>
+                                  <p *ngIf="user.EMail"><i class="fa fa-envelope-o" aria-hidden="true"></i>
+                                    {{user.EMail}} </p>
+                                </div>
+
+                              </div>
+                            </a>
+                          </div>
+                          <div class="p-10 text-center">
+                            <button class="btn" data-target="#add-customer" data-toggle="modal" title="ADD"
+                              data-backdrop="static" (click)="openCustomerModel()" #addCustomerModalBtn> Add
+                              Customer</button>
+                          </div>
+                        </div>
+
+                        <div class="row" style="width: 100%;" *ngIf="searchCustomerMessage">
+                          <div class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+                            <p class="alert" style="font-size:20px; color: #721c24;">
+                              <strong>{{searchCustomerMessage}}</strong>
+                            </p>
+                            <div class="p-10 text-center">
+                              <button class="btn" data-target="#add-customer" data-toggle="modal" title="ADD"
+                                data-backdrop="static" (click)="openCustomerModel()" #addCustomerModalBtn> Add
+                                Customer</button>
+                            </div>
+                          </div>
+                        </div>
+
+
+
+                      </div>
+                      <div class="row no-space billing3-address scroll-vertically"
+                        *ngIf="(IsCustomerData && CustomerDetails)">
+                        <div class="col-sm-3 no-space">
+                          <div class="billing3-person-imgBox">
+                            <div class="person-img">
+                              <img src="assets/images/User_placeholder.jpg">
+                            </div>
+
+                          </div>
+                        </div>
+
+                        <div class="col-sm-9 no-space">
+                          <div class="billing3-person-details">
+                            <div class="card-item-title">
+                              <div class="">
+                                <span>{{CustomerDetails.FirstName | uppercase}}</span>
+
+                                <span> {{CustomerDetails.LastName | uppercase}}</span>
+                              </div>
+
+                            </div>
+                            <div class="person-add-details">
+
+                              <div class="" *ngIf="CustomerDetails.PAN_No && BillingDetails.IsTaxable"><strong>PAN No:
+                                </strong><span>{{CustomerDetails.PAN_No}}</span></div>
+                              <div class="" *ngIf="CustomerDetails.GSTNo && BillingDetails.IsTaxable"><strong>GST No:
+                                </strong><span>{{CustomerDetails.GSTNo}}</span></div>
+
+
+                              <div class="person-mob"><span><i class="fa fa-phone-square" aria-hidden="true"></i>
+                                  {{CustomerDetails.Mobile_No}}</span></div>
+                              <div class="person-mail" *ngIf="CustomerDetails.EMail"><span><i class="fa fa-envelope-o"
+                                    aria-hidden="true"></i>
+                                  {{CustomerDetails.EMail |lowercase}}</span></div>
+                            </div>
+                          </div>
+
+                        </div>
+
+                      </div>
+
+
+
+                    </div>
+                  </div>
+
+                  <div class="row no-space billing3-address scroll-vertically" *ngIf="IsCheckout && orgDetails">
+
+
+                    <div class="col-sm-9 no-space">
+                      <div class="billing3-person-details org-details">
+                        <div class="card-item-title">
+                          <span>{{orgDetails.Name}}</span>
+                        </div>
+                        <div class="medium-text">InvoiceId: {{BillTransactionDetails.TransactionId}}</div>
+                        <div><span><i class="fa fa-calendar"
+                              aria-hidden="true"></i></span><span>{{BillTransactionDetails.TransactionDate | date :
+                            'medium'}}</span>
+                        </div>
+                        <div class="">Manager: {{managerName}}</div>
+                        <div class="person-add-details">
+                          <div class="person-add1">
+                            <span *ngIf="orgDetails.Address.Address1">{{orgDetails.Address.Address1 | uppercase}},</span>
+                            <span *ngIf="orgDetails.Address.Address2 ">{{orgDetails.Address.Address2 | uppercase}},</span>
+                          </div>
+                          <div class="person-add2">
+                            <span *ngIf="orgDetails.Address.CountryName">{{orgDetails.Address.CountryName}},</span>
+                            <span *ngIf="orgDetails.Address.StateName">{{orgDetails.Address.StateName}},</span>
+                            <span *ngIf="orgDetails.Address.CityName">{{orgDetails.Address.CityName | uppercase}},</span>
+                            <span *ngIf="orgDetails.Address.DistrictName"> {{orgDetails.Address.DistrictName | uppercase}},</span>
+                            <span *ngIf="orgDetails.Address.Pin">-{{orgDetails.Address.Pin}},</span>
+                          </div>
+                          <div class="person-mob"><span><i class="fa fa-phone-square" aria-hidden="true"></i>
+                              {{orgDetails.Phone}}</span></div>
+                          <div class="person-mail" *ngIf="orgDetails.EmailId"><span><i class="fa fa-envelope-o" aria-hidden="true"></i>
+                              {{orgDetails.EmailId|lowercase}}</span></div>
+                        </div>
+                      </div>
+
+                    </div>
+                    <div class="col-sm-3 no-space">
+                      <div class="billing3-person-imgBox">
+                        <div class="person-img qrcodeBox">
+                          <qrcode [qrdata]="BillTransactionDetails.TransactionId" [size]="80" [level]="'M'"
+                            [colordark]="'#111'" [colorlight]="'#ffe'"></qrcode>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="all-items-summary cart-items">
+                    <div class="row no-space billing3-table-header text-left"
+                      *ngIf="((IsItemSelected && BillingItems.length) || SelectedServices.length)">
+                      <div [ngClass]="productNameClass()">
+                        <div class="item-desc-header">
+                          <span>
+                            Name
+                          </span>
+                        </div>
+                      </div>
+                      <div class="col-sm-1 no-space" *ngIf="isBrandUI">
+                        <div class="item-desc-header" >
+                          <span>
+                           Brand
+                          </span>
+                        </div>
+                      </div>
+                      <div class="col-sm-1 no-space" *ngIf="isModelNoUI">
+                        <div class="item-desc-header" >
+                          <span>
+                            Mod/Cat No
+                          </span>
+                        </div>
+                      </div>
+                      <div class="col-sm-1 no-space" *ngIf="isColorUI">
+                        <div class="item-desc-header" >
+                          <span>
+                           Color
+                          </span>
+                        </div>
+                      </div>
+                      <div class="col-sm-1 no-space" *ngIf="isSizeUI">
+                        <div class="item-desc-header" >
+                          <span>
+                            Size
+                          </span>
+                        </div>
+                      </div>
+                      <div class="col-sm-1 no-space" *ngIf="isMrpUI">
+                        <div class="item-desc-header" >
+                          <span>
+                            MRP({{currency}}) 
+                          </span>
+                        </div>
+                      </div>
+                      <div class="col-sm-2 no-space text-center">
+                        <div class="item-desc-header">
+                          <span>
+                            Rate({{currency}})
+                          </span>
+                        </div>
+                      </div>
+                      <div class="col-sm-2 no-space text-center">
+                        <div class="item-qty-header ">
+                          <span>
+                            Qty
+                          </span>
+                        </div>
+
+                      </div>
+
+                      <!--
+                      </div>
+                      <div class="col-sm-2 no-space">
+                        <div class="item-rate-header text-center">
+                          <span>Rate</span>
+                        </div>
+  
+                      </div>
+                    -->
+                      <div class="col-sm-2 no-space">
+                        <div class="item-amount-header text-right">
+                          <span>
+                            Amount({{currency}})
+                          </span>
+                        </div>
+
+                      </div>
+
+
+                    </div>
+                    <div class="billing3-table-body text-left scroll-vertically itemServicesBillingDiv"
+                      *ngIf="IsItemSelected && BillingItems.length">
+
+                      <div class="row no-space bill-item" *ngFor="let item of BillingItems; let index=index">
+                        <!--  (onLongPress)="onLongPressBillingItem(index)" long-press -->
+                        <div [ngClass]="productNameClass()">
+                          <div class="t-bold" >
+                            <span>
+                              {{item.ProductName}}
+                            </span>
+                          </div>
+                          <!-- <div class="" *ngIf="item.BatchId"><span class="f-12">Batch/Lot No : {{item.BatchId}}</span></div>
+                          <div class="" *ngIf="item.BatchBarcode"><span class="f-12">Batch Id: {{item.BatchBarcode}}</span></div> -->
+
+                        </div>
+                        <div class="col-sm-1 no-space" *ngIf="isBrandUI">
+                          <div class="" style="padding-right: 3px;">
+                            <span>                      
+                              {{item.BrandName}}                          
+                            </span>                                                                                                                                                                                             
+                          </div>
+                        </div>
+                        <div class="col-sm-1 no-space" *ngIf="isModelNoUI">
+                          <div class="" >
+                            <span>                      
+                              {{item.ModelNo}}                          
+                            </span>                                                                                                                                                                                             
+                          </div>
+                        </div>
+                        <div class="col-sm-1 no-space" *ngIf="isColorUI">
+                          <div class="" >
+                            <span>                      
+                              {{item.ProductColour}}                          
+                            </span>                                                                                                                                                                                             
+                          </div>
+                        </div>
+                        <div class="col-sm-1 no-space" *ngIf="isSizeUI">
+                          <div class="" style="padding-left:5px;" (click)="OnClickSize(index)" *ngIf="!item.IsSizeEdit">
+                            <span *ngIf="!item.productSize">
+                              {{ProductSize}}                            
+                            </span>                                                                                                                                                                                             
+                            <span *ngIf="item.productSize">
+                              {{item.productSize}}                            
+                            </span>                                                                                                                                                                                             
+                          </div>
+                          <div class="" *ngIf="item.IsSizeEdit">
+                            <div>
+                              <input type="text" class="mrpEditInput" (change)="onChangeSize(index,rateEle.value)"
+                                [value]=item.productSize #rateEle>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-sm-1 no-space text-center card-item-desc" *ngIf="isMrpUI">
+                          <div class="" style="padding-left:5px;" (click)="OnClickMrp(index)" *ngIf="!item.IsMrpEdit">
+                            <span>
+                              {{item.MRP | number : '1.2-2'}}                           
+                            </span>                                                                                                                                                                                             
+                          </div>
+                          <div class="" *ngIf="item.IsMrpEdit">
+                            <div>
+                              <input type="number" class="mrpEditInput" (change)="onChangeMrp(index,rateEle.value)"
+                                [value]=item.MRP digitOnly min="0" decimal="true" #rateEle>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-sm-2 no-space text-center card-item-desc">
+                          <div (click)="OnClickRate(index)" *ngIf="!item.IsRateEdit"><span
+                              *ngIf="IsInclusive">{{item.Rate | number : '1.2-2'}}</span>
+                            <span *ngIf="!IsInclusive">{{item.Base_Rate | number : '1.2-2'}}</span>
+                          </div>
+                          <div class="" *ngIf="item.IsRateEdit">
+                            <div>
+                              <input type="number" class="rateEditInput" (change)="onChangeRate(index,rateEle.value)"
+                                [value]="(IsInclusive)?item.Rate:item.Base_Rate" digitOnly min="0" decimal="true" #rateEle>
+                            </div>
+                          </div>
+                          <div class="" *ngIf="!item.IsTaxEdit && IsTaxable">
+                            <div class="" (click)="onClickTax(index)">
+                            <span *ngIf=" item.GstTypeId != 4">@{{item.GSTPercentage | number : '1.2-2'}}%</span>
+                            <span *ngIf=" item.GstTypeId == 4">@{{item.NonGst_Tax | number : '1.2-2'}}%</span>
+                            </div>
+                          </div>
+                          <div class="each-discount-per "
+                          *ngIf="IsTaxable && !item.IsPackedQtyEdit && !item.IsLooseQtyEdit">
+                          <div class="" *ngIf="item.IsTaxEdit">
+                            <input type="number" class="rateEditInput" 
+                            (change)="onChangeTax(index,taxEle.value,item.GstTypeId)"
+                             [value]="(item.GstTypeId == 4)?item.NonGst_Tax:item.GSTPercentage" digitOnly min="0" decimal="true" #taxEle>
+                           </div>
+                           <!-- <div class="" *ngIf="!item.IsTaxEdit">
+                             <div class="" (click)="onClickTax(index)">
+                             <span *ngIf=" item.GstTypeId != 4">@{{item.GSTPercentage | number : '1.2-2'}}%</span>
+                             <span *ngIf=" item.GstTypeId == 4">@{{item.NonGst_Tax | number : '1.2-2'}}%</span>
+                             </div>
+                           </div> -->
+                        </div>
+                        </div>
+                        <div class="col-sm-2 no-space text-center card-item-desc">
+
+                          <div class="item-qty">
+                            <div *ngIf="!item.IsPackedQtyEdit && !item.IsLooseQtyEdit"
+                              (click)="OnClickQty(index)">{{item.Quantity}}<span *ngIf="item.FreeProdQty > 0">+&nbsp;{{item.FreeProdQty}}fr</span>&nbsp;{{item.MetricUnitShortName}}</div>
+                              <!-- (click)="OnClickQty(index)">{{item.Quantity}}&nbsp;{{item.MetricUnitShortName}}</div> -->
+                           <div class="btn addFrQtyBtn pointer" (click)="OnClickFreeQty(index)" *ngIf="!item.IsFreeQtyClick && !IsCheckout"><a>
+                                + Free Qty</a>
+                            </div>
+  
+                            <div class="" *ngIf="item.IsFreeQtyClick">
+                              <div>
+                                <input type="number" class="rateEditInput frQtyinptField" (change)="onChangeFreeQty(index,ProductFreeQtyEle.value)"
+                                [value]=item.FreeProdQty  #ProductFreeQtyEle digitOnly min="0" decimal="true">
+                              </div>
+                             </div>
+                              <div class="row no-space">
+                              <div class="col-sm-6 no-space text-left">
+                                <div *ngIf="item.IsPackedQtyEdit">
+                                  <div class="text-center">pak</div>
+                                  <div>
+                                    <input type="number" (change)="onChangePackedQuantity(index,packedQty.value)"
+                                      #packedQty [value]="item.PackedQty" min="0" digitOnly decimal="true">
+                                  </div>
+                                </div>
+
+                              </div>
+                              <div class="col-sm-6 no-space text-left">
+                                <div *ngIf="item.IsLooseQtyEdit">
+                                  <div class="text-center">ls</div>
+                                  <div>
+                                    <input type="number" (change)="onChangeLooseQuantity(index,looseQty.value)"
+                                      #looseQty [value]="item.LooseQty" min="0" digitOnly decimal="true">
+                                  </div>
+                                </div>
+                               
+                               
+                              </div>
+                            </div>
+                           
+
+                          </div>
+
+
+                        </div>
+                        <div class="col-sm-2 no-space card-item-desc">
+                          <div class="item-price text-right">
+                            <span>
+                              {{item.InclusiveAmount | number : '1.2-2'}}
+                            </span>
+                          </div>
+                          <div class="text-right">
+
+                            <span class="each-discount-price " (click)="onClickDiscount(item,index)">- {{currency}}
+                              {{item.Discount_Amount | number : '1.2-2'}}</span>
+                          </div>
+
+                        </div>
+                        <div class="col-sm-1 no-space " *ngIf="!IsCheckout">
+                          <!--*ngIf="item.IsClick"  -->
+                          <div class="text-right " (click)="deleteBillingItem(index)">
+                            <span class="deleteBtn">
+                              <i class="fa fa-times" aria-hidden="true"></i>
+                            </span>
+                          </div>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                    <div class="billing3-table-body text-left scroll-vertically itemServicesBillingDiv">
+
+                      <div class="" *ngIf=" SelectedServices.length">
+                        <div class="t-bold">Additional Charges: </div>
+
+                        <div class="" *ngFor="let service of SelectedServices; let i = index">
+                          <div class="row no-space">
+
+                            <div class="col-sm-7 no-space text-left">
+                              <div class=""> {{service.Service_Name}}</div>
+                              <div class="descDiv ">
+                                <div class="" *ngIf="!service.IsNoteEdit && service.Note"><span class="text-bold">Note:
+                                  </span>
+                                  <span (click)="onClickServiceNote(i)" class="link">{{service.Note}}</span>
+                                </div>
+                                <div class="" *ngIf="service.IsNoteEdit || !service.Note">
+                                  <span class="text-bold">Note: </span>
+                                  <span><input type="text" [(ngModel)]="service.Note" class="transparentInput descInput"
+                                      (change)="onChangeServiceNote()"></span>
+                                </div>
+
+                              </div>
+                            </div>
+                            <div class="col-sm-4 no-space text-right">
+                              <div class="" *ngIf="!IsInclusive">
+                                <div class="" *ngIf="!service.IsCostEdit"> <span (click)="onClickServiceCost(i)"
+                                    class="link"> {{currency}} {{service.InclusiveCost | number: '1.2-2'}}</span></div>
+                                <div class="" *ngIf="service.IsCostEdit"> <span><input type="number"
+                                      [(ngModel)]="service.exclusivePrice" (change)="onChangeServiceCost()"
+                                      class="transparentInput " digitOnly min="0" decimal="true"></span></div>
+                              </div>
+                              <div class="" *ngIf="IsInclusive">
+                                <div class="" *ngIf="!service.IsCostEdit"> <span (click)="onClickServiceCost(i)"
+                                    class="link"> {{currency}} {{service.InclusiveCost | number: '1.2-2'}}</span></div>
+                                <div class="" *ngIf="service.IsCostEdit"> <span><input type="number"
+                                      [(ngModel)]="service.InclusiveCost" (change)="onChangeServiceCost()"
+                                      class="transparentInput " digitOnly min="0" decimal="true"></span></div>
+
+                              </div>
+
+                              <div class="descDiv text-left" *ngIf="service.GSTPercentage && IsTaxable">@
+                                {{service.GSTPercentage}}% ({{currency}} {{service.GSTAmount | number: '1.2-2'}})</div>
+                            </div>
+                            <div class="col-sm-1 no-space text-right">
+                              <div class="" *ngIf="!IsCheckout">
+                                <div class="" (click)="onDeleteService(i)">
+                                  <span class="deleteBtn">
+                                    <i class="fa fa-times" aria-hidden="true"></i>
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row  billing-box-shadow total-box" *ngIf="(BillingItems && BillingItems.length)|| (SelectedServices.length)" id="bottom">
+
+
+            <div class="col-sm-4 no-space">
+
+
+            </div>
+            <div class="col-sm-8 no-space">
+              <div class="row">
+                <div class="col-sm-7 no-space text-left " *ngIf="(BillingItems && BillingItems.length)|| (SelectedServices.length)">
+                  <div *ngIf="!IsCheckout">
+                   
+                  <input type="checkbox" (change)="onClickDiscountOnEachCheckbox()" [(ngModel)]="dicountOnEachIsChecked"><strong>Discount on each item:&nbsp;&nbsp;</strong>
+                  <span  *ngIf="dicountOnEachIsChecked">
+                    <input type="number" class="roundoff-checkbox-NumberInput" [(ngModel)]="discountOnEachInPercent" 
+                    (change)="onChangeDiscountOnEachAmount()" min="0" digitOnly decimal="true">%&nbsp;&nbsp;&nbsp;
+                  </span>
+                  <div class="" >
+                    <input type="checkbox" (change)="onClickTotalDiscount()" [(ngModel)]="totalDiscountChecked"><strong>Discount on bill</strong>
+                  </div>
+                  <div class="item-detail-leftBox PO-left-inputbox" *ngIf="totalDiscountChecked">
+                    <input type="number" class="roundoff-checkbox-NumberInput" [(ngModel)]="totalDiscountInPercent"
+                    (change)="onChangeTotalDiscountAmount()" min="0" digitOnly decimal="true">%&nbsp;&nbsp;&nbsp;
+                    {{currency}}<input type="number" class="roundoff-checkbox-NumberInput" [(ngModel)]="totalDiscountInAmount"
+                   (change)="onChangeTotalDiscountPercent()" min="0" digitOnly decimal="true">
+                  </div>
+                  </div>
+                </div>
+
+                <div class="col-sm-5 no-space text-left" *ngIf="dicountOnEachIsChecked">
+                  <strong  style="padding-left: 12%;">Discount: &nbsp;&nbsp;- {{currency}} {{discountOnEachInAmount | number : '1.2-2'}}</strong>
+                </div> 
+              </div>
+              <div class="text-right ">
+                <button data-toggle="modal" class="hide" data-target="#tour3" data-backdrop="static"
+                  #tour3StartBtn></button>
+
+                <div *ngIf="(BillingItems && BillingItems.length)|| (SelectedServices.length)">
+                  <div class="total-box-heading">
+                    <div class="subtotal-box" *ngIf="BillingDetails.IsTaxable">
+                      <div class="">
+                        <span><strong>Taxable: </strong></span>
+                      </div>
+                      
+                      <div class="cgst-value"
+                        *ngIf="(RetailorDetails || CustomerDetails) && !(IsNonGst || IsInterState) ">
+                        <span>CGST: </span>
+                      </div>
+
+                      <div class="sgst-value"
+                        *ngIf="(RetailorDetails || CustomerDetails) && !(IsNonGst || IsInterState) ">
+                        <span>SGST: </span>
+                      </div>
+                      <div class="igst-value"
+                        *ngIf="(RetailorDetails || CustomerDetails) && (!IsNonGst && IsInterState)">
+                        <span>IGST: </span>
+                      </div>
+
+                      <div class="gst-value" *ngIf="!IsNonGst"><span>GST: </span></div>
+                      <div class="gst-value" *ngIf="IsNonGst && totalTaxPrice"><span>GST: </span></div>
+                      <div class="gst-value" *ngIf="IsNonGst"><span>Tax: </span></div>
+                      <div class="gst-value" *ngIf="Cess"><span>Cess: </span></div>
+                      <div class="discount-feild-left" *ngIf="totalDiscountInAmount != 0">
+                        <!-- <span class="promo-feild" *ngIf="(this.BillingDetails && this.BillingDetails.RetailerUserId && this.Total > 0)"><strong>Promo code: </strong>
+                          <input type="text" placeholder="promo code" [(ngModel)]="promoCode" [disabled]="(IsCheckout || isApplyPromo)">
+                          <button (click)="applyPromo()" class="btn" [disabled]="(IsCheckout || isApplyPromo)" >APPLY</button></span>  -->
+                        <span class="discount-value"  ><strong> Discount on bill: </strong></span>
+                      </div>
+                      <div class="gst-value roundoff-checkboxInput" *ngIf="!IsCheckout">
+                        <input type="checkbox" (change)="onClickRoundOff($event)"  checked=true>Auto Round Off:
+                      </div>
+                    </div>
+                    <div class="subtotal-box" *ngIf="!BillingDetails.IsTaxable">
+                      <div class="">
+                        <span><strong>SubTotal: </strong></span>
+
+                      </div>
+
+                      <div class="discount-feild-left"  *ngIf="Discount != 0">
+                        <!-- <span class="promo-feild" *ngIf="(this.BillingDetails && this.BillingDetails.RetailerUserId && this.Total > 0)"><strong>Promo code: </strong>
+                          <input type="text" placeholder="promo code" [(ngModel)]="promoCode" [disabled]="(IsCheckout || isApplyPromo)">
+                          <button (click)="applyPromo()" class="btn" [disabled]="(IsCheckout || isApplyPromo)" >APPLY</button></span>  -->
+                        <span class="discount-value"><strong> Total Discount: </strong></span>
+                      </div>
+                      <div class="gst-value roundoff-checkboxInput" *ngIf="!IsCheckout">
+                        <input type="checkbox" (change)="onClickRoundOff($event)"  checked=true>Auto Round Off:
+                      </div>
+                    </div>
+
+
+
+                  </div>
+                  <div class="total-box-price">
+                    <div class="subtotal-box" *ngIf="BillingDetails.IsTaxable">
+                      <div class="">
+                        <span class="price subtotal-price"><strong> {{currency}} {{TotalTaxableAmt | number : '1.2-2'}}
+                          </strong></span>
+                      </div>
+                      
+                      <div class="cgst-value"
+                        *ngIf="(RetailorDetails || CustomerDetails) && !(IsNonGst || IsInterState) ">
+                        <span class="price"><strong>{{currency}} {{CGST | number : '1.2-2'}} </strong></span>
+                      </div>
+
+                      <div class="sgst-value"
+                        *ngIf="(RetailorDetails || CustomerDetails) && !(IsNonGst || IsInterState) ">
+                        <span class="price"><strong>{{currency}} {{SGST | number : '1.2-2'}} </strong></span>
+                      </div>
+                      <div class="igst-value"
+                        *ngIf="(RetailorDetails || CustomerDetails) && (!IsNonGst && IsInterState) ">
+                        <span class="price"><strong>{{currency}} {{IGST | number : '1.2-2'}} </strong></span>
+                      </div>
+                      <div class="gst-value" *ngIf="!IsNonGst"><span>{{totalTaxPrice | number : '1.2-2'}}</span></div>
+                      <div class="gst-value" *ngIf="IsNonGst && totalTaxPrice"><span>{{totalTaxPrice | number : '1.2-2'}}</span></div>
+                      <div class="gst-value" *ngIf="IsNonGst"> <span class="price"><strong>{{currency}} {{NonGstTax |
+                            number : '1.2-2'}} </strong></span>
+                      </div>
+                      <div class="gst-value" *ngIf="Cess"> <span class="price"><strong>{{currency}} {{Cess | number :
+                            '1.2-2'}} </strong></span>
+                      </div>
+                      <div class="discount-feild-right" *ngIf="totalDiscountInAmount != 0"><span class="price"><strong>- {{currency}} {{totalDiscountInAmount | number :
+                        '1.2-2'}}
+                      </strong></span></div>
+                      <div class="gst-value " *ngIf="!IsCheckout">   
+                        <input type="text" class="roundoff-checkbox-NumberInput" [disabled]="flagRoundOff" (change)="onClickRoundOff($event, RoundOff)" [(ngModel)]="RoundOff"
+                        digitOnly decimal="true" IsNegative="true" >
+                     </div>  
+
+
+
+                    </div>
+                    <div class="subtotal-box" *ngIf="!BillingDetails.IsTaxable">
+                      <div class="">
+                        <span class="price subtotal-price"><strong> {{currency}} {{subTotal | number : '1.2-2'}}
+                          </strong></span>
+                      </div>
+
+                      <div class="discount-feild-right" *ngIf="Discount != 0"><span class="price"><strong>- {{currency}} {{Discount | number :
+                            '1.2-2'}}
+                          </strong></span></div>
+                          <div class="gst-value " *ngIf="!IsCheckout">   
+                            <input type="text" class="roundoff-checkbox-NumberInput" [disabled]="flagRoundOff" (change)="onClickRoundOff($event, RoundOff)" [(ngModel)]="RoundOff"
+                            digitOnly decimal="true" IsNegative="true" >
+                         </div> 
+                    </div>
+
+                  </div>
+                </div>
+
+                <div *ngIf="!IsCheckout">
+                  <div>
+                    <div class="total-box-heading">
+
+                      <div class="total-feild">
+                        <span><strong>Total: </strong></span>
+                      </div>
+                    </div>
+                    <div class="total-box-price">
+                      <div class="total-feild-right">
+                        <span class="price total-price"><strong>{{currency}} {{Total | number : '1.2-2'}}
+                          </strong></span>
+                      </div>
+                    </div>
+                    <div style="font-size:16px;"><span>(Inclusive Tax)</span></div>
+                  </div>
+
+                  <div class="text-right ">
+                    <button class="btn addServicesBtn" data-target="#model-search-Services" data-toggle="modal"
+                      data-backdrop="static"><i class="fa fa-plus" aria-hidden="true"></i> Add Services Charges</button>
+                  </div>
+
+
+
+
+
+                  <div tabindex="-1" #lastElement>
+                    <div class="checkout-btn checkoutcancelBtn "><button [disabled]="isLoading" class="btn "
+                        (click)="onCancelCheckout()">Cancel</button></div>
+                    <div class="checkout-btn "><button (click)="onCheckoutBillingItemDetails()"
+                        [disabled]="(isLoading)" class="btn ">Checkout</button></div><!-- || !(Total > 0) -->
+                  </div>
+                </div>
+                <div *ngIf="IsCheckout">
+
+                  <div>
+                    <div class="total-box-heading">
+
+                      <div class="total-feild">
+                        <span><strong>Total: </strong></span>
+                      </div>
+                    </div>
+                    <div class="total-box-price">
+                      <div class="total-feild-right">
+                        <span class="price total-price"><strong>{{currency}} {{Total | number : '1.2-2'}}
+                          </strong></span>
+                      </div>
+                    </div>
+                    <div style="font-size:16px;"><span>(Inclusive Tax)</span></div>
+                  </div>
+              
+                </div>
+                <div class="text-bold p-10 text-right" *ngIf="ReverseTax">
+                  <p> NOTE :This bill contains reverse GST charge of {{currency}} {{ReverseTax | number : '1.2-2'}} .
+                    Its the customers responsibility to pay the reverse charge to the Govt.</p>
+                </div>
+              </div>
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!--   Discount Modal    -->
+    <!-- Button to Open the Modal -->
+
+    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#discountModal" hidden
+      #discountModalBtn>
+    </button>
+
+    <!-- The Modal -->
+    <div class="modal fade" id="discountModal">
+      <div class="modal-dialog">
+        <div class="modal-content all-modal-content">
+
+          <!-- Modal Header -->
+          <div class="modal-header all-modal-header">
+            <h4 class="modal-title">Discount</h4>
+            <!--  <button type="button" class="close all-modal-closeBtn" data-dismiss="modal">&times;</button>-->
+
+            <div class="customModal-close-btnDiv ">
+              <button type="button" class="customModal-circular-close-btn " data-dismiss="modal"
+                (click)="resetDisModal()" #closeDisModalBtn>&times;</button>
+            </div>
+
+          </div>
+          <!-- Modal body -->
+          <div class="all-modal-body" *ngIf="SelectedBillingItem">
+            <div class="selectedProductDetailDiv">
+
+              <div class="">Product code: {{SelectedBillingItem.ProductCode}}</div>
+              <div>Product Name: {{SelectedBillingItem.ProductName}}</div>
+              <div>Packed Cost: <span *ngIf="IsInclusive">{{SelectedBillingItem.PackedSalePrice | number :
+                  '1.2-2'}}</span>
+                <span *ngIf="!IsInclusive">{{SelectedBillingItem.PackedBaseSalePrice | number : '1.2-2'}}</span>
+              </div>
+              <div>Total Cost: {{SelectedBillingItem.Amount | number : '1.2-2'}}</div>
+            </div>
+            <div class="discountType">
+              <!--  <div class="col-sm-10">-->
+              <ul (change)="onChangeDiscountType()">
+
+                <li class="radioBtn ">
+                  <input type="radio" id="dtInTotal" name="dtTotal" [value]="1" [(ngModel)]="dtTotalRadioBtnValue">
+                  <label for="dtInPercentage">
+                    Per Pack</label>
+                </li>
+                <li class="radioBtn ">
+                  <input type="radio" id="dtInPacket" name="dtTotal" [value]="2" [(ngModel)]="dtTotalRadioBtnValue">
+                  <label for="dtInAmount">In Total</label>
+                </li>
+              </ul>
+              <ul (change)="dtDetails($event)">
+
+                <li class="radioBtn ">
+                  <input type="radio" id="dtInPercentage" name="dtDetails" [value]="1" [(ngModel)]="dtRadioBtnValue">
+                  <label for="dtInPercentage">
+                    In Percentage</label>
+                </li>
+                <li class="radioBtn ">
+                  <input type="radio" id="dtInAmount" name="dtDetails" [value]="2" [(ngModel)]="dtRadioBtnValue">
+                  <label for="dtInAmount">In Amount</label>
+                </li>
+              </ul>
+            </div>
+
+            <div #dtContents>
+
+
+
+              <div class=" dt-in-percentage  optional-bg " id="dtInPercentage">
+                <div class="percent-select" style="margin:12px 5px 5px 20px;">
+                  <input type="number" placeholder="0" (change)="onChangeInputValue(disPer.value,disPer.id)" id="disPer"
+                    #disPer digitOnly min="0" decimal="true"><span>%</span>&nbsp;
+                  &nbsp;&nbsp;&nbsp;<span> {{currency}}</span><span class="opt-amount"
+                    #disPerAmount>{{SelectedBillingItem.Discount_Amount | number : '1.2-2'}}</span>
+                </div>
+
+              </div>
+              <div class="dt-in-amount optional-bg none" id="dtInAmount">
+                <div class="text-center opt-amount1">
+                  <input type="number" placeholder="0" (change)="onChangeInputValue(disAmount.value,disAmount.id)"
+                    id="disAmount" #disAmount digitOnly min="0" decimal="true" >
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Modal footer -->
+            <div class="modal-footer">
+              <button class="btn" (click)="onSaveDiscount()">Save</button>
+              <button type="button" class="btn btn-danger" data-dismiss="modal"
+                (click)="resetDisModal()">Cancel</button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--  ---------------------------------------------------     -->
+
+  
+
+
+    <!-- Button trigger modal -->
+    <!-- Tour1 -->
+    <div class="modal fade" id="tour1" tabindex="-1" role="dialog" aria-hidden="true">
+      <div class="modal-dialog tour-dialog tour1-dialog" role="document">
+        <div class="modal-content tour-content ">
+          <div class="modal-body ">
+            <button type="button" class="close  btn tourCloseBtn" data-dismiss="modal" aria-label="Close"
+              #tour1CloseBtn>
+              <span aria-hidden="true"><i class="las la-times"></i></span>
+            </button>
+            <div class="circle-box"><span class="pulse tour-pulse1"></span></div>
+            <div class="tour-arrow1"><img src="assets/images/arrow-1.png" class="img-responsive"></div>
+            <div class=""><img src="assets/images/productSearchCloud-img2.png" class="img-responsive"></div>
+          </div>
+          <div class="tour-footer d-flex justify-content-center">
+            <button type="button " class="btn btn-primary " (click)="openNextTour(3)"><span>NEXT <i
+                  class="fa fa-angle-right"></i></span></button>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+
+    <!-- tour2 -->
+    <div class="modal fade" id="tour2" tabindex="-1" role="dialog" aria-hidden="true">
+      <div class="modal-dialog tour-dialog tour2-dialog" role="document">
+        <div class="modal-content tour-content" style="background-color: transparent;">
+          <div class="modal-body">
+            <button type="button" class="close  btn tourCloseBtn" data-dismiss="modal" aria-label="Close"
+              #tour2CloseBtn>
+              <span aria-hidden="true"><i class="las la-times"></i></span>
+            </button>
+            <div class="circle-box"><span class="pulse tour-pulse2"></span></div>
+            <div class=""><img src="assets/images/arrow-2.png" class="img-responsive"></div>
+            <div class=""><img src="assets/images/retailerSearch-popupImg1.png" class="img-responsive"></div>
+            <!--   <div class="tour-body-text"> Search your retailer and select the search retailers.</div> -->
+          </div>
+          <div class="modal-footer tour-footer d-flex justify-content-center">
+            <button type="button " href="#bottom" class="btn btn-primary " (click)="openNextTour(1)">NEXT <i
+                class="fa fa-angle-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- tour3 -->
+    <div class="modal fade" id="tour3" tabindex="-1" role="dialog" aria-hidden="true">
+      <div class="modal-dialog tour-dialog tour3-dialog" role="document">
+        <div class="modal-content tour-content">
+          <div class="modal-body ">
+            <button type="button" class="close  btn pull-left tourCloseBtn" (click)="closeTourModel()"
+              data-dismiss="modal" aria-label="Close" #tour3CloseBtn>
+              <span aria-hidden="true"><i class="las la-times"></i></span>
+            </button>
+            <div class="circle-box"><span class="pulse tour-pulse3"></span></div>
+            <div class="tour3-arrow"><img src="assets/images/arrow-3.png" class="img-responsive"></div>
+            <div class=""><img src="assets/images/billingSubtotalCloud-img3.png" class="img-responsive"></div>
+            <!--  <div class="tour-body-text">Make sure your product are added in the above.</div> -->
+          </div>
+          <!--
+          <div class="modal-footer tour-footer">
+            <button type="button " class="btn btn-primary tour-footer-btn" (click)="openNextTour(1)">NEXT <i class="fa fa-angle-right" ></i></button>
+          </div>
+        -->
+        </div>
+      </div>
+    </div>
+
+    <!--------------------------------->
+    <button data-toggle="modal" class="hide" data-target="#creditWarningModel" data-backdrop="static"
+      #creditWarningModalBtn></button>
+
+    <div class="modal fade" tabindex="-1" id="creditWarningModel" role="dialog" aria-labelledby="dialog-child-name"
+      *ngIf="this.RetailorDetails">
+      <div class="modal-dialog modal-md  creditWarning-dialog">
+        <div class="modal-content">
+          <!--  <div class="modal-header IdleWarningModal-header">
+  
+  
+        </div>
+      -->
+          <div class="modal-body">
+            <!--class="customModal-close-btnDiv" class="customModal-circular-close-btn" -->
+            <div> <button type="button" data-dismiss="modal" #closeCreditModelBtn hidden>&times;</button>
+            </div>
+            <div class="text-center" style="font-style: italic;">
+
+              <div class="" *ngIf="!(exceedTotalAmount > 0)">
+                <div>{{RetailorDetails.FirstName}} is exceed the allowed credit limit but under the additional credit
+                  Limit.</div>
+                <!--      <div>Additional Credit Limit of {{RetailorDetails.FirstName}} is {{currency}}{{RetailorDetails.Additional_CreditLimit | number : '1.2-2'}}.</div> -->
+                <!--      <div>{{RetailorDetails.FirstName}} need to pay minimum amount of  {{currency}}{{minAmountToPay | number : '1.2-2' }}</div> -->
+
+              </div>
+              <div class="" *ngIf="exceedTotalAmount > 0">
+                <div>Credit Limit and Additional Credit Limit of {{RetailorDetails.FirstName}} is exceed.</div>
+                <div class="">{{RetailorDetails.FirstName}} must pay minimum amount of {{currency}}{{minAmountToPay |
+                  number : '1.2-2'}}.</div>
+              </div>
+              <div class="text-center">Do you want to proceed?</div>
+            </div>
+            <div class="row">
+
+              <div class="col-md-6 text-left">
+                <button type="button " (click)="onDisagreeCreditWarning()" class="btn btn-danger logoutBtn"
+                  data-dismiss="modal">Cancel</button>
+              </div>
+              <div class="col-md-6 text-right">
+                <button type="button " (click)="onAgreeCreditWarning()" class="btn btn-success proceed"
+                  data-dismiss="modal">Proceed</button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--------------------------------------->
+
+    <!----------------->
+    <div class="modal fade model-form model-sm" id="add-customer" tabindex="-1" role="dialog"
+      aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-body">
+
+            <add-customer (updateCustomerDetails)="updateCustomerDetails($event)"
+              [customerSearchTerm]="customerSearchTerm" #addCustomerEleRef></add-customer>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-------------------->
+    <!---------------------->
+
+    <div class="modal fade model-form model-sm" id="model-edit-user" tabindex="-1" role="dialog"
+      aria-labelledby="exampleModalLabel" aria-hidden="true" #userForm>
+      <div class="modal-dialog" role="document">
+        <div class="modal-content custom-modal-content blue-border-stroke">
+          <div class="modal-body custom-modal-body  ">
+            <add-user (searchRetailer)="searchRetailer($event)" [UserType]="retailerId" #addUserChildComRef></add-user>
+
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+
+    <div class="modal fade model-form model-sm" id="model-shipAddress" tabindex="-1" role="dialog"
+      aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-body">
+            <div class="">
+              <button type="button" class="close pull-right pull-right" data-dismiss="modal" aria-label="Close"
+                (click)="closeShipAddModal()" #closeShipAddBtn hidden>
+                <span aria-hidden="true">&times;</span>
+              </button>
+              <h3>Shipping Address</h3>
+              <form [formGroup]="shipAddForm" novalidate>
+                <div class="box-profile-content box-profile-form">
+                  <div [formGroup]="address">
+                    <div class="row-profile">
+                      <div for="Address1">Address1</div>
+                      <div class="row">
+                        <div class="col-md-8">
+                          <div class="form-group">
+                            <input type="text" class="form-control inline-form" placeholder="Address1" name="Address1"
+                              [(ngModel)]="shipAddress.Address1" formControlName="Address1" required />
+                            <div class='error sel-wid' *ngIf='address.controls.Address1.touched'>
+                              <div *ngIf="shipAddForm.controls.Address.controls.Address1.hasError('required')">
+                                Address1 is required.</div>
+                              <div *ngIf="shipAddForm.controls.Address.controls.Address1.hasError('invalidAddress')">
+                                Address is invalid.</div>
+                            </div>
+
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row-profile">
+                      <div for="Address2">Address2</div>
+                      <div class="row">
+                        <div class="col-md-8">
+                          <div class="form-group">
+                            <input type="text" class="form-control inline-form" placeholder="Address2" name="Address2"
+                              [(ngModel)]="shipAddress.Address2" formControlName="Address2" />
+                            <div class='error sel-wid' *ngIf='address.controls.Address2.touched'>
+                              <div *ngIf="shipAddForm.controls.Address.controls.Address2.hasError('required')">
+                                Address2 is required.</div>
+
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row-profile">
+                      <div for="CountryId">Country</div>
+                      <div class="row">
+                        <div class="col-md-8">
+                          <div class="form-group">
+                            <select class="form-control drp-wid" (change)="onChangeCountry()" name="CountryId"
+                              [(ngModel)]="shipAddress.CountryId" formControlName="CountryId" required>
+                              <option disabled hidden>Country
+                              </option>
+                              <option *ngFor="let c of country" [ngValue]="c.Id">{{c.Name}}
+                              </option>
+                            </select>
+                            <div class='error sel-wid' *ngIf='address.controls.CountryId.touched'>
+                              <div *ngIf="shipAddForm.controls.Address.controls.CountryId.hasError('required')">
+                                Country is required.</div>
+                              <div *ngIf="shipAddForm.controls.Address.controls.CountryId.hasError('invalidOption')">
+                                Invalid Country.</div>
+                            </div>
+
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row-profile">
+                      <div for="StateId">State</div>
+                      <div class="row">
+                        <div class="col-md-8">
+                          <div class="form-group">
+                            <select class="form-control drp-wid" id="StateId" name="StateId" (change)="onChangeState()"
+                              placeholder="Select State" [(ngModel)]="shipAddress.StateId" formControlName="StateId"
+                              required>
+                              <option disabled hidden>State
+                              </option>
+                              <option *ngFor="let s of state" [ngValue]="s.Id">{{s.Name}}</option>
+                            </select>
+                            <div class='error sel-wid' *ngIf='address.controls.StateId.touched'>
+                              <div *ngIf="shipAddForm.controls.Address.controls.StateId.hasError('required')">
+                                State
+                                is required.</div>
+                              <div *ngIf="shipAddForm.controls.Address.controls.StateId.hasError('invalidOption')">
+                                Invalid StateId.</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row-profile">
+                      <div for="District">District</div>
+                      <div class="row">
+                        <div class="col-md-8">
+                          <div class="form-group">
+                            <select class="form-control drp-wid" id="District" name="District"
+                              (change)="onChangeDistrict()" placeholder="Select District"
+                              [(ngModel)]="shipAddress.DistrictId" formControlName="District" required>
+                              <option disabled hidden>
+                                District
+                              </option>
+                              <option *ngFor="let s of district" [ngValue]="s.Id">{{s.Name}}
+                              </option>
+                            </select>
+                            <div class='error sel-wid' *ngIf='address.controls.District.touched'>
+                              <div *ngIf="shipAddForm.controls.Address.controls.District.hasError('required')">
+                                District is
+                                required.</div>
+                              <div *ngIf="shipAddForm.controls.Address.controls.District.hasError('invalidOption')">
+                                Invalid District.</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row-profile">
+                      <div for="City">City</div>
+                      <div class="row">
+                        <div class="col-md-8">
+                          <div class="form-group">
+                            <select class="form-control drp-wid" id="City" name="City" placeholder="Select City"
+                              [(ngModel)]="shipAddress.City" formControlName="City" (change)="onChangeCity()" required>
+                              <option disabled hidden>City
+                              </option>
+                              <option *ngFor="let s of city" [ngValue]="s.Id">{{s.Name}}</option>
+                            </select>
+                            <div class='error sel-wid' *ngIf='address.controls.City.touched'>
+                              <div *ngIf="shipAddForm.controls.Address.controls.City.hasError('required')">
+                                City is
+                                required.</div>
+                              <div *ngIf="shipAddForm.controls.Address.controls.City.hasError('invalidOption')">
+                                Invalid City.</div>
+                            </div>
+
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row-profile">
+                      <div for="Pin">Pin</div>
+                      <div class="row">
+                        <div class="col-md-8">
+                          <div class="form-group">
+                            <input type="text" name="Pin" class="form-control inline-form" placeholder="Pin " name="Pin"
+                              maxlength="6" [(ngModel)]="shipAddress.Pin" formControlName="Pin" digitOnly required />
+
+                            <div class='error sel-wid' *ngIf='address.controls.Pin.touched'>
+                              <div *ngIf="shipAddForm.controls.Address.controls.Pin.hasError('required')">
+                                Pin is
+                                required.</div>
+                              <div *ngIf="shipAddForm.controls.Address.controls.Pin.hasError('invalidPin')">
+                                Invalid Pin no.</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                  <div class="row">
+                    <div class="col-sm-6">
+                      <div class="text-left submitBtnDiv">
+
+                        <button type="submit" class="btn btn-primary" (click)="onCancelShipAdd()"
+                          data-dismiss="modal">Cancel</button>
+                      </div>
+                    </div>
+                    <div class="col-sm-6">
+                      <div class="text-right submitBtnDiv">
+
+                        <button type="submit" [disabled]="!(shipAddForm.valid )" class="btn btn-primary"
+                          (click)="onSubmitShipAdd()">Submit</button>
+
+                      </div>
+                    </div>
+                  </div>
+
+
+
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade model-form model-sm" id="add-services" tabindex="-1" role="dialog"
+      aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-body">
+            <add-services (updateServiceDetails)="updateServiceDetails($event)" #addServicesEleRef></add-services>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!---------------------------->
+
+    <!----------------- Add Services  -------------------->
+    <div class="modal fade model-form model-sm" id="model-search-Services">
+      <div class="modal-dialog " role="document">
+        <div class="modal-content custom-modal-content blue-border-stroke">
+          <div class="modal-body custom-modal-body  lookupModal">
+            <div class="custom-modal-header blue-dark-background">
+              <button type="button" class="close pull-right pull-right" data-dismiss="modal" aria-label="Close"
+                (click)="closeSearchServicesData()" #SearchServiceModalCloseBtn>
+                <span aria-hidden="true">&times;</span>
+              </button>
+              <p class="no-space"><span>Add Services</span></p>
+
+            </div>
+            <div class="custom-modal-body-content searchBodyContent">
+              <div class="searchListDiv" id="listSearch1">
+                <div class="">
+                  <div class="search-inputDiv">
+                    <input type="text" class="form-control " placeholder="Search Services "
+                      [(ngModel)]="searchServicesTerm" (keyup)="searchServices()">
+                    <button class="search-lookupBtn" (click)="searchServices()">Look Up</button>
+
+                  </div>
+                  <div *ngIf="noSearchServiceData">
+                    <div class="no-searchMsgDiv">
+                      <div class="no-searchMsg"> NOT FOUND PLEASE ADD</div>
+                      <button class="search-lookupBtn" data-dismiss="modal" data-target="#add-services"
+                        data-toggle="modal" title="ADD" data-backdrop="static">ADD</button>
+
+                    </div>
+
+
+                  </div>
+                </div>
+                <div class=" searchResultDiv" *ngIf="searchServicesDetails && searchServicesDetails.length">
+                  <div class="row  searchResultHeader">
+                    <div class="col-sm-6 no-space">
+                      <div class="text-left ">Service Name</div>
+                    </div>
+                    <div class="col-sm-6 no-space">
+                      <div class="text-right">Cost</div>
+                    </div>
+                  </div>
+                  <div class="scroll-vertically  searchResultBodyContainer">
+                    <div *ngFor="let service of searchServicesDetails; let i=index" class="">
+                      <div class="row  searchResultBody text-link link" (click)="onSelectServices(service)">
+
+                        <div class="col-sm-8 no-space">
+                          <div class="text-left ">
+                            {{service.Service_Name}}</div>
+                        </div>
+                        <div class="col-sm-4 no-space">
+                          <div class="text-right">{{currency}} {{service.Cost | number : '1.2-2' }}</div>
+                          <div class="text-right" *ngIf="service.GSTPercentage">(@ {{service.GSTPercentage}}%)</div>
+                        </div>
+                      </div>
+                    </div>
+
+
+                    <div>
+
+                    </div>
+                  </div>
+
+                </div>
+
+
+              </div>
+            </div>
+
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-------------------------------------->
+
+  </div>
+</div>

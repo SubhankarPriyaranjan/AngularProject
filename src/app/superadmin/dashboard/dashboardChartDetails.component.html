@@ -1,0 +1,30 @@
+<div class="doughnut-chart-details ">
+    <div class="doughnut-chart-header sub-title-text">
+        {{chartCardheader}}
+    </div>
+    <div class="doughnut-chart-graph">
+
+        <!-- <div class="row no-space #dashboard">
+            <div class="col-6 no-space text-right sub-balance-box">
+                <div class="balance-text">Total Business: </div>
+
+            </div>
+            <div class="col-6 no-space text-left sub-balance-box">
+                <div class="balance"><strong>{{currency}} {{totalBalance | number : '1.2-2'}}</strong></div>
+
+            </div>
+        </div> -->
+       <doughnut-chart [doughnutChartLabels]="doughnutChartLabels" [doughnutChartData]="doughnutChartData"></doughnut-chart>
+    </div>
+    <!-- <div class="row no-space sub-total-details">
+        <div class="col-6 no-space text-right sub-balance-box">
+            <div class="sub-balance-text">Collection:</div>
+            <div class="sub-balance-text">Total Receivable: </div>
+        </div>
+        <div class="col-6 no-space text-left sub-balance-box">
+            <div class="balance"><strong>{{currency}} {{collectionBalance | number : '1.2-2'}} </strong></div>
+            <div class="balance"> <strong>{{currency}} {{creditBalance | number : '1.2-2'}} </strong> </div>
+        </div>
+    </div> -->
+   <bar-chart [barChartLabels]="barChartLabels" [barChartData]="barChartData"></bar-chart>  
+</div>

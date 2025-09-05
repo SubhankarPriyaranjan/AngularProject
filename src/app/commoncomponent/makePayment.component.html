@@ -1,0 +1,527 @@
+<div class="box-content">
+  <div class="tab-content">
+    <div role="tabpanel" class="tab-pane active" id="makePaymentManagment">
+      <div class="row row-top-action webportal-top">
+        <div class="col-12 col-sm-12 col-md-4 ">
+          <h2>Payment In</h2>
+        </div>
+        <div class="makePaymentUI">
+          <div class="row">
+            <div class="col-sm-4">
+              <div style="margin:10px">
+
+                <div class=" searchInput">
+                  <input type="search" placeholder="Search Retailer  " (keyup)="searchRetailer()"
+                    [(ngModel)]="searchText" >
+                  <button class="no-space insideInputBtn btn1 "><i class="fa fa-microphone"
+                      aria-hidden="true"></i></button><!--  [disabled]="IsMakePayment" -->
+                  <button class="no-space insideInputBtn btn2 " (click)="searchRetailer()" ><i
+                      class="fa fa-search" aria-hidden="true"></i></button>
+                </div>
+              </div>
+
+              <div *ngIf="isflag" class="supplier-search-box"
+                style=" position:relative!important; width:95% !important; max-height: 180px !important; z-index: auto !important;">
+                <div class="listSearch" *ngIf="!searchRetailerMessage">
+                  <div class="supplier-list" *ngFor="let user of SearchRetailersDetails">
+                    <a (click)="onSelectRetailer(user)">
+                      <div class="rowSearch">
+                        <div class="column1" style="color: #0a76ca;">
+                          <img [src]="user.UserImageUrl"
+                            onerror="this.onerror=null;this.src='assets/images/User_placeholder.jpg';">
+                        </div>
+                        <div class="column2" style="color: #0a76ca;">
+                          <div class=""*ngIf="user.CompanyName">
+                            <div class="">  <h5>{{user.CompanyName}}</h5></div>
+                            <div class="">{{user.FirstName}} {{user.MiddleName}} {{user.LastName}}</div>
+                            </div>
+                            <div class=""*ngIf="!user.CompanyName">
+                              <div class=""><h5>{{user.FirstName}} {{user.MiddleName}} {{user.LastName}}</h5></div>
+                              </div>
+                          <p>{{user.Mobile}} </p>
+                          <p *ngIf="user.EmailId">{{user.EmailId}} </p>
+                          <p>Total Receivable: {{currency}} {{user.Balance_Used | number : '1.2-2'}} </p>
+                        </div>
+                        <div class="column3" style="color: #0a76ca;">
+                          <h6>{{user.UserId}}</h6>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+
+                </div>
+                <div class="" *ngIf="searchRetailerMessage">
+                  <div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+                      <p class="alert"><strong>{{searchRetailerMessage}}</strong></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row no-space billing3-address scroll-vertically" *ngIf="(IsRetailerData && RetailorDetails)">
+                <div class="col-sm-3 no-space">
+                  <div class="billing3-person-imgBox">
+                    <div class="person-img">
+                      <img [src]="RetailorDetails.UserImageUrl"
+                        onerror="this.onerror=null;this.src='assets/images/User_placeholder.jpg';">
+                    </div>
+                    <div class="text-center">{{RetailorDetails.UserId}}</div>
+                  </div>
+                </div>
+
+                <div class="col-sm-9 no-space">
+                  <div class="billing3-person-details">
+                    <div class="card-item-title">
+                      <div class=""*ngIf="RetailorDetails.CompanyName">
+                        <div class=""> {{RetailorDetails.CompanyName}}</div>
+                        <div class="t-normal">{{RetailorDetails.FirstName}} {{RetailorDetails.MiddleName}} {{RetailorDetails.LastName}}</div>
+                        </div>
+                        <div class=""*ngIf="!RetailorDetails.CompanyName">
+                          <div class="">{{RetailorDetails.FirstName}} {{RetailorDetails.MiddleName}} {{RetailorDetails.LastName}}</div>
+                          </div>
+                   
+                    </div>
+                    <div class="" *ngIf="RetailorDetails.GSTNo"><strong>GST No: </strong><span>{{RetailorDetails.GSTNo}}</span></div>
+                    <div class="person-add-details">
+                      <div class="person-add1">
+                        <span *ngIf="RetailorDetails.Address.Address1">{{RetailorDetails.Address.Address1 | uppercase}},</span>
+                        <span *ngIf="RetailorDetails.Address.Address2">{{RetailorDetails.Address.Address2 | uppercase}},</span>
+                      </div>
+                      <div class="person-add2">
+                        <span *ngIf="RetailorDetails.Address.CountryName">{{RetailorDetails.Address.CountryName}}</span>
+                        <span *ngIf="RetailorDetails.Address.StateName">,{{RetailorDetails.Address.StateName}}</span>
+                        <span *ngIf="RetailorDetails.Address.CityName">,{{RetailorDetails.Address.CityName | uppercase}}</span>
+                        <span *ngIf="RetailorDetails.Address.DistrictName">,{{RetailorDetails.Address.DistrictName | uppercase}}</span>
+                        <span *ngIf="RetailorDetails.Address.Pin">-{{RetailorDetails.Address.Pin}}</span>
+                      </div>
+                      <div class="person-mob"><span><i class="fa fa-phone-square" aria-hidden="true"></i>
+                          {{RetailorDetails.Mobile}}</span></div>
+                      <div class="person-mail" *ngIf="RetailorDetails.EmailId"><span><i class="fa fa-envelope-o" aria-hidden="true"></i>
+                          {{RetailorDetails.EmailId|lowercase}}</span></div>
+
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+            <div class="col-sm-8">
+              <div *ngIf="IsMakePayment && RetailorDetails">
+                <form [formGroup]="form" novalidate>
+                  <div class=" billing-cash-first-body">
+                    <div class=" ">
+                      <div class="billing-cash-casherBox blue-border-stroke">
+
+                        <div class="row no-space">
+                          <div class="col-sm-6 col-12 text-left no-space">
+                            <div>Casher: {{managerName}}</div>
+                            <div class="">Retailer Total Receivable: {{currency}}
+                              {{RetailorDetails.Balance_Used | number : '1.2-2'}}</div>
+
+                          </div>
+                          <div class="col-sm-6 col-12 text-right no-space">
+                            <div class="">Date: 
+                              <span>
+                              <input type="datetime-local" class="pay-input w-auto" [formControl]="form.get('paymentDate')" [(ngModel)]="model.Payment_date" [max]="InvoiceDateValidate" />
+                              </span>
+                            </div>
+                          </div>
+
+                        </div>
+
+                      </div>
+
+                      <div class="billing-cash-amountBox" #paymentDetailsDiv>
+                        <div id="cash" class="">
+                          <div *ngFor="let cash of form.get('cashMethodGroup')?.controls;let index = index;"
+                            class="input-details-box">
+                            <div class="row no-space  billFormInputBox">
+                              <div class="col-sm-6 no-space">
+                                <div class="input-detail-text text-bold">Paid Amount</div>
+                              </div>
+                              <div class="col-sm-6 no-space">
+                                <div class="input-detail-value "><input type="number" name="Amount"
+                                    [(ngModel)]="model.Amount" [formControl]="cash.get('Amount')" placeholder=""
+                                    class="pay-input " required digitOnly min="0" decimal="true"></div>
+                                <div class='error sel-wid errorDiv' *ngIf="cash.get('Amount').touched">
+                                  <div *ngIf="cash.get('Amount').hasError('required')">
+                                    Paid Amount is
+                                    required.</div>
+                                  <div *ngIf="cash.get('Amount').hasError('invalidPositiveNumeric')">
+                                    Amount is invalid.</div>
+
+
+
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!--
+                                          
+                                          
+                                          <div class="row no-space">
+                                            <div class="col-sm-6 col-12 text-left no-space">
+                                              <div class="change-amount">Change Amount</div>
+                                            </div>
+                                            <div class="col-sm-6 col-12 text-right no-space">
+                                              <div class="change-amount"> <span>Rs 10000.00</span></div>
+                                            </div>
+                                          </div>
+                                        -->
+                        </div>
+                        <!-- card Implementation Start -->
+                        <div id="card" class="none">
+                          <div *ngFor="let card of form.get('cardMethodGroup')?.controls;let index = index;"
+                            class="input-details-box">
+                            <div class="row no-space  billFormInputBox">
+                              <div class="col-sm-6 no-space">
+                                <div class="input-detail-text ">Card Type</div>
+                              </div>
+                              <div class="col-sm-6 no-space" >
+                                <div class="input-detail-value " style="padding-right: 18%;">
+                                  <select class="" id="" (change)="onChangeCardType($event)"  >
+                                    <option [ngValue]="null" disabled>Select Card Type</option>
+                                    <option  *ngFor="let c of CardTydeData"  [value]="c.Card_ID" ><span >{{c.Card_Name}}</span></option>
+                                  </select>
+                                </div>
+                              </div>
+                              
+                            </div>
+                            
+                            <div class="row no-space  billFormInputBox">
+                              <div class="col-sm-6 no-space">
+                                <div class="input-detail-text ">Card Number</div>
+                              </div>
+                              <div class="col-sm-6 no-space" >
+                                <div class="input-detail-value ">
+                                  <div class="row no-space ">
+                                    <div class="col-sm-6 no-space pt-9" >
+                                      XXXX XXXX XXXX
+                                    </div>
+                                    <div class="col-sm-6  no-space">
+                                      <input type="text" name="Lastdigit" 
+                                      [(ngModel)]="model.Lastdigit" [formControl]="card.get('Lastdigit')" placeholder="1234"
+                                      class="pay-input card-input"  maxlength="4" digitOnly required >
+                                    </div>
+                                  </div>
+                                </div>
+                                
+                                  <div class='error sel-wid errorDiv' *ngIf="card.get('Lastdigit').touched">
+                                    <div *ngIf="card.get('Lastdigit').hasError('required')">
+                                      Card No is required.</div>
+                                    <div *ngIf="card.get('Lastdigit').hasError('invalidCardNo')">
+                                      Card No is invalid.</div>
+  
+  
+                                  </div>
+                                  
+                              </div>
+                              
+                            </div>
+                            <div class="row no-space billFormInputBox">
+                              <div class="col-sm-6 no-space">
+                                <div class="input-detail-text">Bank Name:</div>
+                              </div>
+                              <div class="col-sm-6 no-space">
+                                <div class="input-detail-value "><input type="text" name="Bank" [(ngModel)]="model.Bank"
+                                    [formControl]="card.get('Bank')" placeholder="SBI" class="pay-input " required>
+                                </div>
+                                <div class='error sel-wid errorDiv' *ngIf="card.get('Bank').touched">
+                                  <div *ngIf="card.get('Bank').hasError('required')">
+                                    Bank Name is required.</div>
+                                  <div *ngIf="card.get('Bank').hasError('invalidName')">
+                                    Bank Name is invalid.</div>
+  
+  
+                                </div>
+                              </div>
+                            </div>
+                            <div class="row no-space  billFormInputBox">
+                              <div class="col-sm-6 no-space">
+                                <div class="input-detail-text text-bold">Paid Amount</div>
+                              </div>
+                              <div class="col-sm-6 no-space">
+                                <div class="input-detail-value "><input type="number" name="Amount"
+                                    [(ngModel)]="model.Amount" [formControl]="card.get('Amount')" placeholder=""
+                                    class="pay-input " required digitOnly min="0" decimal="true"></div>
+                                <div class='error sel-wid errorDiv' *ngIf="card.get('Amount').touched">
+                                  <div *ngIf="card.get('Amount').hasError('required')">
+                                    Paid Amount is
+                                    required.</div>
+                                  <div *ngIf="card.get('Amount').hasError('invalidPositiveNumeric')">
+                                    Amount is invalid.</div>
+
+
+
+                                </div>
+                              </div>
+                            </div>
+                            
+                          </div>   
+                     
+                        </div>
+                         <!-- card Implementation End -->
+                        <div id="cheque" class="none">
+                          <div *ngFor="let cheque of form.get('chequeMethodGroup')?.controls;let index = index;">
+                            <div class="pay-header"> Cheque Details</div>
+                            <div class="input-details-box">
+                              <div class="row no-space billFormInputBox">
+                                <div class="col-sm-6 no-space">
+                                  <div class="input-detail-text ">Check No:</div>
+                                </div>
+                                <div class="col-sm-6 no-space ">
+                                  <div class="input-detail-value">
+                                    <input type="text" name="Cheque_No" [(ngModel)]="model.Cheque_No"
+                                      [formControl]="cheque.get('Cheque_No')" placeholder="897654" class="pay-input"
+                                      maxlength="6" digitOnly required></div>
+                                  <div class='error sel-wid errorDiv' *ngIf="cheque.get('Cheque_No').touched">
+                                    <div *ngIf="cheque.get('Cheque_No').hasError('required')">
+                                      Cheque No is
+                                      required.</div>
+                                    <div *ngIf="cheque.get('Cheque_No').hasError('invalidChequeNo')">
+                                      Cheque No is invalid.</div>
+
+
+                                  </div>
+                                </div>
+
+                              </div>
+                              <div class="row no-space billFormInputBox">
+                                <div class="col-sm-6 no-space">
+                                  <div class="input-detail-text">Bank Name:</div>
+                                </div>
+                                <div class="col-sm-6 no-space">
+                                  <div class="input-detail-value "><input type="text" name="Bank"
+                                      [(ngModel)]="model.Bank" [formControl]="cheque.get('Bank')" placeholder="SBI"
+                                      class="pay-input " required></div>
+                                  <div class='error sel-wid errorDiv' *ngIf="cheque.get('Bank').touched">
+                                    <div *ngIf="cheque.get('Bank').hasError('required')">
+                                      Bank Name is
+                                      required.</div>
+                                    <div *ngIf="cheque.get('Bank').hasError('invalidName')">
+                                      Bank Name is invalid.</div>
+
+
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="row no-space billFormInputBox">
+                                <div class="col-sm-6 no-space">
+                                  <div class="input-detail-text">Pay to:</div>
+                                </div>
+                                <div class="col-sm-6 no-space">
+                                  <div class="input-detail-value "><input type="text" name="PayTo"
+                                      [(ngModel)]="model.Pay_to" [formControl]="cheque.get('PayTo')"
+                                      placeholder="Rahul Mohanty" class="pay-input" required></div>
+                                  <div class='error sel-wid errorDiv' *ngIf="cheque.get('PayTo').touched">
+                                    <div *ngIf="cheque.get('PayTo').hasError('required')">
+                                      Name is
+                                      required.</div>
+                                    <div *ngIf="cheque.get('PayTo').hasError('invalidName')">
+                                      Name is invalid.</div>
+
+
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="row no-space billFormInputBox">
+                                <div class="col-sm-6 no-space">
+                                  <div class="input-detail-text">Cheque Date</div>
+                                </div>
+                                <div class="col-sm-6 no-space">
+                                  <div class="input-detail-value ">
+                              <!--
+                                    <input name="Cheque_Date" 
+                                      [formControl]="cheque.get('Cheque_Date')" type="date" class="pay-input "
+                                      (change)="onChangeChequeDate(chequeDate.value)"
+                                      [ngClass]="[invalideChequeDate ? 'ng-invalid' : 'ng-valid']" [min]="dueDate"
+                                      #chequeDate>
+
+                                  -->
+                                    <app-datepicker [minDate]='chequeMinDate' 
+                                      (dateChangeEmitter)="onChangeChequeDate($event)"></app-datepicker>
+
+                                      
+                                  </div>
+                                  <div class='error sel-wid errorDiv' *ngIf="cheque.get('Cheque_Date').touched">
+                                    <div *ngIf="cheque.get('Cheque_Date').hasError('required')">
+                                      Cheque Date is
+                                      required.</div>
+                                    <div *ngIf="invalideChequeDate">
+                                      Cheque Date is invalid.</div>
+
+
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="row no-space billFormInputBox">
+                                <div class="col-sm-6 no-space">
+                                  <div class="input-detail-text text-bold">Amount</div>
+                                </div>
+                                <div class="col-sm-6 no-space">
+                                  <div class="input-detail-value ">
+                                    <input type="number" name="Amount1" [(ngModel)]="model.Amount"
+                                      [formControl]="cheque.get('Cheque_Amount')" placeholder="" class="pay-input " digitOnly min="0" decimal="true">
+                                  </div>
+                                  <div class='error sel-wid errorDiv' *ngIf="cheque.get('Cheque_Amount').touched">
+                                    <div *ngIf="cheque.get('Cheque_Amount').hasError('required')">
+                                      Amount is
+                                      required.</div>
+                                    <div *ngIf="cheque.get('Cheque_Amount').hasError('invalidPositiveNumeric')">
+                                      Amount is invalid.</div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class=" cheque-upload-box">
+                              <div class="row no-space">
+                                <div class="col-sm-4 no-space">
+                                  <div class="attach-cheque-text">Attachment Cheque</div>
+                                </div>
+                                <div class="col-sm-8 no-space">
+                                  <input type="file" (change)="fileProgress($event,1)" accept="image/*" #frontCheque
+                                    hidden>
+                                  <input type="file" (change)="fileProgress($event,2)" accept="image/*" #backCheque
+                                    hidden>
+                                  <div class="attach-cheque-input " *ngIf="!frontChequePreviewUrl">
+                                    <span (click)="onClickOpenDirectory(frontCheque)" class="cameraIcon"><i
+                                        class="fa fa-camera" aria-hidden="true"></i></span>
+                                    <span class="uploadText" *ngIf="!frontChequeDetails">Upload Front</span><span
+                                      class="uploadText" *ngIf="frontChequeDetails">{{frontChequeDetails.name}}</span>
+
+                                  </div>
+                                  <div class="previewDiv" *ngIf="frontChequePreviewUrl">
+                                    <div class="cameraIcon">
+                                      <span *ngIf="!IsFrontChequeUploaded"
+                                        (click)="onClickOpenDirectory(frontCheque)"><i class="fa fa-camera"
+                                          aria-hidden="true"></i></span>
+                                      <span *ngIf="IsFrontChequeUploaded" class="verified-text-color"><i
+                                          class="fa fa-check-circle" aria-hidden="true"></i></span>
+                                    </div>
+                                    <div class="refreshDiv pointer" *ngIf="IsFrontChequeUploadFailed"
+                                      (click)="onRefreshUploadCheque(1)"><i class="las la-undo-alt"></i></div>
+                                    <div class="upload-imagePreViewDiv blue-border-stroke text-left">
+                                      <p class="text-center">Front Cheque Image</p>
+                                      <div class="image-preview mb-3">
+                                        <img [src]="frontChequePreviewUrl" height="150" />
+                                      </div>
+                                      <div *ngIf="frontChequeDetails" class="text-center">{{frontChequeDetails.name}}
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  <div class="attach-cheque-input " *ngIf="!backChequePreviewUrl">
+                                    <span (click)="onClickOpenDirectory(backCheque)" class="cameraIcon"><i
+                                        class="fa fa-camera" aria-hidden="true"></i></span>
+                                    <span class="uploadText" *ngIf="!backChequeDetails">Upload Back</span>
+                                    <span class="uploadText" *ngIf="backChequeDetails">{{backChequeDetails.name}}</span>
+                                  </div>
+                                  <div class="previewDiv" *ngIf="backChequePreviewUrl">
+                                    <div class="cameraIcon">
+                                      <span *ngIf="!backChequeUploaded" (click)="onClickOpenDirectory(backCheque)"><i
+                                          class="fa fa-camera" aria-hidden="true"></i></span>
+                                      <span *ngIf="backChequeUploaded" class="verified-text-color"><i
+                                          class="fa fa-check-circle" aria-hidden="true"></i></span>
+                                    </div>
+                                    <div class="refreshDiv pointer" *ngIf="backChequeUploadFailed"
+                                      (click)="onRefreshUploadCheque(2)"><i class="las la-undo-alt"></i></div>
+                                    <div class="upload-imagePreViewDiv blue-border-stroke text-left">
+                                      <p class="text-center">Back Cheque Image</p>
+                                      <div class="image-preview mb-3">
+                                        <img [src]="backChequePreviewUrl" height="150" />
+                                      </div>
+                                      <span class="text-center"
+                                        *ngIf="backChequeDetails">{{backChequeDetails.name}}</span>
+                                    </div>
+                                  </div>
+                                </div>
+
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+                      <div class="billing-cash-amountBox">
+                        <div class="row no-space billFormInputBox">
+                         <div class="col-sm-6 no-space">
+                           <div class="input-detail-text text-bold mar-left-10">Money Receipt No.</div>
+                         </div>
+                         <div class="col-sm-6 no-space">
+                           <div class="input-detail-value "><input type="text" name="MR_no"
+                             placeholder="Money Receipt No." [(ngModel)]="model.MR_no" [ngModelOptions]="{standalone: true}"
+                               class="pay-input "></div>
+                         
+                         </div>
+                       </div>     
+                    </div>     
+                      <div class="paymentListBox light-dark-stock" (change)="onPayentOptChange($event)">
+                        <ul class="paymentList">
+                          <li>
+                            <div><input type="radio" name="paymentOpt" class="paymentOpt" [value]="1"
+                                [(ngModel)]="paymentMethod" id="cash" [ngModelOptions]="{standalone: true}"></div>
+                          </li>
+                          <li class="payment-opt-text" for="cash">
+                            <div>Cash</div>
+                          </li>
+                          <li>
+                            <div><input type="radio" name="paymentOpt" class="paymentOpt" [value]="5"
+                                [(ngModel)]="paymentMethod" id="card" [ngModelOptions]="{standalone: true}"></div>
+                          </li>
+                          <li class="payment-opt-text" for="card">
+                            <div>Card</div>
+                          </li>
+                          <li>
+                            <div> <input type="radio" name="paymentOpt" class="paymentOpt" [value]="2"
+                                [(ngModel)]="paymentMethod" id="cheque" [ngModelOptions]="{standalone: true}"></div>
+                          </li>
+                          <li class="payment-opt-text" for="cheque"> 
+                            <div>Cheque </div>
+                          </li>
+                          <li>
+                            <div> <input type="radio" name="paymentOpt" class="paymentOpt" [value]="3" id="online"
+                                [(ngModel)]="paymentMethod" [ngModelOptions]="{standalone: true}"></div>
+                          </li>
+                          <li class="payment-opt-text" for="online">
+                            <div>Online</div
+                              >
+                          </li>
+                        </ul>
+
+                      </div>
+
+                      <div class="text-right billing-cash-action-btn">
+                        <div class="row no-space text-center">
+                         
+                            <div class="col-lg-6 col-sm-12 col-12 no-space"> <button [disabled]="isLoading" class="btn"
+                              (click)="onCancel()">CANCEL</button></div>
+                              <div class="col-lg-6  col-sm-12 col-12 no-space">
+                            <button (click)="onCheckoutBill_Payment()" class="pointer btn"
+                              [disabled]="!(form.valid && !invalideChequeDate && !isLoading && !invalideChequeImage && !isSelectCardType)">Received
+                              {{currency}} {{model.Amount | number : '1.2-2'}}</button></div>
+                          <!--      <div class="col-lg-4 col-sm-12 col-12 no-space">  <button>Adjust Credit Amount</button></div>-->
+                         
+                        </div>
+
+                      </div>
+
+
+                    </div>
+
+
+                  </div>
+                </form>
+
+
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

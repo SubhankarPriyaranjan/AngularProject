@@ -1,0 +1,302 @@
+﻿<div class="publicModuleNewUI" id="top">
+
+  <header>
+   
+
+      <div class="topbar">
+        <div class="ml-3 d-flex justify-content-center justify-content-md-between ">
+          <div class="row w-100">
+            <div class="col-sm-5 no-space">
+              <div id="emailVis" class="contact-info d-flex flex-column align-items-left pull-left pt-1 "> 
+                <i class="fa la-envelope d-flex align-items-center py-1"> <a href="mailto:support@smaket.ai">support@smaket.ai</a></i>
+            </div>
+              <div id="emailVis" class="contact-info d-flex flex-column align-items-left pull-left pt-1 ml-4"> 
+                <i class="fa fa-phone d-flex align-items-center py-1 "><span>+91 97778 28176</span></i>
+            </div>
+              <div id="emailVis" class="contact-info d-flex flex-column align-items-left pull-left pt-1 ml-4"> 
+                <i class="fa fa-whatsapp d-flex align-items-center py-1" ><span>+91 63716 21090</span></i>
+            </div>
+            
+              <!-- <div class="contact-info d-flex align-items-center pull-left"> <i class="fa la-mobile  "><span>+91 674-796-3217</span></i> </div>
+              <div class="contact-info d-flex align-items-center pull-left"> <i class="fa fa-whatsapp" aria-hidden="true"><span>+91 6371621090</span></i> </div> -->
+            </div>
+            <div class="col-sm-3 " style="overflow: hidden;">
+              <!-- <p style="padding-top: 5px;text-align: center;color: #FF0000;"><i aria-hidden="true" class="fa fa-bullhorn"></i><i
+                              aria-hidden="true" class="fa fa-bullhorn"></i>&nbsp; <strong>Exciting news! We are migrating to smaket.ai
+                              shortly!</strong></p> -->
+              <!-- <p class="scrolling-message" style="padding-top: 0.75rem;text-align: center;color: green;font-size: 0.75rem;"><i aria-hidden="true"
+                  class="fa fa-bullhorn"></i><i aria-hidden="true" class="fa fa-bullhorn"></i>&nbsp; 
+                  <strong>Exciting update! We've migrated from "www.smaket.org" to "www.smaket.ai". Rest assured, our services remain unchanged.  Thanks for your support!</strong></p> -->
+              <!-- <p style="padding-top: 5px;text-align: center;color: white;"><strong>Exciting news! We are moving to smaket.ai shortly!</strong></p>   -->
+            </div>
+            <div class="col-sm-4 ">
+             
+              <div class="cta topbarBtn  pull-right d-md-flex align-items-center "> <a routerLink="/organization" >Sign Up <i class="fa la-angle-right"></i></a> </div>
+              <div class="cta topbarBtn pull-right d-md-flex align-items-center " routerLinkActive="hide"><a routerLink="/login"  class="btn_log">Login <i class="fa la-angle-right"></i></a> </div>
+            </div>
+            <!--
+            <div class=" col-sm-3 col-lg-4 no-space"> </div>
+            <div class="col-sm-3 col-lg-2 no-space"></div>
+            <div class="col-sm-3 col-lg-2 no-space"> 
+          </div>
+            <div class="col-sm-3 col-lg-2  topbarBtn">  </div>
+            <div class="col-sm-3  col-lg-2 topbarBtn"></div>
+        -->
+        </div>
+        </div>
+      </div>
+
+    <div class="header" id="myHeader">
+      <div class="navigation-wrap bg-dark start-header start-style">
+        <div class="container">
+          <div class="row">
+            <div class="col-12">
+
+              <nav class="navbar navbar-expand-md  navbar-fixed-top" style="padding:5px 0px 5px 0px;">
+
+                <div class="pointer" routerLink="/home"><img class="img img-responsive" src="assets/images/logoNew.png" alt="Smaket Logo"></div>
+
+                <button class="navbar-toggler" type="button" data-toggle="collapse"
+                  data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                  aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon"><i class="fa fa-bars" aria-hidden="true" style="color: snow;"></i></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                  <ul class="navbar-nav ml-auto py-4 py-md-0">
+                    <!--
+                    <li class="nav-item pl-4 pl-md-0 ml-0 ml-md-4 active">
+                      <a class="nav-link"  routerLink="/home" >Home</a>
+
+                    </li>
+                  -->
+                    <li class="nav-item pl-4 pl-md-0 ml-0 ml-md-4 ">
+                      <a class="nav-link"   (click)="scrollById('whySmaket')" >Why Smaket ?</a><!--  href="#whyiif" -->
+
+                    </li>
+                    <li class="nav-item pl-4 pl-md-0 ml-0 ml-md-4" data-menuanchor="firstPage">
+                      <a class="nav-link" (click)="scrollById('whoIsIt')" >Who is it for</a><!-- routerLink="/whoIsIt" -->
+                    </li>
+                    <li class="nav-item pl-4 pl-md-0 ml-0 ml-md-4">
+                      <a class="nav-link" (click)="scrollById('organisationUI')">Pricing</a>
+                    </li>
+                    <li class="nav-item pl-4 pl-md-0 ml-0 ml-md-4">
+                      <a class="nav-link"  (click)="scrollById('services')" >Services</a>
+
+                    </li>
+                    <!-- <li class="nav-item pl-4 pl-md-0 ml-0 ml-md-4">
+                      <a class="nav-link" routerLink="/price">Pricing</a>
+                    </li> -->
+                     <li class="nav-item pl-4 pl-md-0 ml-0 ml-md-4">
+                      <a class="nav-link" (click)="scrollById('features')">Features</a>
+                    </li> 
+                    <li class="nav-item pl-4 pl-md-0 ml-0 ml-md-4">
+                      <a class="nav-link" (click)="scrollById('faq')" >FAQ</a>
+                    </li>
+                    <li class="nav-item pl-4 pl-md-0 ml-0 ml-md-4">
+                      <a class="nav-link" href="https://smaket.ai/blog/" target="_blank">Blog</a><!--routerLink="/blog"  -->
+                    </li>
+                    <li class="nav-item pl-4 pl-md-0 ml-0 ml-md-4">
+                      <a class="nav-link" routerLink="/askDemo">Book a Demo</a>
+                    </li>
+                  </ul>
+                </div>
+
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- <div style="border-top:2px solid #222660;width:100%;margin-top:4px;"></div> -->
+
+
+  </header>
+</div>
+<div class="">
+  <router-outlet></router-outlet>
+</div>
+<div class="publicModuleNewUI">
+  <section  class="footer_part ">
+    <div class="footer-top">
+      <div class="container"><!--   -->
+      <!--  <p id="back-top" ><a  title="back to top"    (click)="scrollById('top')"><i aria-hidden="true" class="fa fa-angle-up"></i></a><span class="scroll-back-to-top-inner">Back To Top</span></p>-->
+      <a class="back-to-top d-flex align-items-center justify-content-center active" (click)="scrollById('top')">
+        <i aria-hidden="true" class="fa fa-angle-up"></i>
+        
+      </a>
+      <div class="" routerLink="/home"> <img src="assets/images/logoNew.png" width="150px" height="auto" alt="Smaket Logo" style="margin: 0 0 20px 0;"></div>
+
+        <div class="row">
+          <div class="col-lg-3 col-md-6 footer-info footer-links">
+           
+           <h5>BHUBANESWAR, INDIA</h5>
+            <p>Room No: G3,
+              Wing-G, First floor,<br>
+              Utkal Centre for Innovation and Incubation Foundation (UCIIF),<br>
+              Utkal University, Vani Vihar<br>
+              Bhubaneswar,<br>
+              Odisha-751004<br>
+              <i class="las la-envelope" style="font-weight: normal;">&nbsp;<a href="mailto:enquiry@smaket.ai">enquiry@smaket.ai</a></i>
+              <i class="las la-envelope" style="font-weight: normal; display: none;" >&nbsp;<a href="mailto:listing@smaket.ai">listing@smaket.ai</a></i>
+            </p>
+              <div class="social-links mt-3">
+                <!-- <a href="https://twitter.com/SmaketSolutions" target="_blank" title="twitter" class="twitter"><i class="fa la-twitter"></i></a> -->
+                <a href="https://www.facebook.com/smaketsolutions" target="_blank" title="facebook" class="facebook"><i class="fa la-facebook"></i></a> 
+                <a href="https://www.linkedin.com/company/smaket-solutions/" target="_blank" title="linkedin"><i class="fa fa-linkedin" aria-hidden="true"></i></a> 
+                <a href="https://www.instagram.com/smaketsolutions/" target="_blank" title="instagram"><i class="fa fa-instagram" aria-hidden="true"></i></a> 
+                <a href="https://twitter.com/SmaketSolutions/" target="_blank" title="twitter"><i class="fa fa-twitter" aria-hidden="true"></i></a> 
+                <a href="https://www.youtube.com/@smaketsolutions/" target="_blank" title="youtube"><i class="fa fa-youtube-play" aria-hidden="true"></i></a> 
+              <!--  <a href="#" class="instagram"><i class="fa la-instagram"></i></a> -->
+        
+                 </div>
+           <!-- <ul class="statupLink">
+            <li>
+              <img src="assets/images/Startup-India-Logo.png" style="height: auto; width: 187px;" alt="Startup India Logo">
+              <span style="font-size:16px; color:#ffffff;">-Certified</span>
+            </li></ul> -->
+          </div>
+          <div class="col-lg-2 col-md-6 footer-info footer-links">
+            <h5>STPI EMTEK</h5>
+            <p>
+              GD1/B, Maitree Vihar, C.S pur, 
+                <br>Fortune Tower,
+                <br>Bhubaneswar, 751001
+            </p>
+            
+            <br>
+
+            <h5>KHORDHA, INDIA</h5>
+            <p>
+                At-Giringo, Saripur,
+                <br>Balipatana, Khordha,
+                <br>Odisha-752102
+            </p>
+            
+          </div>
+          <div class="col-lg-2 col-md-6 footer-info footer-links">
+            
+            <h5>SEATTLE, USA</h5>
+            <p>
+                2105 Bellevue way,
+                <br> South east Bellevue,
+                <br> Washington WA- 98004, USA
+                <br><a href="tel:(+1) 973-906-8176" title="(+1) 973-906-8176">(+1)
+                    973-906-8176</a>
+            </p>
+          </div>
+          
+        
+         <div class="col-lg-5 col-md-6 footer-links newsletter row">
+          <div class="col-lg-6 col-md-6 footer-links">
+            <h5>COMPANY</h5>
+            <ul>
+              <!--
+              <li><i class="fa la-angle-right"></i>
+                <a  href="javascript:void(0)" routerLink="/organization">&nbsp; Products</a>
+              </li>
+            -->
+            <li><i class="fa la-angle-right"></i>
+              <a  href="javascript:void(0)" routerLink="/contact">&nbsp; Contact Us</a>
+            </li>
+              <li><i class="fa la-angle-right"></i>
+                <a  href="javascript:void(0)" (click)="scrollById('services')">&nbsp; Services</a>
+              </li>
+              <li><i class="fa la-angle-right"></i>
+                <a  href="javascript:void(0)" routerLink="/organization">&nbsp; Pricing</a>
+              </li>
+              <li><i class="fa la-angle-right"></i>
+                <a  href="javascript:void(0)" (click)="scrollById('features')">&nbsp; Features</a>
+              </li>
+              <li><i class="fa la-angle-right"></i>
+                <a  href="javascript:void(0)" href="https://smaket.ai/blog/" target="_blank">&nbsp; Blogs</a>
+              </li>
+              <!-- <li style="padding-top: 25px;">
+                <img src="assets/images/startupOdisha.png" style="height: auto; width: 127px;">
+                <span style="font-size:16px; color:#ffffff; padding-top: 10px;">-Certified</span>
+              </li> -->
+            </ul>
+          </div>
+          <div class="col-lg-6 col-md-6 footer-links">
+            <h5>IMPORTANT</h5>
+            <ul>
+              <li><i class="fa la-angle-right"></i>
+                <a href="javascript:void(0)" routerLink="/refundandcancellation"> &nbsp;Refund Policy</a>
+              </li>
+              <li><i class="fa la-angle-right"></i>
+                <a href="javascript:void(0)" routerLink="/privacyPolicy"> &nbsp;Privacy Policy</a>
+              </li>
+              <li><i class="fa la-angle-right"></i>
+                <a href="javascript:void(0)" routerLink="/termConditions">&nbsp; Terms & Conditions</a>
+              </li>
+              <!-- <li><i class="fa la-angle-right"></i>
+                <a href="javascript:void(0)" routerLink="/refundandcancellation">&nbsp; Refund & Cancellation</a>
+              </li> -->
+              <li><i class="fa la-angle-right"></i>
+                <a href="javascript:void(0)" routerLink="/shipandelivery">&nbsp; Shipping & Delivery</a>
+              </li>
+              <!-- Hidden because of no content -->
+              <!-- <li><i class="fa la-angle-right"></i>
+                <a href="javascript:void(0)">&nbsp; License Keys</a>
+              </li> -->
+              <li><i class="fa la-angle-right"></i>
+                <a href="javascript:void(0)" routerLink="/about">&nbsp; About Us</a>
+              </li>
+            </ul>
+          </div>
+         </div>
+        </div>
+        <!-- certifiacation image -->
+        <div class="row">
+          <div style="width: 100%;">
+          <h5 style="padding-bottom: 0px;text-decoration-line: underline;text-decoration-color: yellow;">Certified by:</h5>
+
+          </div>
+          <div class="col-lg-1 col-md-1 footer-info" style="width: 100px;">
+            <ul class="statupLink">
+              <li style="padding-top: 0px;">
+                <img src="assets/images/ISO1n.png" style="height: auto; width: 100px;" alt="Smaket ISO 9001:2015">
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-md-4 footer-info">
+           <ul class="statupLink" style="padding-top: 10px;margin-bottom: 0px;">
+            <li>
+              <img src="assets/images/Startup-India-Logo.png" style="height: auto; width: 187px;" alt="Startup India Logo">
+              <!-- <span style="font-size:16px; color:#ffffff;">-Certified</span> -->
+            </li></ul>
+          </div>
+          <div class="col-lg-2 col-md-2 footer-info" style="width: 156px;">
+            <ul class="statupLink">
+              <li style="padding-top: 0px;">
+                <img src="assets/images/startupOdisha.png" style="height: auto; width: 127px;" alt="StartupOdisha">
+                <!-- <span style="font-size:16px; color:#ffffff; ">-Certified</span> -->
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-md-2 footer-info" style="padding-top: 8px;">
+            <ul class="statupLink" style="background: lightgoldenrodyellow;border-radius: 7px;width: 129px;">
+              <li style="padding-top: 0px;">
+                <a href="https://www.softwaresuggest.com/smaket" title="Go to Software Suggest" target=”_blank”>
+                <img src="assets/images/ss_logo1.png" style="height: auto; width: 127px;" alt="Software Suggest"></a>
+                <!-- <span style="font-size:16px; color:#ffffff; ">-Certified</span> -->
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-4 col-md-6 footer-links newsletter">
+            <h5>Our Newsletter </h5>
+            <p style="color:#fff; font-size: 15px;"> Subscribe to our newsletter to get our news & deals delivered to you.</p>
+            <form action="" method="post"> <input type="email" name="email">
+            <input type="submit" value="Subscribe"></form>
+          </div>
+        </div>
+        
+  
+        </div>
+    </div>
+   
+    <div class="container">
+      <div class="copyright">Copyright © {{ currentYear }}, <strong><a href="https://www.smaket.ai/">Smaket Solutions Pvt. Ltd.</a></strong>  All Rights Reserved.</div>
+  </div>
+  </section>
+  </div>

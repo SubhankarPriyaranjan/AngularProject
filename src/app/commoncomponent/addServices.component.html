@@ -1,0 +1,117 @@
+<div class="">
+    <button type="button" class="close pull-right pull-right" data-dismiss="modal" aria-label="Close"
+        (click)="resetform()" #closeServicesModalBtn>
+        <span aria-hidden="true">&times;</span>
+    </button>
+    <h3><span *ngIf="!IsUpdate">Add </span><span *ngIf="IsUpdate">Update </span>Services Details</h3>
+    <form [formGroup]="form" novalidate>
+        <div class="box-profile-content box-profile-form">
+            <div class="row-profile">
+                <div for="Name">Service Name</div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group ">
+                            <input type="text" class="form-control " placeholder="Service Name" name="Name"
+                                [(ngModel)]="model.Service_Name" formControlName="Name" maxlength="30" required />
+                        </div>
+                    </div>
+                </div>
+                <div class='error sel-wid error-msgDiv' *ngIf="form.controls.Name.touched">
+                    <div *ngIf="form.controls.Name.hasError('required')">
+                        Service Name is required.
+                    </div>
+                    <div *ngIf="form.controls.Name.hasError('invalidAlphanumeric')">
+                        Service Name is invalid.
+                    </div>
+                </div>
+            </div>
+            <div class="row-profile">
+                <div for="ServicesDetails">HSN/SAC</div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group ">
+                            <input type="text" placeholder="HSN/SAC Number" class="form-control inline-form"
+                                name="HsnNumber" formControlName="HsnNumber"
+                                [(ngModel)]="model.HSNCode" digitOnly min="0" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row-profile">
+                <div for="ServicesDetails">Notes</div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group ">
+                            <textarea rows="3" cols="50" placeholder="Services Details" class="form-control inline-form"
+                                name="ServicesDetails" formControlName="Service_Details"
+                                [(ngModel)]="model.Service_Details"></textarea>
+                            <div class='error sel-wid' *ngIf="form.controls.Service_Details.touched">
+                                <div *ngIf="form.controls.Service_Details.hasError('required')">
+                                    Service Details is required.
+                                </div>
+
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row-profile">
+                <div for="GstTypeId">Gst Type</div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group ">
+                            <select class="form-control" (change)="onchangeGstRate()" name="GstTypeId"
+                                [(ngModel)]="model.GSTPercentage" formControlName="GstRate" >
+                                <option disabled hidden>GstRate</option>
+                                <option *ngFor="let gst of gstRates" [ngValue]="gst.Percent_Rate">{{gst.Name}}</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+                <div class='error sel-wid error-msgDiv' *ngIf="form.controls.GstRate.touched">
+                    <div *ngIf="form.controls.GstRate.hasError('required')">GST is required.
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="row-profile">
+                <div for="Cost">Cost</div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group ">
+                            <input type="number" class="form-control " placeholder="Cost" name="Cost"
+                                [(ngModel)]="model.Cost" digitOnly decimal="true" min="0" formControlName="Cost"  />
+
+                        </div>
+
+                    </div>
+                </div>
+                <div class='error sel-wid error-msgDiv' *ngIf="form.controls.Cost.touched">
+                    <div *ngIf="form.controls.Cost.hasError('required')">Cost is
+                        required.</div>
+                    <div *ngIf="form.controls.Cost.hasError('invalidPositiveNumeric')">
+                        Invalid Amount. It should be +ve integer</div>
+                </div>
+            </div>
+
+
+            <div class="text-center submitBtnDiv">
+
+                <button class="btn btn-primary" type="submit" [disabled]="!(form.valid && !Isloading)"
+                    (click)="onSubmitServiceDetails()"><span *ngIf="!IsUpdate">Add</span>
+                    <span *ngIf="IsUpdate">Update</span>
+
+                </button>
+
+            </div>
+        </div>
+
+    </form>
+
+</div>

@@ -1,0 +1,140 @@
+<!-- ClickMagick Pixel Code -->
+<!-- <script>
+    var cmPixel = document.createElement('img');
+    cmPixel.src = "//www.clkmg.com/api/a/pixel/?uid=176983&ref=smaket&lock=205507";
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="//www.clkmg.com/api/a/pixel/?uid=176983&ref=smaket&lock=205507"
+    /></noscript>
+End ClickMagick Pixel Code-->
+<!-- <script>
+    let d = new Date();
+    alert("Today's date is " + d);
+</script>  -->
+
+<section class="login_page " style="padding: 0px;">
+    <div class="w-100">
+        <div *ngIf="!IsContactUsRequest">
+            <div class="box-thankYou" *ngIf="IsDemoRequest">
+                <div class="container">
+                    <p><img src="assets/images/icon-check.png" alt="" title="" /></p>
+                    <h3>Thank You for Request Demo.</h3>
+                    <h6>
+                        <!-- <span *ngIf="IsDataInEmail">Please Check Your Email. </span> -->
+                    </h6>
+                </div>
+            </div>
+            <div class="box-thankYou" *ngIf="!IsDemoRequest">
+                <div class="container">
+                    <p><img src="assets/images/icon-check.png" alt="" title="" /></p>
+                    <h3>Thank You for Registration</h3>
+                    <h6>Check Your Email &amp; Activate your Account</h6>
+                    <h6>
+                        <!-- <span *ngIf="IsDataInEmail">Please Check Your Email. </span> -->
+                    </h6>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="IsContactUsRequest">
+            <div class="box-thankYou">
+                <div class="container">
+                    <p><img src="assets/images/icon-check.png" alt="" title="" /></p>
+                    <h3>Thank you for contacting us. We will get back to you soon.</h3>
+                    <h6>
+                       
+                    </h6>
+                </div>
+            </div>
+          
+        </div>
+
+    </div>
+</section>
+    <!-- <div class="box-thankYou" *ngIf="IsDemoRequest"> -->
+        <!-- <div class="row" >
+            <div class=" mr-auto"  [ngClass]="{'col-sm-12':!IsPaymentError, 
+            'col-sm-6' : IsPaymentError }" *ngIf="!IsPaymentInitialise"> -->
+                <!-- <div class="container" *ngIf="IsFreeTrail || IsOrderPaid">
+                    <p><img src="assets/images/icon-check.png" alt="" title="" /></p>
+                    <h3>Thank You for Registration</h3>
+                    <h6>Check Your Email &amp; Activate your Account</h6>
+                </div>
+                <div class="text-center">
+                    <div class="p-10">
+                       
+                        <div class="text-left" *ngIf="paymentResponseDetails">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="" *ngIf="paymentResponseDetails.OrderDetails">
+                                        <h3 class="">Order Details</h3>
+                                        <div class="row">
+                                            <div class="col-sm-4 ">Order Id:</div>
+                                            <div class="col-sm-8">{{paymentResponseDetails.OrderDetails.orderId}}
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-4 ">Order Status:</div>
+                                            <div class="col-sm-8">{{paymentResponseDetails.OrderDetails.status}}
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-4 ">Order Message:</div>
+                                            <div class="col-sm-8">{{paymentResponseDetails.OrderDetails.message}}
+                                            </div>
+                                        </div>
+                                        <div class="row" *ngIf="paymentResponseDetails.OrderDetails.errorText">
+                                            <div class="col-sm-4 ">Order Message:</div>
+                                            <div class="col-sm-8">{{paymentResponseDetails.OrderDetails.errorText}}
+                                            </div>
+                                        </div>
+                                        <div class="row"
+                                            *ngIf="paymentResponseDetails.OrderDetails.activePaymentMethod">
+                                            <div class="col-sm-4 ">Payment Method:</div>
+                                            <div class="col-sm-8">
+                                                {{paymentResponseDetails.OrderDetails.activePaymentMethod}}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="" *ngIf="paymentResponseDetails.TransactionDetails != null && paymentResponseDetails.TransactionDetails.transactionId != null">
+                                        <h3 class="">Transaction Details</h3>
+                                        <div class="row">
+                                            <div class="col-sm-4 ">Transaction Id:</div>
+                                            <div class="col-sm-8">
+                                                {{paymentResponseDetails.TransactionDetails.transactionId}}</div>
+                                        </div>
+
+                                        <div class="row" *ngIf="IsOrderPaid">
+                                            <div class="col-sm-4 ">Transaction Amount:</div>
+                                            <div class="col-sm-8">{{currency}}
+                                                {{paymentResponseDetails.TransactionDetails.transactionAmount |
+                                                number:'1.2-2'}}</div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-4 ">Transaction Status:</div>
+                                            <div class="col-sm-8">
+                                                {{paymentResponseDetails.TransactionDetails.txStatus}}</div>
+                                        </div>
+                                      
+                                    </div>
+                                </div>
+                            </div>
+                          
+                           
+                        </div>
+                        <p *ngIf="IsFreeTrail" class="text-success text-bold">Your account has been
+                            activated for 14 Days.</p>
+                        <p *ngIf="!IsFreeTrail" class="text-success text-bold">{{paymentResponseDetails.activatedMessage}}</p>
+                    </div>
+
+
+                </div> -->
+
+            <!-- </div>
+            
+        </div> -->
+
+
+
+    <!-- </div> -->
+ 

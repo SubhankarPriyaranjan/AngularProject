@@ -1,0 +1,172 @@
+<section class="login_page " style="padding: 0px;background-color: #e3f1fd;">
+  <!-- <div class="w-100"*ngIf="IsDataSubmitted">
+    <div class="box-thankYou" >
+      <div class="container">
+      <p><img src="assets/images/icon-check.png" alt="" title="" /></p>
+      <h3>Thank You for Request Demo.</h3>
+      <h6><span *ngIf="IsDataInEmail">Please Check Your Email. </span></h6>
+      </div>
+  </div>
+  </div> -->
+  <div class="row m-0" *ngIf="!IsDataSubmitted">
+
+    <div class="col-lg-12 col-md-12 pt-1 member-bg mb-3">
+      <div class="container">
+        <div class="row d-flex justify-content-center ">
+          <div id="FirDivBookDmo" class="col-lg-7 col-md-6 col-sm-12"
+            style="background: #FFF;box-shadow: 0px 2px 30px #ccc6;border-radius: 15px;color: black;margin-right: 2%;/* margin-bottom: 15px; *//* height: max-content; */margin-top: 4px;">
+            <!-- style="height: 70%;" -->
+            <div class="row">
+              <!-- <h1 class="form-h2 text-center" style=" margin-bottom: 3px;">Schedule a Demo</h1> -->
+              <!-- <h2 class="text-justify text-center" style="font-weight: 700;font-size: 2.25rem;margin: 0;line-height: 1.1;"> Schedule a Demo </h2> -->
+              <p class="text-justify text-left" style="
+                      width: 80%;
+                      font-size: 1.2rem;
+                      line-height: 1.8; 
+                      color: #090a3e;
+                      padding: 2%;
+                      margin: 5%;
+                      border-bottom: 4px solid darkgrey;
+                      font-weight: 500;
+                      font-family: 'Ubuntu', sans-serif;
+                  "> Book a personalized demo with Smaket today! <br><br> Our experts will provide you with a
+                comprehensive
+                walkthrough of our accounting and GST billing software based on your business needs. <br> Fill out the
+                form to get
+                started.
+              </p>
+      
+            </div>
+            <!-- style="height: 30%;" -->
+            <div class="row">
+              <div class="fw-bold" style="width: 100%;padding-left: 22px;">
+                <h5><u>Awards & Recognitions :</u></h5>
+              </div>
+      
+              <div class="col-lg-3 col-md-6 col-sm-12 footer-info text">               
+                  <img src="assets/images/ISO1n.png" style="height: auto; width: 130px;padding-top: 22px;" alt="Smaket ISO 9001:2015">   
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-12 footer-info text">
+                <a href="https://www.softwaresuggest.com/award_logo/best-value-2023.png" target="”_blank”"
+                  title="Software Suggest best usability">
+                  <img src="assets/images/award_software_suggest.png" style="height: auto; width: 130px;" alt="Award Software Suggest">
+                </a>
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-12 footer-info text">
+                <a href="https://www.softwaresuggest.com/award_logo/best-usability-2023.png" target="”_blank”"
+                  title="Software Suggest best usability">
+                  <img src="assets/images/award_software_suggest.png" style="height: auto; width: 137px;" alt="Award Software Suggest">
+                </a>
+              </div>
+              <div class="col-lg-3 col-md-6 col-sm-12 footer-info text">
+                <a href="https://startupodisha.org.in/fundstack2/" target="”_blank”" title="Fund Stack-2">
+                  <img src="assets/images/FUNDSTACK2.png" style="height: auto; width: 150px;padding-top: 30px;" alt="Fund Stack 2.0">
+                </a>
+              </div>
+      
+      
+            </div>
+          </div>
+          <div id="SecDivBookDmo" class="col-lg-4 col-md-6 col-sm-12 " style="
+                color: black;
+                background: #FFF;
+                border-radius: 15px;
+                /* height: 505px; */
+                /* padding: 8px; */
+                /* margin-bottom: 5px; */
+                ">
+            <h1 class="form-h2 text-center" style=" margin-bottom: 3px; text-decoration: underline;">Book a Demo </h1>
+            <form [formGroup]="form " (ngSubmit)="AskForDemo()" novalidate>
+              <div class="form-group">
+                <label for="name">Name <span style="color: red;">*</span></label>
+                <input id="name" class="form-control  h-auto" placeholder="Name" type="text" style="border-radius: 10px;"
+                  [(ngModel)]="model.GuestName" formControlName="Name" required>
+                <div class='error err-msg errors' *ngIf="form.controls.Name.touched">
+                  <div *ngIf="form.controls.Name.hasError('required')"> Name is required.</div>
+                  <div *ngIf="form.controls.Name.hasError('invalidName')"> Name is invalid.</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="OrgName">
+                  Organization Name </label>
+                <input id="OrgName" class="form-control  h-auto" placeholder="Organization Name" type="text" style="border-radius: 10px;"
+                  [(ngModel)]="model.OrganizationName" formControlName="OrgName">
+               
+              </div>
+              <div class="form-group">
+                <label for="inputPhone">Phone No <span style="color: red;">*</span></label>
+                <input type="text" id="inputPhone" class="form-control h-auto" placeholder="Phone no" maxlength="10"
+                  [(ngModel)]="model.Phoneno" style="border-radius: 10px;" formControlName="Phone" digitOnly required>
+      
+                <div class='error errors err-msg' *ngIf="form.controls.Phone.touched">
+                  <div *ngIf="form.controls.Phone.hasError('required')">Phone No. is required.</div>
+                  <div *ngIf="form.controls.Phone.hasError('invalidNumber')">Phone No. is invalid.</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="inputEmail">Email Id </label>
+                <input type="text" id="inputEmail" class="form-control  h-auto" placeholder="Email address"
+                  [(ngModel)]="model.Emailid" style="border-radius: 10px;" formControlName="EmailId"
+                  (keyup)="onChangeEmailId()">
+      
+                <div class='err-msg errors error' *ngIf="form.controls.EmailId.touched">
+      
+                  <div *ngIf="IsEmailnvalid">Email Id is invalid.</div>
+                </div>
+              </div>
+      
+      
+              <div class="form-group" *ngIf="IsDemoOtherIndustry">
+                <label for="otherIndustryName">OTHER INDUSTRY NAME </label>
+                <input id="otherIndustryName" class="form-control" placeholder="Other Industry Name " type="text"
+                  style="padding-right:40px;" [(ngModel)]="model.OtherIndustryName" formControlName="OtherIndustryName">
+      
+              </div>
+              <div class="form-group">
+                <label for="name">Description </label>
+                <textarea name="comment" id="query" class="form-control  h-auto" style="background: #f8f8f8;"
+                  placeholder="Please type your query here" name="GuestquestionDescription"
+                  [(ngModel)]="model.GuestquestionDescription" formControlName="GuestquestionDescription" rows="2"></textarea>
+      
+              </div>
+              <button type="submit" class="form-control mt-3 btn" [disabled]="form.invalid || IsLoading || IsEmailnvalid">Book
+                Now</button>
+              <p class="text-center mt-3"> <a routerLink="/home">Back to Home Page</a> </p>
+            </form>
+          </div>
+      
+          <br>
+        </div>
+        <div class="track" id="MultiCenter" style="
+          background-color: snow;
+          height: 90px;
+          margin-right: 22.5px;
+          margin-left: 23.5px;
+          border-radius: 27px !important;
+          overflow: hidden !important;
+          margin-top: 16px;
+      ">
+          <div class="track-ele">
+            <div class="text text-track m-0">50,000+</div>
+            <div class="m-0 sub-text">Clients with us</div>
+          </div>
+          <div class="track-ele">
+            <div class="text text-track m-0">10,00,000+</div>
+            <div class="m-0 sub-text">Invoices created</div>
+          </div>
+          <div class="track-ele">
+            <div class="text m-0 text-track">Multiple-Devices</div>
+            <div class="m-0 sub-text">Supported on both App/Desktop</div>
+          </div>
+          <div class="track-ele">
+            <div class="text m-0 d-flex align-items-center text-track"> Multi-Users </div>
+            <div class="m-0 sub-text">Can create different types of users</div>
+          </div>
+        </div>
+      
+      </div>
+    </div>
+
+  </div>
+
+</section>

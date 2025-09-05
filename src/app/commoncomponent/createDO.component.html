@@ -1,0 +1,413 @@
+<div class="box-content">
+    <div class="tab-content">
+        <div role="tabpanel" class="tab-pane active" id="createDO">
+            <div class="createPO-heading">
+                <h2>Distributor Order</h2>
+            </div>
+
+            <div class="row no-space">
+                <div class="createPoUI">
+                    <div class="">
+                        <div class="createPoTop">
+                            <div class="row  no-space">
+                                <div class="col-12 col-sm-6 no-space">
+                                    <div class="">
+                                        <div class="blue-border-stroke orgDetailsBox">
+                                            <div class="clearfix-both" *ngIf="orgDetails">
+                                                <div class="left-div org-details">
+                                                    <div>
+                                                        <div class="org-name sub-title-text">
+                                                            <strong>{{orgDetails.Name}}</strong>
+                                                        </div>
+                                                        <!--   <div class="invoiceId sub-small-title"><strong>Invoice Id:
+                                                            CD42hhgfds</strong></div> -->
+                                                        <div class="calender sub-small-text"><span
+                                                                class="calender-icon"><i class="fa fa-calendar"
+                                                                    aria-hidden="true"></i></span><span>{{today | date:'medium' }}</span>
+                                                        </div>
+                                                        <div class="manager-name sub-small-text">Manager:
+                                                            {{managerName}}
+                                                        </div>
+                                                        <div class="address1 sub-small-text"><i class="fa fa-map-marker"
+                                                                aria-hidden="true"></i>{{orgDetails.Address.Address1}},
+                                                            {{orgDetails.Address.Address2}},</div>
+                                                        <div class="address2 sub-small-text">
+                                                            {{orgDetails.Address.CountryName}},
+                                                            {{orgDetails.Address.Pin}}
+                                                        </div>
+                                                        <div class="phone-emailDiv sub-small-text"><span
+                                                                class="phone-no"><a href="tel:9996656466"
+                                                                    title="9998-666-466"><i class="fa fa-phone"
+                                                                        aria-hidden="true"></i>
+                                                                    {{orgDetails.Phone}}</a> </span>
+                                                            <a href="mailto:mycompany@gmail.com"
+                                                                title="mycompany@gmail.com"><i class="fa fa-envelope"
+                                                                    aria-hidden="true"></i>
+                                                                {{orgDetails.EmailId}}</a></div>
+                                                    </div>
+                                                </div>
+                                                <div class="right-div qrcodeBox">
+                                                    <!--
+                                                <div class="qrCodeImg">
+                                                    <qrcode [qrdata]="123456789" [size]="100" [level]="'M'"
+                                                        [colordark]="'#111'" [colorlight]="'#ffe'"></qrcode>
+                                                </div>
+                                            -->
+                                                    <!-- <div class=""><span class="qrcode-icon"><i class="fa fa-qrcode" aria-hidden="true"></i></span></div> -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-6 no-space">
+                                    <div class="supplierBox blue-border-stroke scroll-vertically">
+                                        <div class="supplier-search-input searchInput">
+                                            <input type="search" placeholder="Search Distributor or Admin by Name/Code"
+                                                [(ngModel)]="distributorTerm" (keyup)="searchDistributor()" #txtName>
+                                            <button class="no-space insideInputBtn btn1 supplierSearchBtn"><i
+                                                    class="fa fa-microphone" aria-hidden="true"></i></button>
+                                            <button class="no-space insideInputBtn btn2 search-iconBox"><i
+                                                    class="fa fa-search" aria-hidden="true"></i></button>
+
+                                        </div>
+                                        <div *ngIf="isflag" class="supplier-search-box">
+                                            <div class="listSearch" *ngIf="SearchDistributorDetails">
+                                                <div class="supplier-list"
+                                                    *ngFor="let distributor of SearchDistributorDetails">
+                                                    <a (click)="onDistributorSelect(distributor)">
+                                                        <div class="rowSearch">
+                                                            <div class="column1" style="color: #0a76ca;">
+                                                                <img [src]="distributor.UserImageUrl"
+                                                                    class="img-responsive"
+                                                                    onerror="this.onerror=null;this.src='assets/images/User_placeholder.jpg';"
+                                                                    class="img-responsive" height="auto" width="70">
+                                                            </div>
+                                                            <div class="column2" style="color: #0a76ca;">
+                                                                <h5>
+                                                                    <span>{{distributor.FirstName | uppercase}}</span>
+                                                                    <span> {{distributor.MiddleName | uppercase}}</span>
+                                                                    <span> {{distributor.LastName | uppercase}}</span>
+                                                                </h5>
+                                                                <p>{{distributor.UserTypeValue}} </p>
+                                                                <p>{{distributor.Mobile}} </p>
+                                                                <p>{{distributor.EmailId}} </p>
+                                                            </div>
+                                                            <div class="column3" style="color: #0a76ca;">
+                                                                <h6>{{distributor.UserId}}</h6>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </div>
+
+                                            </div>
+                                            <div class="row" style="font-size:20px; color: #721c24; width: 100%;"
+                                                *ngIf="searchDistributorMessage">
+                                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+                                                    <p class="alert"><strong>{{searchDistributorMessage}}</strong></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="clearfix-both  supplier-detailsBox row" *ngIf="distributorData">
+                                            <div class="col-sm-12 col-md-3 no-space">
+                                                <div class="createPO-supplier-logo ">
+                                                    <div class="supplier-img">
+                                                        <img [src]="distributorData.UserImageUrl" class="img-responsive"
+                                                            onerror="this.onerror=null;this.src='assets/images/User_placeholder.jpg';"
+                                                            class="img-responsive" height="70px" width="100px" />
+                                                        <div class="text-center supplierId">{{distributorData.UserId}}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-12 col-md-9 no-space">
+                                                <div class="createPO-supplier-details ">
+
+                                                    <div class="retailer-name sub-title-text">
+                                                        <strong> <span>{{distributorData.FirstName | uppercase}}</span>
+                                                            <span> {{distributorData.MiddleName | uppercase}}</span>
+                                                            <span>
+                                                                {{distributorData.LastName | uppercase}}</span></strong>
+                                                    </div>
+                                                    <div class="sub-small-text">
+                                                        <span>{{distributorData.UserTypeValue }}</span>
+
+                                                    </div>
+                                                    <div class="sub-small-text"><a><i class="fa fa-map-marker"
+                                                                aria-hidden="true"></i>{{distributorData.Address.Address1}}
+                                                            {{distributorData.Address.Address2}} ,
+                                                            {{distributorData.Address.Pin}}</a></div>
+                                                    <div class="sub-small-text"><a><i class="fa fa-phone"
+                                                                aria-hidden="true"></i> {{distributorData.Mobile}}</a>
+                                                    </div>
+                                                    <div class="sub-small-text"><a><i class="fa fa-envelope"
+                                                                aria-hidden="true"></i>{{distributorData.EmailId}}</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                        <div class="searchProduct ">
+                            <div class=" searchInput">
+                                <input type="search" placeholder="Search product by Name/Code" [(ngModel)]="productTerm"
+                                    (keyup)="searchProdct()" #prodtxt>
+                                <button class="no-space insideInputBtn btn1"><i class="fa fa-microphone"
+                                        aria-hidden="true"></i></button>
+                                <button class="no-space insideInputBtn btn2 search-iconBox"><i class="fa fa-search"
+                                        aria-hidden="true" (click)="searchProdct()"></i></button>
+                            </div>
+                            <div *ngIf="isprodcutSearch" class="searchProductBox">
+                                <div class="">
+                                    <div *ngFor="let product of filterProductData">
+
+                                        <!--
+                                    <a (click)="onProductSelect(product)">
+                                        <div class="rowSearch">
+                                            <a>{{product.Name}}</a>
+                                        </div>
+                                    </a>
+                                -->
+                                        <div class="product-list">
+                                            <div class="row no-space pointer" (click)="onProductSelect(product)">
+                                                <div class="col-lg-3 col-md-3 col-sm-12 no-space">
+                                                    <div class="product-imgDiv"><img [src]="product.ProductImageUrl"
+                                                            class="img-responsive"
+                                                            onerror="this.onerror=null;this.src='assets/images/Product_placeholder.jpg';">
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-md-9 col-lg-9 no-space ">
+                                                    <div class="search-prodDetail">
+                                                        <p class="no-space">{{product.ProductName}}</p>
+                                                        <p class="no-space"><span class="left-text">Product Code:
+                                                            </span>{{product.ProductCode}}</p>
+                                                        <p class="no-space">Price:
+                                                            {{product.PackedSalePrice | number : '1.2-2'}}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="font-size:20px; color: #721c24; width: 100%;"
+                                        *ngIf="serachProductMsg">
+                                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+                                            <p class="alert"><strong>{{serachProductMsg}}</strong></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div>
+                            <h3>Item Details</h3>
+                            <div class="searchPrductDetails createPO-box-shadow" *ngIf="productDataAdded.length">
+
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col"> Code</th>
+                                                <th scope="col"> Name</th>
+                                                <th scope="col"> Description</th>
+                                                <th scope="col" class="text-center quantity">Packed Qty</th>
+                                                <th scope="col" class="text-center quantity">Loose Qty</th>
+                                                <th scope="col">
+                                                    <div class="text-right">Unit Price</div>
+                                                </th>
+                                                <!-- <th scope="col">GST</th> -->
+
+                                                <th scope="col">
+                                                    <div class="text-right">Item Cost </div>
+                                                </th>
+                                                <th scope="col">
+                                                    <div class="text-right">Remove</div>
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let productDetails of productDataAdded; let index= index">
+                                                <td>{{productDetails.ProductCode}}</td>
+                                                <td >{{productDetails.ProductName}}</td>
+                                                <td style="max-width:300px; text-align: justify;">{{productDetails.ProductDesc}}</td>
+                                                <td class="text-center ">
+                                                    <input type="number" *ngIf="productDetails.IsPackedQtyEdit"
+                                                        class="input-feild"
+                                                        (change)="onChangePackedQuantity(index,packedQty.value)"
+                                                        [(ngModel)]="productDetails.PackedQty"
+                                                        class="from-control inputQuantity" min="1" #packedQty
+                                                        digitOnly />
+                                                    <span (click)="OnChangePackedQty(productDetails)"
+                                                        style="color:#0a76ca"
+                                                        *ngIf="!productDetails.IsPackedQtyEdit"><a>
+                                                            {{productDetails.PackedQty}}</a>
+
+                                                    </span>
+
+                                                </td>
+                                                <td class="text-center ">
+                                                    <div class="text-center">
+                                                        <input type="number" *ngIf="productDetails.IsLooseQtyEdit"
+                                                            class="input-feild"
+                                                            (change)="onChangeLooseQuantity(index,looseQty.value)"
+                                                            [(ngModel)]="productDetails.LooseQty"
+                                                            class="from-control inputQuantity" min="0" #looseQty
+                                                            digitOnly />
+                                                        <span (click)="OnChangeLooseQty(productDetails)"
+                                                            style="color:#0a76ca"
+                                                            *ngIf="!productDetails.IsLooseQtyEdit"><a>
+                                                                {{productDetails.LooseQty}}</a>
+
+                                                        </span>
+                                                    </div>
+                                                    <div class="text-left">@
+                                                        {{productDetails.GSTPercentage | number : '1.2-2'}}%</div>
+                                                </td>
+                                                <td class="">
+                                                    <div class="text-right">@ {{currency}}
+                                                        {{productDetails.PackedSalePrice | number : '1.2-2'}}
+                                                    </div>
+                                                    <div>
+                                                        <div class="pull-left">
+                                                           - {{currency}}({{productDetails.Discount | number : '1.2-2'}})
+                                                        </div>
+                                                        <!--   <div class="pull-right">@ {{currency}}{{productDetails.TaxRate.toFixed(2)}}
+                                                    </div>-->
+                                                    </div>
+                                                </td>
+                                                <!-- <td>{{productDetails.GSTPercentage}}</td> -->
+
+                                                <!--
+                                                   <div class="pull-right">{{currency}}(-{{productDetails.Discount | number : '1.2-2'}})</div>
+                                                <div class="pull-left">({{productDetails.POQuantity}} * {{currency}}{{productDetails.TaxRate}} = {{currency}}{{productDetails.TotalTax.toFixed(2)}} )</div> -->
+                                                <td>
+                                                    <div class="text-right">
+                                                        {{currency}}{{productDetails.Amount | number : '1.2-2'}}</div>
+                                                </td>
+                                                <td class="text-right"><a class="btn-close" href="javascript:void(0)"
+                                                        (click)="onRemoveItem(productDetails)" title=""><i
+                                                            aria-hidden="true" class="fa fa-times"></i></a></td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="product-detail-Box createPO-box-shadow">
+                                    <div class="row no-space">
+                                        <div class="col-12 col-sm-6 no-space">
+                                            <div class="item-detail-leftBox">
+                                                <!--    <div><strong>Item: {{totalItem}}</strong></div>
+                                           <div><strong>Qty: {{totalPackedQty}} : {{totalLooseQty}} </strong></div> -->
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-6 no-space">
+
+                                            <div class="item-detail-rightBox">
+                                                <div class="text-right  total-box">
+                                                    <div>
+                                                        <div class="total-box-heading">
+                                                            <div class="subtotal-box po-subtotal">
+                                                                <div class="">
+                                                                    <span><strong>SubTotal: </strong></span>
+                                                                </div>
+                                                                <div class="discount-value">
+                                                                  <span><strong>Discount: </strong></span></div>
+                                                                <div class="cgst-value">
+                                                                    <span>CGST: </span>
+                                                                </div>
+                                                                <div class="igst-value">
+                                                                    <span>IGST: </span>
+                                                                </div>
+                                                                <div class="sgst-value">
+                                                                    <span>SGST: </span>
+                                                                </div>
+                                                                <div class="gst-value"><span>GST: </span></div>
+                                                                <div class="gst-value"><span>Cess: </span></div>
+
+                                                            </div>
+                                                        </div>
+                                                        <div class="total-box-price">
+                                                            <div class="subtotal-box po-subtotal">
+                                                                <div class="">
+                                                                    <span class="price subtotal-price"><strong>
+                                                                            {{currency}}
+                                                                            -{{subTotal | number : '1.2-2'}}
+                                                                        </strong></span>
+                                                                </div>
+                                                                <div class="discount-value"><span
+                                                                  class="price"><strong>- {{currency}}
+                                                                      {{Discount | number : '1.2-2'}}
+                                                                  </strong></span></div>
+                                                                <div class="cgst-value">
+                                                                    <span class="price"><strong>{{currency}}
+                                                                            {{CGST | number : '1.2-2'}}
+                                                                        </strong></span>
+                                                                </div>
+                                                                <div class="igst-value">
+                                                                    <span class="price"><strong>{{currency}}
+                                                                            {{IGST | number : '1.2-2'}}
+                                                                        </strong></span>
+                                                                </div>
+                                                                <div class="sgst-value">
+                                                                    <span class="price"><strong>{{currency}}
+                                                                            {{SGST | number : '1.2-2'}}
+                                                                        </strong></span>
+                                                                </div>
+                                                                <div class="gst-value"> <span
+                                                                        class="price"><strong>{{currency}}
+                                                                            {{totalTaxPrice | number : '1.2-2'}}
+                                                                        </strong></span>
+                                                                </div>
+                                                                <div class="gst-value"> <span
+                                                                    class="price"><strong>{{currency}}
+                                                                        {{Cess | number : '1.2-2'}}
+                                                                    </strong></span>
+                                                            </div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="total-box text-right">
+                                <div class="total-box-heading">
+
+                                    <div class="total-feild">
+                                        <span><strong>Total: </strong></span>
+                                    </div>
+                                </div>
+                                <div class="total-box-price">
+                                    <div class="total-feild-right">
+                                        <span class="price total-price"><strong>{{currency}}
+                                                {{GrandTotal | number : '1.2-2'}}
+                                            </strong></span>
+                                    </div>
+                                </div>
+                                <div><span>(Inclusive Tax)</span></div>
+                            </div>
+                        </div>
+                        <div class="createPOBtn text-right">
+                            <!--<button>Cancel</button> --><button (click)="addDO()" class="btn"
+                                [disabled]="(isLoading || !(GrandTotal > 0))">Generate DO</button></div>
+                                <div class="text-bold p-10" *ngIf="ReverseTax">
+                                    <p>  NOTE :This bill contains reverse  GST  charge of {{currency}} {{ReverseTax | number : '1.2-2'}} . Its the customers responsibility to pay the reverse charge to the Govt.</p>
+                                   </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>

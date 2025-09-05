@@ -1,0 +1,53 @@
+<div class="publicModule">
+<div class="pages-forms body-header-box">
+<div class="box-forms">
+    <article>
+        <div class="container">
+            <h2 class="text-center">CAREER OPPORTUNITIES AT SMAKET</h2>
+            <div class="inner-content">
+                <div class="row">
+                    <i class="fa fa-arrow-left fa-back" routerLink="/career"></i>
+                    <a class="" routerLink="/career">Job Openings</a>
+                </div>
+
+                <div class="row profile">
+                    <h2>{{profile}}</h2>
+                </div>
+                <hr>
+                <div class="row profile">
+                    <p><strong><span style="font-size: 10.5pt;font-family: Arial, sans-serif">Job
+                                Description</span></strong><span
+                            style="font-size: 10.5pt;font-family: Verdana, sans-serif"></span></p>
+                    <p>{{description}}</p>
+                    <ul>
+                        <li *ngFor="let desc of otherdesc">{{desc}}</li>
+                    </ul>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12 profile-job">
+                        <p><strong><span
+                                    style="font-size: 10.5pt;font-family: Arial, sans-serif">Responsibilities</span></strong><span
+                                style="font-size: 10.5pt;font-family: Verdana, sans-serif"></span></p>
+                        <ul>
+                            <li *ngFor="let response of responsibilties">{{response}}</li>
+                        </ul>
+                        <p><strong><span style="font-size: 10.5pt;font-family: Arial, sans-serif">Skills and
+                                    Qualification</span></strong><span
+                                style="font-size: 10.5pt;font-family: Verdana, sans-serif"></span></p>
+                        <ul>
+                            <li *ngFor="let skillQualify of skillAndQualifiction">{{skillQualify}}</li>
+                        </ul>
+                        <p><strong><span style="font-size: 10.5pt;font-family: Arial, sans-serif">Good to
+                                    Have</span></strong><span
+                                style="font-size: 10.5pt;font-family: Verdana, sans-serif"></span></p>
+                        <ul>
+                            <li *ngFor="let better of goodToHave">{{better}}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </article>
+</div>
+</div>
+</div>

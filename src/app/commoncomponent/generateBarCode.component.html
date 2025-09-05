@@ -1,0 +1,312 @@
+<div class="">
+  <section class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-2">
+        <div class="col-sm-10">
+          <h2 style="color: black;">Barcode Generator</h2>
+        </div>
+        <div class="col-sm-2">
+          <button type="button" class="btn btn-primary" (click)="printerSetting()" style="margin-left: 50%;">
+          Help</button>
+        </div>
+        <div class="panel-body printerSetting " *ngIf="flagPrinterSetting">
+          <div class="row"><div style="text-decoration: underline;">Printer Setting:</div>
+          <span style="position: absolute;right: 0px;">
+            <i class="fa fa-times printerSettings-CloseButton pull-right" (click)="printerSettingClose()"
+            aria-hidden="true"></i></span></div>
+          <div class="" >1. Click on 'Control Panel'
+            </div>
+          <div class=""><span>2. Go to 'View devices and printers' in 'Hardware & Sound' section</span></div>
+          <div class="" ><span>3. Right-click on your Printer</span>
+            </div>
+          <div class=""><span>4. Click on 'Printing preferences'</span></div>
+          <div class=""><span>5. Select 'Page Setup' tab</span></div>
+            <div class=""><span>6. Select 'USER' inside (Stock-> Name)</span></div>
+              <div class=""><span>7. Click on 'Edit'</span></div>
+              <div class=""><span>8. Give label size [Width = 104.2mm/4.10in ,Height = 25mm/0.98in]</span></div>
+              <div class=""><span>9. Click 'Ok'</span></div>
+              <div class=""><span>10. Go to Graphics -> Select 'None' -> Click 'Ok'</span></div>
+              <div class=""><span>Note : Run Calibration from 'Printer Properties'->Select 'Tools' ,</span></div>
+              <div class=""><span>in 'Printer'->'Action' -> Click on 'Run Calibration'(Only when you put page roll/ribbon)</span>
+            </div>
+          </div>
+          
+        <div class="col-sm-4">
+          <div class="row pt-3" >
+          <div class="form-check">
+            <input class="form-check-input" id="ProductName" type="radio" [value]="true" name="barcodeType" [(ngModel)]="barcodeType"
+            (click)="onChangeSearchBarcodeType($event)">
+            <label class="form-check-label generateBarcode-radiobtn" for="ProductName">By Product Name</label>
+          </div>
+          <div class="form-check ">
+            <input class="form-check-input" id="PoOrder" type="radio" [value]="false" name="barcodeType" [(ngModel)]="barcodeType"
+                (click)="onChangeSearchBarcodeType($event)">
+            <label  class="form-check-label generateBarcode-radiobtn" for="PoOrder">By Purchase Invoice</label>
+          </div>
+        </div>
+          <!-- <div class="row" style="padding-top: 20px;">
+            <input class="form-check-input" id="ProductName" type="radio" [value]="true" name="barcodeType" [(ngModel)]="barcodeType"
+                (click)="onChangeSearchBarcodeType($event)">
+            <label class="form-check-label" for="ProductName">By Product Name</label>
+           <input id="PoOrder" type="radio" [value]="false" name="barcodeType" [(ngModel)]="barcodeType"
+                (click)="onChangeSearchBarcodeType($event)">
+            <label  class="generateBarcode-radiobtn" for="PoOrder">By Purchase Invoice</label>
+          </div> -->
+        </div>
+        <div class="col-sm-2" >
+          <div *ngIf="!isProductName">
+            <h4 class="Barcode-Printer-Size-Text"> Invoice Number:<span  class="required-field"></span></h4>
+                <div class="input-group" style="width: auto;">
+                  <input class="form-control form-control" type="text" placeholder="Enter Invoice No" (click)="InvoiceInput()" 
+                  (keyup)=searchInvoiceNo()  [(ngModel)]="searchInvoice" digitOnly decimal="false">
+                </div>
+                <div class="panel-body generateBarcode-LineBox" style="width: 165px;overflow-y: scroll;height: auto;max-height: 200px;" *ngIf="flagInvoiceSrch" >
+                  <div *ngFor="let invNo of filterPOInvoice; let index = index">
+                  <div class="generateBarcode-LineBox-Body" (click)="onSelectInvoiceNo(invNo.InvoiceNo)" (keyup)=searchProduct()><span>{{invNo.InvoiceNo}}</span></div>
+                </div>
+                </div>
+                <div *ngIf="IsSelected">
+                  <div>Bill Date : {{SelectedInvoiceDate}} </div>
+                  <div>Bill Amount : {{SelectedInvoiceTotalAmt}} </div>
+                </div>
+          </div>
+        </div>
+        <div class="col-sm-2" >
+            <div class="text-bold"> <h4 class="Barcode-Printer-Size-Text"> Select Lines: </h4></div>
+            <select   name="CardIdSelected" (change)="onselectNoofLines($event.target.value )">
+            
+              <option  [value]="3"  [selected]="NoofLines == 3" > 3 </option>
+              <option  [value]="4"  [selected]="NoofLines == 4" > 4 </option>
+              <option  [value]="5"  [selected]="NoofLines == 5" > 5 </option>
+            </select>
+          </div>
+        <div class="col-sm-2">
+          <!-- <div></div>        -->
+          <div class="input-group">
+            <h4 class="Barcode-Printer-Size-Text">Printer:</h4>
+            <select name="printer" id="printer">
+              <!-- <option value="generic">Generic(A4)</option> -->
+              <option value="label">Label Printer</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-sm-2">
+          <div class="input-group">
+            <h4 class="Barcode-Printer-Size-Text">Size:</h4>
+            <select name="size" id="size">
+              <option value="2label5025">2 Labels(50*25mm)</option>
+              <!-- <option value="1label5025">1 Labels(50*25mm)</option> -->
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-12">
+          <div class="callout callout-info" style="width: auto;height: 220px;">
+            <div class="row" style="margin-bottom: -50px;">
+
+              <div class="col-md-2">
+                <h4>Product Name:<span  class="required-field" *ngIf="isProductName"></span></h4>
+                <div class="input-group" *ngIf="!isProductName">
+                  <input class="form-control form-control" type="text" placeholder="Product Name"
+                   [(ngModel)]="searchTerm">
+                 
+                </div>
+                <div class="input-group" *ngIf="isProductName">
+                  <input class="form-control form-control" type="text" placeholder="Search Product Name"
+                  (click)="searchProductName()" (keyup)=searchProduct() [(ngModel)]="searchTerm">
+                  <div class="panel-body" style="width: 180px;height: 180px;" *ngIf="flagProductBox && prodFilterData.length>0">
+                    <table class="table table-product-box">
+                      <thead>
+                        <tr>
+                          <th class="table-product-head" style="width: 350px;">Product Name</th>
+                          <th class="table-product-head" style="width: 150px;">MRP Price</th>
+                          <th class="table-product-head" style="width: 150px;">Sell Price</th>
+                          <th class="table-product-head" style="width: 150px;">Stock</th>
+                        </tr>
+                      </thead>
+                      <tbody class="table-product-body" *ngFor="let c of prodFilterData; let index = index"
+                        (click)="onSelectProductName(c)">
+                        <td class="table-product-data" style="width: 350px;">{{c.Name | uppercase}}</td>
+                        <td class="table-product-data">{{currency}} {{c.MRP | number : '1.2-2'}}</td>
+                        <td class="table-product-data">{{currency}} {{c.SellPrice | number : '1.2-2'}}</td>
+                        <td class="table-product-data">{{c.TotalQuantity_Available}}</td>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-2">
+                <h4>No of labels:<span class="required-field"></span></h4>
+                <div class="input-group">
+                  <input class="form-control form-control" type="number" placeholder="1" [(ngModel)]="noOfLabels"
+                    (change)="onSelectNoOfLabels()" min="1" digitOnly>
+
+                </div>
+              </div>
+              <div class="col-md-2">
+                <div>
+                  <h4>Line 1:</h4>
+                <div class="input-group">
+                  <input class="form-control form-control" type="text" placeholder="Enter Line 1" (click)="line1Input()"
+                    [(ngModel)]="line1InputData">
+
+                </div>
+                <div class="panel-body generateBarcode-LineBox" *ngIf="flagLine1">
+                  <div class="generateBarcode-LineBox-Body" (click)="onSelectOrg('line1')"><span>Org Name</span></div>
+                  <div class="generateBarcode-LineBox-Body" (click)="onSelectPName('line1')"><span>Product Name</span>
+                  </div>
+                  <div class="generateBarcode-LineBox-Body" (click)="onSelectMRP('line1')"><span>MRP</span></div>
+                  <div class="generateBarcode-LineBox-Body" (click)="onSelectSell('line1')"><span>Sell Price</span>
+                  </div>
+                  <div class="generateBarcode-LineBox-Body" (click)="onSelectOurPrice('line1')"><span>Our Price</span>
+                  </div>
+                </div>
+                </div>
+                <div *ngIf="(NoofLines == 4 || NoofLines == 5)  " class=" mt-1 pt-1">
+                  <h4>Line 4:</h4>
+                  <div class="input-group">
+                    <input class="form-control form-control" type="text" placeholder="Enter Line 4" (click)="line4Input()"
+                      [(ngModel)]="line4InputData">
+                  </div>
+                  <div class="panel-body generateBarcode-LineBox" *ngIf="flagLine4">
+                    <div class="generateBarcode-LineBox-Body" (click)="onSelectMfgandExp('line4')"><span>Mfg Date / Exp Date</span></div>
+                    <div class="generateBarcode-LineBox-Body" (click)="onSelectProductSizeandNetWt('line4')"><span>Product Size / Net Wt</span></div>
+                    <div class="generateBarcode-LineBox-Body" (click)="onSelectCustom('line4')"><span>Custom</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-2">
+              <div >
+                <h4>Line 2:</h4>
+                <div class="input-group">
+                  <input class="form-control form-control" type="text" placeholder="Enter Line 2" (click)="line2Input()"
+                    [(ngModel)]="line2InputData">
+
+                </div>
+                <div class="panel-body generateBarcode-LineBox" *ngIf="flagLine2">
+                  <div class="generateBarcode-LineBox-Body" (click)="onSelectOrg('line2')"><span>Org Name</span></div>
+                  <div class="generateBarcode-LineBox-Body" (click)="onSelectPName('line2')"><span>Product Name</span>
+                  </div>
+                  <div class="generateBarcode-LineBox-Body" (click)="onSelectMRP('line2')"><span>MRP</span></div>
+                  <div class="generateBarcode-LineBox-Body" (click)="onSelectSell('line2')"><span>Sell Price</span>
+                  </div>
+                  <div class="generateBarcode-LineBox-Body" (click)="onSelectOurPrice('line2')"><span>Our Price</span>
+                  </div>
+                </div>
+              </div>
+              <div *ngIf="NoofLines == 5 " class=" mt-1 pt-1">
+                <h4>Line 5:</h4>
+                <div class="input-group">
+                  <input class="form-control form-control" type="text" placeholder="Enter Line 5" (click)="line5Input()"
+                    [(ngModel)]="line5InputData">
+                </div>
+                <div class="panel-body generateBarcode-LineBox" *ngIf="flagLine5">
+                  <div class="generateBarcode-LineBox-Body" (click)="onSelectMfgandExp('line5')"><span>Mfg Date / Exp Date</span></div>
+                  <div class="generateBarcode-LineBox-Body" (click)="onSelectProductSizeandNetWt('line5')"><span>Product Size / Net Wt</span></div>
+                  <div class="generateBarcode-LineBox-Body" (click)="onSelectCustom('line5')"><span>Custom</span></div>
+                </div>
+              </div>
+              </div>
+              <div class="col-md-2">
+                <h4>Line 3:</h4>
+                <div class="input-group">
+                  <input class="form-control form-control" type="text" placeholder="Enter Line 3" (click)="line3Input()"
+                    [(ngModel)]="line3InputData">
+
+                </div>
+                <div class="panel-body generateBarcode-LineBox" *ngIf="flagLine3">
+                  <div class="generateBarcode-LineBox-Body" (click)="onSelectOrg('line3')"><span>Org Name</span></div>
+                  <div class="generateBarcode-LineBox-Body" (click)="onSelectPName('line3')"><span>Product Name</span>
+                  </div>
+                  <div class="generateBarcode-LineBox-Body" (click)="onSelectMRP('line3')"><span>MRP</span></div>
+                  <div class="generateBarcode-LineBox-Body" (click)="onSelectSell('line3')"><span>Sell Price</span>
+                  </div>
+                  <div class="generateBarcode-LineBox-Body" (click)="onSelectOurPrice('line3')"><span>Our Price</span>
+                  </div>
+                </div>
+
+              </div>
+              <div class="col-2" style="height: 200px;border-style: groove;">
+                <div class="ellipse-desc text-center"><span>{{line1InputData}}</span></div>
+                <div class="ellipse-desc text-center"><span>{{line2InputData}}</span></div>
+                <div class="utility-barcode">
+                  <span *ngIf="isProductName">
+                    <ngx-barcode [bc-value]="prodCode" [bc-display-value]="true"></ngx-barcode>
+                  </span>
+                  <span *ngIf="!isProductName">
+                    <ngx-barcode [bc-value]="batchID" [bc-display-value]="true"></ngx-barcode>
+                  </span>
+                </div>
+                <div class="ellipse-desc text-center"><span>{{line3InputData}}</span></div>
+                <div class="ellipse-desc text-center" *ngIf="(NoofLines == 4 || NoofLines == 5) "><span>{{line4InputData}}</span></div>
+                <div class="ellipse-desc text-center" *ngIf="NoofLines == 5 "><span>{{line5InputData}}</span></div>
+              </div>
+            </div>
+            <div class="row">             
+              <div class="col-md-10" style="padding-right: 2%;">             
+                  <button type="button" class="btn btn-primary pull-right" 
+                    (click)="onClickGenerateBarCode()" *ngIf="isProductName">
+                    Generate Bar Code</button>  
+                  <button type="button" class="btn btn-primary pull-right" 
+                    (click)="onSaveGenerateBarCode()" *ngIf="!isProductName && isEdit">
+                    Save</button>  
+              </div>
+              <div class="col-md-2">            
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="panel-body" style="height: 'auto';" *ngIf="finalData.length > 0">
+        <table class="table table-condensed table-striped">
+          <thead>
+            <tr>
+              <th class="generate-Barcode-List width: 277px !important;">Product Name</th>
+              <th class="generate-Barcode-List">No. Of Labels</th>
+              <th class="generate-Barcode-List">1st Line</th>
+              <th class="generate-Barcode-List">2nd Line</th>
+              <th class="generate-Barcode-List">3rd Line</th>
+              <th class="generate-Barcode-List" *ngIf="(NoofLines == 4 || NoofLines == 5) ">4th Line</th>
+              <th class="generate-Barcode-List" *ngIf="NoofLines == 5 ">5th Line</th>
+              <th class="generate-Barcode-List" style="width: 40px!important;"></th>
+              <th class="generate-Barcode-List" style="width: 40px!important;" *ngIf="!isProductName"></th>
+            </tr>
+          </thead>
+          <tbody class="" style="text-align: center;" *ngFor="let fd of finalData; let index = index"
+            (click)="onSelectProductName(c)">
+            <td class="">{{fd.productName | uppercase}}</td>
+            <td class="">{{fd.noOfLabels}}</td>
+            <td class="">{{fd.line1InputData}}</td>
+            <td class="">{{fd.line2InputData}}</td>
+            <td class="">{{fd.line3InputData}}</td>
+            <td class="" *ngIf="(NoofLines == 4 || NoofLines == 5) ">{{fd.line4InputData}}</td>
+            <td class="" *ngIf="NoofLines == 5 ">{{fd.line5InputData}}</td>
+            <td class="" style="width: 40px; cursor: pointer;" *ngIf="!isProductName"><i class="fa fa-pencil" (click)="editPrintingItem(index)"
+                aria-hidden="true"></i></td>
+            <td class="" style="width: 40px;"><i class="fa fa-times deleteBtn" (click)="deletePrintingItem(index)"
+                aria-hidden="true"></i></td>
+          </tbody>
+        </table>
+      </div>
+     
+
+
+
+    </div>
+    <div *ngIf="finalData.length > 0">
+      <button type="button" class="btn btn-primary " style="margin-inline-start: 80%;"
+      (click)="printBarCode()"><i class="fas fa-print"></i>
+      Print</button>&nbsp;&nbsp;&nbsp;&nbsp;
+    </div>
+  </section>
+
+</div>

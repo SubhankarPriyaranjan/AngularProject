@@ -1,0 +1,112 @@
+export class EwayDetails {
+    public EwayBillNo: string;
+    public EwayBillDate: string;
+    public DeliveryNote: string;
+    public DeliveryNoteDate: string;
+    public Description: string;
+    public BuyerOrderNo: string;
+    public BuyerOrderDate: string;
+    public DispatchDocNo: string;
+}
+export class PurchaseEwayDetails {
+    public PurchaseEwayBillNo: string;
+    public PurchaseEwayBillDate: Date;
+    public PurchaseDeliveryNote: string;
+    public PurchaseDeliveryNoteDate: Date;
+    public Description: string;
+    public PurchaseBuyerOrderNo: string;
+    public purchaseBuyerOrderDate: Date;
+    public DispatchDocNo: string;
+}
+
+export class ExchangeProduct{
+    ProductID:number;
+    ProductName:string;
+    TransactionId:number;
+    ReturnTransactionId:number;
+    Quantity:number;
+    Rate:number;
+    Base_Rate:number;
+    Amount:number;
+    GSTPercentage:number;
+    CGSTPercentage:number;
+    SGSTPercentage:number;
+    IGSTPercentage:number;
+    Discount_per:number;
+    CGST_Amount:number;
+    IGST_Amount:number;
+    SGST_Amount:number;
+    GST_Amount:number;
+    Cess_Amount:number;
+    Tax_Amount:number;
+    suggest_price:number;
+    Base_Amount:number;
+    Discount_Amount:number;
+    Cess:number;
+    GstTypeId:number;
+    NonGst_Tax:number;
+    reverse_Amount:number;
+    IsTaxable:number;
+    CessPercentage:number;
+    Nongst_percentage:number;
+    Reason:string;
+    InclusiveAmount:number;
+    Subtotal:number;
+    IsRateEdit:boolean;
+    IsStoneRateEdit:boolean;
+    IsQtyEdit:boolean;
+    totalTax:number;
+    TotalQuantity:number;
+    Unit_Rate:number;
+    IsReasonEdit:boolean;
+    IsTransactionSearch:boolean;
+    ProductSize:string;
+    ProductColour:string;
+    ModelNo:string;
+    BrandName : string;
+    Expdate: string;
+    Manufacturedate : string;
+    MRP:number;
+    MetricUnitShortName:string;
+    ProductCategory: number;
+    ProductSubCategory: number;
+    ProductSubCategoryName:string;
+    ProductStoneSubCategoryName: string;
+    ProductClassId: number;
+    ProductClassName:string;
+    JwelleryRatePerGram: number;
+    Net_weight: number;
+    Making_charges: number;
+    Gross_weight: number;
+    Additionalcharge: number;
+    ProductStoneCategory: number;
+    ProductStoneSubCategory: number;
+    ProductStoneCategoryName: string;
+    ProductStoneClassName: string;
+    ProductStoneClassId: number;
+    Stone_Weight: number;
+    StoneRate: number;
+    ProductNet_weightEdit:boolean;
+    ExStone_WeightEdit:boolean;
+    ProductGross_weightEdit: boolean;
+    Length_ft:number;
+    Length_inch:number;
+    Width_ft:number;
+    Width_inch:number;
+    Unit_Sqft:number;
+    Total_Sqft:number;
+    Length_ftEdit:boolean;
+    Length_inchEdit:boolean;
+    Width_ftEdit:boolean;
+    Width_inchEdit:boolean;
+    Unit_SqftEdit:boolean;
+}
+
+export class PaymentCheckbox{
+    PaymentMethod:number;
+    name:string;
+    id:string;
+    isChecked:boolean;
+    value:number;
+    MetricUnitShortName:string;
+}

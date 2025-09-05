@@ -1,0 +1,189 @@
+/* css */
+ @import url('../node_modules/@angular/material/prebuilt-themes/indigo-pink.css');
+ html{
+  scroll-behavior: smooth;
+ }
+ 
+.errors{
+  color:rgb(201, 83, 83);
+    
+  }
+  input::-ms-clear, input::-ms-reveal{
+    display: none;
+  }
+  .disabled{ /* disabled any list or link */
+    pointer-events:none; /* This makes it not clickable */
+    opacity:0.6;         /* his grays it out to look disabled */
+    cursor: default;
+}
+
+.form-group .eye-icon{
+	position: absolute;
+	top: 8px;
+  cursor: pointer;
+  right:10px;
+}
+.mat-snack-bar-container{
+  /* margin-right: auto !important;
+  margin-left: auto !important; */
+  display: flex;
+  width: 19vw !important;
+  max-width: 50vw !important;
+  min-width:  19vw !important;;
+  position: relative;
+  color: rgb(0, 0, 0);
+   top: 40px;
+}
+.green-snackbar-backGround:before{      
+    font-family: "FontAwesome";  
+   content: "\f1eb";  
+   margin-right: inherit !important;
+}
+.red-snackbar-backGround:before{      
+    font-family: "FontAwesome";  
+   content: "\f06a"; 
+   margin-right: inherit !important;
+}
+.red-snackbar-backGround{ 
+  background: #f7a2a2fa;
+}
+.green-snackbar-backGround{
+  background: #a0fc94f6;
+}
+.mat-simple-snackbar{
+  display: contents !important;
+  line-height : 0px !important;
+}
+/* .mat-simple-snackbar-action > button { 
+  color: rgb(0, 0, 0);
+  font-weight: bold;
+   } */
+.form-control:disabled{
+  background-color: #e9ecef !important;
+  opacity: .7 !important;
+
+}
+
+.hintText{
+  font-size: 11px;
+  color: #484141;
+}
+.requiredHint{
+  position: relative;
+  top:4px;
+  color:red;
+  font-size: 22px;
+  font-weight: bold;
+
+}
+
+a{
+  cursor: pointer;
+}
+.bg-1d2345{
+  background-color: #1d2345 !important;
+}
+.opacity-0{
+  opacity: 0;
+}
+ 
+.content-wrapper{
+  padding-top:1px;
+}
+.admin-main-footer{
+  padding:0px 5px;
+  margin-bottom: -27px;
+  color:#1d2345;
+}
+.cut-text{
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.sidebar-collapse  i.submenuIcon{
+  display: none;
+}
+.sidebar-collapse span.brand-text{
+  display: contents !important;
+}
+.hide{
+	display: none;;
+}
+.pointer{
+  cursor: pointer;
+}
+.sidebar .user-panel img{
+  cursor: pointer;
+}
+.os-theme-light>.os-scrollbar>.os-scrollbar-track>.os-scrollbar-handle{
+  background: #d5d2d2 !important;
+}
+.carousel-item{
+  margin-bottom:8px;
+}
+.none{
+  display: none;
+}
+.mr-auto{
+  margin:auto;
+}
+.app-loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ffffffaa;
+  z-index: 99999;
+}
+
+.app-loading .spinner {
+  width: 150px;
+  height: 150px;
+  position: fixed;
+  top: calc(50vh - 25px);
+  left: calc(50vw - 25px);
+}
+/**************  validation css ****************/
+input.ng-pristine, select.ng-pristine,textarea.ng-pristine  {
+  border:1px solid yellow;
+}
+
+select.ng-pristine.ng-invalid,input.ng-pristine.ng-invalid,textarea.ng-pristine.ng-invalid{
+  border:1px solid yellow;
+}
+
+input.ng-dirty.ng-invalid ,input.ng-touched.ng-invalid ,select.ng-touched.ng-invalid,textarea.ng-touched.ng-invalid {
+  border:1px solid red;
+}
+input.ng-pending.ng-invalid {
+  border:1px solid rgb(255, 115, 0);
+}
+
+input.ng-touched.ng-valid ,select.ng-touched.ng-valid,textarea.ng-touched.ng-valid  {
+  border:1px solid rgb(9, 241, 9);
+}
+.invalid-Div{
+  border:1px solid #f00;
+}
+.valid-Div{
+border:1px solid #0f0;
+}
+.alert{
+  font-size:20px;
+  color: #721c24;
+}
+
+
+
+.faqCollapseBtn{
+  right: 0px !important;
+  left: 0px !important;
+  position:relative !important;
+  width:100%;
+  transform: translateX(0%) !important;
+  text-align: left;
+  color:#000 !important;
+  background-color: #fbf8f8 !important;
+}

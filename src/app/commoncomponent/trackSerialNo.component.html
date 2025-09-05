@@ -1,0 +1,122 @@
+<div class="">
+  <section class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-2">
+        <div class="col-sm-6">
+          <h2 style="color: black;">Serial No Tracking</h2>
+        </div>
+        <div class="col-sm-6">
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-12">
+          <div class="callout callout-info" style="width: auto;">
+            <div class="row">
+              <div class="col-8"></div>
+              <div class="col-md-4">
+                <h4>Search Serial No:</h4>
+                <div class="input-group">
+                  <input class="form-control form-control" type="search" placeholder="Search Serial No"
+                    (keyup)="searchSerialNumberProducts()" [(ngModel)]="searchTerm"><br>
+                  <div class="input-group-append">
+                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="panel-body" class="accordion" id="accordionTrackSlNO" *ngIf="serialNoSearchProductList.length > 0">
+        <table class="table table-condensed table-striped table-hover">
+          <thead>
+            <tr>
+              <th style="width: 5%;"></th>
+              <th style="width: 20%;">Product Serial No.</th>
+              <th style="width: 15%;">Product Code</th>
+              <th style="width: 20%;">Product Name</th>
+              <th style="width: 27%;">Description</th>
+              <th style="width: 13%;"></th>
+
+            </tr>
+          </thead>
+
+          <tbody *ngFor="let item of serialNoSearchProductList; let i= index">
+            <tr data-toggle="collapse" [attr.data-target]="'#collapseOne'+i" class="clickable" (click)="onClickSlNo(i)">
+              <td>
+                <i [ngClass]="[ !item.IsHide ? 'fa fa-plus' : 'fa fa-minus']"></i>
+                <!-- <img src="assets/images/serial-no-icon.png" width="20" height= "20px"> -->
+              </td>
+              <td>{{item.ProdutSerialNo}}</td>
+              <td>{{item.ProductCode}}</td>
+              <td>{{item.ProductName}}</td>
+              <td>
+                <div class="ellipse-text">{{item.ProductDescription}}</div>
+              </td>
+              <td><button (click)="exportSlnoReport(i)"><i class="las la-print"></i>PRINT</button></td>
+            </tr>
+            <tr>
+              <td colspan="12" class="hiddenRow">
+                <div class="collapse" [id]="'collapseOne'+i" data-parent="#accordionTrackSlNO">
+                  <table class="table table-striped">
+                    <thead>
+                      <tr class="info">
+                        <th>Transaction Type</th>
+                        <th>Transaction Date</th>
+                        <th>Transaction ID No</th>
+                        <th>Transaction Value</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody *ngFor="let slno of item.ProductSerialNoDetails; let j= index">
+                      <tr>
+                        <td *ngIf="slno.Type === 'Sales' ">
+                          <button type="button" class="btn rounded-pill btn-outline-primary" style="width: 50px">
+                            S
+                          </button>
+                        </td>
+                        <td *ngIf="slno.Type === 'Purchase' ">
+                          <button type="button" class="btn rounded-pill btn-outline-primary" style="width: 50px">
+                            P
+                          </button>
+                        </td>
+                        <td *ngIf="slno.Type !== 'Purchase' && slno.Type !== 'Sales' ">N/A</td>
+                        <td *ngIf="!slno.TransactionDate">N/A</td>
+                        <td *ngIf="slno.TransactionDate">{{slno.TransactionDate}}</td>
+                        <td *ngIf="slno.TransactionId">{{slno.TransactionId}}</td>
+                        <td *ngIf="!slno.TransactionId">N/A</td>
+                        <td>{{slno.TransactionValue}}</td>
+                        <td></td>
+                      </tr>
+
+                    </tbody>
+                  </table>
+
+                </div>
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+      </div>
+      <div class="row" style="width: 100%;" *ngIf="searchSLNOMessage">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+          <p class="alert" style="font-size:20px; color: #721c24;">
+            <strong>{{searchSLNOMessage}}</strong>
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>

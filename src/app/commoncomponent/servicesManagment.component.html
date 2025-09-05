@@ -1,0 +1,143 @@
+<div class="box-content">
+    <div class="tab-content">
+      <div role="tabpanel" class="tab-pane active" id="servicesManagment">
+        <div class="row row-top-action webportal-top">
+          <div class="col-12 col-sm-12 col-md-4 ">
+            <h2>Services Management</h2>
+          </div>
+          <div class="col-12 col-sm-12 col-md-8">
+            <div class="form-inline pull-right">
+              <div class="form-group">
+                <div class="form-group">
+                    <div class="box-search">
+                        <input class="form-control inline-form topSerachInput" value=""
+                            placeholder="Search Services" type="text" #searchService
+                            (keyup)="SearchServices(searchService.value)" [disabled]="IsLoading">
+                        <button class="btn-search btn" (click)="SearchServices(searchService.value)"
+                            [disabled]="IsLoading">
+                            <i class="fa fa-search" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+
+              </div>
+              <div class="form-group">
+                <button class="btn"
+                data-dismiss="modal" 
+                data-target="#add-services" data-toggle="modal" title="ADD" (click)="openAddServicesModel()" data-backdrop="static">
+                  <i class="fa fa-plus" aria-hidden="true"></i> ADD</button>
+              </div>
+             
+            </div>
+          </div>
+        </div>
+      
+
+        
+      <div class="row no-space">
+        <div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+          <div *ngIf="message" class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+            <p class="alert"><strong>{{message}}</strong></p>
+          </div>
+        </div>
+        <div class="transactionUI" *ngIf="serviceDetails && !message">
+          <div class="row no-space">
+            <div class="col-sm-12 col-md-6 col-lg-4 no-space midiumScreenCard"
+              *ngFor="let service of pagedItems; let index= index;">
+              <div class="transactions-box "
+              [ngClass]="[service.IsNewData  ? 'newEntryBoxBody' : '']">
+                <div class="transaction-details">
+                  <div class="transaction-leftDiv no-space scroll-vertically">
+                    <div class="editButtonDiv" >
+                      <div class=""  >
+                        <a title="edit credit score" class="text-link dropdown-item"
+                        data-dismiss="modal" data-toggle="modal" data-target="#add-services"
+                        (click)="EditService(service)" data-backdrop="static" > <i aria-hidden="true"
+                        class="fa fa-pencil-square-o"></i></a>
+                        </div>
+                        
+                      </div>
+                    <p class="no-space"><span class="text-bold">Service Name: </span>{{service.Service_Name}} </p>
+                    <p class="no-space" *ngIf="service.HSNCode"><span class="text-bold">HSN/SAC Number: </span>{{service.HSNCode}} </p>
+                    <p class="no-space" *ngIf="service.GSTPercentage"><span class="text-bold">GST Percentage: </span>{{service.GSTPercentage}} %</p>
+                    <div class="product-description sub-small-text " *ngIf="service.Service_Details">
+                        <div class="" #detailDiv>
+                          <span class="text-bold">Note: </span>{{service.Service_Details}}
+                        </div>
+                         <div  [ngClass]="[!(service.Service_Details && service.Service_Details.length > 100) ? 'none' : '']">
+                           <a href="javascript:void(0)" (click)="readMore(index)" class="readMoreDiv" #readMoreDiv>Read More...</a>
+                        </div>
+  
+                      </div>
+                  </div>
+                  <!--
+                  <div class="transaction-rightDiv no-space">
+                    <div class="transaction-qrcode blue-border-stroke">
+                      <qrcode [qrdata]="service.Id" [size]="100" [level]="'M'" [colordark]="'#111'"
+                        [colorlight]="'#ffe'">
+                      </qrcode>
+
+                    </div>
+
+                  </div>
+                -->
+                </div>
+                <div class="transaction-balanceDiv">
+                  <div class="row no-space">
+                    <div class="col-sm-12 no-space">
+                      <div class="text-left balanceLeftDiv"><span  class="text-bold">Cost: </span><span><strong>{{currency}}
+                            {{service.Cost | number : '1.2-2'}}</strong> </span></div>
+                    </div>
+                
+                  </div>
+                </div>
+
+
+
+              </div>
+            </div>
+          </div>
+          <div class="row no-space  paginationDiv">
+            <ul *ngIf="pager.pages && pager.pages.length" class="pagination">
+              <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+                <a class="page-link" (click)="setPage(1)">First</a>
+              </li>
+              <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+                <a class="page-link" (click)="setPage(pager.currentPage - 1)">Previous</a>
+              </li>
+              <li class="page-item" *ngFor="let page of pager.pages" [ngClass]="{active:pager.currentPage === page}">
+                <a class="page-link" (click)="setPage(page)">{{page}}</a>
+              </li>
+              <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+                <a class="page-link" (click)="setPage(pager.currentPage + 1)">Next</a>
+              </li>
+              <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+                <a class="page-link" (click)="setPage(pager.totalPages)">Last</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        
+
+      </div>
+        
+    </div>
+  
+   
+  
+    <div class="modal fade model-form model-sm" id="add-services" tabindex="-1" role="dialog"
+            aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <add-services (updateServiceDetails)="updateServiceDetails($event)" #addServicesEleRef></add-services>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+  
+  
+  </div>
+  </div>
+  

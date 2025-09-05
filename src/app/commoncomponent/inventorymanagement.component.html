@@ -1,0 +1,678 @@
+<div class="box-content">
+  <div class="tab-content">
+    <div role="tabpanel" class="" id="inventorymanagement">
+      <div class="row row-top-action webportal-top ">
+        <div class="col-12 col-sm-12 col-md-7">
+          <div class="row">
+            <div class="col-12 col-sm-12 col-md-5">
+              <h2 *ngIf="!flagHint">Inventory</h2>
+              <h2 *ngIf="flagHint" style="padding-bottom: 1px !important;">Inventory</h2>
+            </div>
+            <div class="col-12 col-sm-12 col-md-7">
+              <div class="m-1">
+                <div  class="in-put-show">
+                  <div class="selectIndustryDiv" *ngIf="SelectedBrandName?.length > 0; else noBrandName">
+                    <div style="display: inline-block;" *ngFor="let BrandName of SelectedBrandName">
+                      <span class="ml-1">{{BrandName}},</span>
+                    </div>
+                  </div>
+                  
+                  <ng-template #noBrandName>
+                    <div class="searchPrompt">
+                     Search by Brand Name
+                    </div>
+                  </ng-template>
+                  <span class="in-put-dropdown-show"  style="right:30px;" (click)="clearBrandnameData()">
+                    <i class="fa fa-times text-danger" aria-hidden="true"></i></span>
+                  <span class="in-put-dropdown-show" (click)="toggleBrandNameSearchBox()">
+                    <i [ngClass]="IsSelectBrandNameSearch ? 'fa fa-angle-up icon-style' : 
+                    'fa fa-angle-down icon-style'" aria-hidden="true"></i>
+
+                  </span>
+                    
+                </div>
+                <div *ngIf="IsSelectBrandNameSearch" class="in-put-dropdown-showDiv">
+                  <div class="in-put-dropdown-showBox" style="top:4px !important;" #brandNamesearch>
+                    <div class="in-put-dropdown-showBox-search">
+                      <div class="box-search">
+                        <input id="brandsearch" class="form-control inline-form topSerachInput" placeholder="Search brand name" type="text"
+                        [(ngModel)]="brandnamesearchTerm" (keyup)="SearchBrandname()" [disabled]="isLoading" >
+                        
+                        <button class="btn-search btn" (click)="SearchBrandname()" [disabled]="isLoading">
+                          <i class="fa fa-search" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div *ngFor="let s of filterBrandNamData; let i=index;">
+                        <div class="indTypeBox"
+                        [ngClass]="[s.IsSelected ? 'selectedDataShow' : '']"><span
+                            class="checkBox"><input type="checkbox" [checked]="s.IsSelected"
+                                (click)="onSelectBrandName(s,$event)"></span><span
+                            class="indNameBox">{{s.Name}}</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="">
+             <label class="inventory-hintbox-stockvalue" *ngIf="flagHint">Stock Value =Avl Stock + In-transit Stock </label>
+          </div>
+        <span class="font-weight-bold" *ngIf="!message">Out Of Stock Value: {{currency}} {{outOfStockValue | number : '1.2-2'}} ,</span>
+          <span class="font-weight-bold" *ngIf="!message"> Stock Value<i class="fas fa-info-circle" (click)="onClickHint()"></i> : {{currency}} {{stockValue | number : '1.2-2'}} ,</span>
+          <span class="font-weight-bold" *ngIf="!message"> Total Stock Value : {{currency}} {{totalStockValue | number : '1.2-2'}}</span>
+        </div>
+        <div class="col-12 col-sm-12 col-md-5">
+          <div class="form-inline pull-right">
+
+            <div class="form-group">
+              <div class="box-search">
+                <input class="form-control inline-form topSerachInput"  placeholder="Search Inventory " type="text" [(ngModel)]="searchTerm"
+                  (keyup)="SearchInventoryItems()" [disabled]="isLoading">
+                <button class="btn-search btn" (click)="SearchInventoryItems()"  [disabled]="isLoading"><i class="fa fa-search"
+                    aria-hidden="true" ></i></button>
+              </div>
+            </div>
+    
+          
+              
+            <!-- <div class="form-group">
+              <button class="btn pointer" [disabled]="isLoading" data-dismiss="modal" data-target="#modal-inventoryAudit" data-toggle="modal"
+                title="ADD" data-backdrop="static">
+                <i class="fa fa-plus" aria-hidden="true"></i> AUDIT</button>
+            </div> -->
+            <div class="form-group">
+              <button class="btn pointer" [disabled]="isLoading" title="Export Pdf" (click)="generateInventoryPdf()">
+                 Export Pdf</button>
+            </div>
+            <div class="form-group">
+              <div class="printerOptBox">
+                <div class="dropdown">
+                  <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
+                    <i class="fa fa-filter" aria-hidden="true"></i>
+                  </button>
+                  <div class="dropdown-menu">
+                    <a class="dropdown-item" (click)="onFilterInventory('asc')">Low To High</a>
+                    <a class="dropdown-item" (click)="onFilterInventory('desc')">High To Low</a>
+
+                  </div>
+                </div>
+              </div>
+              <!--  <button class="btn" title="print" (click)="printInvoice('print')"><i class="las la-print"></i> Print</button> -->
+            </div>
+
+        </div>
+        </div>
+        <div *ngIf="!message" class="status-stock-Box ">
+          <div class="text-right status-indicator-box">
+            <ul class="color-box">
+              <li class="">
+                <div class="stock-img"><img src="assets/images/Green.png" class="img-responsive"></div>
+              </li>
+              <li class="">stock</li>
+           
+              <li class="">
+                <div class="stock-img"><img src="assets/images/Yellow.png" class="img-responsive"></div>
+              </li>
+              <li class="">In transit</li>
+              <li class="">
+                <div class="stock-img"><img src="assets/images/Red.png" class="img-responsive"></div>
+              </li>
+              <li class="">out of stock</li>
+            </ul>
+            <!--
+            <span class="success-status color-box"></span><div> <span class="status-indicator-text">stock</span> </div>
+            <span class="partial-status color-box"></span><div> <span class="status-indicator-text">out of stock</span></div>
+            <span class="pending-status color-box"></span><div> <span class="status-indicator-text">In transit</span> </div>
+           
+            -->
+          </div>     
+        </div>
+      </div>
+
+      <div class="row no-space">
+        <div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+          <div *ngIf="message" class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+            <p class="alert"><strong>{{message}}</strong></p>
+          </div>
+          <!-- <div *ngIf="!message" class="">
+           stock value 123
+          </div> -->
+        </div>
+        <!-- <div class="" > -->
+          <!-- <div  class="inventory-hintbox-stockvalue" *ngIf="flagHint">
+            Stock Value =Avl Stock + In-transit Stock
+          </div> -->
+        <!-- </div> -->
+
+        <div class="row inventory" style="width: 100%;">
+
+          <div class="col-sm-12 col-md-6 col-lg-4 inventoryBox " *ngFor="let c of pagedItems; let index = index">
+            <div class="inventoryDetails-box ">
+              <div class="status-bar text-right"><span  [ngClass]="getStatusClasses(c.StatusCode)"></span></div>
+             <div class="pull-right">
+              <div class="printerOptBox"  >
+                <div class="dropdown">
+                  <a class="" data-toggle="dropdown">
+                    <i aria-hidden="true"
+                    class="fa fa-pencil-square-o"></i>
+                  </a>
+                  <div class="dropdown-menu" >
+                    <a title="edit product cost" class="text-link dropdown-item"
+                    title="edit"  href="javascript:void(0)" data-toggle="modal"
+                     data-target="#modal-stock-update" (click)="onAddStock(c,true)" ><span>Add Stock</span></a><!--    -->
+                    <a class="dropdown-item text-link" 
+                     title="edit"  href="javascript:void(0)" data-toggle="modal" 
+                     data-target="#modal-stock-update" (click)="onAddStock(c,false)"><span>Reduce Stock</span></a>
+                  </div>
+                </div>
+              </div>
+             </div>
+              <div class="row intentory-item-box scroll-vertically" >
+               
+                <div class="col-sm-3 item-img">
+                  <div class="lnventory-img" style="height: 64px!important;" (onLongPress)="onLongPressInventoryList()" long-press>
+                    <!--
+                    <img src="assets/images/1.jpg" class="img-responsive">
+                  -->
+                    <img [src]="c.ProductImageUrl"
+                      onerror="this.onerror=null;this.src='assets/images/Product_placeholder.jpg';"
+                      class="img-responsive">
+                      <div class="inventory-checkbox"  *ngIf="Flag_longPressInventory">
+                        <input  type="checkbox" style="height: 18px;width: 17px;" [(ngModel)]="c.IsSelectedCheckBox"
+                          (change)="onSelectOneCheckbox(c)">
+                      </div>
+                    </div>
+                </div>
+                <div class="col-sm-9 item-details" long-press>
+                  <div class="item-name"><span>{{c.ProductName}}</span>
+                  </div>
+
+                  <div class="item-id"><span>Product Code:</span><span>{{c.ProductCode}}</span></div>
+                  <div class="item-id" *ngIf="c.HSNCode"><span>HSNCode: </span><span>{{c.HSNCode}}</span></div>
+                  <div class="" *ngIf="c.ManufacturerName">Brand Name: {{c.ManufacturerName}}</div>
+
+                  <div class="item-description">
+                    <div>
+                      <div class="desc-text-overflow-ellipsis" #detailDiv>
+                        <span>{{c.ProductDesc}} </span>
+                      </div> 
+                      <div  [ngClass]="[!(c.ProductDesc && c.ProductDesc.length > 100) ? 'none' : '']">
+                        <a href="javascript:void(0)" (click)="readMore(index)" class="readMoreDiv" #readMoreDiv>Read More...</a>
+                     </div>
+                     </div>
+                   
+                  </div>
+                  <div class="item-id" ><span>Stock Value: </span><span>{{currency}} {{c.Product_Stock_Value | number : '1.2-2' }}</span></div>
+                  <div class="item-qty" >
+                    <span><!--Available Qty:--><img src="assets/images/Green.png" class="img-responsive" width="10px"></span><span> {{c.Total_Packed_Quantity}} : {{c.Total_Loose_Quantity}}</span>&nbsp;&nbsp;&nbsp;&nbsp;
+                    <span><!--InTransit Qty: --><img src="assets/images/Yellow.png" class="img-responsive" width="10px"></span><span> {{c.TotalIntransit_Packed_Quantity}} : {{c.TotalIntransit_Loose_Quantity}}</span>
+                  </div>
+                  <div class="item-id" *ngIf ="IsLenthWidthColShow" ><span>Total Sqft: </span><span> {{c.Total_Sqft | number : '1.3-3' }}</span></div>
+                  <div  *ngIf ="IsIndTypeJewellery">
+                      <div class="" (click)="setJewelleryData(c.JwelleryNetweigth)" data-toggle="modal" data-target="#more-jewellery" 
+                      style="font-size: 14px; border: 0.2px solid #c1bf89;padding: 2px; width: fit-content;">
+                        <div> Total Net Wt: {{c.Net_weight | number : '1.3-3'}}  </div>
+                        <div> Total Gross Wt: {{c.Gross_weight | number : '1.3-3'}}  </div>
+                      </div>
+                  </div>
+                </div>
+              </div>
+              <div class="details-btn" *ngIf="c.TotalQuantity_Available ||  c.TotalQuantity_inTransit"><span class="pull-left details-btn-text">Details</span><span
+                  class="pull-right btn-icon" [attr.data-target]="'#inventoryDetails-' + index"
+                  [attr.aria-expanded]="false" [attr.aria-controls]="'inventoryDetails-' + index"
+                  href="javascript:void(0)" data-toggle="modal" data-backdrop="static">
+
+                  <img src="assets/images/right-arrow.png" class="img-responsive">
+                </span></div>
+                <div class="details-btn" *ngIf="!(c.TotalQuantity_Available ||  c.TotalQuantity_inTransit)"><span class="pull-left details-btn-text">Details</span><span
+                  class="pull-right btn-icon" >
+
+                  <img src="assets/images/right-arrow.png" class="img-responsive">
+                </span></div>
+            </div>
+            <!-- Modal -->
+            <div class="modal fade" role="dialog" [attr.id]="'inventoryDetails-' + index"><!--  allModal -->
+              <div class="modal-dialog inventory-modal"><!-- allModal-dialog -->
+
+                <!-- Modal content-->
+                <div class="modal-content all-modal-content inventory-modal-content">
+                  <div class="modal-header all-modal-header">
+                    <h4 class="modal-title "> {{c.ProductName}}</h4>
+                    
+                    <button type="button" class="close all-modal-closeBtn" data-dismiss="modal" #inventoryCloseBtn>&times;</button>
+
+                  </div>
+                  <div class="all-modal-body">
+                    <div class="inventory-warehouse-box">
+                     
+                      <div class="inventory-warehouse" *ngFor="let warehouse of c.WarehouseDetails; let i= index ">
+                        <div class="row warehouse-details">
+                          <div class="col-sm-2 ">
+                            <div class="warehouse-logo">
+                              <div class="" >W</div>
+                            </div>
+                          </div>
+                          <div class="col-sm-10 ">
+                            <div class="warehouse-address">
+
+                            <div>
+                              <div class="">
+                              <span class="warehouse-name" *ngIf="warehouse.WarehouseName"><strong>{{warehouse.WarehouseName}}</strong></span>
+                              <span class="warehouse-name" *ngIf="!warehouse.WarehouseName">Warehouse unavailable</span>
+                              </div>
+                              <!-- <div class="">
+                              <span class="warehouse-batch"> Batch No: {{warehouse.BatchId}} </span>
+                            </div>
+                            <div class="" *ngIf="warehouse.BatchBarcode">
+                              <span class="warehouse-batch"> Batch Id: {{warehouse.BatchBarcode}} </span>
+                              </div> -->
+                              <div *ngIf="warehouse.BatchLotNos">
+                                <div *ngFor="let Batch of warehouse.BatchLotNos">
+                                  <div *ngIf="warehouse.Warehouse_ID  == Batch.Batch_WarehouseId">
+                                    <span class="warehouse-batch"> Batch/Lot No: {{Batch.BatchnoLotNo}}, Qty: {{Batch.PurchaseDetail_Quantity}} </span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="sub-small-text">
+                              <span><i class="fa fa-map-marker" aria-hidden="true"></i></span>
+                              <span *ngIf="warehouse.WarehouseAddress.Address1">{{warehouse.WarehouseAddress.Address1}}, {{warehouse.WarehouseAddress.Address2}},
+                                {{warehouse.WarehouseAddress.CityName}},
+                                Pin: {{warehouse.WarehouseAddress.Pin}}</span>
+                                <span *ngIf="!warehouse.WarehouseAddress.Address1">Address unavailable</span>
+                            </div>
+                            <div class="sub-small-text">
+                              <span><i aria-hidden="true"
+                                  class="fa fa-envelope"></i></span><span *ngIf="warehouse.WarehouseEmailId">{{warehouse.WarehouseEmailId}}</span>
+                                  <span *ngIf="!warehouse.WarehouseEmailId">eMail unavailable</span>&nbsp;&nbsp;&nbsp;&nbsp;
+                              <span> <i class="fa fa-phone"
+                                  aria-hidden="true"></i></span><span *ngIf="warehouse.WarehouseContactNo">{{warehouse.WarehouseContactNo}}</span>
+                                  <span *ngIf="!warehouse.WarehouseContactNo">Contact  unavailable</span>
+                            </div>
+                                <div *ngIf="warehouse.BatchLotNos && warehouse.Warehouse_ID  != 0 && warehouse.IsShowBar">
+                                  <div style=" border-top: 2px solid #004580; width: 100%; ">
+                                    <div><span class="warehouse-name" >Warehouse unavailable</span></div>
+                                  </div>
+                                  <div *ngFor="let Batch of warehouse.BatchLotNos">
+                                    <div *ngIf="Batch.Batch_WarehouseId  == 0">
+                                      <span class="warehouse-batch"> Batch/Lot No: {{Batch.BatchnoLotNo}}, Qty: {{Batch.PurchaseDetail_Quantity}} </span>
+                                    </div>
+                                  </div>
+                                </div>
+                            <div>
+                              <span class="qty">
+                                Quantity: {{warehouse.TotalReceive_Packed_Quantity}} : {{warehouse.TotalReceive_Loose_Quantity}} </span> <span class="price">{{currency}}
+                                {{warehouse.PackedSalePrice | number : '1.2-2'}}</span>
+                            </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="inventory-product">
+                          <div class="" *ngIf="warehouse.RackName">
+                          <div class="product-name">
+                            <span class="sub-title-text" > <strong>{{warehouse.RackName}}</strong></span>
+                        
+                          </div>
+                          <div class="product-details">
+                            <span class="sub-title-text" >Column: {{warehouse.Rack_Column}}</span>
+                            <span *ngIf="!warehouse.Rack_Column">Rack column unavailable</span>&nbsp;&nbsp;&nbsp;&nbsp;
+                            <span
+                              class="sub-title-text" > Row: {{warehouse.Rack_Row}}</span>
+                              <span *ngIf="!warehouse.Rack_Row">Rack row unavailable</span>
+                          </div>
+                          </div>
+                          <div class="" *ngIf="!warehouse.RackName">
+                            <div class="product-name">
+                              <span class="sub-title-text" > <strong>Rack unavailable</strong></span>
+                          
+                            </div>
+                            </div>
+
+
+                        </div>
+                      </div>
+                    </div>
+
+
+                  </div>
+
+                </div>
+              </div>
+
+
+
+
+            </div>
+<!-------------------------------------------------------------------------------------->
+
+
+
+          </div>
+        </div>
+        <div class="row no-space">
+        <ul *ngIf="pager.pages && pager.pages.length" class="pagination">
+          <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+            <a class="page-link" (click)="setPage(1)">First</a>
+          </li>
+          <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+            <a class="page-link" (click)="setPage(pager.currentPage - 1)">Previous</a>
+          </li>
+          <li class="page-item" *ngFor="let page of pager.pages" [ngClass]="{active:pager.currentPage === page}">
+            <a class="page-link" (click)="setPage(page)">{{page}}</a>
+          </li>
+          <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+            <a class="page-link" (click)="setPage(pager.currentPage + 1)">Next</a>
+          </li>
+          <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+            <a class="page-link" (click)="setPage(pager.totalPages)">Last</a>
+          </li>
+        </ul>
+        </div>
+
+
+
+      </div>
+    </div>
+<!-- Modal -->
+<div class="modal fade" role="dialog" id="modal-inventoryAudit">
+  <!--  allModal -->
+  <div class="modal-dialog  inventory-audit-modal-dialog">
+    <!-- allModal-dialog -->
+
+    <!-- Modal content-->
+    <div class="modal-content all-modal-content inventory-audit-modal-content">
+      <div class="modal-header all-modal-header">
+        <h4 class="modal-title "><span *ngIf="IsUpdate">Confirmation Items</span><span  *ngIf="!IsUpdate">Update Items</span></h4><!--&times;  -->
+        <div class="customModal-close-btnDiv inventory-audit-closeBtn"> <button type="button" class="customModal-circular-close-btn " data-dismiss="modal" #auditCloseBtn>&times;</button></div>
+       <!-- <button type="button" class="close all-modal-closeBtn" data-dismiss="modal"></button> -->
+
+      </div>
+      <div class="all-modal-body">
+        <div class="auditDetailDiv">
+          <div class="inventoryProductsDiv scroll-vertically">
+          <div class="inventoryProductDiv" *ngFor="let inventoryProduct of inventoryDetails">
+            <div class="row no-space">
+              <div class="col-sm-1 no-space">
+                <div class="lnventory-img"> <img [src]="inventoryProduct.ProductImageUrl"
+                    onerror="this.onerror=null;this.src='assets/images/Product_placeholder.jpg';"
+                    class="img-responsive"></div>
+              </div>
+              <div class="col-sm-2 no-space text-left">
+                <div class="">
+                  <div class="">{{inventoryProduct.ProductName}}</div>
+                  <div class="">Product Code: {{inventoryProduct.ProductCode}}</div>
+                  <div class="" *ngIf="inventoryProduct.ManufacturerName">Brand Name: {{inventoryProduct.ManufacturerName}}</div>
+                  <div class="">Batch: </div>
+                </div>
+              </div>
+              <div class="col-sm-2 no-space text-center">
+                <div class="t-bold">
+                  <div class="">
+                    Check in
+                  </div>
+                  <div class="qtyInputDiv"><input type="number" placeholder="20" digitOnly min="0"></div>
+                </div>
+              </div>
+              <div class="col-sm-2 no-space text-center">
+                <div class="t-bold">
+                  <div class="">
+                    Check Out
+                  </div>
+                  <div class="qtyInputDiv"><input type="number" placeholder="10" digitOnly min="0"></div>
+                </div>
+              </div>
+              <div class="col-sm-2 no-space text-center">
+                <div class="t-bold">
+                  <div class="">
+                    Amendment
+                  </div>
+                  <div class="textInputDiv"><input type="text" placeholder="two damaged"></div>
+                </div>
+              </div>
+              <div class="col-sm-3 no-space text-right">
+                <div class="" *ngIf="IsUpdate">
+                <div class="t-bold">Total Check out price:</div>
+                <div class="t-color-green">{{currency}} 200000.00</div>
+                <div class="t-bold">Total difference Price:</div>
+                <div class="t-color-red">{{currency}} +100000.00</div>
+                </div>
+                <div *ngIf="!IsUpdate">
+                  <div class="t-bold">Price</div>
+                  <div class="">{{currency}} 200000.00</div>
+                </div>
+              </div>
+            </div>
+
+
+          </div>
+        </div>
+          <div class="pricesBox text-right" *ngIf="IsUpdate">
+            <div class="checkout-priceDiv">
+              <div class="t-bold">Total Checkout Price:</div>
+              <div class=""><span class="t-bold">{{currency}}</span><span class="t-color-green"> 200000.00</span></div>
+            </div>
+            <div class="checkout-priceDiv">
+              <div class="t-bold">Difference in Price:</div>
+              <div class=""><span class="t-bold">{{currency}}</span><span class="t-color-red"> +100000.00</span></div>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+      <div class="footer">
+        <div class=""><button *ngIf="!IsUpdate" (click)="onUpdateInventory()">UPDATE</button>
+          <button *ngIf="IsUpdate" (click)="onSubmitConfirmation()">SUBMIT</button></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-------------------------------------------------------------------------------------------------->
+
+<div class="modal fade" id="modal-stock-update" aria-hidden="true" style="display: none;">
+  <div class="modal-dialog" >
+    <div class="modal-content"   *ngIf="showModalReduceStock">
+      <div class="p-3">
+        <div class="text-center text-bold" style="font-style: italic;">
+          <p *ngIf="!IsRestrictMode">The stock quantity cannot be reduced to a negative value. do you still want to proceed  </p>
+          <p *ngIf="IsRestrictMode">The stock quantity cannot be reduced to a negative value.</p>
+        </div>
+        <div class="row" >
+          <div class="col-md-6 text-left" >
+            <button type="button" class="btn"  (click)="closeModalReduceStock()" *ngIf="!IsRestrictMode" >
+            No
+            </button>
+          </div>
+          <div class="col-md-6 text-right">
+            <button type="button " (click)="AddOpeningStock()" class="btn btn-success proceed"   *ngIf="!IsRestrictMode"  data-dismiss="modal">
+              Yes
+            </button>
+            <button type="button" class="btn"  (click)="closeModalReduceStock()" *ngIf="IsRestrictMode" >
+              Ok
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-content"  style="width: fit-content;" *ngIf="!showModalReduceStock">
+      <div class="modal-header">
+        <h4 class="modal-title" *ngIf="openingStockModel && openingStockModel.ProductName">{{openingStockModel.ProductName}}</h4>
+        <h6 class="modal-title" style="font-size: medium;" *ngIf="openingStockModel && openingStockModel.ProductName">Available Stock  : {{productSelectedStock}} </h6>
+        <button type="button" class="close closeBtn" data-dismiss="modal" aria-label="Close"
+         (click)="onCancelStockUpdate()"  #stockupdateModalCloseBtn>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div >
+          <div class="col-auto m-2 "  style="text-align: right;">
+            <div *ngIf="!IsShowBatchIdDetails">
+              <button type="button" class="btn btn-primary" (click)="OnChangeShowBatchData()">Show Batch/Lot No</button>
+            </div>
+            <div *ngIf="IsShowBatchIdDetails">
+              <button type="button" class="btn btn-primary" (click)="OnChangeShowBatchData()">Hide Batch/Lot No</button>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="IsShowBatchIdDetails">
+          <div class="table-responsive" *ngIf="SelectedprodbatchDetails" style="min-height: 150px;" >
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Batch/Lot No</th>
+                  <th >Stock</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let batch of SelectedprodbatchDetails; let index = index">
+                  <td>{{batch.BatchnoLotNo}} </td>
+                  <td>{{batch.PurchaseDetail_Quantity}} </td>
+                  <td>
+                    <div class="printerOptBox" style="text-align: center;">
+                      <div class="dropdown">
+                        <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
+                          select
+                        </button>
+                        <div class="dropdown-menu">
+                          <a class="dropdown-item" (click)="onSelectBatchId(batch,index,true)">Add Stock</a>
+                          <a class="dropdown-item" (click)="onSelectBatchId(batch,index,false)">Reduce Stock</a>
+                          
+                        </div>
+                      </div>
+                    </div>
+                   
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div *ngIf="!SelectedprodbatchDetails">
+            <p> No Batch/Lot No  Data Present</p>
+          </div>
+        </div>
+        <div>
+          <div class="my-2 p-1" style="margin-top: 19px;padding: 9px; border: 1px solid #cecee1; ">
+            <div class="row p-2 m-2">
+              <div class="col-12 col-sm-2 col-md-2 col-lg-2">
+                <div class=""><span *ngIf="IsStockAdd">Add</span> <span *ngIf="!IsStockAdd">Reduce</span> Stock</div>
+                <div class="">
+                  <input type="number"  id="" class="form-control " placeholder="0" (change)="onChangeStockQty()"
+                  name="OpeningStock"  min="1"  [(ngModel)]="openingStockModel.OpeningSt"
+                  digitOnly decimal="true" />
+                </div>
+              </div>
+              <div class="col-12 col-sm-3 col-md-3 col-lg-3">
+                <div class="">
+                  <div class="qty-text ">Batch/Lot No : </div>
+                  <div class="">
+                    <input type="text" id="" class="form-control " name="BatchIdInput" placeholder="Enter Batch/Lot No  " [(ngModel)]="productBatchNoObj.BatchnoLotNo">
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-3 col-md-2 col-lg-2">
+                <div class="">
+                  <div class="qty-text ">Manufacture Date : </div>
+                  <div class="">
+                    <input type="date" id="MfgDate" class="form-control " name="BatchIdMfgDate" placeholder="Enter Manufacture Date  " [(ngModel)]="productBatchNoObj.Mfg_Date">
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-3 col-md-2 col-lg-2">
+                <div class="">
+                  <div class="qty-text ">Expiry Date : </div>
+                  <div class="">
+                    <input type="date" id="ExpDate" class="form-control " name="BatchIdExpDate" placeholder="Enter Expiry Date  " [(ngModel)]="productBatchNoObj.Exp_Date">
+
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-2 col-md-3 col-lg-3">
+                <div class="">Amendment</div>
+                <div class="">
+                  <input type="text" class="form-control " [(ngModel)]="openingStockModel.OpStock_Message" placeholder="Short message" />
+                </div>
+              </div>
+              <div class="col-12 col-sm-2 col-md-2 col-lg-2">
+
+              </div>
+            </div>
+          </div>
+        </div>
+     
+      </div>
+      <div class="modal-footer justify-content-between">
+        <button id = 'closeaddStockPopUp' type="button" class="btn btn-default" data-dismiss="modal" (click)="onCancelStockUpdate()">Close</button>
+        <button type="button" class="btn btn-primary" (click)="preAddOpeningStock()"
+        [disabled]="!(!isLoading && openingStockModel.OpeningSt)">Save changes</button>
+      </div>
+    </div>
+    <!-- /.modal-content -->
+  </div>
+  <!-- /.modal-dialog -->
+</div>
+
+<!-- ----------------------------------------------------------------------------------------------- -->
+  <div class="modal" id="more-jewellery" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document" style="width: fit-content;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Jewellery Details</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+        
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th scope="col" >
+                    <div>Catagory</div>
+                  </th>
+                  <th scope="col"> Net Wt.</th>
+                  <th scope="col" >
+                    <div>Gross Wt.</div>
+                  </th>
+                  
+                </tr>
+              </thead>
+              <tbody>
+              
+                <tr *ngFor="let j of JewelleryData; let i= index ">
+                  <td>
+                    <div>
+                      {{j.ProductSubcategory}}
+                    </div>
+                  </td>
+                  <td>
+                    <div>
+                      {{j.Net_weight | number : '1.3-3' }}
+                    </div>
+                  </td>
+                  <td>
+                    <div>
+                      {{j.Gross_weight | number : '1.3-3' }}
+                    </div>
+                  </td>
+                </tr>
+              
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <!-- <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        </div> -->
+      </div>
+    </div>
+  </div>
+
+  </div>

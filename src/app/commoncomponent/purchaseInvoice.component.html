@@ -1,0 +1,1141 @@
+<div class="box-content">
+  <div class="tab-content">
+    <div role="tabpanel" class="" id="purchaseInvoice">
+      <div class="row  row-top-action  webportal-top">
+        <div class="col-12 col-sm-12 col-md-3">
+          <h2 >Purchase Invoice</h2>
+
+        </div>
+        <div class="col-12 col-sm-12 col-md-9">
+          <div class="form-inline pull-right transaction-detail-btn" *ngIf="IsInvoiceDetails">
+
+
+            <div class="form-group">
+              <div class="box-search">
+                <button class="btn" title="Return" (click)="closeInvoiceDetails()"><i class="las la-undo"></i>
+                  Back</button>
+              </div>
+            </div>
+            <div class="form-group" *ngIf="invoiceProductDetails">
+              <div class="box-search">
+                <button class="btn" title="printBarcode" (click)="clickBarcode()">
+                 Print Barcode</button>
+              </div>
+            </div>
+            <div class="form-group" *ngIf="invoiceProductDetails">
+              <div class="box-search">
+                <button class="btn" title="Return" (click)="returnPoInvoice()">
+                  Return PO Invoice</button>
+              </div>
+            </div>
+            <!-- <div class="form-group" *ngIf="invoiceProductDetails && invoiceProductDetails.InvoiceNo">
+              <div class="box-search">
+                <button class="btn" data-dismiss="modal"
+                data-target="#model-uplaod-orderInvoice" data-toggle="modal" title="ADD" data-backdrop="static" >Upload Invoice</button>
+              </div>
+            </div> -->
+
+
+            <div class="form-group">
+              <div class="printerOptBox">
+                <div class="dropdown">
+                  <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
+                    <i class="las la-print"></i>Print
+                  </button>
+                  <div class="dropdown-menu">
+                    <a class="dropdown-item" (click)="printInvoice(pageSize.SizeA4,'print')">PrintA4Size</a>
+                    <a class="dropdown-item" (click)="printInvoice(pageSize.SizeA5,'print')">PrintA5Size</a>
+                    <a class="dropdown-item" (click)="printInvoice(pageSize.Size58,'print')">Print58Size</a>
+                    <a class="dropdown-item" (click)="printInvoice(pageSize.SizeA4L,'print')">PrintA4LSize</a>
+
+                  </div>
+                </div>
+              </div>
+              <!--  <button class="btn" title="print" (click)="printInvoice('print')"><i class="las la-print"></i> Print</button> -->
+            </div>
+            <div class="form-group">
+              <!-- <button class="btn" title="export" (click)="printInvoice(pageSize.SizeA4,'download')"> <i
+                  class="las la-download"></i> Download</button> -->
+              <div class="printerOptBox">
+                <div class="dropdown">
+                  <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
+                    <i class="las la-print"></i>Download
+                  </button>
+                  <div class="dropdown-menu">
+                    <a class="dropdown-item" (click)="printInvoice(pageSize.SizeA4,'download')">DownloadA4Size</a>
+                    <a class="dropdown-item" (click)="printInvoice(pageSize.SizeA4L,'download')">DownloadA4LSize</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+          </div>
+
+          <div class="" *ngIf="!IsInvoiceDetails">
+            <div class="from-generation transaction-select ">
+              <div class="form-inline pull-right">
+                <div class="form-group">
+                  <div class="box-search">
+                    <input class="form-control inline-form topSerachInput" value="" placeholder="Search Invoice"
+                      type="text" (keyup)="SearchPoInvoice()" [(ngModel)]="searchInvoiceTerm"
+                      [disabled]="isLoading">
+                    <button class="btn-search" (click)="SearchPoInvoice()"
+                      [disabled]="isLoading"><i class="fa fa-search" aria-hidden="true"></i></button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <a class="btn" [routerLink]="['../createPurchaseInvoice']">
+                    <i class="fa fa-plus" aria-hidden="true"></i> Generate Invoice</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+      <div class="row no-space">
+        <div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+          <div *ngIf="message" class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+            <p class="alert"><strong>{{message}}</strong></p>
+          </div>
+        </div>
+        <div class="transactionUI purchaseInvoiceUI" *ngIf="!IsInvoiceDetails">
+          <div class="row no-space">
+            <div class="col-sm-12 col-md-6 col-lg-4 no-space midiumScreenCard"
+              *ngFor="let transaction of pagedItems; let index= index;">
+              <div class="transactions-box "
+             >
+                <div class="transaction-details scroll-vertically">
+                  <div class="transaction-leftDiv no-space scroll-vertically">
+                    <p class="no-space">Invoice No: {{transaction.InvoiceNo}}</p>
+                    <p class="no-space">Bill No: {{transaction.Billno}}</p>
+                    <p class="no-space" *ngIf="transaction.BatchBarcode">Batch No: {{transaction.BatchBarcode}}</p>
+                    <p class="no-space" *ngIf="transaction.SupplierName">
+
+                      <span >Supplier Name: </span> {{transaction.SupplierName}}
+                    </p>
+                    <p class="no-space">Bill Date: {{transaction.Billdate | date : 'mediumDate'}}</p>
+                    <p class="no-space" *ngIf="transaction.ReceivedDate">Received Date: {{transaction.ReceivedDate | date : 'mediumDate'}}</p>
+                    <p class="no-space">Total Items: {{transaction.TotalItem}}</p>
+
+
+                  </div>
+                  <div class="transaction-rightDiv no-space">
+                    <div class="transaction-qrcode blue-border-stroke">
+                      <qrcode [qrdata]="transaction.InvoiceNo" [size]="100" [level]="'M'" [colordark]="'#111'"
+                        [colorlight]="'#ffe'">
+                      </qrcode>
+
+                    </div>
+
+                  </div>
+                </div>
+                <div class="transaction-balanceDiv">
+                  <div class="row no-space">
+                    <div class="col-sm-10 no-space">
+                      <div class="text-left balanceLeftDiv">Amount: <span>
+                        <strong>{{currency}}
+                            {{transaction.TotalReceivedPrice | number : '1.2-2'}}</strong> </span></div>
+                    </div>
+                    <div class="col-sm-2 no-space">
+                      <div class="text-right link balanceRightDiv " (click)="onClickPOInvoiceDetails(transaction.InvoiceNo)">
+                        <span class="right-arrow-img">
+                          <img src="assets/images/right-arrow.png" class="img-responsive" width="30px" height="20px">
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+
+
+              </div>
+            </div>
+          </div>
+          <div class="row no-space  paginationDiv">
+            <ul *ngIf="pager.pages && pager.pages.length" class="pagination">
+              <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+                <a class="page-link" (click)="setPage(1)">First</a>
+              </li>
+              <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+                <a class="page-link" (click)="setPage(pager.currentPage - 1)">Previous</a>
+              </li>
+              <li class="page-item" *ngFor="let page of pager.pages" [ngClass]="{active:pager.currentPage === page}">
+                <a class="page-link" (click)="setPage(page)">{{page}}</a>
+              </li>
+              <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+                <a class="page-link" (click)="setPage(pager.currentPage + 1)">Next</a>
+              </li>
+              <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+                <a class="page-link" (click)="setPage(pager.totalPages)">Last</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      <!-- showing full page data  -->
+        <div class="transaction-detailsUI" *ngIf="IsInvoiceDetails && invoiceProductDetails">
+          <div class="">
+            <!-- org details  -->
+            <div class="p-1">
+              <div class="row">
+                  <div class=" p-1 col-sm-6 ">
+                      <div class="card p-2 min-ht-115 .m-btn-1" style="margin-bottom: 1px!important;">
+                          <div class="">
+                              <div class="row">
+                                <div class="col-2">
+                                  <div class="retailer-left">
+                                      <div class="retailerImgDiv">
+                                          <img [src]="invoiceProductDetails.ImageLogoPathUrl" class="img-responsive"
+                                              style="vertical-align: middle; width: 40px; height: 40px;border-radius: 50%;"
+                                              onerror="this.onerror=null;this.src='assets/images/User_placeholder.jpg';">
+                                      </div>
+                                      <!-- [src]="c.UserImageUrl"  -->
+                                  </div>
+          
+                                </div>
+                                  <div class="col-9 ">
+                                      <p class="no-space"><strong> {{invoiceProductDetails.OrganisationName}}</strong></p>
+                                      <p class="no-space"><strong>Invoice No: {{invoiceProductDetails.InvoiceNo}}</strong></p>
+                                      <p class="no-space">Bill No: {{invoiceProductDetails.Billno}}</p>
+                        
+          
+                                  </div>
+                                  <div class="col-1">
+                                      <div *ngIf="!ShowFullOrgDetails">
+                                          <div class="details-symbol" (click)="ShowFullOrgDetails = true">
+                                              <i class="right fas fa-angle-down"></i>
+                                          </div>
+                                      </div>
+                                      <div *ngIf="ShowFullOrgDetails">
+                                          <div (click)="ShowFullOrgDetails = false">
+                                              <div class="details-symbol">
+                                                  <i class="right fas fa-angle-up"></i>
+                                              </div>
+                                          </div>
+                                      </div>
+                                  </div>
+                              </div>
+          
+                          </div>
+                          <div *ngIf="ShowFullOrgDetails" class="row">
+                              <div class="col-12  text-left">
+                                  <div class="orgDetailLeft no-space">
+                                      <!-- <p class="no-space"><strong>Invoice No: {{invoiceProductDetails.InvoiceNo}}</strong></p> -->
+                                      <p class="no-space"><i class="las la-calendar"></i>
+                                        Bill Date: {{invoiceProductDetails.Billdate | date : 'mediumDate' }}</p>
+                                     
+                                      <p class="no-space" *ngIf="invoiceProductDetails.BatchBarcode"><strong>Batch No:
+                                              {{invoiceProductDetails.BatchBarcode}}</strong>
+                                      </p>
+                                      <p class="no-space" *ngIf="invoiceProductDetails.OrderNo">Order No:
+                                              {{invoiceProductDetails.OrderNo}}
+                                      </p>
+                                      <!-- <p class="no-space"><i class="las la-calendar"></i> -->
+                                          <!-- Bill Date: {{invoiceProductDetails.Billdate | date : 'mediumDate' }}</p> -->
+                                      <p class="no-space" *ngIf="invoiceProductDetails.OrderDate"><i
+                                              class="las la-calendar"></i>
+                                          Order Date: {{invoiceProductDetails.OrderDate | date : 'mediumDate' }}</p>
+                                      <p class="no-space" *ngIf="invoiceProductDetails.ReceivedDate"><i
+                                              class="las la-calendar"></i>
+                                          Received Date: {{invoiceProductDetails.ReceivedDate | date : 'mediumDate' }}</p>
+                                      <!-- <p class="no-space"><strong> {{invoiceProductDetails.OrganisationName}}</strong></p> -->
+                                      <p class="no-space"
+                                          *ngIf="invoiceProductDetails.OrganisationGSTNo && invoiceProductDetails.IsTaxable">GST
+                                          NO: {{invoiceProductDetails.OrganisationGSTNo}}</p>
+                                      <p class="no-space">
+                                        <span *ngIf="invoiceProductDetails.OrganisationAddress.Address1">{{invoiceProductDetails.OrganisationAddress.Address1}},</span>
+                                        <span *ngIf="invoiceProductDetails.OrganisationAddress.Address2">{{invoiceProductDetails.OrganisationAddress.Address2}},</span>
+                                      </p>
+                                      <p class="no-space">
+                                        <span *ngIf="invoiceProductDetails.OrganisationAddress.CityName">,{{invoiceProductDetails.OrganisationAddress.CityName}},</span>
+                                        <span *ngIf="invoiceProductDetails.OrganisationAddress.DistrictName">{{invoiceProductDetails.OrganisationAddress.DistrictName}},</span>
+                                        <span *ngIf="invoiceProductDetails.OrganisationAddress.StateName">{{invoiceProductDetails.OrganisationAddress.StateName}},</span>
+                                        <span *ngIf="invoiceProductDetails.OrganisationAddress.CountryName">{{invoiceProductDetails.OrganisationAddress.CountryName}}</span>
+                                        <span *ngIf="!invoiceProductDetails.OrganisationAddress.Pin == 0">-{{invoiceProductDetails.OrganisationAddress.Pin}}</span>
+                                      </p>
+                                      <p class="no-space"><span><i class="las la-mobile"></i> {{invoiceProductDetails.Phone}} ,
+                                          </span><span> <i class="las la-envelope"></i> {{invoiceProductDetails.Email}}</span>
+                                      </p>
+                                  </div>
+                              </div>
+                              <!-- <div class="col-4  text-right">
+                                <div class="orgDetailRight no-space">
+                                  
+                                  <div class="invoiceqrcodeDiv">
+                                    <qrcode [qrdata]="transactionProductDetails.TransactionId" [size]="120" [level]="'M'"
+                                      [colordark]="'#111'" [colorlight]="'#ffe'">
+                                    </qrcode>
+                                  </div>
+                                </div>
+                              </div> -->
+                          </div>
+                      </div>
+                  </div>
+                  <div class=" p-1 col-sm-6 ">
+                      <div class="card p-2 min-ht-115 .m-btn-1" style="margin-bottom: 1px!important;">
+                          <div class="row ">
+                              <div class="col-2">
+                                  <div class="retailer-left">
+                                      <div class="retailerImgDiv">
+                                          <img [src]="invoiceProductDetails.SupplierImageUrl" class="img-responsive"
+                                              style="vertical-align: middle; width: 40px; height: 40px;border-radius: 50%;"
+                                              onerror="this.onerror=null;this.src='assets/images/supplier_placeholder.jpg';">
+                                      </div>
+                                      <!-- [src]="c.UserImageUrl"  -->
+                                  </div>
+          
+                              </div>
+                              <div class="col-9">
+                                  <div class="retailer-right">
+                                      <p class="no-space">
+                                          <strong>{{invoiceProductDetails.SupplierName}}</strong>
+                                      </p>
+          
+                                      <p class="no-space"
+                                          *ngIf="invoiceProductDetails.SupplierGSTNo && invoiceProductDetails.IsTaxable">GST NO:
+                                          {{invoiceProductDetails.SupplierGSTNo}}</p>
+                                      <p class="no-space" *ngIf="invoiceProductDetails.SupplierTinNo">PAN NO:
+                                          {{invoiceProductDetails.SupplierTinNo}}</p>
+                                      <p class="no-space">
+                                  </div>
+                              </div>
+                              <div class="col-1">
+                                  <div *ngIf="!ShowFullUserDetails">
+                                      <div class="details-symbol" (click)="ShowFullUserDetails = true">
+                                          <i class="right fas fa-angle-down"></i>
+                                      </div>
+                                  </div>
+                                  <div *ngIf="ShowFullUserDetails">
+                                      <div (click)="ShowFullUserDetails = false">
+                                          <div class="details-symbol">
+                                              <i class="right fas fa-angle-up"></i>
+                                          </div>
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+                          <div class=" " *ngIf="ShowFullUserDetails">
+                              <div class=" ">
+                                  <!-- <p class="no-space" >
+                                      <strong>{{invoiceProductDetails.SupplierName}}</strong>
+                                    </p>
+              
+                                    <p class="no-space" *ngIf="invoiceProductDetails.SupplierGSTNo && invoiceProductDetails.IsTaxable">GST NO:
+                                      {{invoiceProductDetails.SupplierGSTNo}}</p>
+                                      <p class="no-space" *ngIf="invoiceProductDetails.SupplierTinNo" >PAN NO:
+                                        {{invoiceProductDetails.SupplierTinNo}}</p> -->
+                                  <p class="no-space" >
+                                    <span *ngIf="invoiceProductDetails.SupplierAddress.Address1">{{invoiceProductDetails.SupplierAddress.Address1}},</span>
+                                    <span *ngIf="invoiceProductDetails.SupplierAddress.Address2">{{invoiceProductDetails.SupplierAddress.Address2}},</span>
+                                  </p>
+                                  <p class="no-space">
+                                    <span *ngIf="invoiceProductDetails.SupplierAddress.CityName">{{invoiceProductDetails.SupplierAddress.CityName}},</span>
+                                        <span *ngIf="invoiceProductDetails.SupplierAddress.DistrictName">{{invoiceProductDetails.SupplierAddress.DistrictName}},</span>
+                                        <span *ngIf="invoiceProductDetails.SupplierAddress.StateName">{{invoiceProductDetails.SupplierAddress.StateName}},</span>
+                                        <span *ngIf="invoiceProductDetails.SupplierAddress.CountryName">{{invoiceProductDetails.SupplierAddress.CountryName}}</span>
+                                        <span *ngIf="invoiceProductDetails.SupplierAddress.Pin != 0">-{{invoiceProductDetails.SupplierAddress.Pin}}</span>
+                                  </p>
+                                  <p class="no-space"><span><i class="las la-mobile"></i>
+                                          {{invoiceProductDetails.SupplierContactNo}} </span> </p>
+                                  <p class="no-space" *ngIf="invoiceProductDetails.SupplierEmailId"><span> <i
+                                              class="las la-envelope"></i>
+                                          {{invoiceProductDetails.SupplierEmailId}}</span></p>
+                              </div>
+                              <div class=" blue-border-stroke p-10 mar-top-5"
+                                  *ngIf="invoiceProductDetails.BalanceMaintain.length">
+                                  <div class="row">
+                                      <div class="col-sm-5">
+                                          <div class=""> LAST PMT: {{currency}}
+                                              {{invoiceProductDetails.BalanceMaintain[0].LastPaymentAmount | number : '1.2-2'}} Cr
+                                          </div>
+                                      </div>
+                                      <div class="col-sm-7">
+          
+                                          <div class=""> LAST PMT DATE: {{invoiceProductDetails.BalanceMaintain[0].CreatedOn |
+                                              date : 'medium'}}</div>
+                                      </div>
+                                  </div>
+                                  <div class="row">
+                                      <div class="col-sm-5">
+                                          PREV. BAL: {{currency}}
+                                          {{invoiceProductDetails.BalanceMaintain[0].PurchasePreviousBalance | number : '1.2-2'}}
+                                          Dr
+                                      </div>
+                                      <div class="col-sm-7">
+                                          BAL BEFORE LAST PMT: {{currency}}
+                                          {{invoiceProductDetails.BalanceMaintain[0].PurchaseBalanceBefore | number : '1.2-2'}} Dr
+          
+                                      </div>
+                                  </div>
+                                  <div class="row">
+                                      <div class="col-sm-12">
+                                          LAST BILLED AMT: {{currency}}
+                                          {{invoiceProductDetails.BalanceMaintain[0].LastInvoiceAmount | number : '1.2-2'}}
+                                      </div>
+          
+                                  </div>
+          
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+            </div>
+            <!--
+                <div class="shipAddress blue-border-stroke p-10" *ngIf="invoiceProductDetails.ShipToAddress && invoiceProductDetails.ShipToAddress.Address1">
+                  <h3>Shipping Address</h3>
+                  <div class="">
+                    <div> {{invoiceProductDetails.ShipToAddress.Address1}}</div>
+                    <div *ngIf="invoiceProductDetails.ShipToAddress.Address2">
+                      {{invoiceProductDetails.ShipToAddress.Address2}}</div>
+                    <div><strong>City: </strong>{{invoiceProductDetails.ShipToAddress.CityName}} ,<strong> State:
+                      </strong> {{invoiceProductDetails.ShipToAddress.StateName}}</div>
+                    <div><strong>Country: </strong>{{invoiceProductDetails.ShipToAddress.CountryName}}, <strong> Pin :
+                      </strong> {{invoiceProductDetails.ShipToAddress.Pin}}</div>
+
+                  </div>
+                </div>
+              -->
+             <!-- org details end -->
+            <div class="">
+             
+              <!-- <div class="productDescriptionDiv blue-border-stroke" style="word-break: break-all" > -->
+              <div class="" >
+                 <!-- product table Start -->
+                 <div class="eachproductDetails cart-items p-0 m-0 product-details-scrollBar">
+                  <div class="table-responsive">
+                      <table class="table table-hover">
+                          <thead>
+                              <tr>
+                                  <!-- Jewellery -->
+                                  <th scope="col" *ngIf="IsOrnamentCatagory">
+                                      <div>Ornament Type</div>
+                                  </th>
+                                  <th scope="col">Name</th>
+                                  <!-- Jewellery -->
+                                  <th scope="col" *ngIf="IsPurity">
+                                      <div>Purity</div>
+                                  </th>
+                                  <th scope="col" *ngIf="isBrandUI">
+                                      <div>Brand</div>
+                                  </th>
+                                  <th scope="col" *ngIf="isModelNoUI">
+                                      <div>Mod/Cat No</div>
+                                  </th>
+                                  <th scope="col" *ngIf="isColorUI">
+                                      <div>Color</div>
+                                  </th>
+                                  <th scope="col" *ngIf="isSizeUI">
+                                      <div>Size</div>
+                                  </th>
+                                  <!-- <th scope="col" *ngIf="isMfgDateUI">
+                                      <div class="text-center">Mfg Date</div>
+                                  </th>
+                                  <th scope="col" *ngIf="isExpDateUI">
+                                      <div class="text-center">Exp. Date</div>
+                                  </th> -->
+                                  <th scope="col" *ngIf="isMrpUI">
+                                      <div>Mrp</div>
+                                  </th>
+                                  <th scope="col text-right">
+                                      <div>Rate</div>
+                                  </th>
+                                  <!-- Jewellery -->
+                                  <th scope="col" *ngIf="IsGrossWeight" class="mxwd-50">
+                                    <div>Gross Weight</div>
+                                  </th>
+                                  <th scope="col" *ngIf="IsNetWeight" class="mxwd-50">
+                                      <div>Net Weight</div>
+                                  </th>
+                                  <th scope="col" *ngIf="IsMakingCharges" class="mxwd-50">
+                                      <div>Making Charges</div>
+                                  </th>
+                                  
+                                  <th scope="col" *ngIf="IsMakingCharges" class="mxwd-50">
+                                      <div>Additional Chag.</div>
+                                  </th>
+                                  <th *ngIf="IsLenthWidthColShow"  scope="col" class="text-center quantity " >Length</th>
+                                  <th *ngIf="IsLenthWidthColShow" scope="col" class="text-center quantity " >Width</th>
+                                  <th *ngIf="IsLenthWidthColShow" scope="col" class="text-center mxwd-50 " >Unit Sqft</th>
+                                  <th *ngIf="IsQty" scope="col" class="text-center quantity">Qty</th>
+                                  <th scope="col" class="text-right quantity">GST%</th>
+                                  <th scope="col" class="text-right quantity">GST Amt.</th>
+                                  <th scope="col">
+                                      <div class="text-right">Amount</div>
+                                  </th>
+                              </tr>
+                          </thead>
+                          <tbody>
+                              <tr
+                                  *ngFor="let poInvoiceProduct of   invoiceProductDetails.lstPurchaseInvoiceDetails; let index= index">
+                                  <!-- <td>{{productDetails.ProductCode}}</td> -->
+                                  <td *ngIf="IsOrnamentCatagory">
+                                      <div>{{poInvoiceProduct?.ProductSubCategoryName}}</div>
+                                      <div *ngIf="poInvoiceProduct.ProductStoneSubCategory">{{poInvoiceProduct?.ProductStoneSubCategoryName}}</div>
+
+                                  </td>
+                                  <td>
+                                      <div>
+                                          <div class="">{{poInvoiceProduct.ProductName}}</div>
+                                          <div *ngIf="poInvoiceProduct.ProductStoneSubCategory">Stone Details </div>
+                                          <div class="" *ngIf="poInvoiceProduct.HSNCode && invoiceProductDetails.IsTaxable">HSN Code: {{poInvoiceProduct.HSNCode}}</div>
+                                          <!-- <div class="" *ngIf="poInvoiceProduct.Batchno">Batch/Lot No : {{poInvoiceProduct.Batchno}}</div> -->
+                                          <!-- <div class="" *ngIf="poInvoiceProduct.BatchBarcode">Batch Id : {{poInvoiceProduct.BatchBarcode}}</div> -->
+                                          <div class=""
+                                              *ngFor="let slno of invoiceProductDetails.lstPurchaseInvoiceDetails[index].serialNoDetails; let i = index">
+                                              <div class="" *ngIf="!(i > 1) "> Serial No: {{slno.serialNo}} </div>
+                                          </div>
+                                          <div class="">
+                                              <!-- <div class="text-left"style="float:left;" > Serial No: {{poInvoiceProduct.serialNoDetails[1].serialNo}}  -->
+                                              <div class="text-right" style="float:left;"
+                                                  *ngIf="invoiceProductDetails.lstPurchaseInvoiceDetails[index].serialNoDetails.length > 2">
+                                                  <a class="" style="color: blue;" data-target="#modal-Show-SlNo" data-toggle="modal"
+                                                      #ShowSlNoModalBtn data-backdrop="static" (click)="showmore(index)">...(Show
+                                                      More)</a>
+                                              </div>
+                                              <!-- </div> -->
+                                          </div>
+                                          <div >
+                                            <div class="" 
+                                              *ngFor="let batchdata of invoiceProductDetails.lstPurchaseInvoiceDetails[index].batchLotNos; let i = index">
+                                              <div  *ngIf="poInvoiceProduct.IsBatchwiseProduct">
+                                                <div class="" *ngIf="!(i > 1) ">  Batch/Lot No - {{batchdata.BatchnoLotNo}} , Qty- {{batchdata.PurchaseDetail_Quantity}} 
+                                                </div>
+                                              </div>
+                                              <span *ngIf="isMfgDateUI && batchdata?.Mfg_Date"> , Mfg Date - {{batchdata?.Mfg_Date | date : 'shortDate'}}</span> 
+                                              <span *ngIf="isExpDateUI && batchdata?.Exp_Date"> , Exp Date - {{batchdata?.Exp_Date | date : 'shortDate'}}</span> 
+                                            </div>
+                                            <div class="">
+                                              <!-- <div class="text-left"style="float:left;" > Serial No: {{poInvoiceProduct.serialNoDetails[1].serialNo}}  -->
+                                              <div class="text-right" style="float:left;"
+                                                  *ngIf="invoiceProductDetails.lstPurchaseInvoiceDetails[index].batchLotNos.length > 2">
+                                                  <a class="" style="color: blue;" data-target="#modal-Show-batchdata" data-toggle="modal"
+                                                      #ShowbatchdataModalBtn data-backdrop="static" (click)="showmore(index)">...(Show
+                                                      More)</a>
+                                              </div>
+                                              <!-- </div> -->
+                                            </div>
+                                          </div>
+              
+              
+                                      </div>
+                                  </td>
+                                  <td *ngIf="IsPurity">
+                                      <div>{{poInvoiceProduct?.ProductClassName}}</div>
+                                      <div *ngIf="poInvoiceProduct.ProductStoneClassId">{{poInvoiceProduct?.ProductStoneClassName}}</div>
+                                  </td>
+                                  <td *ngIf="isBrandUI">
+                                      <div>{{poInvoiceProduct?.ManufactureName}}</div>
+                                  </td>
+                                  <td *ngIf="isModelNoUI">
+                                      <div>{{poInvoiceProduct?.ModelNo}}</div>
+                                  </td>
+                                  <td *ngIf="isColorUI">
+                                      <div>{{poInvoiceProduct?.ProductColour}}</div>
+                                  </td>
+                                  <td *ngIf="isSizeUI">
+                                      <div>{{poInvoiceProduct?.ProductSize}}</div>
+                                  </td>
+                                  <!-- <td *ngIf="isMfgDateUI">
+                                      <div>{{poInvoiceProduct?.Manufacturedate | date : 'shortDate'}}</div>
+                                  </td>
+                                  <td *ngIf="isExpDateUI">
+                                      <div>{{poInvoiceProduct?.Expdate | date : 'shortDate'}}</div>
+                                  </td> -->
+                                  <td *ngIf="isMrpUI">
+                                      <div *ngIf="poInvoiceProduct.MRP > 0">{{currency}}{{ poInvoiceProduct?.MRP | number : '1.2-2'}}
+                                      </div>
+                                  </td>
+                                  <td class="">
+                                      <div>
+                                          <div>{{currency}} <span *ngIf="invoiceProductDetails.IsInclusive">{{poInvoiceProduct.Rate |
+                                                  number : '1.2-2'}}</span>
+                                              <span *ngIf="!invoiceProductDetails.IsInclusive">{{poInvoiceProduct.BaseRate | number :
+                                                  '1.2-2'}}</span>
+                                          </div>
+                                          <div *ngIf="poInvoiceProduct.StoneRate"> {{currency}}  {{poInvoiceProduct?.StoneRate | number : '1.2-2'}}</div>
+              
+                                      </div>
+                                  </td>
+                                  <!-- Jewellery  -->
+                                  <td *ngIf="IsGrossWeight">
+                                    <div>{{poInvoiceProduct?.Gross_weight | number : '1.3-3'}} gm</div>
+                                </td>
+                                  <td *ngIf="IsNetWeight">
+                                      <div>{{poInvoiceProduct?.Net_weight | number : '1.3-3'}} gm</div>
+                                      <div *ngIf="poInvoiceProduct?.Stone_Weight">{{poInvoiceProduct?.Stone_Weight | number : '1.3-3' }} gm</div>
+                                  </td>
+                                  <td *ngIf="IsMakingCharges">
+                                      <div>{{currency}}  {{poInvoiceProduct?.Making_charges | number : '1.2-2'}}</div>
+                                  </td>
+                                  
+                                  <td *ngIf="IsMakingCharges">
+                                      <div>{{currency}}  {{poInvoiceProduct?.Additionalcharge | number : '1.2-2'}}</div>
+                                  </td>
+                                  <td class="text-center " *ngIf="IsLenthWidthColShow">
+                                    <div>
+                                      {{poInvoiceProduct.Length_ft}}' {{poInvoiceProduct.Length_inch}}"
+                                    </div>
+                                    
+                                  </td>
+                                  <td class="text-center " *ngIf="IsLenthWidthColShow">
+                                    <div>
+                                      {{poInvoiceProduct.Width_ft}}' {{poInvoiceProduct.Width_inch}}"
+                                    </div>
+                                    
+                                  </td>
+                                  <td class="text-center " *ngIf="IsLenthWidthColShow">
+                                    <div>
+                                      {{poInvoiceProduct.Unit_Sqft}}
+                                    </div>
+                                    
+                                  </td>
+                                  <td class="text-center " *ngIf="IsQty">
+                                      <div class="">
+                                          <div> {{poInvoiceProduct.ReceiveQTY}} <span
+                                                  *ngIf="poInvoiceProduct.FreeProdQty > 0">+&nbsp;{{poInvoiceProduct.FreeProdQty}}&nbsp;fr</span>
+                                              &nbsp;{{poInvoiceProduct.MetricUnitShortName}}</div>
+              
+                                      </div>
+                                  </td>
+                                  <td class="text-center ">
+                                      <div class="text-right" *ngIf="invoiceProductDetails.IsTaxable">
+                                          <span *ngIf="!poInvoiceProduct.Tax_Amount">
+                                              {{poInvoiceProduct.GSTPercentage }}</span>
+                                          <span *ngIf="poInvoiceProduct.Tax_Amount"> {{poInvoiceProduct.NonGst_Tax | number : '1.2-2'
+                                              }}</span>%
+              
+                                      </div>
+                                  </td>
+                                  <td class="text-right">
+                                      <div *ngIf="invoiceProductDetails.IsTaxable">
+                                          <span *ngIf="!poInvoiceProduct.Tax_Amount">
+                                              {{currency}} {{poInvoiceProduct.GSTAmount | number : '1.2-2'}}</span>
+                                          <span *ngIf="poInvoiceProduct.Tax_Amount">{{currency}} {{poInvoiceProduct.Tax_Amount |
+                                              number : '1.2-2'}}</span>
+                                      </div>
+                                  </td>
+              
+                                  <td class="text-right ">
+                                      <div class="" style="padding-right:5px !important">
+                                          <div>{{currency}} {{poInvoiceProduct.ReceivedPrice | number : '1.2-2'}}
+                                          </div>
+                                          <div class="text-right" *ngIf="poInvoiceProduct.Discount "><span>Discount - {{currency}}
+                                                  {{poInvoiceProduct.Discount | number : '1.2-2'}}</span></div>
+                                      </div>
+                                  </td>
+              
+                              </tr>
+                              <!-- Servises Charges Details  -->
+                              <tr
+                                  *ngIf=" invoiceProductDetails.ServiceTypeDetails &&  invoiceProductDetails.ServiceTypeDetails.length">
+                                  <td class="t-bold" [attr.colspan]="colSpanNumber">Additional Charges: </td>
+                              </tr>
+                              <tr *ngFor="let service of invoiceProductDetails.ServiceTypeDetails; let index= index">
+                                  <td *ngIf="IsIndTypeJewellery"></td>
+                                  <td>
+                                      <div class=""> {{service.Service_Name}}</div>
+                                      <div class="descDiv " *ngIf="service.Note">
+                                          <div class=""><span class="text-bold">Note: </span>
+                                              <span class="">{{service.Note}}</span>
+                                          </div>
+              
+              
+                                      </div>
+                                  </td>
+              
+                                  <td *ngIf="IsIndTypeJewellery"></td>
+              
+              
+                                  <td *ngIf="isBrandUI">
+                                      <div>{{service?.ManufactureName}}</div>
+                                  </td>
+                                  <td *ngIf="isModelNoUI">
+                                      <div>{{service?.ModelNo}}</div>
+                                  </td>
+                                  <td *ngIf="isColorUI">
+                                      <div>{{service?.ProductColour}}</div>
+                                  </td>
+                                  <td *ngIf="isSizeUI">
+                                      <div>{{service?.ProductSize}}</div>
+                                  </td>
+                                  <!-- <td *ngIf="isMfgDateUI">
+                                      <div>{{service?.Manufacturedate | date : 'shortDate'}}</div>
+                                  </td>
+                                  <td *ngIf="isExpDateUI">
+                                      <div>{{service?.Expdate | date : 'shortDate'}}</div>
+                                  </td> -->
+                                  <td *ngIf="isMrpUI">
+                                      <div *ngIf="service.MRP > 0">{{currency}}{{ service?.MRP | number : '1.2-2'}}
+                                      </div>
+                                  </td>
+                                  <td class="">
+                                      <div class="">
+                                          <div>
+                                              {{currency}}{{service?.ServiceBasePrice | number : '1.2-2'}}
+                                          </div>
+              
+                                      </div>
+                                  </td>
+                                  <td *ngIf="IsIndTypeJewellery"></td>
+                                  <td *ngIf="IsIndTypeJewellery"></td>
+                                  <td *ngIf="IsIndTypeJewellery"></td>
+                                  <td *ngIf="IsLenthWidthColShow"></td>
+                                  <td *ngIf="IsLenthWidthColShow"></td>
+                                  <td *ngIf="IsLenthWidthColShow"></td>
+                                  <td class="text-center ">
+                                      <div class="">
+                                          <div> {{service?.Quantity}}</div>
+                                      </div>
+                                  </td>
+                                  <td class="text-center ">
+                                    <div *ngIf="invoiceProductDetails.IsTaxable">
+                                      <div *ngIf="service.GSTPercentage >= 0 ">
+                                          {{service?.GSTPercentage}}%
+                                      </div>
+                                    </div>
+                                  </td>
+                                  <td class="text-right ">
+                                      <div *ngIf="invoiceProductDetails.IsTaxable">
+                                          {{currency}} {{service?.GSTAmount | number : '1.2-2'}}
+                                      </div>
+                                  </td>
+              
+                                  <td class="text-right ">
+                                      <div class=""> <span class=""> {{currency}} {{service?.Cost | number: '1.2-2'}}</span>
+                                      </div>
+                                  </td>
+              
+              
+                              </tr>
+              
+                          </tbody>
+                      </table>
+                  </div>
+              </div>
+                <!-- product table end  -->
+                <div class="total-box text-right" *ngIf="invoiceProductDetails && invoiceProductDetails.purchaseInvoiceSubTotal">
+                  <div class="totalTaxCostDiv">
+                    <div class="totalTaxDiv">
+                      <div class=" row">
+                        <div class=" text-left  col-sm-3 subtotal-box">
+                          <span class="pl-2"><strong>Total Item: </strong></span>
+                          <span class="pl-2"> {{invoiceProductDetails.TotalItem}} </span>
+                        </div>
+                        <div class=" text-left  col-sm-3 subtotal-box">
+                          <div *ngIf="invoiceProductDetails.IsTaxable">
+                      
+                            <span><strong>Sub Total: </strong></span>
+                            <span class="pl-2"><strong>{{currency}}
+                              {{invoiceProductDetails.purchaseInvoiceSubTotal.Sub_Total | number : '1.2-2'}}
+                              </strong></span>
+                          </div>
+                        </div>
+                        <div class=" text-left  col-sm-3 subtotal-box">
+                          <div *ngIf="invoiceProductDetails.IsTaxable">
+                            <span><strong>Item Disc: </strong></span>
+                            <span class="pl-2"><strong> - {{currency}}
+                              {{invoiceProductDetails.purchaseInvoiceSubTotal.Discount_Amount | number : '1.2-2'}} </strong></span>
+                          </div>
+                        </div>
+                        <div class=" col-sm-3">
+                      <div class="total-box-heading">
+                        <div class="subtotal-box" *ngIf="invoiceProductDetails.IsTaxable">
+                          <div class="">
+                            <span><strong>Taxable: </strong></span>
+                          </div>
+                          <div class="" *ngIf="invoiceProductDetails.purchaseInvoiceSubTotal.TDS">
+                            <span><strong>TDS: </strong></span>
+                          </div>
+                          <!-- <div class="discount-value">
+                            <span>Discount: </span>
+                          </div> -->
+                          <div class="cgst-value"*ngIf="!invoiceProductDetails.purchaseInvoiceSubTotal.TotalNonGstTax && invoiceProductDetails.purchaseInvoiceSubTotal.Total_CGST">
+                            <span>CGST: </span>
+                          </div>
+                         
+                          <div class="sgst-value" *ngIf="!invoiceProductDetails.purchaseInvoiceSubTotal.TotalNonGstTax && invoiceProductDetails.purchaseInvoiceSubTotal.Total_SGST">
+                            <span>SGST: </span>
+                          </div>
+                          <div class="igst-value" *ngIf="!invoiceProductDetails.purchaseInvoiceSubTotal.TotalNonGstTax && invoiceProductDetails.purchaseInvoiceSubTotal.Total_IGST">
+                            <span>IGST: </span>
+                          </div>
+                          <div class="gst-value" *ngIf="this.invoiceProductDetails.purchaseInvoiceSubTotal.IsGstType == this.taxType.GST || invoiceProductDetails.purchaseInvoiceSubTotal.Total_GST != 0"><span>GST: </span></div>
+                          <div class="sgst-value" *ngIf="this.invoiceProductDetails.purchaseInvoiceSubTotal.IsGstType == this.taxType.NON_GST">
+                            <span>TAX: </span>
+                          </div>
+                      
+                          <div class="sgst-value" *ngIf="invoiceProductDetails.purchaseInvoiceSubTotal.Total_Cess">
+                            <span>CESS: </span>
+                          </div>
+                          <div class="sgst-value" *ngIf="invoiceProductDetails.purchaseInvoiceSubTotal.DiscountOnBill">
+                            <span>Discount on bill: </span>
+                          </div>
+                          <div class="sgst-value" *ngIf="invoiceProductDetails.purchaseInvoiceSubTotal.TCS">
+                            <span>TCS: </span>
+                          </div>
+                          <div class="sgst-value">
+                            <span>Round Off: </span>
+                          </div>
+                         
+                        </div>
+                        <div class="subtotal-box" *ngIf="!invoiceProductDetails.IsTaxable">
+                          <div class="">
+                            <span><strong>SubTotal: </strong></span>
+                          </div>
+                          <div class="" *ngIf="invoiceProductDetails.purchaseInvoiceSubTotal.TDS">
+                            <span><strong>TDS: </strong></span>
+                          </div>
+                          <!-- <div class="">Discount: </div> -->
+                          <div class="sgst-value" *ngIf="invoiceProductDetails.purchaseInvoiceSubTotal.DiscountOnTotal">
+                            <span>Total Discount: </span>
+                          </div>
+                          <div class="" *ngIf="invoiceProductDetails.purchaseInvoiceSubTotal.TCS">
+                            <span><strong>TCS: </strong></span>
+                          </div>
+                          <div class="sgst-value">
+                            <span>Round Off: </span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="total-box-price">
+                        <div class="subtotal-box"  *ngIf="invoiceProductDetails.IsTaxable">
+                          <div class="">
+                            <span class="price subtotal-price"><strong> {{currency}}
+                                {{invoiceProductDetails.purchaseInvoiceSubTotal.TotalTaxableAmt | number : '1.2-2'}}
+                              </strong></span>
+                          </div>
+                          <div class="" *ngIf="invoiceProductDetails.purchaseInvoiceSubTotal.TDS">
+                            <span class="price subtotal-price"><strong> - {{currency}}
+                                {{invoiceProductDetails.purchaseInvoiceSubTotal.TDS | number : '1.2-2'}}
+                              </strong></span>
+                          </div>
+                          <!-- <div class="discount-value"> <span class="price">- {{currency}}
+                            {{invoiceProductDetails.purchaseInvoiceSubTotal.Discount_Amount | number : '1.2-2'}} </span>
+                            </div> -->
+                          <div class="cgst-value" *ngIf="!invoiceProductDetails.purchaseInvoiceSubTotal.TotalNonGstTax && invoiceProductDetails.purchaseInvoiceSubTotal.Total_CGST">
+                            <span class="price"><strong>{{currency}}
+                                {{invoiceProductDetails.purchaseInvoiceSubTotal.Total_CGST | number : '1.2-2'}} </strong></span>
+                          </div>
+                          
+                          <div class="sgst-value" *ngIf="!invoiceProductDetails.purchaseInvoiceSubTotal.TotalNonGstTax && invoiceProductDetails.purchaseInvoiceSubTotal.Total_SGST">
+                            <span class="price"><strong>{{currency}}
+                                {{invoiceProductDetails.purchaseInvoiceSubTotal.Total_SGST | number : '1.2-2'}} </strong></span>
+                          </div>
+                          <div class="igst-value" *ngIf="!invoiceProductDetails.purchaseInvoiceSubTotal.TotalNonGstTax && invoiceProductDetails.purchaseInvoiceSubTotal.Total_IGST">
+                            <span class="price"><strong>{{currency}}
+                                {{invoiceProductDetails.purchaseInvoiceSubTotal.Total_IGST | number : '1.2-2'}} </strong></span>
+                          </div>
+                          <div class="gst-value" *ngIf="this.invoiceProductDetails.purchaseInvoiceSubTotal.IsGstType == this.taxType.GST || invoiceProductDetails.purchaseInvoiceSubTotal.Total_GST != 0"> <span class="price"><strong>{{currency}}
+                                {{invoiceProductDetails.purchaseInvoiceSubTotal.Total_GST | number : '1.2-2'}} </strong></span>
+                          </div>
+                          <div class="gst-value" *ngIf="this.invoiceProductDetails.purchaseInvoiceSubTotal.IsGstType == this.taxType.NON_GST"> <span class="price"><strong>{{currency}}
+                            {{invoiceProductDetails.purchaseInvoiceSubTotal.TotalNonGstTax | number : '1.2-2'}} </strong></span>
+                      </div>
+                          <div class="gst-value" *ngIf="invoiceProductDetails.purchaseInvoiceSubTotal.Total_Cess"> <span class="price"><strong>{{currency}}
+                            {{invoiceProductDetails.purchaseInvoiceSubTotal.Total_Cess | number : '1.2-2'}} </strong></span>
+                      </div>
+                         <div class="gst-value" *ngIf="invoiceProductDetails.purchaseInvoiceSubTotal.DiscountOnBill"> <span class="price"><strong>{{currency}}
+                            {{invoiceProductDetails.purchaseInvoiceSubTotal.DiscountOnBill | number : '1.2-2'}} </strong></span>
+                         </div>
+                         <div class="gst-value" *ngIf="invoiceProductDetails.purchaseInvoiceSubTotal.TCS"> <span class="price"><strong>{{currency}}
+                            {{invoiceProductDetails.purchaseInvoiceSubTotal.TCS | number : '1.2-2'}} </strong></span>
+                         </div>
+                         <div class="gst-value"> <span class="price"><strong>{{currency}}
+                            {{invoiceProductDetails.purchaseInvoiceSubTotal.Round_OFF | number : '1.2-2'}} </strong></span>
+                         </div>
+
+                         
+                        </div>
+                        <div class="subtotal-box"  *ngIf="!invoiceProductDetails.IsTaxable">
+                          <div class="">
+                            <span class="price subtotal-price"><strong> {{currency}}
+                                {{invoiceProductDetails.purchaseInvoiceSubTotal.Sub_Total | number : '1.2-2'}}
+                              </strong></span>
+                          </div>
+                          <div class="" *ngIf="invoiceProductDetails.purchaseInvoiceSubTotal.TDS">
+                            <span class="price subtotal-price"><strong> - {{currency}}
+                                {{invoiceProductDetails.purchaseInvoiceSubTotal.TDS | number : '1.2-2'}}
+                              </strong></span>
+                          </div>
+                          <!-- <div class="discount-value"> <span class="price">- {{currency}}
+                            {{invoiceProductDetails.purchaseInvoiceSubTotal.Discount_Amount | number : '1.2-2'}} </span>
+                            </div> -->
+                            <div class="gst-value" *ngIf="invoiceProductDetails.purchaseInvoiceSubTotal.DiscountOnTotal"> <span class="price"><strong>{{currency}}
+                              {{invoiceProductDetails.purchaseInvoiceSubTotal.DiscountOnTotal | number : '1.2-2'}} </strong></span>
+                           </div>
+                            <div class="gst-value" *ngIf="invoiceProductDetails.purchaseInvoiceSubTotal.TCS"> <span class="price"><strong> {{currency}}
+                              {{invoiceProductDetails.purchaseInvoiceSubTotal.TCS | number : '1.2-2'}} </strong></span>
+                           </div>
+                            <div class="gst-value"> <span class="price"><strong>{{currency}}
+                              {{invoiceProductDetails.purchaseInvoiceSubTotal.Round_OFF | number : '1.2-2'}} </strong></span>
+                           </div>
+                        </div>
+                      </div>
+                    </div>
+                    </div>
+                    </div>
+                    <div class="totalCostDiv">
+                      <div class="total-box text-right">
+                        <div class="total-box-heading">
+
+                          <div class="total-feild">
+                            <span><strong>Total: </strong></span>
+                          </div>
+                        </div>
+                        <div class="total-box-price">
+                          <div class="total-feild-right">
+                            <span class="price total-price"><strong>{{currency}}
+                                {{invoiceProductDetails.purchaseInvoiceSubTotal.TotalAmount | number : '1.2-2'}}
+                              </strong></span>
+                          </div>
+                        </div>
+                        <div><span>(Inclusive Tax)</span></div>
+                      </div>
+                    </div>
+
+                    <div
+                    *ngIf="(invoiceProductDetails.paymentDetails && invoiceProductDetails.paymentDetails.length > 0)">
+                    <div class="totalCostDiv"
+                      *ngFor="let paymentDetail of invoiceProductDetails.paymentDetails; let i=index">
+                      <div class="total-box text-right">
+                        <div class="total-box-heading">
+
+                          <div class="total-feild">
+                            <span class="" *ngIf="paymentDetail.PaymentType === 'Cash'"><strong>{{i+1}}. Cash
+                                Amount: </strong></span>
+                            <span class="method2 " *ngIf="paymentDetail.PaymentType === 'Cheque'">
+                              <strong>{{i+1}} Cheque Amount: </strong>
+                            </span>
+                          </div>
+                        </div>
+                        <div class="total-box-price">
+                          <div class="total-feild-right">
+                            <span class="price total-price"><strong>{{currency}}
+                                {{paymentDetail.Amount | number : '1.2-2'}}
+                              </strong></span>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="totalCostDiv">
+             
+                   <div class="total-box text-right">
+                      <div class="total-box-heading">
+
+                        <div class="total-feild">
+                          <span><strong>Total Balance: </strong></span>
+                        </div>
+                      </div>
+                      <div class="total-box-price">
+                        <div class="total-feild-right">
+                          <span class="price total-price"><strong>{{currency}}
+                              {{invoiceProductDetails.Balance | number : '1.2-2'}}
+                            </strong></span>
+                        </div>
+                      </div>
+                      
+                    </div>
+                  </div>
+
+                  </div>
+
+                </div>
+            
+
+              </div>
+              
+               <!--Payment details -->
+               <div class="paymentDetails "
+               *ngIf="(invoiceProductDetails.paymentDetails && invoiceProductDetails.paymentDetails.length > 0 )">
+               <div class="text-center"> Payment Details</div>
+               <div class="paymentBox blue-border-stroke"
+                 *ngFor="let paymentDetail of invoiceProductDetails.paymentDetails; let i=index">
+                 <div>
+
+                   <div class="">
+                     <div class="row">
+                       <div class="col-sm-6">{{i+1}}. Payment Mode: {{paymentDetail.PaymentType}}</div>
+                       <div class="col-sm-6">
+                         <div class="text-right">Amount: {{currency}} {{paymentDetail.Amount | number : '1.2-2'}}
+                         </div>
+                       </div>
+                     </div>
+                     <div class="row no-space">
+                       <div class="col-sm-6 no-space">Payment Date: {{paymentDetail.PaymentDate | date : 'medium' }}</div>
+                       <div class="col-sm-6">
+                         <div class="text-right" *ngIf="paymentDetail.MR_no">Money Receipt No.: {{paymentDetail.MR_no}}
+                         </div>
+                       </div>
+                     </div>
+
+                     <div class=" " *ngIf="paymentDetail.Method_Id === paymentMode.Cheque">
+                       <div class="row">
+                         <div class="col-sm-6">
+                           <div class="">Bank Name: {{paymentDetail.Bank }}</div>
+                           <div class="">Cheque No: {{paymentDetail.Cheque_No}}</div>
+                         </div>
+                         <div class="col-sm-6 text-right">
+                           <div class="">Pay to: {{paymentDetail.Pay_to}}</div>
+                           <div class="">Cheque Date: {{paymentDetail.Cheque_Date | date : 'mediumDate'}}</div>
+                         </div>
+                       </div>
+
+                     </div>
+
+                   </div>
+
+                 </div>
+               </div>
+             </div>
+             <div class="paymentDetails "
+             *ngIf="(invoiceProductDetails.EwayDetails && checkEwayDetails(invoiceProductDetails.EwayDetails))">
+             <div class="text-center"> Additional Details</div>
+             <div class="paymentBox blue-border-stroke">
+               <div>
+ 
+                 <div class="">
+                   <div class="row">
+                     <div class="col-sm-6" *ngIf="invoiceProductDetails.EwayDetails.EwayBillNo">E-way Bill No: {{invoiceProductDetails.EwayDetails.EwayBillNo}}</div>
+                     <div class="col-sm-6">
+                       <div class="" *ngIf="invoiceProductDetails.EwayDetails.EwayBillDate">E-way Bill Date: {{invoiceProductDetails.EwayDetails.EwayBillDate | date : 'mediumDate'}}
+                       </div>
+                     </div>
+                   </div>
+                   <div class="row">
+                     <div class="col-sm-6" *ngIf="invoiceProductDetails.EwayDetails.DeliveryNote">Delivery Note: {{invoiceProductDetails.EwayDetails.DeliveryNote}}</div>
+                     <div class="col-sm-6">
+                       <div class="" *ngIf="invoiceProductDetails.EwayDetails.DeliveryNoteDate" >Delivery Note Date: {{invoiceProductDetails.EwayDetails.DeliveryNoteDate | date : 'mediumDate'}}
+                       </div>
+                     </div>
+                   </div>
+                   <div class="row">
+                     <div class="col-sm-6" *ngIf="invoiceProductDetails.EwayDetails.BuyerOrderNo">Buyer's Order No: {{invoiceProductDetails.EwayDetails.BuyerOrderNo}}</div>
+                     <div class="col-sm-6">
+                       <div class="" *ngIf="invoiceProductDetails.EwayDetails.BuyerOrderDate">Buyer's Order Date: {{invoiceProductDetails.EwayDetails.BuyerOrderDate | date : 'mediumDate'}}
+                       </div>
+                     </div>
+                   </div>
+                   <div class="row">
+                     <div class="col-sm-6" *ngIf="invoiceProductDetails.EwayDetails.DispatchDocNo">Dispatch Doc No: {{invoiceProductDetails.EwayDetails.DispatchDocNo}}</div>
+                     <div class="col-sm-6">
+                       <div class="" *ngIf="invoiceProductDetails.EwayDetails.Description" >Description: {{invoiceProductDetails.EwayDetails.Description}}
+                       </div>
+                     </div>
+                   </div>
+ 
+                 </div>
+ 
+               </div>
+             </div>
+           </div>
+             <!--  -->
+
+
+
+
+
+            </div>
+          </div>
+ <!--   Upload PurchaseOrderInvoice  modal -->
+ <div class="modal fade" role="dialog" id="model-uplaod-orderInvoice">
+  <div class="modal-dialog">
+
+    <!-- Modal content-->
+    <div class="modal-content all-modal-content uplpadImage-modal-content">
+      <div class="modal-header all-modal-header">
+        <h4 class="modal-title ">Upload Order Invoice</h4>
+        <button type="button" class="close all-modal-closeBtn" data-dismiss="modal"
+          #uploadOrderInvoiceCloseBtn >&times;</button>
+
+      </div>
+      <!-- Modal body -->
+      <div class="modal-body">
+   <!--     <div class="billNoBox" >Invoice No: <input type="text" [(ngModel)]="InvoiceNo"></div> -->
+        <img-upload (onUpload)='onUploadOrderInvoiceImage($event)'
+          [fileUploadProgress]='fileUploadProgress' [IsProgress]="IsProgress" #childImgComRef></img-upload>
+      </div>
+
+
+
+    </div>
+  </div>
+</div>
+
+ <!--   Sl no  modal -->
+      <div class="modal fade model-sm" id="modal-Show-SlNo" tabindex="-1" role="dialog"
+      aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header add-po-header all-modal-header">
+            <div class="modal-title">
+              <h4>Serial Number Details:</h4>
+            </div>
+            <div class="">
+              <button type="button" class="close all-modal-closeBtn " data-dismiss="modal"  aria-label="Close"
+              (click)="CloseSlNoModal()"   #CloseSlNoModalBtn>
+                <span aria-hidden="true">&times;</span>
+          </button>
+            </div>
+
+          </div>
+          <div class="modal-body">
+            <div class="">              
+                  <!-- <div class="" *ngFor="let poInvoiceProduct of invoiceProductDetails.lstPurchaseInvoiceDetails; let index=index">                             -->
+                    <div class="" *ngFor="let slno of invoiceProductDetails.lstPurchaseInvoiceDetails[showmoreIndex].serialNoDetails;">
+                      <div class="" *ngIf="slno.serialNo">
+                        {{slno.serialNo}}
+                      </div>
+                    </div>                                        
+                  <!-- </div>      -->
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+<!--   Sl no  modal -->
+ <!--   Batch no  modal -->
+      <div class="modal fade model-sm" id="modal-Show-batchdata" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header add-po-header all-modal-header">
+              <div class="modal-title">
+                <h4>Batch/Lot Number Details:</h4>
+              </div>
+              <div class="">
+                <button type="button" class="close all-modal-closeBtn " data-dismiss="modal"  aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+            </div>
+            <div class="modal-body">
+              <div class="">
+                <div class="" *ngFor="let batchdata of invoiceProductDetails.lstPurchaseInvoiceDetails[showmoreIndex].batchLotNos;">
+                  <div class="" *ngIf="batchdata.BatchnoLotNo">
+                    Batch/Lot No - {{batchdata.BatchnoLotNo}} , Qty- {{batchdata.PurchaseDetail_Quantity}}
+                  </div>
+                  <span *ngIf="isMfgDateUI && batchdata?.Mfg_Date"> , Mfg Date - {{batchdata?.Mfg_Date | date : 'shortDate'}}</span> 
+                  <span *ngIf="isExpDateUI && batchdata?.Exp_Date"> , Exp Date - {{batchdata?.Exp_Date | date : 'shortDate'}}</span> 
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+<!--   Batch no  modal -->
+        </div>
+
+      </div>
+    </div>
+
+
+  </div>
+</div>

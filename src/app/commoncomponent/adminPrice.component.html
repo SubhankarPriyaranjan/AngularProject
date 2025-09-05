@@ -1,0 +1,207 @@
+<div class="" id="adminPriceContain">
+<div class="" *ngIf="userMessage">
+    <div class="row" style="font-size:20px; color: #721c24;">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+            <p class="alert"><strong>{{userMessage}}</strong></p>
+        </div>
+    </div>
+</div>
+
+<div class="" *ngIf="!userMessage">
+    <div class=" text-center text-bold" *ngIf="currentPackageDetails">
+        <div class="row packageDetails" >
+            <div class="col-sm-6 text-right">
+                <div class=""><span>Current Package: </span></div>
+                <div class="">Expiry Date:</div>
+                <div class="">Remaining Days:</div>
+            </div>
+            <div class="col-sm-6 text-left">
+                <div class="">
+                    <span *ngIf="currentPackageDetails.Subscription_Type === SubscriptionTypes.Basic">Basic</span>
+                    <span *ngIf="currentPackageDetails.Subscription_Type === SubscriptionTypes.Premium">Premium</span>
+                    <span *ngIf="currentPackageDetails.Subscription_Type === SubscriptionTypes.Gold">Gold</span>
+                    <span *ngIf="currentPackageDetails.Subscription_Type === SubscriptionTypes.FreeTrail">Free Trail</span>
+                </div>
+                <div class=""> {{currentPackageDetails.ExpirySubscription | date:'mediumDate'}}</div>
+                <div class="">{{currentPackageDetails.activationdays}}</div>
+            </div>
+        </div>
+  
+      
+       
+    </div>
+    <div class="row" *ngIf="packageDetails.IsSelectPackage">
+        <div class="" [ngClass]="{'col-sm-12':!IsPaymentError, 
+                                         'col-sm-6' : IsPaymentError }" *ngIf="!IsPaymentInitialise">
+            <div class="container text-center" *ngIf=" IsOrderPaid">
+                <p><img src="assets/images/icon-check.png" alt="" title="" /></p>
+                <h3>Thank You for Payment.</h3>
+
+            </div>
+            <div class="text-center">
+                <div class="p-10">
+                    <div class="text-left" *ngIf="!IsOrderPaid"> <button class="btn text-left" title="Back" (click)="onClickBack()"><i class="las la-undo"></i> Back</button></div>
+                    <div *ngIf=" !IsOrderPaid && !IsPaymentError">
+                   
+                    <!-- <div class="row ">
+                        <div class="col-sm-6 text-right">
+                            <p class="t-bold">Selected Package :</p>
+                            <p class="t-bold">Price Per Month :</p>
+                            <p class="t-bold">Billing Cycle for </p>
+                            <p class="t-bold">Price for {{packageDetails.activationTimeInMonth}} month(including tax) :</p>
+                            <p class="t-bold" *ngIf="!packageDetails.IsRenew && SubscriptionAmountLeft > 0">Remaining Balance : </p>
+                            <p class="t-bold">Final Checkout Price  for {{packageDetails.activationTimeInMonth}} month(including tax) :</p>
+                            
+                        </div>
+                        <div class="col-sn-6 text-left ">
+                            <p class="t-bold"> {{packageDetails.SubscriptionText}}</p>
+                            <p class="t-bold">{{currency}} {{packageDetails.SubscriptionPrice |
+                                                                number:'1.2-2'}} + 18 % gst</p>
+                            <p class="t-bold">{{packageDetails.activationTimeInMonth}} month</p>
+                            <p class="t-bold"> {{currency}} {{payAmount | number:'1.2-2'}}</p>
+                            <p class="t-bold" *ngIf="!packageDetails.IsRenew && SubscriptionAmountLeft > 0">{{currency}} {{SubscriptionAmountLeft | number:'1.2-2'}}</p>
+                            <p class="t-bold">{{currency}} {{checkoutPrice | number:'1.2-2'}}</p>
+                        </div>
+                    </div>
+                       -->
+<br><br>
+                     
+
+<div class="col-12 d-flex justify-content-center">
+  <div class="card text-dark bg-warning-subtle border-warning shadow-lg"
+       style="max-width: 450px; border-radius: 1.25rem; transform: translateY(0); transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;"
+       onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 1rem 3rem rgba(0,0,0,.175)';"
+       onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 .5rem 1rem rgba(0,0,0,.15)';">
+
+    <div class="card-body p-4 text-center position-relative">
+      <span class="badge bg-warning text-dark position-relative top-0 mt-n3 py-2 px-2 rounded-pill fw-bold shadow-sm"
+            style="font-size: 0.95rem;">
+        &#9733; Important Notice
+      </span>
+
+      <h4 class="card-title mt-4 pt-2 mb-2 px-3 text-warning-emphasis">For Pricing and Subscription Details</h4>
+      <p class="card-text text-muted mb-4">
+        Please contact our administrator. We'll be happy to assist you!
+      </p>
+
+      <div class="bg-info-subtle text-info-emphasis p-3 rounded-3 mb-4 d-flex flex-column align-items-center justify-content-center"
+           style="font-size: 1.05rem; border: 2px solid var(--bs-info-border-subtle);">
+        <i class="bi bi-person-fill fs-5 mb-2"></i> 
+        <div class="fw-semibold text-center text-warning-emphasis">
+
+          <a href="tel:+919777828176" class="text-primary-emphasis text-decoration-bold d-block mb-2"
+             style="font-size: 2.25rem; font-weight: 600;">
+            📞 <i class="bi bi-telephone-fill me-2"></i>+91 97778 28176
+          </a>
+
+          <a href="mailto:support@smaket.ai" class="text-primary-emphasis text-decoration-bold d-block"
+             style="font-size: 2.25rem; font-weight: 600;">
+            <i class="fa fa-envelope me-2"></i>support@smaket.ai
+          </a>
+
+        </div>
+      </div>
+
+      <p class="text-muted mt-3 mb-0" style="font-size: 0.9rem;">
+        We're always here to help you!
+      </p>
+    </div>
+  </div>
+</div>
+
+
+
+
+                        <!-- <button type="button" *ngIf="!isOnlinePaymentLoading && !packageDetails.IsRenew && SubscriptionAmountLeft > 0" class="btn btn-primary"
+                            (click)="onClickAdjustPayment()" >
+                            <span>Continue with Current Balance</span></button> -->
+
+                        <!-- <button type="button" [disabled]="isOnlinePaymentLoading" (click)="PayOnline()"
+                            class="btn btn-primary">
+                            <span>Pay {{currency}} {{checkoutPrice | number:'1.2-2'}}</span></button> -->
+                    </div>
+                    <div class="text-left" *ngIf="paymentResponseDetails">
+                        <div class="" *ngIf="paymentResponseDetails.OrderDetails">
+                            <h3 class="text-center">Order Details:</h3>
+                            <div class="row">
+                                <div class="col-sm-6 text-right">Order Id:</div>
+                                <div class="col-sm-6">{{paymentResponseDetails.OrderDetails.orderId}}
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6 text-right">Order Status:</div>
+                                <div class="col-sm-6">{{paymentResponseDetails.OrderDetails.status}}
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6 text-right">Order Message:</div>
+                                <div class="col-sm-6">{{paymentResponseDetails.OrderDetails.message}}
+                                </div>
+                            </div>
+                            <div class="row" *ngIf="paymentResponseDetails.OrderDetails.activePaymentMethod">
+                                <div class="col-sm-6 text-right">Payment Method:</div>
+                                <div class="col-sm-6">
+                                    {{paymentResponseDetails.OrderDetails.activePaymentMethod}}</div>
+                            </div>
+                        </div>
+                        <div class=""
+                            *ngIf="paymentResponseDetails.TransactionDetails != null && paymentResponseDetails.TransactionDetails.transactionId != null">
+                            <h3 class="text-center">Transaction Details:</h3>
+                            <div class="row">
+                                <div class="col-sm-6 text-right">Transaction Id:</div>
+                                <div class="col-sm-6">
+                                    {{paymentResponseDetails.TransactionDetails.transactionId}}</div>
+                            </div>
+
+                            <div class="row" *ngIf="IsOrderPaid">
+                                <div class="col-sm-6 text-right">Transaction Amount:</div>
+                                <div class="col-sm-6">{{currency}}
+                                    {{paymentResponseDetails.TransactionDetails.transactionAmount |
+                                    number:'1.2-2'}}</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6 text-right">Transaction Status:</div>
+                                <div class="col-sm-6">
+                                    {{paymentResponseDetails.TransactionDetails.txStatus}}</div>
+                            </div>
+                            <!--
+                            <div class="row">
+                                <div class="col-sm-6 text-right">Transaction Message:</div>
+                                <div class="col-sm-6">
+                                    {{paymentResponseDetails.TransactionDetails.txMsg}}</div>
+                            </div>
+                        -->
+                        </div>
+                    </div>
+                
+                    <p *ngIf="IsOrderPaid" class="text-success text-bold">{{packageDetails.activatedMessage}}</p>
+                </div>
+
+
+            </div>
+
+        </div>
+        <div class="" [ngClass]="{'col-sm-12':!IsPaymentError, 
+                                 'col-sm-6' : IsPaymentError }" *ngIf="!IsOrderPaid">
+            <div class=" text-center">
+                <online-payment #onlinePaymentEleRef></online-payment>
+            </div>
+        </div>
+    </div>
+
+    <div class="" *ngIf="!packageDetails.IsSelectPackage">
+        <!-- <app-price (onSelectPackage)="onSelectPackage($event)" [IsUpgrade]="IsUpgrade" [IsFreeTrail]="IsFreeTrail"
+            [subscriptionType]="SubscriptionType" [IsRenew]="IsRenew"></app-price> -->
+            <div class="" *ngIf="packageDetails">
+    <app-price
+        (onSelectPackage)="onSelectPackage($event)"
+        [IsUpgrade]="true"
+        [IsFreeTrail]="IsFreeTrail"
+        [subscriptionType]="SubscriptionType"
+        [IsRenew]="IsRenew">
+    </app-price>
+</div>
+
+    </div>
+</div>
+</div>

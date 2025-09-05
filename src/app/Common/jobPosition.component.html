@@ -1,0 +1,25 @@
+<div class="featured">
+    <div class="row">
+
+        <div class="col-lg-4 col-md-4 col-sm-7 col-xs-12 job-title text-center">
+            <a class='desc' routerLink={{profileUrl}} title={{jobProfile}}>{{jobProfile}}</a>
+        </div>
+        <div class="col-lg-2 col-md-2 col-sm-7 col-xs-12 job-location text-center">
+            <p><strong>Experience Level</strong></p>
+            <p class="hidden-xs">{{jobExperience}}</p>
+        </div>
+        <div class="col-lg-2 col-md-2 col-sm-7 col-xs-12 job-type text-center">
+            <p class="job-salary"><strong>Job Code</strong></p>
+            <p class="hidden-xs">{{jobCode}}</p>
+        </div>
+        <div class="col-lg-2 col-md-2 col-sm-7 col-xs-12 job-type text-center">
+            <p class="job-salary"><strong><i class="fa fa-map-marker"
+                        style="font-size: 19px;color: #007bff;"></i></strong>{{jobDetails.city}}</p>
+            <p class="hidden-xs">{{jobDetails.state}},{{jobDetails.country}}</p>
+        </div>
+        <div class="col-lg-2 col-md-2 col-sm-7 col-xs-12 job-type text-center">
+            <p class="job-salary"><strong>Job Type</strong></p>
+            <p class="hidden-xs">{{jobType}}</p>
+        </div>
+    </div>
+</div>

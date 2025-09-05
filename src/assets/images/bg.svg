@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 26.0.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 1440 820" style="enable-background:new 0 0 1440 820;" xml:space="preserve">
+<style type="text/css">
+	.st0{opacity:0.4;}
+	.st1{fill-rule:evenodd;clip-rule:evenodd;fill:url(#Path-5_00000048483527999761201380000009553821312845834911_);}
+	.st2{fill-rule:evenodd;clip-rule:evenodd;fill:url(#Path-4_00000068640949348609019060000001269556511619521967_);}
+	.st3{fill-rule:evenodd;clip-rule:evenodd;fill:url(#Path-3_00000135653040428920215330000010309237587749499324_);}
+	.st4{fill-rule:evenodd;clip-rule:evenodd;fill:url(#Path_00000155825280487330923090000005952722479721219759_);}
+	.st5{fill-rule:evenodd;clip-rule:evenodd;fill:url(#Path-2_00000073697133156669110180000008198806971317394355_);}
+</style>
+<desc>Created with Sketch.</desc>
+<g id="Signin" class="st0">
+	<g id="Username-FILLED-Copy">
+		<g id="Group">
+			
+				<linearGradient id="Path-5_00000123436903495739121550000012049486887885783983_" gradientUnits="userSpaceOnUse" x1="156.5838" y1="1627.4738" x2="157.1681" y2="1626.7975" gradientTransform="matrix(473 0 0 -474 -74104 771339)">
+				<stop  offset="0" style="stop-color:#000000;stop-opacity:1.000000e-02"/>
+				<stop  offset="1" style="stop-color:#000000;stop-opacity:2.000000e-02"/>
+			</linearGradient>
+			
+				<polygon id="Path-5" style="fill-rule:evenodd;clip-rule:evenodd;fill:url(#Path-5_00000123436903495739121550000012049486887885783983_);" points="
+				0,474 473,0 0,0 			"/>
+			
+				<linearGradient id="Path-4_00000069363461655785805680000001232784229772712090_" gradientUnits="userSpaceOnUse" x1="155.8118" y1="1626.3541" x2="155.9805" y2="1625.4742" gradientTransform="matrix(93 0 0 -305 -13097 496553)">
+				<stop  offset="0" style="stop-color:#000000;stop-opacity:1.000000e-02"/>
+				<stop  offset="1" style="stop-color:#000000;stop-opacity:4.000000e-02"/>
+			</linearGradient>
+			
+				<polygon id="Path-4" style="fill-rule:evenodd;clip-rule:evenodd;fill:url(#Path-4_00000069363461655785805680000001232784229772712090_);" points="
+				1385,820 1347,515 1440,515 1440,820 			"/>
+			
+				<linearGradient id="Path-3_00000081646461382314465660000002471281655799296406_" gradientUnits="userSpaceOnUse" x1="157.4496" y1="1627.5151" x2="157.6058" y2="1627.3059" gradientTransform="matrix(1440 0 0 -795 -225923 1294273)">
+				<stop  offset="0" style="stop-color:#000000;stop-opacity:2.000000e-02"/>
+				<stop  offset="1" style="stop-color:#000000;stop-opacity:0"/>
+			</linearGradient>
+			
+				<polygon id="Path-3" style="fill-rule:evenodd;clip-rule:evenodd;fill:url(#Path-3_00000081646461382314465660000002471281655799296406_);" points="
+				1440,25 0,635 0,647 429,820 1440,820 			"/>
+			
+				<linearGradient id="Path_00000011753514808933557920000011557449403427327882_" gradientUnits="userSpaceOnUse" x1="157.6057" y1="1627.5422" x2="157.4417" y2="1627.3224" gradientTransform="matrix(1440 0 0 -696 -225923 1132977)">
+				<stop  offset="0" style="stop-color:#000000;stop-opacity:5.000000e-02"/>
+				<stop  offset="1" style="stop-color:#000000;stop-opacity:1.000000e-02"/>
+			</linearGradient>
+			
+				<polygon id="Path" style="fill-rule:evenodd;clip-rule:evenodd;fill:url(#Path_00000011753514808933557920000011557449403427327882_);" points="
+				1440,696 0,310 0,141 185,0 1440,0 			"/>
+			
+				<linearGradient id="Path-2_00000099653865523331036450000014968462185026977159_" gradientUnits="userSpaceOnUse" x1="156.7935" y1="1627.5935" x2="157.6788" y2="1627.0223" gradientTransform="matrix(796 0 0 -820 -124814.7891 1334973)">
+				<stop  offset="0" style="stop-color:#000000;stop-opacity:2.000000e-02"/>
+				<stop  offset="1" style="stop-color:#000000;stop-opacity:3.000000e-02"/>
+			</linearGradient>
+			
+				<polygon id="Path-2" style="fill-rule:evenodd;clip-rule:evenodd;fill:url(#Path-2_00000099653865523331036450000014968462185026977159_);" points="
+				796.2,820 0.2,820 0.2,0 177.2,0 			"/>
+		</g>
+	</g>
+</g>
+</svg>

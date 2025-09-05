@@ -1,0 +1,278 @@
+<div class="publicModuleNewUI">
+  <section class="pricing section-gap">
+    <div class="container">
+      <h2 class="text-center mb-2">PRICING</h2>
+      <div class="row pricing-table justify-content-center">
+        <!-- Free Plan -->
+        <div class="col-md-4 d-flex" >
+          <div class="pricing-card" [ngClass]="IsSubscriptionDisable(SubscriptionTypes.Basic) ? 'disabled':'' ">
+            <h2 id="0" #basic class="p-1">{{Subscriptions.Basic}}</h2>
+            <p>Get Access to Essential Features Ideal for Starters. </p>
+            <!-- <h3>$0</h3> -->
+            <div>
+            <a (click)="onClickEnroll(basic)" class="btn btn-get-started text-bold" data-toggle="modal"
+              data-target="#exampleModal">{{subscriptionButtonText(SubscriptionTypes.Basic)}}</a>
+            <p class="text-secondary" *ngIf="!IsLogin" id="5" #freeTrail> or <a
+                (click)="onClickEnroll(basic,1,true)" class="text-secondary">Start your 14-days free trial</a> </p>
+            </div>
+            <ul>
+              <li><i class="fa fa-check text-success"></i> Billing</li>
+              <li><i class="fa fa-check text-success"></i> Product Management</li>
+              <li><i class="fa fa-check text-success"></i> Inventory Management</li>
+              <li><i class="fa fa-times text-danger"></i> GST Report</li>
+              <li><i class="fa fa-times text-danger"></i> Proforma Invoice</li>
+              <li><i class="fa fa-times text-danger"></i> QR/Bar Code Generate</li>
+              <li><i class="fa fa-times text-danger"></i> Cash & Bank</li>
+              <li><i class="fa fa-times text-danger"></i> Track Serial Number</li>
+            </ul>
+            <!-- <a type="button" class="text-primary" data-toggle="modal" data-target="#price-details-modal">+ 18 More
+              Features</a>
+              <p *ngIf="!IsLogin" style="color: aliceblue;"> . </p> -->
+              <div class="text-center" *ngIf="!IsLogin">
+                <a (click)="askdemoRoute()" class="btn btn-get-started text-bold">Book a Demo</a>
+            </div>
+          </div>
+        </div>
+        <!-- premium Plan -->
+        <div class="col-md-4 d-flex">
+          <div class="pricing-card" [ngClass]="IsSubscriptionDisable(SubscriptionTypes.Premium) ? 'disabled':'' ">
+            <h2 id="1" #premium class="p-1">{{Subscriptions.Premium}}</h2>
+            <p>Experience comprehensive solutions for your Business.</p>
+            <!-- <h3>$19</h3> -->
+            <div>
+              <a (click)="onClickEnroll(premium)" class="btn btn-get-started text-bold" data-toggle="modal"
+                data-target="#exampleModal">{{subscriptionButtonText(SubscriptionTypes.Premium)}}</a>
+              <p class="text-secondary" *ngIf="!IsLogin" id="5" #freeTrail> or <a
+                  (click)="onClickEnroll(premium,1,true)" class="text-secondary">Start your 14-days free trial</a> </p>
+            </div>
+            <!-- <a href="#" class="btn btn-get-started text-bold">Start a 14-Day Trial</a>
+          <p>or <a href="#">Buy Now</a></p> -->
+          <ul>
+            <li><i class="fa fa-check text-success"></i> Billing</li>
+            <li><i class="fa fa-check text-success"></i> Product Management</li>
+            <li><i class="fa fa-check text-success"></i> Inventory Management</li>
+            <li><i class="fa fa-check text-success"></i> GST Report</li>
+            <li><i class="fa fa-check text-success"></i> Proforma Invoice</li>
+            <li><i class="fa fa-times text-danger"></i> QR/Bar Code Generate</li>
+            <li><i class="fa fa-times text-danger"></i> Cash & Bank</li>
+            <li><i class="fa fa-times text-danger"></i> Track Serial Number</li>
+          </ul>
+            <!-- <a type="button" class="text-primary" data-toggle="modal" data-target="#price-details-modal">+ 18 More
+              Features</a>
+            <a href="javascript:void(0)" class="text-success " (click)="onclickContactUs()" >* Contact us for pricing</a> -->
+            <div class="text-center" *ngIf="!IsLogin">
+              <a (click)="askdemoRoute()" class="btn btn-get-started text-bold">Book a Demo</a>
+            </div>
+          </div>
+        </div>
+        <!-- Gold Plan -->
+        <div class="col-md-4 d-flex" [ngClass]="IsSubscriptionDisable(SubscriptionTypes.Gold) ? 'disabled':'' ">
+          <div class="pricing-card gold-plan-border">
+            <h2 id="2" #gold class="p-1">{{Subscriptions.Gold}}</h2>
+            <p>Advanced Tools for Growing Your Business Smoothly and Efficiently.</p>
+            <!-- <h3>$59</h3> -->
+            <div>
+              <a (click)="onClickEnroll(gold)" class="btn btn-get-started text-bold" data-toggle="modal"
+                data-target="#exampleModal">{{subscriptionButtonText(SubscriptionTypes.Gold)}}</a>
+              <p *ngIf="!IsLogin" class="text-secondary" id="5" #freeTrail> or <a (click)="onClickEnroll(gold,1,true)"
+                  class="text-secondary">Start
+                  your 14-days free trial</a></p>
+            </div>
+            <ul>
+              <li><i class="fa fa-check text-success"></i> Billing</li>
+              <li><i class="fa fa-check text-success"></i> Product Management</li>
+              <li><i class="fa fa-check text-success"></i> Inventory Management</li>
+              <li><i class="fa fa-check text-success"></i> GST Report</li>
+              <li><i class="fa fa-check text-success"></i> Proforma Invoice</li>
+              <li><i class="fa fa-check text-success"></i> QR/Bar Code Generate</li>
+              <li><i class="fa fa-check text-success"></i> Cash & Bank</li>
+              <li><i class="fa fa-check text-success"></i> Track Serial Number</li>
+            </ul>
+            <!-- <a type="button" class="text-primary" data-toggle="modal" data-target="#price-details-modal">+ 18 More
+              Features</a>
+              <a href="javascript:void(0)" class="text-success " (click)="onclickContactUs()" >* Contact us for pricing</a> -->
+              <div class="text-center" *ngIf="!IsLogin">
+                <a (click)="askdemoRoute()" class="btn btn-get-started text-bold">Book a Demo</a>
+              </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center">
+        <a type="button" class="text-smaket" data-toggle="modal" data-target="#price-details-modal">
+          <span>Compare plan prices</span> <i class="fa fa-angle-down" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+    <div class="modal fade" id="price-details-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+      aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Features Comparison</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div>
+              <table class="table  table-striped">
+                <thead class="thead-dark">
+
+                  <tr>
+                    <th scope="col">Features</th>
+                    <th scope="col">{{Subscriptions.Basic}}</th>
+                    <th scope="col">{{Subscriptions.Premium}}</th>
+                    <th scope="col">{{Subscriptions.Gold}}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Billing</td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td>Product Management</td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td>Inventory Management</td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td>Order Management</td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td>Daily Report</td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td>GST Report</td>
+                    <td class="text-danger"><i class="fa fa-times"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td>Proforma Invoice</td>
+                    <td class="text-danger"><i class="fa fa-times"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td>Estimate/Quotation</td>
+                    <td class="text-danger"><i class="fa fa-times"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td>Delivery Challan</td>
+                    <td class="text-danger"><i class="fa fa-times"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td>Analytics & Reporting (*Limited Report)</td>
+                    <td class="text-danger"><i class="fa fa-times"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td>Vendor Management</td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td>Discount Management</td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td>Payment In & Payment Out</td>
+                    <td class="text-danger"><i class="fa fa-times"></i></td>
+                    <td class="text-danger"><i class="fa fa-times"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td>Expense</td>
+                    <td class="text-danger"><i class="fa fa-times"></i></td>
+                    <td class="text-danger"><i class="fa fa-times"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td>QR/Bar Code Generate</td>
+                    <td class="text-danger"><i class="fa fa-times"></i></td>
+                    <td class="text-danger"><i class="fa fa-times"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td>Credit Management</td>
+                    <td class="text-danger"><i class="fa fa-times"></i></td>
+                    <td class="text-danger"><i class="fa fa-times"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td>Cash & Bank</td>
+                    <td class="text-danger"><i class="fa fa-times"></i></td>
+                    <td class="text-danger"><i class="fa fa-times"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td>Track Serial Number</td>
+                    <td class="text-danger"><i class="fa fa-times"></i></td>
+                    <td class="text-danger"><i class="fa fa-times"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td>Product Branding</td>
+                    <td class="text-danger"><i class="fa fa-times"></i></td>
+                    <td class="text-danger"><i class="fa fa-times"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                  </tr>
+                  <!-- <tr>
+                    <td>No Of Users</td>
+                    <td class="text-danger"><i class="fa fa-times"></i> (*Limited)</td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                  </tr> -->
+                  <tr>
+                    <td>Print & UI customization</td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                  </tr>
+                  <tr>
+                    <td>Import data</td>
+                    <td class="text-danger"><i class="fa fa-times"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                    <td class="text-success"><i class="fa fa-check"></i></td>
+                  </tr>
+                </tbody>
+              </table>
+              <div>
+                <a href="javascript:void(0)" data-dismiss="modal" aria-label="Close" class="text-smaket pull-right" (click)="onclickContactUs()" >Contact Sales</a>
+
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

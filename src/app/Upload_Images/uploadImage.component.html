@@ -1,0 +1,64 @@
+<div class="container">
+    <div class="row no-space">
+        <div class="col-sm-6 offset-md-3 no-space">
+            <div class="image-uploadDiv blue-border-stroke text-left">
+                <h3>Choose File</h3>
+                <div class="form-group image-inputDiv">
+                    <input type="file" name="image" (change)="fileProgress($event)" accept="image/*" />
+                </div>
+                <div class="text-right">
+                    <div class="form-group">
+                        <button class="btn btn-primary btn-text-size btn-style" (click)="onSubmit()" [disabled]="IsProgress">Submit</button>
+                    </div>
+                  
+                </div>
+                <div *ngIf="fileUploadProgress && IsProgress" class="text-center waitingmsgDiv" >Please wait...</div>
+            </div>
+          
+        </div>
+        <div class="col-sm-6 offset-md-3 no-space">
+            <div class="upload-imagePreViewDiv blue-border-stroke text-left">
+                <div *ngIf="fileUploadProgress">
+                    Upload progress: {{ fileUploadProgress }}
+                </div>
+            <div  *ngIf="!croppedImage" class="img-priviewText text-center">   {{fileUploadPreviewText}}</div>
+                <div class="image-preview mb-3">
+                    <img [src]="croppedImage" [style.border]="croppedImage ? '1px solid black' : 'none'" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="text-center " *ngIf="imageChangedEvent">
+      
+        <image-cropper 
+        [imageChangedEvent]="imageChangedEvent"
+[maintainAspectRatio]="true"
+[containWithinAspectRatio]="containWithinAspectRatio"
+[aspectRatio]="4 / 3"
+[resizeToWidth]="256"
+[cropperMinWidth]="128"
+[onlyScaleDown]="true"
+[roundCropper]="false"
+[canvasRotation]="canvasRotation"
+[transform]="transform"
+[alignImage]="'left'"
+[style.display]="showCropper ? null : 'none'"
+format="png"
+(imageCropped)="imageCropped($event)"
+(imageLoaded)="imageLoaded()"
+(cropperReady)="cropperReady($event)"
+(loadImageFailed)="loadImageFailed()">
+</image-cropper>
+<br>
+<br>
+<button (click)="rotateLeft()">Rotate left</button>
+<button (click)="rotateRight()">Rotate right</button>
+<button (click)="flipHorizontal()">Flip horizontal</button>
+<button (click)="flipVertical()">Flip vertical</button>
+<br />
+<br />
+<button (click)="zoomOut()">Zoom -</button> <button (click)="zoomIn()">Zoom +</button>
+    </div>
+
+</div>
+<div>

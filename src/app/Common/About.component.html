@@ -1,0 +1,192 @@
+<div class="publicModule">
+<div class="pages-forms body-header-box">
+<div class="box-forms">
+    <article>
+        <div class="container" id="aboutUs">
+         <h2 class="text-center">{{aboutDetails.aboutUS}}</h2>
+            <div class="bar"></div>
+            <div class="inner-content">
+            <div class="">
+           
+                <p >{{aboutDetails.descriptionHeading}} {{aboutDetails.descriptionOne}} </p>
+                <!-- <p style="color: #3a3a3a;">{{aboutDetails.descriptionTwo}}</p> -->
+            </div>
+            <div>
+                <h3>{{aboutDetails.whatDoYouHeading}}</h3>
+                <p class="" >
+                   {{aboutDetails.whatDoYouDescription1}}
+                </p>
+                <p class="" >
+                    {{aboutDetails.whatDoYouDescription2}}
+                 </p>
+            </div>
+            <div>
+                <h3>{{aboutDetails.whySmaketHeading}}</h3>
+                <p class="" >
+                   {{aboutDetails.whySmaketDesc1}}
+                </p>
+                <p class="" >
+                    {{aboutDetails.whySmaketDesc2}}
+                 </p>
+            </div>
+            <div>
+                <h3>{{aboutDetails.howSmaketHeading}}</h3>
+                <p class="" >
+                   {{aboutDetails.howSmaketDesc1}}
+                </p>
+                <p class="" >
+                    {{aboutDetails.howSmaketDesc2}}
+                 </p>
+                 <ul>
+                    <li> {{aboutDetails.howSmaketList1}}</li>
+                    <li> {{aboutDetails.howSmaketList2}}</li>
+                    <li> {{aboutDetails.howSmaketList3}}</li>
+                    <li> {{aboutDetails.howSmaketList4}}</li>
+                    <li> {{aboutDetails.howSmaketList5}}</li>
+                    <li> {{aboutDetails.howSmaketList6}}</li>
+                 </ul>
+            </div>
+            <div>
+                <h3>{{aboutDetails.methodologyHeading}}</h3>
+                <p class="" >
+                   {{aboutDetails.methodologyDesc1}}
+                </p>
+               
+            </div>
+            <div>
+                <h3>{{aboutDetails.missionHeading}}</h3>
+                <p class="" >
+                   {{aboutDetails.missionDesc}}
+                </p>
+                
+            </div>
+            <!--
+            <div>
+                <h3>{{aboutDetails.testimonialHeading}}</h3>
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                      <div id="myCarousel" class="carousel slide" data-ride="carousel">
+                    
+                        <ol class="carousel-indicators">
+                          <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+                          <li data-target="#myCarousel" data-slide-to="1"></li>
+                          <li data-target="#myCarousel" data-slide-to="2"></li>
+                        </ol>
+                       
+      
+                        <div class="carousel-inner">
+                          <div class="center">
+                            <div class="carousel-item active">
+                              <p class="">{{aboutDetails.testimonialDesc1}}</p>
+                              <p class="text-bold text-center">- {{aboutDetails.testimonialAuthor1}}</p>
+                            </div>
+                            <div class="carousel-item">
+      
+                                <p class="">{{aboutDetails.testimonialDesc2}}</p>
+                                <p class="text-bold text-center">- {{aboutDetails.testimonialAuthor2}}</p>
+                            </div>
+                            <div class="carousel-item">
+      
+                                <p class="">{{aboutDetails.testimonialDesc3}}</p>
+                                <p class="text-bold text-center">- {{aboutDetails.testimonialAuthor3}}</p>
+                            </div>
+      
+                            <div class="carousel-item">
+      
+                                <p class="">{{aboutDetails.testimonialDesc4}}</p>
+                                <p class="text-bold text-center">- {{aboutDetails.testimonialAuthor4}}</p>
+                            </div>
+                          </div>
+                        </div>
+      
+                      
+                        <a class="carousel-control-prev" href="#myCarousel" data-slide="prev">
+                          <i class="fa fa-angle-left"></i>
+                        </a>
+                        <a class="carousel-control-next" href="#myCarousel" data-slide="next">
+                          <i class="fa fa-angle-right"></i>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+               
+            </div>
+        -->
+
+                <div class="aboutContent">
+                    
+                            <about-feature-content  [header]="aboutDetails.automateAndManage"
+                            [describe]="aboutDetails.automateAndManageDesc" [Id]="aboutDetails.automateAndManageId"></about-feature-content>
+                        
+                        
+                        
+                            <about-feature-content  [header]="aboutDetails.provideInventoryVisibility"
+                            [describe]="aboutDetails.provideInventoryVisibilityDesc" [Id]="aboutDetails.provideInventoryVisibilityId"></about-feature-content>
+                        
+                  
+                      
+                            <about-feature-content  [header]="aboutDetails.fulfillOrder"
+                            [describe]="aboutDetails.fulfillOrderDesc" [Id]="aboutDetails.fulfillOrderId"></about-feature-content>
+                      
+                            <about-feature-content  [header]="aboutDetails.deployContinuityAndReplenishment"
+                            [describe]="aboutDetails.deployContinuityAndReplenishmentDesc" [Id]="aboutDetails.deployContinuityAndReplenishmentId"></about-feature-content>
+                        
+                       
+                            <about-feature-content  [header]="aboutDetails.backgroundVerification"
+                            [describe]="aboutDetails.backgroundVerificationDesc" [Id]="aboutDetails.backgroundVerificationId"></about-feature-content>
+                        
+                            <about-feature-content  [header]="aboutDetails.fraudProtection"
+                            [describe]="aboutDetails.fraudProtectionDesc" [Id]="aboutDetails.fraudProtectionId"></about-feature-content>
+                      
+                      
+                            <about-feature-content  [header]="aboutDetails.credibility"
+                            [describe]="aboutDetails.credibilityDesc" [Id]="aboutDetails.credibilityId"></about-feature-content>
+                        
+                      
+                    
+                </div>
+
+                <div class="features-overview">
+                    <div class="row features-overview-row">
+                        <div class="col-12 col-sm-6">
+                            <about-strength [imgURL]="aboutDetails.peopleUrl" [header]="aboutDetails.people"
+                                [describe]="aboutDetails.peopleDescribe"></about-strength>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <about-strength [imgURL]="aboutDetails.cultureUrl" [header]="aboutDetails.culture"
+                                [describe]="aboutDetails.cultureDescribe"></about-strength>
+                        </div>
+                    </div>
+                    <div class="row features-overview-row">
+                        <div class="col-12 col-sm-6">
+                            <about-strength [imgURL]="aboutDetails.technologyUrl" [header]="aboutDetails.technology"
+                                [describe]="aboutDetails.technologyDescribe"></about-strength>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <about-strength [imgURL]="aboutDetails.innovationUrl" [header]="aboutDetails.innovation"
+                                [describe]="aboutDetails.innovationDescribe"></about-strength>
+                        </div>
+                    </div>
+                    <div class="row features-overview-row">
+                        <div class="col-12 col-sm-6">
+                            <about-strength [imgURL]="aboutDetails.integrityUrl" [header]="aboutDetails.integrity"
+                                [describe]="aboutDetails.integrityDescribe"></about-strength>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <about-strength [imgURL]="aboutDetails.excellenceUrl" [header]="aboutDetails.excellence"
+                                [describe]="aboutDetails.excellenceDescribe"></about-strength>
+                        </div>
+                    </div>
+                </div>
+                <div class="aboutFooter">
+                    <h3>Know More About Us</h3>
+                    <p>Feel free to contact us for more information on our product.</p>
+                    <p>Email: <span class="footer-email">support@smaket.ai</span></p>
+                    <p>Call: +91 97778 28176/+91 63716 21090</p>
+                </div>
+            </div>
+        </div>
+    </article>
+</div>
+</div>
+</div>

@@ -1,0 +1,1594 @@
+<div class="box-content">
+  <div class="tab-content">
+    <div role="tabpanel" *ngIf="isPurchaseOpen" class="" id="purchaseOrder">
+      <div class="row row-top-action webportal-top">
+        <div class="col-12 col-md-4">
+          <h2>Purchase Order</h2>
+        </div>
+        <div class="col-12 col-md-8">
+          <div class="form-inline pull-right">
+            <div class="form-group">
+              <div class="box-search">
+                <input class="form-control inline-form topSerachInput" value="" placeholder="Search PO" type="text"
+                  #searchPO (keyup)="SearchPurchaseOrder(searchPO.value)" [disabled]="isLoading">
+                <button class="btn-search" (click)="SearchPurchaseOrder(searchPO.value)" [disabled]="isLoading"><i
+                    class="fa fa-search" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <div class="form-group">
+              <a class="btn" [routerLink]="['../createPO']">
+                <i class="fa fa-plus" aria-hidden="true"></i> Generate PO</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="">
+        <div class="row" style="font-size:20px; color: #721c24; margin:0px;">
+          <div *ngIf="message" class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+            <p class="alert"><strong>{{message}}</strong></p>
+          </div>
+        </div>
+        <div class="row" style=" margin:0px ; " *ngIf="!isPurchaseDetails">
+          <div class="row no-space" style="width: 100%;">
+            <div class="col-sm-12  col-lg-4 midiumScreenCard" *ngFor="let c of pagedItems; let index = index"
+              style="padding:4px 3px;">
+              <div class="text-content " [ngClass]="getStatusClasses(c.StatusCode)">
+                <div class="po-logo">
+                  <div class="po-text text-left">
+                    <a title="View-details" class="text-link" (click)="getPurchaseOrderDetailsList(c)"
+                      href="javascript:void(0)">
+                      <h3>Purchse Order : {{c.OrderNo}}
+                      </h3>
+                    </a>
+                    <h3><span class="s-text-1"> <i class="fa fa-calendar date-cl" aria-hidden="true"></i>
+                        {{c.OrderDate | date : 'medium'}}
+                        <!--   {{c.OrderDate | date: 'dd/MM/yyyy'}}  {{c.ModifiedOn | date : 'medium'}} -->
+                      </span></h3>
+
+                  </div>
+                  <div class="po-icon-btn text-right">
+                    <ul>
+                      <li (click)="getPurchaseOrderDetailsList(c)"><i class="fa fa-pencil-square-o"
+                          aria-hidden="true"></i></li>
+                      <li>
+                        <div class="printerOptBox">
+                          <div class="dropdown">
+                            <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
+                              <i class="las la-print"></i>Print
+                            </button>
+                            <div class="dropdown-menu" style="top:-76px !important">
+                              <a class="dropdown-item"
+                                (click)="getPurchaseOrderDetailsList(c,pageSize.SizeA4)">PrintA4Size</a>
+                              <a class="dropdown-item"
+                                (click)="getPurchaseOrderDetailsList(c,pageSize.SizeA5)">PrintA5Size</a>
+                              <a class="dropdown-item"
+                                (click)="getPurchaseOrderDetailsList(c,pageSize.Size58)">Print58Size</a>
+
+                            </div>
+                          </div>
+                        </div>
+
+                      </li>
+                      <!--
+                          <li><i class="fa fa-print" aria-hidden="true" ></i>A4</li>
+                          <li><i class="fa fa-print" aria-hidden="true" (click)="getPurchaseOrderDetailsList(c,'printSize58')"></i>58</li>
+
+                  -->
+
+                      <li><i class="fa fa-download" aria-hidden="true"
+                          (click)="getPurchaseOrderDetailsList(c,'download')"></i></li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="po-content" title="View-details" [hidden]="c.hideMe"
+                  (click)="getPurchaseOrderDetailsList(c)" href="javascript:void(0)">
+                  <div class="po-content-left">
+                    <div class="supplier-div">
+                      <div class="supplier-logo">
+                        <div class="logo-img">
+                          <!--
+                          <img src="assets/images/purchase order_placeholder.jpg"
+                            class="img-responsive">
+                        -->
+                          <qrcode [qrdata]="c.OrderDate" [size]="100" [level]="'M'" [colordark]="'#111'"
+                            [colorlight]="'#ffe'">
+                          </qrcode>
+                        </div>
+                      </div>
+                      <div class="supplier-name"><span class="sub-title"> {{c.SupplierName| uppercase}}</span></div>
+                    </div>
+                    <div class="sub-title">Modified By: <span class="s-text">{{c.ModifiedBy| uppercase}}</span>
+                    </div>
+                  </div>
+                  <div class="po-content-right">
+                    <p><span class="sub-title">Total:</span><span>{{currency}}
+                        {{c.TotalOrderPrice | number : '1.2-2'}}</span></p>
+                    <p> <span class="sub-title">Items:</span><span> {{c.Total_Item}}</span>
+                    </p>
+                  </div>
+                </div>
+                <div class="detail-btn" [attr.data-target]="'#poList-' + index" (click)="c.hideMe = !c.hideMe"
+                  [attr.aria-expanded]="false" [attr.aria-controls]="'poList-' + index" href="javascript:void(0)">
+
+
+                  <div title="Close-details" [hidden]="!c.hideMe">
+                    <strong>{{c.SupplierName| uppercase}}</strong>
+                    <span class="float-right"><i class="fa fa-times-circle-o" aria-hidden="true"></i></span>
+                  </div>
+                  <div title="View-supplier-details" [hidden]="c.hideMe">
+                    <strong>Details</strong>
+                    <span class="float-right"><i class="fa fa-angle-down" aria-hidden="true"></i></span>
+                  </div>
+
+
+                </div>
+                <!--
+              <div [attr.id]="'poList-' + index" class="container collapse out po-detail" style="padding: 1px 6px;">
+                -->
+                <div [attr.id]="'poList-' + index" class="container po-detail" style="padding: 1px 6px;"
+                  [hidden]="!c.hideMe">
+                  <p class="s-text" style="padding: 0px; margin: 0px;">
+                    <span class="sub-title">Contact Person:</span> {{c.ContactPerson|uppercase}}
+                  </p>
+                  <span class="s-text"><i class="fa fa-map-marker" aria-hidden="true"></i>&nbsp;
+                    {{c.SupplierAddress.StateName}},
+                    {{c.SupplierAddress.CityName}}</span>
+
+                  <div class="row s-text" style="padding: 0px;">
+                    <div class=" col-5 text-left">
+                      <i class="fa fa-phone-square" aria-hidden="true"></i>&nbsp; {{c.ContactNo}}
+                    </div>
+                    <div class=" col-7 text-right">
+                      <div class="" *ngIf="c.SupplierEmailId"><i class="fa fa-envelope" aria-hidden="true"></i>&nbsp;
+                        {{c.SupplierEmailId| lowercase}}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row no-space paginationDiv">
+            <ul *ngIf="pager.pages && pager.pages.length" class="pagination">
+              <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+                <a class="page-link" (click)="setPage(1)">First</a>
+              </li>
+              <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+                <a class="page-link" (click)="setPage(pager.currentPage - 1)">Previous</a>
+              </li>
+              <li class="page-item" *ngFor="let page of pager.pages" [ngClass]="{active:pager.currentPage === page}">
+                <a class="page-link" (click)="setPage(page)">{{page}}</a>
+              </li>
+              <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+                <a class="page-link" (click)="setPage(pager.currentPage + 1)">Next</a>
+              </li>
+              <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+                <a class="page-link" (click)="setPage(pager.totalPages)">Last</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid" *ngIf="isPurchaseDetails">
+      <div class="row">
+        <div class="col-sm-6">
+          <h3>Add To Inventory</h3>
+        </div>
+        <div class="col-sm-6">
+          <div class="form-group text-right">
+            <button class="btn-search" (click)="closePoList()">
+              <span aria-hidden="true" style="font-size:20px;"> x</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    
+
+      <div class="row">
+
+        <div class="col-12">
+          <div class="callout callout-info">
+            <div class="row">
+              <div class="col-sm-4 info rounded pad border">
+                <div class="col-12">
+                  <div class="row">
+                    <div class="col-sm-8">
+                      <b>Purchase Order: {{model.OrderNo}}</b><br>
+                      {{model.OrderDate | date : 'medium' }}<br>
+                      Last Modified By: {{model.ModifiedBy}}
+                    </div>
+                    <div class="col-sm-4">
+                      <div>
+                        <div class="pull-right" style="padding:10px; background-color: #fff; margin-right:10px;">
+                          <qrcode [qrdata]="model.OrderNo" [size]="100" [level]="'M'" [colordark]="'#111'"
+                            [colorlight]="'#ffe'"></qrcode>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 info rounded pad border">
+                <div class="col-sm-12">
+                  <div class="row">
+                    <div class="col-sm-6">
+                      <label class="bill-text">Bill No:</label>
+                      <input type="text" [(ngModel)]="PODetailsModel.BillNo" (keypress)="notAcceptSpace($event)"
+                        class="bill">
+
+                        <div class="listBox" style="margin-top: 14px;">
+                          <span class="text-left"><input id="inclusive" type="checkbox" class="shipToCheckbox" [(ngModel)]="IsInclusive"
+                            (change)="onClickIsInclusive()" name="inclusive"  
+                            ></span> 
+                        <span class="text-right"> <label for="inclusive">Tax Inclusive</label></span>   
+                        </div>
+
+                    </div>
+                    <div class="col-sm-6">
+                      <label class="bill-text">Bill Date:</label><br>
+                      <input type="date" [(ngModel)]="PODetailsModel.BillDate" class="bill"><br>
+                      <label class="bill-text">Received Date:</label><br>
+                      <input type="date" [(ngModel)]="PODetailsModel.ReceivedDate" class="bill">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4 info rounded pad border">
+                <div class="col-12">
+
+                  <div class="row">
+                    <div class="col-sm-2">
+                      <img [src]="model.SupplierImageUrl"
+                        onerror="this.onerror=null;this.src='assets/images/supplier_placeholder.jpg';"
+                        style="border-radius:50%;" width="50px" height="50px">
+                    </div>
+                    <div class="col-sm-10">
+                    <div class="">  <b>{{model.SupplierName}}</b></div>
+                      <div class="sub-small-text " *ngIf="model.GSTNo">GST No: {{model.GSTNo}}</div>
+                      <div><i class="fa fa-map-marker" aria-hidden="true"></i>&nbsp;&nbsp;
+                      {{model.SupplierAddress.StateName}}, {{model.SupplierAddress.CityName}},
+                      {{model.SupplierAddress.Pin}} </div>
+                      <div class=""><img src="assets/images/call.png" width="18" height="auto">&nbsp;&nbsp; {{model.ContactNo}}</div>
+                      <div *ngIf="model.SupplierEmailId"> <i class="fa fa-envelope" aria-hidden="true"></i>
+                        {{model.SupplierEmailId}} </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- <div class="form-check">
+                    <label class="form-check-label" for="flexRadioDefault1"> GST</label>
+                    <input class="form-check-input btn-primary" type="radio" name="flexRadioDefault" id="flexRadioDefault1" checked>
+                    <label class="form-check-label" for="flexRadioDefault2">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Non-GST </label> 
+                    <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault2" > 
+              </div>
+           -->
+      <!-- Main content -->
+      <div class="callout callout-info">
+        <div class="row" style="font-size:20px; color: #721c24;">
+          <div *ngIf="poListmessage" class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+            <p class="alert"><strong>{{poListmessage}}</strong></p>
+          </div>
+        </div>
+        <div class="container" *ngIf="!poListmessage">
+          <!-- <div class="table-title">
+                    <div class="form-group text-right">
+                       
+                       
+                          <button type="button" class="btn btn-info add-new"> Generate PO Invoice</button>
+                        
+                      
+                          <button type="button" class="btn btn-info add-new"><i class="fa fa-plus"></i> Add New</button>
+                        
+                    </div>
+                </div> 
+          <div class="row">
+
+            <div class="totalDiv">Total: {{currency}} {{GrandTotal | number : '1.2-2'}}</div><br>
+          </div>
+        -->
+          <div class="row">
+            <div class="col-md-12">
+              <nav>
+                <div class="nav nav-tabs nav-pills nav-fill" id="nav-tab" role="tablist">
+                  <a class="nav-item nav-link deco active" id="nav-all-tab" data-toggle="tab" href="#nav-all" role="tab"
+                    aria-controls="nav-all" aria-selected="true" (click)="filterPOListDetails('All')">All</a>
+                  <a class="nav-item nav-link deco" id="nav-opened-tab" data-toggle="tab" href="#nav-opened" role="tab"
+                    aria-controls="nav-opened" aria-selected="false" (click)="filterPOListDetails('Open')">Opened</a>
+                  <a class="nav-item nav-link deco" id="nav-partial-tab" data-toggle="tab" href="#nav-partial"
+                    role="tab" aria-controls="nav-partial" aria-selected="false" (click)="filterPOListDetails('Partial Delivered')">Partial Delivered</a>
+                  <a class="nav-item nav-link deco" id="nav-delivered-tab" data-toggle="tab" href="#nav-delivered"
+                    role="tab" aria-controls="nav-delivered" aria-selected="false" (click)="filterPOListDetails('Delivered')">Delivered</a>
+                  <a class="nav-item nav-link deco" id="nav-short-tab" data-toggle="tab" href="#nav-short" role="tab"
+                    aria-controls="nav-short" aria-selected="false" (click)="filterPOListDetails('Short Closed')">Short Closed</a>
+
+                </div>
+              </nav>
+
+              <div class="tab-content" id="nav-tabContent">
+                <div class="tab-pane fade show active" id="nav-all" role="tabpanel" aria-labelledby="nav-all-tab">
+                  <div class="scrollit">
+                  <table class="table " cellspacing="0">
+                    <thead>
+                      <tr class="size">
+                        <th scope="col" *ngIf="!IsAllCheckboxNotVisible"><input class="form-check-input" type="checkbox"
+                          [(ngModel)]="masterSelected" [disabled]="IsAddToInventoryLoading"
+                            name="list_name" value="m1" (change)="checkUncheckAll($event)"></th>
+                        <th scope="col">Code</th>
+                        <th scope="col">Item Name & Details</th>
+                        <th scope="col">Order Qty<br>Order Price</th>
+                        <th scope="col">Delivered <br>Qty</th>
+                        <th scope="col">Receive Qty<br>Received Price</th>
+                        <th scope="col">Unit</th>
+                        <th scope="col">Discount</th>
+                        <th scope="col">Tax</th>
+                        <th scope="col">Status</th>
+                        <!-- <th scope="col"><span>Actions</span></th> -->
+                      </tr>
+                    </thead>
+                    <tbody>
+                    
+                              <tr class="table-row size"  *ngFor="let d of purchaseOrderDetailsList; let index=index"
+                              [ngClass]="getStatusClasses(d.StatusCode)">
+                                <td scope="row"><input class="form-check-input" type="checkbox"
+                                  [id]="d.ProductID" [(ngModel)]="d.IsSelected" [name]="d.ProductName"
+                                      (change)="onSelectOneCheckbox($event,d,index)"></td>
+                                <td>{{d.ProductCode}}<br><img [src]="d.ProductImageUrl"
+                                  onerror="this.onerror=null;this.src='assets/images/Product_placeholder.jpg';" width="36" height="32"></td>
+                                <td>{{d.ProductName}}<br> {{d.ProductDesc}}<br>HSN Code: {{d.HSNCode}}</td>
+                                <td>{{d.TotalOrder_Packed_Quantity}} :
+                                  {{d.TotalOrder_Loose_Quantity}}<br>{{currency}} {{d.OrderPrice | number : '1.2-2'}}</td>
+                                <td>{{d.TotalDeliver_Packed_Quantity}} :
+                                  {{d.TotalDeliver_Loose_Quantity}} </td>
+                                <td>
+                                  pack&nbsp;&nbsp;<input type="number" name="pack" class="pack"
+                                  [value]="d.ReceivedPackedQuantity"
+                                        (change)="onChangeReceivedPackedQty(index,packedQty.value)"
+                                        [disabled]="(d.Status === 'Delivered') || (d.Status === 'Short Closed') || d.IsSelected"
+                                        min="0" #packedQty digitOnly  decimal="true"> loose&nbsp;&nbsp;<input
+                                    type="number" name="loose" class="pack"
+                                    [value]="d.ReceivedLooseQuantity"
+                                        min="0" (change)="onChangeReceiveLooseQty(index,looseQty.value)"
+                                        [disabled]="(d.Status === 'Delivered') || (d.Status === 'Short Closed') || d.IsSelected "
+                                        #looseQty digitOnly  decimal="true"><br>
+
+                                  <span class="pad-top" *ngIf="IsInclusive"><input type="number" name="price" placeholder="3000.00"
+                                    #actualPrice
+                                      (change)="onActualPriceChange(index,actualPrice.value)" [value]="d.ActualPrice"
+                                      [disabled]="(d.Status === 'Delivered') || (d.Status === 'Short Closed') || d.IsSelected"
+                                      digitOnly min="0" decimal="true"></span>
+
+                                  <span class="pad-top" *ngIf="!IsInclusive"><input type="number" name="price" placeholder="3000.00"
+                                    #actualPrice
+                                      (change)="onActualPriceChange(index,actualPrice.value)" [value]="d.Actual_BasePrice"
+                                      [disabled]="(d.Status === 'Delivered') || (d.Status === 'Short Closed') || d.IsSelected"
+                                      digitOnly min="0" decimal="true"></span>
+                                </td>
+                                <td><div class="text-link pointer t-bold">{{d.MetricUnitShortName}}</div></td>
+                                <td><div class="text-link pointer t-bold"(click)="onClickDiscount(d,index)">-{{currency}} {{d.Discount_Amount | number : '1.2-2'}}</div></td>
+                                <td>     <div class="" *ngIf="d.IsTaxEdit">
+                                  <input type="number" class="rateEditInput" (change)="onChangeTax(index,taxEle.value,d.GstTypeId)"
+                                   [value]="(d.GstTypeId == 4)?d.NonGst_Tax:d.GST_Percentage" digitOnly min="0" decimal="true" #taxEle>
+                                 </div>
+                                 <div class="" *ngIf="!d.IsTaxEdit">
+                                   <div class="text-link pointer t-bold" (click)="onClickTax(d,index)">
+                                   <span *ngIf="d.GstTypeId != 4">@{{d.GST_Percentage | number : '1.2-2'}}%</span>
+                                   <span *ngIf="d.GstTypeId == 4">@{{d.NonGst_Tax | number : '1.2-2'}}%</span>
+                                   </div>
+                                
+                              </div></td>
+                                <td>
+                                  <div>
+                                    <span
+                                      *ngIf="((d.Status === 'Delivered') || (d.Status === 'Short Closed'))">{{d.Status}}</span>
+                                    <span *ngIf="!((d.Status === 'Delivered') || (d.Status === 'Short Closed'))">
+                                      <select class="form-control input-1 pull-right " id="sel1"
+                                        (change)="onChangeStatus(status.value,d,index)" [value]="d.DeliveredStatus" style="width: 140px;" #status>
+                                        <!--   <option>{{d.Status}}</option> -->
+                                        <option *ngFor="let s of d.StatusArray" [ngValue]="s">{{s}}</option>
+                                      </select>
+                                    </span>
+        
+                                  </div>
+                                </td>
+                                <!-- <td><a class="add" title="Add" data-toggle="tooltip"><i class="material-icons">&#xE03B;</i></a>
+                                <a class="edit" title="Edit" data-toggle="tooltip"><i class="material-icons">&#xE254;</i></a>
+                                <a class="delete" title="Delete" data-toggle="tooltip"><i class="material-icons">&#xE872;</i></a>
+                            </td> -->
+                              </tr>
+                      
+
+                    </tbody>
+                  </table>
+                </div>
+                </div>
+                <div class="tab-pane fade size" id="nav-opened" role="tabpanel" aria-labelledby="nav-opened-tab">
+                  <table class="table" cellspacing="0" *ngIf="purchaseOrderDetailsList && purchaseOrderDetailsList.length">
+                    <thead>
+                      <tr class="table-row" data-href="#">
+                        <th scope="col"><input class="form-check-input" type="checkbox"
+                          [(ngModel)]="masterSelected" [disabled]="IsAddToInventoryLoading"
+                            name="list_name" value="m1" (change)="checkUncheckAll($event)"></th>
+                        <th scope="col">Code</th>
+                        <th scope="col">Item Name & Details</th>
+                        <th scope="col">Order Qty<br>Order Price</th>
+                        <th scope="col">Delivered Qty<br>Delivered Price</th>
+                        <th scope="col">Receive Qty<br>Received Price</th>
+                        <th scope="col">Unit</th>
+                        <th scope="col">Discount</th>
+                        <th scope="col">Tax</th>
+                        <th scope="col">Status</th>
+                        <!-- <th scope="col"><span>Actions</span></th> -->
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="table-row size"  *ngFor="let d of purchaseOrderDetailsList; let index=index"
+                              [ngClass]="getStatusClasses(d.StatusCode)">
+                                <td scope="row"><input class="form-check-input" type="checkbox"
+                                  [id]="d.ProductID" [(ngModel)]="d.IsSelected" [name]="d.ProductName"
+                                      (change)="onSelectOneCheckbox($event,d,index)"></td>
+                                <td>{{d.ProductCode}}<br><img [src]="d.ProductImageUrl"
+                                  onerror="this.onerror=null;this.src='assets/images/Product_placeholder.jpg';" width="36" height="32"></td>
+                                <td>{{d.ProductName}}<br> {{d.ProductDesc}}<br>HSN Code: {{d.HSNCode}}</td>
+                                <td>{{d.TotalOrder_Packed_Quantity}} :
+                                  {{d.TotalOrder_Loose_Quantity}}<br>{{currency}} {{d.OrderPrice | number : '1.2-2'}}</td>
+                                <td>{{d.TotalDeliver_Packed_Quantity}} :
+                                  {{d.TotalDeliver_Loose_Quantity}} </td>
+                                <td>
+                                  pack&nbsp;&nbsp;<input type="number" name="pack" class="pack"
+                                  [value]="d.ReceivedPackedQuantity"
+                                        (change)="onChangeReceivedPackedQty(index,packedQty.value)"
+                                        [disabled]="(d.Status === 'Delivered') || (d.Status === 'Short Closed') || d.IsSelected"
+                                        min="0" #packedQty digitOnly decimal="true"> loose&nbsp;&nbsp;<input
+                                    type="number" name="loose" class="pack"
+                                    [value]="d.ReceivedLooseQuantity"
+                                        min="0" (change)="onChangeReceiveLooseQty(index,looseQty.value)"
+                                        [disabled]="(d.Status === 'Delivered') || (d.Status === 'Short Closed') || d.IsSelected "
+                                        #looseQty digitOnly decimal="true"><br>
+                                  <span class="pad-top"><input type="number" name="price" placeholder="3000.00"
+                                    #actualPrice
+                                      (change)="onActualPriceChange(index,actualPrice.value)" [value]="d.Actual_BasePrice"
+                                      [disabled]="(d.Status === 'Delivered') || (d.Status === 'Short Closed') || d.IsSelected"
+                                      digitOnly min="0" decimal="true"></span>
+                                </td>
+                                <td><div class="text-link pointer t-bold">{{d.MetricUnitShortName}}</div></td>
+                                <td><div class="text-link pointer t-bold"(click)="onClickDiscount(d,index)">-{{currency}} {{d.Discount_Amount | number : '1.2-2'}}</div></td>
+                                <td>     <div class="" *ngIf="d.IsTaxEdit">
+                                  <input type="number" class="rateEditInput" (change)="onChangeTax(index,taxEle.value,d.GstTypeId)"
+                                   [value]="(d.GstTypeId == 4)?d.NonGst_Tax:d.GST_Percentage" digitOnly min="0" decimal="true" #taxEle>
+                                 </div>
+                                 <div class="" *ngIf="!d.IsTaxEdit">
+                                   <div class="text-link pointer t-bold" (click)="onClickTax(d,index)">
+                                   <span *ngIf="d.GstTypeId != 4">@{{d.GST_Percentage | number : '1.2-2'}}%</span>
+                                   <span *ngIf="d.GstTypeId == 4">@{{d.NonGst_Tax | number : '1.2-2'}}%</span>
+                                   </div>
+                                
+                              </div></td>
+                                <td>
+                                  <div>
+                                    <span
+                                      *ngIf="((d.Status === 'Delivered') || (d.Status === 'Short Closed'))">{{d.Status}}</span>
+                                    <span *ngIf="!((d.Status === 'Delivered') || (d.Status === 'Short Closed'))">
+                                      <select class="form-control input-1 pull-right " id="sel1"
+                                        (change)="onChangeStatus(status.value,d,index)" [value]="d.DeliveredStatus" style="width: 140px;" #status>
+                                        <!--   <option>{{d.Status}}</option> -->
+                                        <option *ngFor="let s of d.StatusArray" [ngValue]="s">{{s}}</option>
+                                      </select>
+                                    </span>
+        
+                                  </div>
+                                </td>
+                                <!-- <td><a class="add" title="Add" data-toggle="tooltip"><i class="material-icons">&#xE03B;</i></a>
+                                <a class="edit" title="Edit" data-toggle="tooltip"><i class="material-icons">&#xE254;</i></a>
+                                <a class="delete" title="Delete" data-toggle="tooltip"><i class="material-icons">&#xE872;</i></a>
+                            </td> -->
+                              </tr>
+
+                    </tbody>
+                  </table>
+                </div>
+                <div class="tab-pane fade size" id="nav-partial" role="tabpanel" aria-labelledby="nav-partial-tab">
+                  <table class="table" cellspacing="0" *ngIf="purchaseOrderDetailsList && purchaseOrderDetailsList.length">
+                    <thead>
+                      <tr class="table-row" data-href="#">
+                        <th scope="col"><input class="form-check-input" type="checkbox"
+                          [(ngModel)]="masterSelected" [disabled]="IsAddToInventoryLoading"
+                            name="list_name" value="m1" (change)="checkUncheckAll($event)"></th>
+                        <th scope="col">Code</th>
+                        <th scope="col">Item Name & Details</th>
+                        <th scope="col">Order Qty<br>Order Price</th>
+                        <th scope="col">Delivered Qty<br>Delivered Price</th>
+                        <th scope="col">Receive Qty<br>Received Price</th>
+                        <th scope="col">Unit</th>
+                        <th scope="col">Discount</th>
+                        <th scope="col">Tax</th>
+                        <th scope="col">Status</th>
+                        <!-- <th scope="col"><span>Actions</span></th> -->
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="table-row size"  *ngFor="let d of purchaseOrderDetailsList; let index=index"
+                      [ngClass]="getStatusClasses(d.StatusCode)">
+                        <td scope="row"><input class="form-check-input" type="checkbox"
+                          [id]="d.ProductID" [(ngModel)]="d.IsSelected" [name]="d.ProductName"
+                              (change)="onSelectOneCheckbox($event,d,index)"></td>
+                        <td>{{d.ProductCode}}<br><img [src]="d.ProductImageUrl"
+                          onerror="this.onerror=null;this.src='assets/images/Product_placeholder.jpg';" width="36" height="32"></td>
+                        <td>{{d.ProductName}}<br> {{d.ProductDesc}}<br>HSN Code: {{d.HSNCode}}</td>
+                        <td>{{d.TotalOrder_Packed_Quantity}} :
+                          {{d.TotalOrder_Loose_Quantity}}<br>{{currency}} {{d.OrderPrice | number : '1.2-2'}}</td>
+                        <td>{{d.TotalDeliver_Packed_Quantity}} :
+                          {{d.TotalDeliver_Loose_Quantity}} </td>
+                        <td>
+                          pack&nbsp;&nbsp;<input type="number" name="pack" class="pack"
+                          [value]="d.ReceivedPackedQuantity"
+                                (change)="onChangeReceivedPackedQty(index,packedQty.value)"
+                                [disabled]="(d.Status === 'Delivered') || (d.Status === 'Short Closed') || d.IsSelected"
+                                min="0" #packedQty digitOnly decimal="true"> loose&nbsp;&nbsp;<input
+                            type="number" name="loose" class="pack"
+                            [value]="d.ReceivedLooseQuantity"
+                                min="0" (change)="onChangeReceiveLooseQty(index,looseQty.value)"
+                                [disabled]="(d.Status === 'Delivered') || (d.Status === 'Short Closed') || d.IsSelected "
+                                #looseQty digitOnly decimal="true"><br>
+                          <span class="pad-top"><input type="number" name="price" placeholder="3000.00"
+                            #actualPrice
+                              (change)="onActualPriceChange(index,actualPrice.value)" [value]="d.Actual_BasePrice"
+                              [disabled]="(d.Status === 'Delivered') || (d.Status === 'Short Closed') || d.IsSelected"
+                              digitOnly min="0" decimal="true"></span>
+                        </td>
+                        <td><div class="text-link pointer t-bold">{{d.MetricUnitShortName}}</div></td>
+                        <td><div class="text-link pointer t-bold"(click)="onClickDiscount(d,index)">-{{currency}} {{d.Discount_Amount | number : '1.2-2'}}</div></td>
+                        <td>     <div class="" *ngIf="d.IsTaxEdit">
+                          <input type="number" class="rateEditInput" (change)="onChangeTax(index,taxEle.value,d.GstTypeId)"
+                           [value]="(d.GstTypeId == 4)?d.NonGst_Tax:d.GST_Percentage" digitOnly min="0" decimal="true" #taxEle>
+                         </div>
+                         <div class="" *ngIf="!d.IsTaxEdit">
+                           <div class="text-link pointer t-bold" (click)="onClickTax(d,index)">
+                           <span *ngIf="d.GstTypeId != 4">@{{d.GST_Percentage | number : '1.2-2'}}%</span>
+                           <span *ngIf="d.GstTypeId == 4">@{{d.NonGst_Tax | number : '1.2-2'}}%</span>
+                           </div>
+                        
+                      </div></td>
+                        <td>
+                          <div>
+                            <span
+                              *ngIf="((d.Status === 'Delivered') || (d.Status === 'Short Closed'))">{{d.Status}}</span>
+                            <span *ngIf="!((d.Status === 'Delivered') || (d.Status === 'Short Closed'))">
+                              <select class="form-control input-1 pull-right " id="sel1"
+                                (change)="onChangeStatus(status.value,d,index)" [value]="d.DeliveredStatus" style="width: 140px;" #status>
+                                <!--   <option>{{d.Status}}</option> -->
+                                <option *ngFor="let s of d.StatusArray" [ngValue]="s">{{s}}</option>
+                              </select>
+                            </span>
+
+                          </div>
+                        </td>
+                        <!-- <td><a class="add" title="Add" data-toggle="tooltip"><i class="material-icons">&#xE03B;</i></a>
+                        <a class="edit" title="Edit" data-toggle="tooltip"><i class="material-icons">&#xE254;</i></a>
+                        <a class="delete" title="Delete" data-toggle="tooltip"><i class="material-icons">&#xE872;</i></a>
+                    </td> -->
+                      </tr>
+
+                    </tbody>
+                  </table>
+                </div>
+                <div class="tab-pane fade size" id="nav-delivered" role="tabpanel" aria-labelledby="nav-delivered-tab">
+                  <table class="table" cellspacing="0" *ngIf="purchaseOrderDetailsList && purchaseOrderDetailsList.length">
+                    <thead>
+                      <tr class="table-row" data-href="#">
+                        <!-- <th scope="col"><input class="form-check-input" type="checkbox"
+                          [(ngModel)]="masterSelected" [disabled]="IsAddToInventoryLoading"
+                            name="list_name" value="m1" (change)="checkUncheckAll($event)"></th> -->
+                        <th scope="col">Code</th>
+                        <th scope="col">Item Name & Details</th>
+                        <th scope="col">Order Qty<br>Order Price</th>
+                        <th scope="col">Delivered Qty<br>Delivered Price</th>
+                        <th scope="col">Receive Qty<br>Received Price</th>
+                        <th scope="col">Unit</th>
+                        <th scope="col">Discount</th>
+                        <th scope="col">Tax</th>
+                        <th scope="col">Status</th>
+                        <!-- <th scope="col"><span>Actions</span></th> -->
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="table-row size"  *ngFor="let d of purchaseOrderDetailsList; let index=index"
+                      [ngClass]="getStatusClasses(d.StatusCode)">
+                        <!-- <td scope="row"><input class="form-check-input" type="checkbox"
+                          [id]="d.ProductID" [(ngModel)]="d.IsSelected" [name]="d.ProductName"
+                              (change)="onSelectOneCheckbox($event,d,index)"></td> -->
+                        <td>{{d.ProductCode}}<br><img [src]="d.ProductImageUrl"
+                          onerror="this.onerror=null;this.src='assets/images/Product_placeholder.jpg';" width="36" height="32"></td>
+                        <td>{{d.ProductName}}<br> {{d.ProductDesc}}<br>HSN Code: {{d.HSNCode}}</td>
+                        <td>{{d.TotalOrder_Packed_Quantity}} :
+                          {{d.TotalOrder_Loose_Quantity}}<br>{{currency}} {{d.OrderPrice | number : '1.2-2'}}</td>
+                        <td>{{d.TotalDeliver_Packed_Quantity}} :
+                          {{d.TotalDeliver_Loose_Quantity}} </td>
+                        <td>
+                          pack&nbsp;&nbsp;<input type="number" name="pack" class="pack"
+                          [value]="d.ReceivedPackedQuantity"
+                                (change)="onChangeReceivedPackedQty(index,packedQty.value)"
+                                [disabled]="(d.Status === 'Delivered') || (d.Status === 'Short Closed') || d.IsSelected"
+                                min="0" #packedQty digitOnly decimal="true"> loose&nbsp;&nbsp;<input
+                            type="number" name="loose" class="pack"
+                            [value]="d.ReceivedLooseQuantity"
+                                min="0" (change)="onChangeReceiveLooseQty(index,looseQty.value)"
+                                [disabled]="(d.Status === 'Delivered') || (d.Status === 'Short Closed') || d.IsSelected "
+                                #looseQty digitOnly decimal="true"><br>
+                          <span class="pad-top"><input type="number" name="price" placeholder="3000.00"
+                            #actualPrice
+                              (change)="onActualPriceChange(index,actualPrice.value)" [value]="d.Actual_BasePrice"
+                              [disabled]="(d.Status === 'Delivered') || (d.Status === 'Short Closed') || d.IsSelected"
+                              digitOnly min="0" decimal="true"></span>
+                        </td>
+                        <td><div class="text-link pointer t-bold">{{d.MetricUnitShortName}}</div></td>
+                        <td><div class="text-link pointer t-bold"(click)="onClickDiscount(d,index)">-{{currency}} {{d.Discount_Amount | number : '1.2-2'}}</div></td>
+                        <td>     <div class="" *ngIf="d.IsTaxEdit">
+                          <input type="number" class="rateEditInput" (change)="onChangeTax(index,taxEle.value,d.GstTypeId)"
+                           [value]="(d.GstTypeId == 4)?d.NonGst_Tax:d.GST_Percentage" digitOnly min="0" decimal="true" #taxEle>
+                         </div>
+                         <div class="" *ngIf="!d.IsTaxEdit">
+                           <div class="text-link pointer t-bold" (click)="onClickTax(d,index)">
+                           <span *ngIf="d.GstTypeId != 4">@{{d.GST_Percentage | number : '1.2-2'}}%</span>
+                           <span *ngIf="d.GstTypeId == 4">@{{d.NonGst_Tax | number : '1.2-2'}}%</span>
+                           </div>
+                        
+                      </div></td>
+                        <td>
+                          <div>
+                            <span
+                              *ngIf="((d.Status === 'Delivered') || (d.Status === 'Short Closed'))">{{d.Status}}</span>
+                            <span *ngIf="!((d.Status === 'Delivered') || (d.Status === 'Short Closed'))">
+                              <select class="form-control input-1 pull-right " id="sel1"
+                                (change)="onChangeStatus(status.value,d,index)" [value]="d.DeliveredStatus" style="width: 140px;" #status>
+                                <!--   <option>{{d.Status}}</option> -->
+                                <option *ngFor="let s of d.StatusArray" [ngValue]="s">{{s}}</option>
+                              </select>
+                            </span>
+
+                          </div>
+                        </td>
+                        <!-- <td><a class="add" title="Add" data-toggle="tooltip"><i class="material-icons">&#xE03B;</i></a>
+                        <a class="edit" title="Edit" data-toggle="tooltip"><i class="material-icons">&#xE254;</i></a>
+                        <a class="delete" title="Delete" data-toggle="tooltip"><i class="material-icons">&#xE872;</i></a>
+                    </td> -->
+                      </tr>
+
+                    </tbody>
+                  </table>
+                </div>
+                <div class="tab-pane fade size" id="nav-short" role="tabpanel" aria-labelledby="nav-short-tab">
+                  <table class="table" cellspacing="0" *ngIf="purchaseOrderDetailsList && purchaseOrderDetailsList.length">
+                    <thead>
+                      <tr class="table-row" data-href="#">
+                        <!-- <th scope="col"><input class="form-check-input" type="checkbox"
+                          [(ngModel)]="masterSelected" [disabled]="IsAddToInventoryLoading"
+                            name="list_name" value="m1" (change)="checkUncheckAll($event)"></th> -->
+                        <th scope="col">Code</th>
+                        <th scope="col">Item Name & Details</th>
+                        <th scope="col">Order Qty<br>Order Price</th>
+                        <th scope="col">Delivered Qty<br>Delivered Price</th>
+                        <th scope="col">Receive Qty<br>Received Price</th>
+                        <th scope="col">Unit</th>
+                        <th scope="col">Discount</th>
+                        <th scope="col">Tax</th>
+                        <th scope="col">Status</th>
+                        <!-- <th scope="col"><span>Actions</span></th> -->
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="table-row size"  *ngFor="let d of purchaseOrderDetailsList; let index=index"
+                      [ngClass]="getStatusClasses(d.StatusCode)">
+                        <!-- <td scope="row"><input class="form-check-input" type="checkbox"
+                          [id]="d.ProductID" [(ngModel)]="d.IsSelected" [name]="d.ProductName"
+                              (change)="onSelectOneCheckbox($event,d,index)"></td> -->
+                        <td>{{d.ProductCode}}<br><img [src]="d.ProductImageUrl"
+                          onerror="this.onerror=null;this.src='assets/images/Product_placeholder.jpg';" width="36" height="32"></td>
+                        <td>{{d.ProductName}}<br> {{d.ProductDesc}}<br>HSN Code: {{d.HSNCode}}</td>
+                        <td>{{d.TotalOrder_Packed_Quantity}} :
+                          {{d.TotalOrder_Loose_Quantity}}<br>{{currency}} {{d.OrderPrice | number : '1.2-2'}}</td>
+                        <td>{{d.TotalDeliver_Packed_Quantity}} :
+                          {{d.TotalDeliver_Loose_Quantity}} </td>
+                        <td>
+                          pack&nbsp;&nbsp;<input type="number" name="pack" class="pack"
+                          [value]="d.ReceivedPackedQuantity"
+                                (change)="onChangeReceivedPackedQty(index,packedQty.value)"
+                                [disabled]="(d.Status === 'Delivered') || (d.Status === 'Short Closed') || d.IsSelected"
+                                min="0" #packedQty digitOnly decimal="true"> loose&nbsp;&nbsp;<input
+                            type="number" name="loose" class="pack"
+                            [value]="d.ReceivedLooseQuantity"
+                                min="0" (change)="onChangeReceiveLooseQty(index,looseQty.value)"
+                                [disabled]="(d.Status === 'Delivered') || (d.Status === 'Short Closed') || d.IsSelected "
+                                #looseQty digitOnly decimal="true"><br>
+
+                          <span class="pad-top" *ngIf="IsInclusive"><input type="number" name="price" placeholder="3000.00"
+                            #actualPrice
+                              (change)="onActualPriceChange(index,actualPrice.value)" [value]="d.ActualPrice"
+                              [disabled]="(d.Status === 'Delivered') || (d.Status === 'Short Closed') || d.IsSelected"
+                              digitOnly min="0" decimal="true"></span>
+                          <!-- <span class="pad-top" *ngIf="!IsInclusive"><input type="number" name="price" placeholder="3000.00"
+                            #actualPrice
+                              (change)="onActualPriceChange(index,actualPrice.value)" [value]="d.Actual_BasePrice"
+                              [disabled]="(d.Status === 'Delivered') || (d.Status === 'Short Closed') || d.IsSelected"
+                              digitOnly min="0" decimal="true"></span> -->
+                        </td>
+                        <td><div class="text-link pointer t-bold">{{d.MetricUnitShortName}}</div></td>
+                        <td><div class="text-link pointer t-bold"(click)="onClickDiscount(d,index)">-{{currency}} {{d.Discount_Amount | number : '1.2-2'}}</div></td>
+                        <td>     <div class="" *ngIf="d.IsTaxEdit">
+                          <input type="number" class="rateEditInput" (change)="onChangeTax(index,taxEle.value,d.GstTypeId)"
+                           [value]="(d.GstTypeId == 4)?d.NonGst_Tax:d.GST_Percentage" digitOnly min="0" decimal="true" #taxEle>
+                         </div>
+                         <div class="" *ngIf="!d.IsTaxEdit">
+                           <div class="text-link pointer t-bold" (click)="onClickTax(d,index)">
+                           <span *ngIf="d.GstTypeId != 4">@{{d.GST_Percentage | number : '1.2-2'}}%</span>
+                           <span *ngIf="d.GstTypeId == 4">@{{d.NonGst_Tax | number : '1.2-2'}}%</span>
+                           </div>
+                        
+                      </div></td>
+                        <td>
+                          <div>
+                            <span
+                              *ngIf="((d.Status === 'Delivered') || (d.Status === 'Short Closed'))">{{d.Status}}</span>
+                            <span *ngIf="!((d.Status === 'Delivered') || (d.Status === 'Short Closed'))">
+                              <select class="form-control input-1 pull-right " id="sel1"
+                                (change)="onChangeStatus(status.value,d,index)" [value]="d.DeliveredStatus" style="width: 140px;" #status>
+                                <!--   <option>{{d.Status}}</option> -->
+                                <option *ngFor="let s of d.StatusArray" [ngValue]="s">{{s}}</option>
+                              </select>
+                            </span>
+
+                          </div>
+                        </td>
+                        <!-- <td><a class="add" title="Add" data-toggle="tooltip"><i class="material-icons">&#xE03B;</i></a>
+                        <a class="edit" title="Edit" data-toggle="tooltip"><i class="material-icons">&#xE254;</i></a>
+                        <a class="delete" title="Delete" data-toggle="tooltip"><i class="material-icons">&#xE872;</i></a>
+                    </td> -->
+                      </tr>
+
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              
+                <div class="row totalQtyDiv">
+                  <div class="col-sm-3 ">
+                    <div class="t-text text-center ">Total Order Qty:</div>
+                    <div class="label-text  text-center">{{model.TotalOrder_Packed_Quantity}} :
+                      {{model.TotalOrder_Loose_Quantity}} </div>
+                  </div>
+                  <div class="col-sm-3 ">
+                    <div class="t-text  text-center">Total Order Price:</div>
+                    <div class="label-text sub-small-text text-center">{{currency}}
+                      {{model.TotalOrderPrice | number : '1.2-2'}}
+                    </div>
+                  </div>
+                  <div class="col-sm-3 ">
+                    <div class="t-text  text-center">Total Delivered Qty: </div>
+                    <div class="label-text  text-center">{{model.TotalDeliver_Packed_Quantity}} :
+                      {{model.TotalDeliver_Loose_Quantity}} </div>
+                  </div>
+                  <div class="col-sm-3 ">
+
+                        <div class="t-text  text-center">Total received Qty: </div>
+                        <div class="label-text  text-center">{{totalPackedQty}} : {{totalLooseQty}}
+                        </div>
+
+                  </div>
+                </div>
+              </div>
+            
+              <div hidden><button data-target="#addToInventory" data-toggle="modal" #addToInventoryModel
+                data-backdrop="static">Add</button></div>
+            <div hidden><button data-target="#addToleranceMsg" data-toggle="modal" #addToleranceMsgModel
+                data-backdrop="static">Add</button></div>
+            <div hidden><button data-target="#addExperyManufactureDate" data-toggle="modal"
+                #addExpiryManufactureDateModel data-backdrop="static">Add</button></div>
+
+                  <!--                  Add Tolerance   Msg Model                                -->
+
+
+                  <div class="modal fade" id="addToleranceMsg" role="dialog">
+                    <div class="modal-dialog add-po-popUp ">
+                      <div class="modal-content add-po all-modal-content">
+                        <div class="modal-header add-po-header all-modal-header">
+                          <div class="modal-title">
+                            <h4>Add Tolerance Message For Product Code-{{selectProductCode}}</h4>
+                          </div>
+                          <div class="">
+                            <button type="button" class="close all-modal-closeBtn" data-dismiss="modal" #closeBtn1 hidden>
+                              &times;
+                            </button>
+                          </div>
+  
+                        </div>
+  
+                        <div>
+                          <div class="row no-space tolerance-popUp">
+                            <div class="col-sm-4">
+                              <div class="tolerance-text">
+                                Amendment Note </div>
+                            </div>
+                            <div class="col-sm-8">
+                              <div class="tolerance-input"><input type="text" #toleranceMsg></div>
+                            </div>
+                            <div class="row no-space">
+                              <div class="col-sm-6 no-space">
+                         <div class="text-left toleranceMsgSaveBtn p-10">   <button class="btn" type="button" data-dismiss="modal" (click)="onCancelToleranceMsg()">CANCEL</button></div>
+                         </div>
+                         <div class="col-sm-6 no-space">
+                         <div class="text-right toleranceMsgSaveBtn p-10"><button type="submit"
+                                (click)="toleranceMsgSave(toleranceMsg.value)">Save</button></div>
+                                </div>
+                                </div>
+                            <!-- toleranceMsgSaveBtn -->
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-------------------------------------------------------------------------------------------------------------->
+                  <!-- -------------------------------------------------------------------------------------------------------------------------- -->
+                  <!--  Add Tolerance Msg, Expiry Date And Manufacture Date for All Selected Product   -->
+  
+                  <div class="modal fade" id="addExperyManufactureDate" role="dialog">
+                    <div class="modal-dialog add-po-popUp ">
+                      <div class="modal-content add-po all-modal-content">
+                        <div class="modal-header add-po-header all-modal-header">
+                          <div class="modal-title">
+                            <div>Add Product Details</div>
+                          </div>
+                          <div class="">
+                            <button type="button" class="close all-modal-closeBtn" data-dismiss="modal" #closeBtn2>
+                              &times;
+                            </button>
+                          </div>
+  
+                        </div>
+  
+                        <div class="manufactureAndExpiryDate-popUp ">
+                          <div class="scroll-vertically body">
+                            <div class="" *ngFor="let poList of purchaseOrderDetailsList; let index=index">
+                              <div class="row prodDetailBox"
+                                *ngIf="(poList.IsSelected && poList.IsManufactureExpiryVisible)">
+                                <div class="col-sm-2">
+                                  <div class="product-imgBox">
+                                    <div class="product-img">
+                                      <img [src]="poList.ProductImageUrl"
+                                        onerror="this.onerror=null; this.src='assets/images/Product_placeholder.jpg';"
+                                        height="60" class="mx-auto d-block">
+                                    </div>
+                                    <div>{{poList.ProductCode}}</div>
+                                  </div>
+                                </div>
+                                <div class="col-sm-6">
+                                  <div class="prodDesc">
+                                    <div class="t-bold">{{poList.ProductName}}</div>
+                                    <div>
+                                      <div class="desc-text-overflow-ellipsis" #popUpProdDetailDiv>
+                                        {{poList.ProductDesc}}
+                                      </div>
+                                      <div
+                                        [ngClass]="[!(poList.ProductDesc && poList.ProductDesc.length > 100) ? 'none' : '']">
+                                        <a href="javascript:void(0)" (click)="popUpReadMore(index)" class="readMoreDiv"
+                                          #popUpReadMoreDiv>Read More...</a>
+                                      </div>
+                                    </div>
+                                    <!--     <div class="t-bold">Batch Id-</div> -->
+                                  </div>
+                                </div>
+                                <div class="col-sm-4">
+                                  <div class="inputDiv">
+                                    <!--
+                                    <div class="t-bold input-label">Batch No: </div>
+                                    <div class="">
+                                      <input type="text"  (change)="onChangeBatchId($event,index)" style="margin:10px 0px; height:40px; padding: 10px;">
+                                    </div>
+                                  -->
+                                    <div class="t-bold input-label">Manufacture Date</div>
+                                    <div class="">
+                                      <div class="">
+  
+                        <input type="date" (change)="onChangeManufactureDate(manufactureDate.value,index)"
+                          [max]="today" [ngClass]="[poList.IsManufactureDateInValid ? '' : 'valid-Div']" #manufactureDate>
+  
+                      <!--
+                                        <app-datepicker [startDate]='startDate' [maxDate]='today'
+                                          (dateChangeEmitter)="onChangeManufactureDate($event,index)"></app-datepicker>
+                    -->
+                                      </div>
+                                    </div>
+                                    <div class="t-bold input-label">Expiry Date</div>
+                                    <div class="">
+                                      <!--
+                                      <app-datepicker [startDate]='startDate' [minDate]='today'
+                                        (dateChangeEmitter)="onChangeExpiryDate($event,index)"></app-datepicker>
+                                    -->
+  
+                                    <input type="date" (change)="onChangeExpiryDate(expiryDate.value,index)" [min]="today"
+                                      [ngClass]="[poList.IsExpiryDateInValid ? '' : 'valid-Div']" #expiryDate>
+                                    </div><!-- invalid-Div  -->
+                                    </div>
+  
+                                </div>
+                              </div>
+  
+                            </div>
+                          </div>
+                          <div class="footer">
+                            <div class="text-right"><button class="btn" type="submit"
+                                (click)=" onSaveManufactureAndExipryDate()"
+                                [disabled]="IsManufactureAndExpiryDateInValid">SAVE</button> &nbsp;&nbsp;&nbsp;&nbsp;
+                              <button class="btn" type="button" data-dismiss="modal" (click)="onCancekManufactureExpiryDate()">Skip</button></div>
+  
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+  
+  
+  
+                  <!--   ---------------------------------------------------------------------------------------    -->
+  
+                  <!--                                  Add Warehouse Model                                                     -->
+  
+                  <div class="modal fade" id="addToInventory" role="dialog">
+                    <div class="modal-dialog add-po-popUp ">
+  
+                      <!-- Modal content-->
+                      <div class="modal-content add-po all-modal-content">
+                        <div class="modal-header add-po-header all-modal-header">
+                          <div class="modal-title">
+                            <h4>Add WarehouseRack Details For Product Code- {{selectProductCode}}</h4>
+                          </div>
+                          <div class="">
+                            <button type="button" class="close all-modal-closeBtn " data-dismiss="modal" #closeBtn>
+                              &times;
+                            </button>
+                          </div>
+  
+                        </div>
+                        <div class="addWarehouseRack">
+                          <div class="row  no-space">
+                            <div class="col-sm-12 col-md-12 col-lg-6 no-space">
+                              <div class="inputField">
+  
+                                <div class="qty ">
+  
+                                  <div class="warehouse-item-qty row">
+                                    <div class="qty-text col-sm-4">Packed Quantity </div>
+                                    <div class="col-sm-8">
+                                      <input type="number" (change)="onChangeSingePackedQty()"
+                                        [value]="poListWarehouseObj.remaningpackedQty" digitOnly min="0" #singlePackedQty>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="qty ">
+                                  <div class="warehouse-item-qty row">
+                                    <div class="qty-text col-sm-4">Loose Quantity </div>
+                                    <div class="col-sm-8">
+                                      <input type="number" (change)="onChangeSingeLooseQty()"
+                                        [value]="poListWarehouseObj.remaninglooseQty"
+                                        digitOnly min="0" #singleLooseQty>
+                                    </div>
+                                  </div>
+                                </div>
+  
+                                <div class="warehouse">
+                                  <div class="row">
+                                    <div class="qty-text col-sm-4">Select Warehouse</div>
+                                    <div class="col-sm-8"> <input type="text" disabled #warehouseInput>
+                                      <button class="dropdwn-btn" (click)="openWareHouseDetails()">
+                                        <i class="fa fa-angle-down" aria-hidden="true"></i></button>
+  
+                                      <div class="dropdwn-box none" #wareHouse>
+                                        <div *ngFor="let warehouse of WareHouseDetails; let k=index">
+                                          <div class="dropdwn-item row" (click)="onSelectWareHouse(warehouse)">
+                                            <div class="col-sm-12 supplier-details">
+                                              <span><strong>{{warehouse.WareHouseName}}
+                                                </strong></span>
+  
+                                            </div>
+                                          </div>
+  
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+  
+  
+                                <div class="rack">
+                                  <div class="row">
+                                    <div class="qty-text col-sm-4">Select Rack</div>
+                                    <div class="col-sm-8"> <input type="text" disabled #rackInput>
+                                      <button class="dropdwn-btn" (click)="openRackDetails()">
+                                        <i class="fa fa-angle-down" aria-hidden="true"></i></button>
+                                      <div class="dropdwn-box none" #rackDetails>
+                                        <div *ngFor="let rack of RackDetails">
+  
+                                          <div class="dropdwn-item row">
+                                            <table class="table table-hover">
+                                              <!--
+                                              <thead>
+                                                <tr>
+  
+                                                  <th>Rack Name</th>
+  
+                                                </tr>
+                                              </thead>
+                                            -->
+                                              <tbody>
+                                                <tr (click)="onSelectRack(rack)">
+                                                  <td>{{rack.Rackname}}</td>
+                                                </tr>
+                                              </tbody>
+                                            </table>
+  
+                                          </div>
+                                        </div>
+  
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+  
+                                <div class="rows ">
+                                  <div class="row">
+  
+                                    <div class="qty-text col-sm-4">Select Rows</div>
+                                    <div class="col-sm-8">
+                                      <input type="text" disabled #rowsInput>
+                                      <button class="dropdwn-btn" (click)="openRowsDetails()">
+                                        <i class="fa fa-angle-down" aria-hidden="true"></i></button>
+                                      <div class="dropdwn-box rows-box none" #rows>
+                                        <div *ngFor="let row of RackRows">
+  
+                                          <div class="dropdwn-item rows-item row" (click)="onSelectRows(row)">
+                                            {{row}}
+  
+                                          </div>
+                                        </div>
+  
+                                      </div>
+                                    </div>
+  
+                                  </div>
+                                </div>
+  
+                                <div class="cols">
+                                  <div class="row">
+                                    <div class="qty-text col-sm-4">Select Column</div>
+                                    <div class="col-sm-8"> <input type="text" disabled #colsInput>
+                                      <button class="dropdwn-btn" (click)="openColsDetails()">
+                                        <i class="fa fa-angle-down" aria-hidden="true"></i></button>
+                                      <div class="dropdwn-box column-box none" #cols>
+                                        <div *ngFor="let col of RackCols">
+  
+                                          <div class="dropdwn-item  row" (click)="onSelectCols(col)">
+                                            {{col}}
+  
+  
+                                          </div>
+                                        </div>
+  
+                                      </div>
+                                    </div>
+                                  </div>
+  
+                                </div>
+  
+                                <div class="text-center add-warehouse">
+                                  <button (click)="onAddWarehouse()">Add</button>
+                                </div>
+                              </div>
+                            </div>
+  
+                            <div class="col-sm-12 col-md-12 col-lg-6 no-space">
+  
+                              <div class="listField">
+                                <div class="text-center " style="margin-top:5px"><strong>Warehouse Rack Details</strong>
+                                </div>
+                                <div class="list" *ngIf="poListWarehouseDetails[poListWarehouseObj.index]">
+                                  <div class="listDetails"
+                                    *ngFor="let w  of poListWarehouseDetails[poListWarehouseObj.index].items; let j= index;">
+                                    <div class="row no-space">
+                                      <div class="col-sm-2 no-space">
+                                        <div class="center-box"> {{j + 1}} -</div>
+                                      </div>
+                                      <div class="col-sm-9 no-space">
+                                        <div><span> {{w.warehouse}} , </span> <span>{{w.rack}} ,
+                                          </span>
+                                        </div>
+                                        <div>
+  
+                                          <span class="qty"> Qty- {{w.packedQty}} : {{w.looseQty}} , </span>
+                                          <span>rowsNo {{w.row}}, </span>
+                                          <span>ColsNo {{w.cols}}</span>
+                                        </div>
+                                      </div>
+                                      <div class="col-sm-1 no-space">
+                                        <div class="center-box pointer" style="font-size: 20px;
+                                          color: #f00;" (click)="removeWarehouseRack(j,poListWarehouseObj.index)">
+                                          &times;</div>
+  
+                                      </div>
+  
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+  
+                            </div>
+                          </div>
+  
+                          <div class="add-po-bottom">
+                            <div class="row">
+                              <div class="col-sm-8 text-left ">
+                                <strong>Total Qty :</strong>{{poListWarehouseObj.receivedPackedQty}} :
+                                {{poListWarehouseObj.receivedLooseQty}} &nbsp;
+                                <span><strong>Added Qty :</strong>{{poListWarehouseObj.addedPackedQty}} :
+                                  {{poListWarehouseObj.addedLooseQty}} </span>&nbsp;
+                                <span><strong>Saved Qty:</strong>{{poListWarehouseObj.savedPackedQty}} :
+                                  {{poListWarehouseObj.savedLooseQty}} </span>
+                              </div>
+                              <div class="col-sm-4 text-right"><button class="add-po-btn "
+                                  (click)="onSave(poListWarehouseObj.index)">Save</button> &nbsp;&nbsp;<span>
+                                  <button type="button" class="add-po-btn" data-dismiss="modal">Skip</button></span>
+                              </div>
+                            </div>
+  
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!------------------------------------------------------------------------------------------------------------------------------------------------------->
+  
+            </div>
+
+            <div class="row no-print p-10">
+              <div class="col-sm-3">
+                <div class="t-text text-left" *ngIf="productArray && productArray.length">Total: {{currency}} {{GrandTotal | number : '1.2-2'}}</div>
+              </div>
+              <div class="col-9">
+                <div class="" *ngIf="purchaseOrderDetailsList && purchaseOrderDetailsList.length">
+                <button class="btn  float-right mr-5" type="submit" [disabled]="IsAddToInventoryLoading"
+                (click)="updatePO()">Generate Invoice</button>
+                </div>
+
+                <div class="form-group float-right mr-5" *ngIf="purchaseOrderDetailsList && purchaseOrderDetailsList.length">
+                  <div class="printerOptBox">
+                  <div class="dropdown">
+                    <button type="button" class="btn btn-default  dropdown-toggle" data-toggle="dropdown">
+                      <i class="las la-print"></i>Print
+                    </button>
+                    <div class="dropdown-menu">
+                      <a class="dropdown-item"  (click)="printPO(pageSize.SizeA4)">PrintA4Size</a>
+                      <a class="dropdown-item"  (click)="printPO(pageSize.SizeA5)">PrintA5Size</a>
+                      <a class="dropdown-item" (click)="printPO(pageSize.Size58)">Print58Size</a>
+  
+                    </div>
+                  </div>
+                </div>
+                </div>
+                <!-- <a  rel="noopener" target="_blank" class="btn btn-default  float-right mr-5"><i
+                    class="fas fa-print"></i> Print</a>&nbsp;&nbsp;&nbsp;&nbsp; -->
+                <!-- <button type="button" class="btn btn-primary float-right mr-5" >
+                  <i class="fas fa-download"></i> Generate PDF
+                </button> -->
+                <div class="form-group float-right mr-5" *ngIf="purchaseOrderDetailsList && purchaseOrderDetailsList.length">
+                  <button class="btn btn-primary" title="export" (click)="printPO('download')"> <i class="las la-download"></i>Generate PDF</button>
+                </div>
+              </div>
+            </div>
+    <!--  Report Damage Qty Modal    -->
+
+    <div class="modal fade" id="reportDamageQty" role="dialog">
+      <div class="modal-dialog add-po-popUp ">
+        <div class="modal-content add-po all-modal-content">
+          <div class="modal-header add-po-header all-modal-header">
+            <div class="modal-title">
+              <div>Report Damage</div>
+            </div>
+            <div class="">
+              <button type="button" class="close all-modal-closeBtn btn" data-dismiss="modal" #damageReportCloseBtn
+                hidden>
+                &times;
+              </button>
+            </div>
+
+          </div>
+
+          <div class="reportDamageQty-popUp ">
+            <div class="scroll-vertically body">
+              <div class="" *ngFor="let poList of DamageQtyReportingProducts; let index=index">
+                <div class="row  damageReportBox ">
+                  <div class="col-sm-2 no-space">
+                    <div class="t-bold ">{{poList.ProductName}}</div>
+                    <div class="product-imgBox">
+
+                      <div class="product-img">
+                        <div class="refreshDiv pointer"
+                          *ngIf="(poList.IsImageUploaded && !poList.IsDamageReported && (poList.damageQty > 0))"
+                          (click)="onRefreshUploadDamageQty(poList.ProductID)"><i class="las la-undo-alt"></i></div>
+                        <div class="refreshDiv verified-text-color"
+                          *ngIf="(poList.IsImageUploaded && poList.IsDamageReported && (poList.damageQty > 0))"><i
+                            class="fa fa-check-circle" aria-hidden="true"></i></div>
+                        <img [src]="poList.ProductImageUrl"
+                          onerror="this.onerror=null; this.src='assets/images/Product_placeholder.jpg';" height="60"
+                          class="mx-auto d-block">
+                      </div>
+                      <div>{{poList.ProductCode}}</div>
+                    </div>
+                  </div>
+                  <div class="col-sm-10">
+                    <div class="row">
+                      <div class="col-sm-3 no-space">
+                        <div class="label-text sub-title-text text-center">Damage Qty:</div>
+                        <div class="pklsInputDiv">
+
+                          <div class="leftInputDiv">
+                            <div class="text-center">pak</div>
+                            <input type="number" class="form-control text-center damageInputFeild" min="1"
+                              [value]="poList.damagePackedQty"
+                              (change)="onChangeDamagePackedQty(index,dmgPackedQty.value)" digitOnly #dmgPackedQty>
+
+                          </div>
+                          <div class="rightInputDiv">
+                            <div class="text-center">loose</div>
+                            <input type="number" class="form-control text-center damageInputFeild" min="0"
+                              [value]="poList.damageLooseQty"
+                              (change)="onChangeDamageLooseQty(index,dmgLooseQty.value)" digitOnly #dmgLooseQty>
+
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-sm-3 no-space">
+                        <div class="t-bold">Amendment Text</div>
+                        <input type="text" placeholder="Amendment Text" class="damageInputFeild"
+                          [(ngModel)]="poList.comment" required>
+                      </div>
+                      <div class="col-sm-3 no-space">
+                        <div class="t-bold">Select Image</div>
+                        <input type="file" class="form-control damageInputFeild" (change)="fileProgress($event,index)"
+                          accept="image/*" max="5" #file hidden multiple>
+                        <div class="dmgImgInput">
+                          <div class="fileIcon pointer" (click)="onClickOpenDirectory(file)"><i
+                              class="las la-paperclip"></i></div>
+                          <div class="placeholderText">Damage Image</div>
+                        </div>
+                        <!--  <div class="" *ngIf="poList.damageImgsData">{{poList.damageImgsData.name}}</div> -->
+                      </div>
+                      <div class="col-sm-3 no-space">
+                        <div class="">
+                          <div class="t-bold input-label">Report Date</div>
+                          <div class="">
+                            <div class="">
+                              <!--
+                              <app-datepicker [startDate]='startDate' [maxDate]='today'
+                                (dateChangeEmitter)="onChangeDamageReportDate($event,index)"></app-datepicker>
+                            -->
+
+                          <input type="date" [max]="today" class="form-control"  (change)="onChangeDamageReportDate(reportDate.value,index)" #reportDate required>
+
+                            </div>
+                            <!--  <div class="text-center">{{ poList.reportDate |  date : 'mediumDate' }}</div>[(ngModel)]="poList.reportDate" -->
+                          </div>
+
+
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-sm-2" *ngFor="let img of poList.damageImgPreviewUrl; let i=index">
+                        <div class="damageImgDiv pointer" data-target="#zoomImgModal" href="javascript:void(0)"
+                          data-toggle="modal" data-backdrop="static" (click)="openZoomImgModal(img)">
+
+                          <div style="padding: 10px;" *ngIf="img"> <img [src]="img" height="50"
+                              class="mx-auto d-block"></div>
+                        </div>
+
+
+
+                      </div>
+
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <div class="footer">
+              <div class="text-right"><button class="btn" type="submit" (click)="ReportDamageQty()"
+                  [disabled]="IsReportingDamageQty">REPORT</button>&nbsp;&nbsp;&nbsp;&nbsp;
+                <button class="btn" type="button" [disabled]="IsReportingDamageQty"
+                  data-dismiss="modal">CANCEL</button></div>
+
+            </div>
+
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+
+    <!--  GET Damage Qty Modal    -->
+
+    <div class="modal fade" id="getDamageQty" role="dialog">
+      <div class="modal-dialog add-po-popUp ">
+        <div class="modal-content add-po all-modal-content">
+          <div class="modal-header add-po-header all-modal-header">
+            <div class="modal-title">
+              <div>Get Report Damage</div>
+            </div>
+            <div class="">
+              <button type="button" class="close all-modal-closeBtn btn" data-dismiss="modal" #getDamageCloseBtn>
+                &times;
+              </button>
+            </div>
+
+          </div>
+
+          <div class="reportDamageQty-popUp ">
+            <div class="scroll-vertically body">
+              <div class="" *ngFor="let damageReportData of  damageQtyReportDetails">
+                <div *ngIf="damageReportData.lstDamageProductDetails && damageReportData.lstDamageProductDetails.length">
+                  <div class="row  damageReportBox "
+                    *ngFor="let damageProduct of  damageReportData.lstDamageProductDetails; let index=index">
+                    <div class="col-sm-2 no-space">
+                      <div class="t-bold ">{{damageProduct.ProductName}}</div>
+                      <div class="product-imgBox">
+
+                        <div class="product-img">
+
+
+                          <img [src]="damageProduct.ProductImgUrl"
+                            onerror="this.onerror=null; this.src='assets/images/Product_placeholder.jpg';" height="60"
+                            class="mx-auto d-block">
+                        </div>
+                        <div>{{damageProduct.ProductCode}}</div>
+                      </div>
+                    </div>
+                    <div class="col-sm-10 ">
+                      <div class="row">
+                        <div class="col-sm-4 no-space">
+                          <div class="label-text sub-title-text text-center">Damage Qty:</div>
+                          <div class="pklsInputDiv lightDarkDiv">
+
+                            <div class="leftInputDiv">
+                              <div class="text-center">pak</div>
+                              <div class="text-center">{{damageProduct.Total_DamagedPacked_Quantity}}</div>
+
+
+                            </div>
+                            <div class="rightInputDiv">
+                              <div class="text-center">loose</div>
+
+                              <div class="text-center">{{damageProduct.Total_DamagedLoose_Quantity}}</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-sm-5 no-space">
+                          <div class="t-bold text-center">Amendment Text</div>
+                          <div class="lightDarkDiv">
+                            <div class="text-center ellipseDiv">{{damageProduct.Comments}}</div>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-3 no-space">
+                          <div class="">
+                            <div class="t-bold input-label text-center">Report Date</div>
+                            <div class="lightDarkDiv">
+
+                              <div class="text-center">{{damageProduct.ReportedDate |  date : 'mediumDate' }}</div>
+                            </div>
+
+
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-sm-2" *ngFor="let img of damageProduct.lstDamagedImageDetails; let i=index">
+                          <div class="damageImgDiv pointer" data-target="#zoomImgModal" href="javascript:void(0)"
+                            data-toggle="modal" data-backdrop="static" (click)="openZoomImgModal(img.ImageUrl)">
+
+                            <div style="padding: 10px;"> <img [src]="img.ImageUrl"
+                                onerror="this.onerror=null; this.src='assets/images/Product_placeholder.jpg';"
+                                height="50" class="mx-auto d-block"></div>
+                          </div>
+
+                        </div>
+
+                      </div>
+
+
+                    </div>
+                  </div>
+                </div>
+
+                <div *ngIf="!(damageReportData.lstDamageProductDetails.length)">
+                  <div class="damageReportBox">
+                    No Damage Report Available
+                  </div>
+                </div>
+
+              </div>
+              <div *ngIf="!(damageQtyReportDetails && damageQtyReportDetails.length)">
+                <div class="damageReportBox">
+                  No Damage Report Available
+                </div>
+              </div>
+
+            </div>
+            <div class="footer">
+              <div class="text-right"><button class="btn" data-dismiss="modal">CANCEL</button></div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <!--   Upload Image modal -->
+    <div class="modal fade" role="dialog" id="zoomImgModal">
+      <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content  ">
+          <div class="customModal-close-btnDiv"> <button type="button" class="customModal-circular-close-btn"
+              data-dismiss="modal" (click)="closeZoomImgModal()" #ZoomImgCloseBtn>&times;</button>
+          </div>
+          <!-- Modal body -->
+          <div class="modal-body">
+            <div> <img [src]="damageImgUrl"
+                onerror="this.onerror=null; this.src='assets/images/Product_placeholder.jpg';"
+                class="mx-auto d-block"></div>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+
+
+
+<button  data-toggle="modal" class="hide" data-target="#invoiceTypeModal" data-backdrop="static"   #invoiceTypeModalBtn></button>
+
+<div   class="modal fade model-sm" tabindex="-1" id="invoiceTypeModal"
+   role="dialog" aria-labelledby="dialog-child-name" >
+<div class="modal-dialog " >
+  <div class="modal-content">
+
+    <div class="modal-body">
+
+      <div > <button type="button"  data-dismiss="modal"
+        #closeInvoiceTypeModalBtn hidden>&times;</button>
+      </div>
+      <div class="text-center" >
+
+
+
+      <div class="text-center">Please Select Invoice Type</div>
+      </div>
+      <div class="row justify-content-between p-10">
+
+       
+            <button type="button " (click)="onClickTaxable($event)" class="btn btn-danger proceed" data-dismiss="modal" id="NON_TAXABLE">NON-TAXABLE</button>
+       
+          <button type="button " (click)="onClickTaxable($event)" class="btn btn-success proceed" data-dismiss="modal" id="GST">TAXABLE</button>
+    
+
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+  <!--   Discount Modal    -->
+  <!-- Button to Open the Modal -->
+
+  <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#discountModal" hidden #discountModalBtn>
+  </button>
+  
+  <!-- The Modal -->
+  <div class="modal fade" id="discountModal">
+    <div class="modal-dialog" >
+      <div class="modal-content all-modal-content">
+  
+        <!-- Modal Header -->
+        <div class="modal-header all-modal-header">
+          <h4 class="modal-title">Discount</h4>
+        <!--  <button type="button" class="close all-modal-closeBtn" data-dismiss="modal">&times;</button>-->
+  
+          <div class="customModal-close-btnDiv ">
+            <button type="button" class="customModal-circular-close-btn " data-dismiss="modal" (click)="resetDisModal()"  #closeDisModalBtn>&times;</button>
+        </div>
+  
+  </div>
+        <!-- Modal body -->
+        <div class="all-modal-body"  *ngIf="this.SelectedPOListDetails">
+          <div class="selectedProductDetailDiv" >
+  
+          <div class="">Product code: {{this.SelectedPOListDetails.ProductCode}}</div>
+          <div>Product Name: {{this.SelectedPOListDetails.ProductName}}</div>
+          <div>Packed Cost: <span *ngIf="IsInclusive">{{this.SelectedPOListDetails.PackedRate |  number : '1.2-2'}}</span>
+                              <span *ngIf="!IsInclusive">{{this.SelectedPOListDetails.PackedBaseRate |  number : '1.2-2'}}</span></div>
+          <div>Total Cost: {{this.SelectedPOListDetails.Actual_BasePrice |  number : '1.2-2'}}</div>
+          </div>
+          <div class="discountType">
+            <!--  <div class="col-sm-10">-->
+              <ul  (change)="onChangeDiscountType()">
+  
+                <li class="radioBtn ">
+                    <input type="radio"  id="dtInTotal" name="dtTotal" [value]="1" [(ngModel)]="dtTotalRadioBtnValue">
+                <label for="dtInPercentage">
+                  Per Pack</label>
+                </li>
+                <li class="radioBtn ">
+                  <input type="radio"  id="dtInPacket" name="dtTotal" [value]="2" [(ngModel)]="dtTotalRadioBtnValue">
+                  <label for="dtInAmount">In Total</label>
+              </li>
+                </ul>
+                <ul (change)="dtDetails($event)" >
+  
+                    <li class="radioBtn ">
+                        <input type="radio"  id="dtInPercentage" name="dtDetails" [value]="1" [(ngModel)]="dtRadioBtnValue">
+                    <label for="dtInPercentage">
+                        In Percentage</label>
+                    </li>
+                    <li class="radioBtn ">
+                      <input type="radio"  id="dtInAmount" name="dtDetails" [value]="2" [(ngModel)]="dtRadioBtnValue">
+                      <label for="dtInAmount">In Amount</label>
+                  </li>
+                    </ul>
+                    </div>
+  
+                    <div #dtContents>
+  
+  
+  
+                      <div class=" dt-in-percentage  optional-bg " id="dtInPercentage">
+                          <div class="percent-select" style="margin:12px 5px 5px 20px;">
+                              <input type="number" placeholder="0"
+                              (change)="onChangeInputValue(disPer.value,disPer.id)" id="disPer" #disPer digitOnly min="0" decimal="true"><span>%</span>&nbsp;
+                              &nbsp;&nbsp;&nbsp;<span> {{currency}}</span><span class="opt-amount" #disPerAmount>{{this.SelectedPOListDetails.Discount_Amount |  number : '1.2-2'}}</span>
+                          </div>
+  
+                      </div>
+                      <div class="dt-in-amount optional-bg none" id="dtInAmount" >
+                              <div class="text-center opt-amount1" >
+                                  <input type="number" placeholder="0"
+                                      (change)="onChangeInputValue(disAmount.value,disAmount.id)"
+                                      id="disAmount" #disAmount digitOnly min="0" decimal="true" ></div>
+                      </div>
+  
+        </div>
+  
+        <!-- Modal footer -->
+        <div class="modal-footer">
+        <button class="btn" (click)="onSaveDiscount()">Save</button>
+          <button type="button" class="btn btn-danger" data-dismiss="modal" (click)="resetDisModal()" >Cancel</button>
+        </div>
+  
+      </div>
+    </div>
+  </div>
+  </div>
+
+
+
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.container-fluid -->
+  </div>

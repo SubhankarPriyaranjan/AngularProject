@@ -1,0 +1,12 @@
+<!-- main app container -->
+<router-outlet>
+        
+      <div class="app-loading" *ngIf="isLoading">
+        <div class="logo"></div>
+        <img class="spinner" src="assets/images/logo-animation.gif" />
+      </div>
+      
+</router-outlet>
+<app-size-detector></app-size-detector>
+
+<script src="main.js" defer></script>

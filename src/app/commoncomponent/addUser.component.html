@@ -1,0 +1,384 @@
+<div class="">
+            <div class="custom-modal-header blue-dark-background">
+                <button type="button" class="close pull-right pull-right" data-dismiss="modal"
+                    aria-label="Close" (click)="resetForm()" #closeBtn>&times;</button>
+                <p class="no-space" *ngIf="!IsCreditScoreForm"><span *ngIf="!IsAddUser">UPDATE
+                        USER</span><span *ngIf="IsAddUser">ADD USER</span></p>
+                <p class="no-space" *ngIf="IsCreditScoreForm">
+                    <span *ngIf="!IsUpdateCreditLimit">Add Credit Limit</span>
+                    <span *ngIf="IsUpdateCreditLimit">Update Credit Limit</span>
+                </p>
+
+            </div>
+            <div class="custom-modal-body-content">
+
+                <div class="modal-form-content">
+                    <div class="" *ngIf="!IsCreditScoreForm">
+                        <form [formGroup]="form" novalidate>
+
+                            <!-- <div class="col-md-6 offset-md-6 button-container">
+                                <div  [ngClass]="(!IsUserTypeClient)?'btnCapsule-checked mx-1': 'btnCapsule mx-1'" (click)="getUserTypeOther()" >Admin/Employee</div>
+                                <div  [ngClass]="(IsUserTypeClient)?'btnCapsule-checked mx-1': 'btnCapsule mx-1'" (click)="getUserTypeClient()">Client</div>
+                            </div> -->
+                            <div class="row no-space">
+                                <div class="custom-modal-add-form">
+                                    <div class="row">
+                                        <div class="form-form-group no-space">
+                                            <div class="form-left-Div no-space">
+                                                <!-- User Id Field -->
+                                                <div class="form-group">
+                                                    <label for="UserId" class="form-label">User Id</label>
+                                                    <input type="text" class="form-control inline-form" name="UserId" [(ngModel)]="model.UserId"
+                                                        formControlName="UserId" id="UserId" (keyup)="onChangeUserId()"
+                                                        [ngClass]="[isUserExist ? 'ng-invalid' : 'ng-valid']" />
+                                                    <div *ngIf="isUserExist" class="error sel-wid errorDiv">
+                                                        <div>This User Id is Not Available</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                    
+                                            <div class="form-right-Div no-space">
+                                                <!-- User Type Field -->
+                                                <div class="form-group">
+                                                    <label for="UserType" class="form-label">User Type</label>
+                                                    <select id="UserType" class="form-control drp-wid" name="UserType" [(ngModel)]="model.UserType"
+                                                        formControlName="UserType" (change)="onChangeUserType()">
+                                                        <option disabled hidden>User Type</option>
+                                                        <option *ngFor="let u of userType" [ngValue]="u.Id">{{ u.Name }}</option>
+                                                    </select>
+                                                    <div class="error sel-wid errorDiv" *ngIf="form.controls.UserType.touched">
+                                                        <div *ngIf="form.controls.UserType.hasError('required')">User Type is required.</div>
+                                                        <div *ngIf="form.controls.UserType.hasError('invalidOption')">Invalid User Type.</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+                                        <div class="form-row">
+                                            <!-- First Name Field -->
+                                            <div class="form-group col-md-4">
+                                                <label for="FirstName" class="form-label">First Name</label>
+                                                <input type="text" class="form-control inline-form" name="FirstName" [(ngModel)]="model.FirstName"
+                                                    formControlName="FirstName" id="FirstName" required />
+                                                <div class="error sel-wid errorDiv" *ngIf="form.controls.FirstName.touched">
+                                                    <div *ngIf="form.controls.FirstName.hasError('required')">First Name is required.</div>
+                                                    <div *ngIf="form.controls.FirstName.hasError('invalidName')">First Name is invalid.</div>
+                                                </div>
+                                            </div>
+                                    
+                                            <!-- Middle Name Field -->
+                                            <div class="form-group col-md-4">
+                                                <label for="MiddleName" class="form-label">Middle Name</label>
+                                                <input type="text" class="form-control inline-form" name="MiddleName" [(ngModel)]="model.MiddleName"
+                                                    formControlName="MiddleName" id="MiddleName" />
+                                            </div>
+                                    
+                                            <!-- Last Name Field -->
+                                            <div class="form-group col-md-4">
+                                                <label for="LastName" class="form-label">Last Name</label>
+                                                <input type="text" class="form-control inline-form" name="LastName" [(ngModel)]="model.LastName"
+                                                    formControlName="LastName" id="LastName" required />
+                                                <div class="error sel-wid errorDiv" *ngIf="form.controls.LastName.touched">
+                                                    <div *ngIf="form.controls.LastName.hasError('required')">Last Name is required.</div>
+                                                    <div *ngIf="form.controls.LastName.hasError('invalidName')">Last Name is invalid.</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+                                        <!-- Mobile No Field -->
+                                        <div class="form-form-group no-space">
+                                            <div class="form-left-Div no-space">
+                                                <div class="form-group">
+                                                    <label for="Mobile" class="form-label">Mobile No</label>
+                                                    <input type="text" class="form-control inline-form" name="Mobile" [(ngModel)]="model.Mobile"
+                                                        formControlName="Mobile" id="Mobile" maxlength="13" digitOnly required />
+                                                    <div class="error sel-wid errorDiv" *ngIf="form.controls.Mobile.touched">
+                                                        <div *ngIf="form.controls.Mobile.hasError('required')">Mobile no is required.</div>
+                                                        <div *ngIf="form.controls.Mobile.hasError('invalidNumber')">Invalid Mobile No.</div>
+                                                        <div *ngIf="form.controls.Mobile.hasError('notexist')">This Mobile No exists.</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                    
+                                            <!-- Email Id Field -->
+                                            <div class="form-right-Div no-space">
+                                                <div class="form-group">
+                                                    <label for="EmailId" class="form-label">Email Id</label>
+                                                    <input type="text" class="form-control inline-form" name="EmailId" [(ngModel)]="model.EmailId"
+                                                        formControlName="EmailId" id="EmailId" (change)="onChangeEmailId()" />
+                                                    <div class="error sel-wid errorDiv" *ngIf="form.controls.EmailId.touched">
+                                                        <div *ngIf="form.controls.EmailId.hasError('required') && model.UserType != 4">Email Id is required.</div>
+                                                        <div *ngIf="form.controls.EmailId.hasError('invalidEmail')">Invalid Email Id</div>
+                                                        <div *ngIf="form.controls.EmailId.hasError('emailexist')">This Email Id exists</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+                                        <!-- Company Name Field -->
+                                        <div class="form-form-group no-space" *ngIf="model.UserType === retailerId">
+                                            <div class="form-left-Div no-space">
+                                                <div class="form-group">
+                                                    <label for="CompanyName" class="form-label">Company Name</label>
+                                                    <input type="text" class="form-control inline-form" name="CompanyName" [(ngModel)]="model.CompanyName"
+                                                        formControlName="CompanyName" id="CompanyName" />
+                                                    <div class="error sel-wid errorDiv" *ngIf="form.controls.CompanyName.touched">
+                                                        <div *ngIf="form.controls.CompanyName.hasError('required')">Company Name is required.</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                    
+                                            <!-- GST No Field -->
+                                            <div class="form-right-Div no-space">
+                                                <div class="form-group">
+                                                    <label for="GSTNo" class="form-label">GST No</label>
+                                                    <input type="text" class="form-control inline-form" name="GSTNo" [(ngModel)]="model.GSTNo"
+                                                        formControlName="GSTNo" id="GSTNo" (keyup)="onChangeGST()"
+                                                        [ngClass]="[IsGSTInvalid ? 'ng-invalid' : 'ng-valid']" />
+                                                    <div class="error sel-wid errorDiv" *ngIf="form.controls.GSTNo.touched">
+                                                        <div *ngIf="form.controls.GSTNo.hasError('required')">GST No is required.</div>
+                                                        <div *ngIf="IsGSTInvalid">Invalid GST No.</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    
+                                        <!-- Opening Balance Field -->
+                                        <div class="form-form-group no-space" *ngIf="model.UserType === retailerId">
+                                            <div class="form-left-Div no-space">
+                                                <div class="form-group">
+                                                    <label for="OpeningBalance" class="form-label">Opening Balance</label>
+                                                    <input type="number" class="form-control inline-form" name="OpeningBalance"
+                                                        [(ngModel)]="model.OpeningBalance" formControlName="OpeningBalance" id="OpeningBalance"
+                                                        digitOnly min="0" decimal="true" />
+                                                    <div class="error sel-wid errorDiv" *ngIf="form.controls.OpeningBalance.touched">
+                                                        <div *ngIf="form.controls.OpeningBalance.hasError('required')">Opening Balance is required.</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                    
+                                            <!-- GST Type Field -->
+                                            <div class="form-right-Div no-space" *ngIf="model.GSTNo && (model.GSTNo.length == 15) && !IsGSTInvalid">
+                                                <div class="form-group">
+                                                    <label for="GSTTypeID" class="form-label">GST Type</label>
+                                                    <select class="form-control drp-wid" id="GSTTypeID" name="GSTTypeID" placeholder="Select Gst Type"
+                                                        [(ngModel)]="model.GSTTypeID" formControlName="GSTTypeID">
+                                                        <option disabled hidden>GST Type</option>
+                                                        <option *ngFor="let GstType of getGstRegUnreg" [ngValue]="GstType.GSTType_ID">{{ GstType.GSTType }}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div [formGroup]="address">
+                                        <p class="addressDiv-header">Address</p>
+                                    
+                                        <div class="form-form-group no-space">
+                                            <div class="form-left-Div no-space">
+                                                <!-- Address1 Field -->
+                                                <div class="form-group">
+                                                    <label for="Address1" class="form-label">Address1</label>
+                                                    <textarea id="Address1" rows="3" cols="50" class="form-control inline-form"
+                                                              name="Address1" [(ngModel)]="model.Address.Address1"
+                                                              formControlName="Address1"></textarea>
+                                                    <div class="error sel-wid errorDiv" *ngIf="address.controls.Address1.touched">
+                                                        <div *ngIf="address.controls.Address1.hasError('invalidAddress')">Address1 is invalid.</div>
+                                                    </div>
+                                                </div>
+                                    
+                                                <!-- Address2 Field -->
+                                                <div class="form-group">
+                                                    <label for="Address2" class="form-label">Address2</label>
+                                                    <textarea id="Address2" rows="5" cols="50" class="form-control inline-form"
+                                                              name="Address2" [(ngModel)]="model.Address.Address2"
+                                                              formControlName="Address2"></textarea>
+                                                    <div class="error sel-wid errorDiv" *ngIf="address.controls.Address2.touched">
+                                                        <div *ngIf="address.controls.Address2.hasError('required')">Address2 is required.</div>
+                                                        <div *ngIf="address.controls.Address2.hasError('invalidAddress')">Address2 is invalid.</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                    
+                                            <div class="form-right-Div no-space">
+                                                <!-- Country Field -->
+                                                <div class="form-group">
+                                                    <label for="CountryId" class="form-label">Select Country</label>
+                                                    <select id="CountryId" class="form-control drp-wid" (change)="onChangeCountry()"
+                                                            name="CountryId" [(ngModel)]="model.Address.CountryId"
+                                                            formControlName="CountryId" required>
+                                                        <option *ngFor="let c of country" [ngValue]="c.Id">{{ c.Name }}</option>
+                                                    </select>
+                                                    <div class="error sel-wid errorDiv" *ngIf="address.controls.CountryId.touched">
+                                                        <div *ngIf="address.controls.CountryId.hasError('required')">Country is required.</div>
+                                                        <div *ngIf="address.controls.CountryId.hasError('invalidOption')">Invalid Data.</div>
+                                                    </div>
+                                                </div>
+                                    
+                                                <!-- State Field -->
+                                                <div class="form-group" *ngIf="showState">
+                                                    <label for="StateId" class="form-label">{{ stateName }}</label>
+                                                    <select id="StateId" class="form-control drp-wid" (change)="onChangeState()"
+                                                            name="StateId" [(ngModel)]="model.Address.StateId"
+                                                            formControlName="StateId" required>
+                                                        <option *ngFor="let s of state" [ngValue]="s.Id">{{ s.Name }}</option>
+                                                    </select>
+                                                    <div class="error sel-wid errorDiv" *ngIf="address.controls.StateId.touched">
+                                                        <div *ngIf="address.controls.StateId.hasError('required')">Data is required.</div>
+                                                        <div *ngIf="address.controls.StateId.hasError('invalidOption')">Invalid Data.</div>
+                                                    </div>
+                                                </div>
+                                    
+                                                <!-- District Field -->
+                                                <div class="form-group" *ngIf="showDist">
+                                                    <label for="District" class="form-label">{{ distName }}</label>
+                                                    <select id="District" class="form-control drp-wid" 
+                                                            (change)="onChangeDistrict()" 
+                                                            name="District" 
+                                                            [(ngModel)]="model.Address.DistrictId"
+                                                            formControlName="District">
+                                                        <option *ngFor="let d of district" [ngValue]="d.Id">{{ d.Name }}</option>
+                                                    </select>
+                                                    <div class="error sel-wid errorDiv" *ngIf="address.controls.District.touched">
+                                                        <div *ngIf="address.controls.District.hasError('invalidOption')">Invalid Data.</div>
+                                                    </div>
+                                                </div>
+                                                
+                                    
+                                                <!-- City Field -->
+                                                <div class="form-group" *ngIf="showCiti">
+                                                    <label for="City" class="form-label">Select City</label>
+                                                    <select id="City" class="form-control drp-wid" 
+                                                            (change)="onChangeCity()" 
+                                                            name="City" 
+                                                            [(ngModel)]="model.Address.City"
+                                                            formControlName="City">
+                                                        <option *ngFor="let c of city" [ngValue]="c.Id">{{ c.Name }}</option>
+                                                    </select>
+                                                    <div class="error sel-wid errorDiv" *ngIf="address.controls.City.touched">
+                                                        <div *ngIf="address.controls.City.hasError('invalidOption')">Invalid Data.</div>
+                                                    </div>
+                                                </div>
+                                                
+                                    
+                                                <!-- Pin Field -->
+                                                <div class="form-group" *ngIf="showPin">
+                                                    <label for="Pin" class="form-label">{{ pinName }}</label>
+                                                    <input id="Pin" type="text" name="Pin" class="form-control inline-form"
+                                                           [(ngModel)]="model.Address.Pin" formControlName="Pin"
+                                                           maxlength="6" digitOnly />
+                                                    <div class="error sel-wid errorDiv" *ngIf="address.controls.Pin.touched">
+                                                        <div *ngIf="address.controls.Pin.hasError('invalidPin')">Invalid Data</div>
+                                                    </div>
+                                                </div>
+                                                
+                                            </div>
+                                             
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="" *ngIf="IsCreditScoreForm">
+                        <form [formGroup]="form1" novalidate>
+                            <div class="box-profile-content box-profile-form">
+                                <div class="row-profile">
+                                    <div for="UserName">User Name</div>
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <div class="form-group ">
+                                                <strong
+                                                    style="color:black">{{creditLimitModel.Name}}</strong>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row-profile">
+                                    <div for="CreditLimit">Credit Limit</div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group ">
+                                                <input type="number" class="form-control inline-form"
+                                                    placeholder="Credit Limit" name="CreditLimit"
+                                                    [(ngModel)]="creditLimitModel.CreditLimit"
+                                                    formControlName="CreditLimit" id="CreditLimit"
+                                                    required digitOnly min="0" decimal="true"/>
+                                                <div class='error sel-wid'
+                                                    *ngIf="form1.controls.CreditLimit.touched">
+                                                    <div
+                                                        *ngIf="form1.controls.CreditLimit.hasError('required')">
+                                                        Credit Limit is
+                                                        required.</div>
+                                                    <div
+                                                        *ngIf="form1.controls.CreditLimit.hasError('invalidPositiveNumeric')">
+                                                        Credit Limit should be +ve Value.</div>
+                                                    <div
+                                                        *ngIf="form1.controls.CreditLimit.hasError('invalidCredit')">
+                                                        Credit Limit should greater than used Balance.
+                                                    </div>
+
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                                <div class="row-profile">
+                                    <div for="AdditionalCreditLimit">Additional Credit Limit</div>
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <div class="form-group ">
+                                                <input type="number" class="form-control inline-form"
+                                                    placeholder="Additional Credit Limit"
+                                                    name="AdditionalCreditLimit"
+                                                    [(ngModel)]="creditLimitModel.AdditionalCreditLimit"
+                                                    formControlName="AdditionalCreditLimit"
+                                                    id="AdditionalCreditLimit" digitOnly min="0" decimal="true"/>
+                                                <div class='error sel-wid'
+                                                    *ngIf="form1.controls.AdditionalCreditLimit.touched">
+                                                    <div
+                                                        *ngIf="form1.controls.AdditionalCreditLimit.hasError('required')">
+                                                        Additional Credit Limit is
+                                                        required.</div>
+                                                    <div
+                                                        *ngIf="form1.controls.AdditionalCreditLimit.hasError('invalidPositivewithzeroNumeric')">
+                                                        Additional Credit Limit should be +ve Value.
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="custom-modal-footer">
+                <div class="" *ngIf="!IsCreditScoreForm"><!-- UpdateUser() -->
+                    <button class="btn btn-primary" type="button"
+                        [disabled]="!(form.valid && !isLoading && !IsGSTInvalid && !IsPinInvalid)"
+                        (click)="AddUser()"><span *ngIf="IsAddUser">ADD USER</span>
+                        <span *ngIf="!IsAddUser">UPDATE USER</span></button>
+                        <button class="btn "
+                        data-dismiss="modal" (click)="resetForm()"
+                        [disabled]="isLoading">CANCEL</button>
+                </div>
+                <div class="" *ngIf="IsCreditScoreForm">
+                    <button class="btn btn-primary" type="button"
+                        [disabled]="!(form1.valid && !isLoading)" (click)="AddCreditScore()">
+                        <span *ngIf="!IsUpdateCreditLimit">ADD Credit</span>
+                        <span *ngIf="IsUpdateCreditLimit">Update Credit</span>
+                    </button><button class="btn " data-dismiss="modal" (click)="resetForm()"
+                        [disabled]="isLoading">CANCEL</button>
+                </div>
+            </div>
+        </div>

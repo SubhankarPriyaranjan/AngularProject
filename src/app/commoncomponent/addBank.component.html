@@ -1,0 +1,140 @@
+<div class="">
+    <button type="button" class="close pull-right pull-right" data-dismiss="modal" aria-label="Close"
+        (click)="resetAddBankForm()" #bankcloseBtn>
+        <span aria-hidden="true">&times;</span>
+    </button>
+    <h3><span *ngIf="!IsBankUpdate">Add</span><span *ngIf="IsBankUpdate">Update</span> Bank Details</h3>
+    <form [formGroup]="BankDetailForm" novalidate>
+        <div class="box-profile-content box-profile-form">
+            <div class="row-profile">
+                <div for="BankName">Bank Name</div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group ">
+                            <input type="text" placeholder="Bank Name" class="form-control" name="BankName"
+                                formControlName="BankName" [(ngModel)]="bankDetailsModel.Bank_Name">
+                            <div class='error sel-wid' *ngIf="BankDetailForm.controls.BankName.touched">
+                                <div *ngIf="BankDetailForm.controls.BankName.hasError('required')">Bank Name is
+                                    required.
+                                </div>
+
+                                <div *ngIf="BankDetailForm.controls.BankName.hasError('invalidName')">Invalid Bank Name
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row-profile">
+                <div for="IfscCode">IFSC Code</div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group ">
+                            <input type="text" placeholder="IFSC Code" class="form-control" name="IfscCode"
+                                formControlName="IfscCode" [(ngModel)]="bankDetailsModel.IFSC_Code" maxlength="11">
+                            <div class='error sel-wid' *ngIf="BankDetailForm.controls.IfscCode.touched">
+                                <!--   -->
+
+                                <div *ngIf="BankDetailForm.controls.IfscCode.hasError('required')">IFSC Code is
+                                    required.
+                                </div>
+
+                                <div *ngIf="BankDetailForm.controls.IfscCode.hasError('invalidIfsc')">Invalid IFSC Code
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row-profile">
+                <div for="accountNumber">Account Number</div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group ">
+                            <input type="text" placeholder="Acount Number" class="form-control" name="accountNumber"
+                                formControlName="accountNumber" [(ngModel)]="bankDetailsModel.Account_Number"
+                                maxlength="15" digitOnly>
+                            <div class='error sel-wid' *ngIf="BankDetailForm.controls.accountNumber.touched">
+                                <!--   -->
+
+                                <div *ngIf="BankDetailForm.controls.accountNumber.hasError('required')">Account No is
+                                    required.
+                                </div>
+
+                                <div *ngIf="BankDetailForm.controls.accountNumber.hasError('invalidAccountNo')">Invalid
+                                    Account No.
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row-profile">
+                <div for="AccountHolderName">Account Holder</div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group ">
+                            <input type="text" placeholder="Account Holder Name" class="form-control"
+                                name="AccountHolderName" formControlName="AccountHolderName"
+                                [(ngModel)]="bankDetailsModel.Account_HolderName">
+
+                            <div class='error sel-wid' *ngIf="BankDetailForm.controls.AccountHolderName.touched">
+                                <!--   -->
+
+                                <div *ngIf="BankDetailForm.controls.AccountHolderName.hasError('required')">Name is
+                                    required.
+                                </div>
+
+                                <div *ngIf="BankDetailForm.controls.AccountHolderName.hasError('invalidName')">Invalid
+                                    Name
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row-profile" *ngIf="!IsBankUpdate">
+
+                <div class="row IsPackageDiv">
+                    <div class="col-md-8">
+                        <div class="form-group text-right">
+                            <div class="toggleSwitch">
+                                <label class="switch">
+                                    <input type="checkbox" [(ngModel)]="bankDetailsModel.IsActive" name="IsDefault"
+                                        formControlName="IsActive" placeholder="Default">
+                                    <span class="slider round"></span>
+                                    <span></span>
+                                </label>
+                            </div>
+                            <!--   
+                  <input type="checkbox" style="width: 20px; height: 20px;" id="IsDefault" 
+                [(ngModel)]="bankDetailsModel.IsActive"
+                  name="IsDefault"  formControlName="IsActive"
+                   />
+                (click)="onChangeIsDefault($event)"  [checked]="IsDefault"-->
+                        </div>
+
+                    </div>
+                </div>
+                <div for="IsDefault" class="IsPackageLable t-black">Default</div>
+            </div>
+
+            <div class="text-center submitBtnDiv">
+
+                <button class="btn btn-primary" type="submit" [disabled]="!(BankDetailForm.valid && !IsBankLoading)"
+                    (click)="onSubmitBankDetails()"><span *ngIf="!IsBankUpdate">Add</span><span
+                        *ngIf="IsBankUpdate">Update</span> Bank Details
+
+                </button>
+
+            </div>
+        </div>
+
+    </form>
+
+</div>

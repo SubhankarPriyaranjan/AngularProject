@@ -1,0 +1,1209 @@
+<div class="box-content">
+  <div class="tab-content">
+    <div role="tabpanel" class="tab-pane active" id="gstr3bDetails">
+      <div class="row row-top-action webportal-top ">
+        <div class="col-12 col-sm-12 col-md-6 col-lg-12">
+          <h2>GSTR3B Details </h2>
+        </div>
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 ">
+          <div class="from-generation" >
+            <form class="form-inline">
+
+              <div class="form-group m-b-10">
+                <select class="form-control" (change)="onChangeDate(selectDate.value)" #selectDate
+                  [disabled]="isLoading" [(ngModel)]="selectDateValue" [ngModelOptions]="{standalone: true}">
+                  <option value="today">Today</option>
+                  <option value="yearToDate">YTD (Year to Date)</option>
+                  <option value="lastOneMonth">Last 1 Month</option>
+                  <option value="lastThreeMonth">Last 3 Month</option>
+                  <option value="lastSixMonth">Last 6 Month</option>
+                  <option value="lastOneYear">Last 1 Year</option>
+                  <option value="currentFiscalYear">Current Fiscal Year</option>
+                  <option value="selectDateFromCalender">Custom dates</option>
+                </select>
+              </div>
+              <div class="form-group" *ngIf="IsUserSelectDate">
+                From:- <app-datepicker [startDate]='today' [maxDate]='maxFromDate'
+                  (dateChangeEmitter)="onChooseDate($event,'from')"></app-datepicker>
+              </div>
+              <div class="form-group" *ngIf="IsUserSelectDate">
+                To:- <app-datepicker [startDate]='today' [maxDate]="today"
+                  (dateChangeEmitter)="onChooseDate($event,'to')" [minDate]="minToDate"></app-datepicker>
+              </div>
+
+              <div class="form-group bg-light text-right" *ngIf="IsUserSelectDate">
+                <button class="btn" (click)="goToChooseDate()" [disabled]="isLoading">Go</button>
+              </div>
+            </form>
+          </div>
+          
+        </div> 
+        <div class="form-group  col-md-12 bg-light text-right">
+          <button class="btn" (click)="exportExcel()" [disabled]="isLoading || !GSTR3Details">Export Excel</button>
+        </div>
+
+      </div>
+
+
+      <div class="gstr3bUI">
+        <div class="row" *ngIf="message">
+          <div class="row" style="font-size:20px; color: #721c24; width: 100%;">
+            <div class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+              <p class="alert text-center"><strong>{{message}}</strong></p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="" *ngIf="!message && GSTR3Details">
+          <div class="box">
+          <div id="21COIPP2113M1Z2_GSTR3B_Apr2021_27246" align=center style="padding: 20px;" x:publishsource="Excel ">
+
+            <table  class="table ">
+              <col width=19>
+              <col width=61 span=12>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 width=19 style='height:15.0pt;width:14pt'></td>
+                <td colspan=12 class=xl7727246 width=732 style='width:552pt'>Form GSTR-3B</td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=12 class=xl7727246>[See Rule 61(5)]</td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=10 class=xl1527246>1.<span> 
+                  </span>GSTIN : {{GSTR3Details.GSTIN}}</td>
+                <td class=xl1527246>Year</td>
+                <td class=xl6327246>{{GSTR3Details.Year}}</td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246>Month</td>
+                <td class=xl6327246>{{GSTR3Details.Month}}</td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=9 class=xl1527246>2. Legal name of the registered person
+                  :{{GSTR3Details.LegalName}}</td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=12 class=xl1527246>3.1<span> 
+                  </span>Details of Outward Supplies and inward supplies liable to reverse
+                  charge</td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=3 class=xl6427246 width=183 style='width:138pt'>Nature of
+                  Supplies</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>Total
+                  Taxable Value</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>Integrated
+                  Tax</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>Central
+                  Tax</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>State/UT
+                  Tax</td>
+                <td colspan=1  class=xl6427246 width=61 style='border-left:none;width:46pt'>Cess</td>
+              </tr>
+              <tr height=20 style='height:15.0pt' *ngFor="let details of GSTR3Details.lstOutWardInwardSupplies">
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=3 class=xl6427246 width=183 style='width:138pt'>{{details.NatureOfSupplies}}</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>{{currency}}
+                  {{details.TotalTaxable | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt' *ngIf="!((details.NatureOfSupplies == '(c)Other outward supplies, (Nil rated,exempted)') || (details.NatureOfSupplies == '(e)Non-GST Outward supplies'))">{{currency}}
+                  {{details.IntegratedTax | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt' *ngIf="(details.NatureOfSupplies == '(c)Other outward supplies, (Nil rated,exempted)') || (details.NatureOfSupplies == '(e)Non-GST Outward supplies')"></td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt' *ngIf="!((details.NatureOfSupplies == '(b)Outward taxable supplies (zero rated)') || (details.NatureOfSupplies == '(c)Other outward supplies, (Nil rated,exempted)') || (details.NatureOfSupplies == '(e)Non-GST Outward supplies'))">{{currency}}
+                  {{details.CentralTax | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt' *ngIf="(details.NatureOfSupplies == '(b)Outward taxable supplies (zero rated)') || (details.NatureOfSupplies == '(c)Other outward supplies, (Nil rated,exempted)') || (details.NatureOfSupplies == '(e)Non-GST Outward supplies')">
+                   </td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt' *ngIf="!((details.NatureOfSupplies == '(b)Outward taxable supplies (zero rated)') || (details.NatureOfSupplies == '(c)Other outward supplies, (Nil rated,exempted)') || (details.NatureOfSupplies == '(e)Non-GST Outward supplies'))">{{currency}}
+                  {{details.StateUTTax | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt' *ngIf="(details.NatureOfSupplies == '(b)Outward taxable supplies (zero rated)') || (details.NatureOfSupplies == '(c)Other outward supplies, (Nil rated,exempted)') || (details.NatureOfSupplies == '(e)Non-GST Outward supplies')"></td>
+                <td colspan=1 class=xl6427246 width=61 style='border-top:none;border-left:none;
+      width:46pt' *ngIf="!((details.NatureOfSupplies == '(c)Other outward supplies, (Nil rated,exempted)') || (details.NatureOfSupplies == '(e)Non-GST Outward supplies'))">{{currency}} {{details.Cess | number : '1.2-2'}}</td> 
+                <td colspan=1 class=xl6427246 width=61 style='border-top:none;border-left:none;
+      width:46pt' *ngIf="(details.NatureOfSupplies == '(c)Other outward supplies, (Nil rated,exempted)') || (details.NatureOfSupplies == '(e)Non-GST Outward supplies')"></td> 
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=3 class=xl6427246 width=183 style='width:138pt'>Total</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>{{currency}}
+                  {{GSTR3Details.totalOutWardInwardSupplies.TotalTaxable | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>{{currency}}
+                  {{GSTR3Details.totalOutWardInwardSupplies.TotalIntegratedTax | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>{{currency}}
+                  {{GSTR3Details.totalOutWardInwardSupplies.TotalCentralTax | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>{{currency}}
+                  {{GSTR3Details.totalOutWardInwardSupplies.TotalState_UTTax | number : '1.2-2'}}</td>
+                <td colspan=1 class=xl6427246 width=122 style='border-left:none;width:92pt'>{{currency}}
+                  {{GSTR3Details.totalOutWardInwardSupplies.TotalCess | number : '1.2-2'}}</td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=12 class=xl1527246>4. Eligible ITC</td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=3 class=xl6427246 width=183 style='width:138pt'>Details</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>Integrated
+                  Tax</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>Central
+                  Tax</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>State/UT
+                  Tax</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>Cess</td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=3 class=xl6427246 width=183 style='width:138pt'>1</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>2</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>3</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>4</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>5</td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=3 class=xl7527246 width=183 style='width:138pt'>(A) ITC available
+                  (whether in full or part)</td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl1527246></td>
+              </tr>
+
+              <tr height=20 style='height:15.0pt' *ngFor="let itcDetails of GSTR3Details.lstITCAvailable; let i=index">
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=3 class=xl6827246 width=183 style='width:138pt'>{{itcDetails.Details}}</td>
+                <td colspan=2 class=xl7427246 align=right width=122 style='width:92pt'>{{currency}}
+                  {{itcDetails.IntegratedTax | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl7427246 align=right width=122 style='width:92pt' *ngIf="!((itcDetails.Details == '(1) Import of Goods') || (itcDetails.Details == '(2) Import of Services'))">{{currency}}
+                  {{itcDetails.CentralTax | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl7427246 align=right width=122 style='width:92pt' *ngIf="((itcDetails.Details == '(1) Import of Goods') || (itcDetails.Details == '(2) Import of Services'))">
+                  </td>
+                <td colspan=2 class=xl7427246 align=right width=122 style='width:92pt' *ngIf="!((itcDetails.Details == '(1) Import of Goods') || (itcDetails.Details == '(2) Import of Services'))">{{currency}}
+                  {{itcDetails.StateUTTax | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl7427246 align=right width=122 style='width:92pt' *ngIf="((itcDetails.Details == '(1) Import of Goods') || (itcDetails.Details == '(2) Import of Services'))">
+                  </td>
+                <td colspan=2 class=xl7427246 align=right width=122 style='width:92pt'>{{currency}} {{itcDetails.Cess |
+                  number : '1.2-2'}}</td>
+                <td class=xl1527246></td>
+              </tr>
+
+
+
+
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=3 class=xl7327246 width=183 style='width:138pt'>(B) ITC reversed</td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl1527246></td>
+              </tr>
+
+              <tr height=20 style='height:15.0pt'
+                *ngFor="let itcReverseDetails of GSTR3Details.lstITCReversed; let i=index">
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=3 class=xl6827246 width=183 style='width:138pt'>{{itcReverseDetails.Details}}</td>
+                <td colspan=2 class=xl7427246 align=right width=122 style='width:92pt'>{{currency}}
+                  {{itcReverseDetails.IntegratedTax | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl7427246 align=right width=122 style='width:92pt'>{{currency}}
+                  {{itcReverseDetails.CentralTax | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl7427246 align=right width=122 style='width:92pt'>{{currency}}
+                  {{itcReverseDetails.StateUTTax | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl7427246 align=right width=122 style='width:92pt'>{{currency}}
+                  {{itcReverseDetails.Cess | number : '1.2-2'}}</td>
+                <td class=xl1527246></td>
+              </tr>
+              <!--
+     <tr height=20 style='height:15.0pt'>
+      <td height=20 class=xl1527246 style='height:15.0pt'></td>
+      <td colspan=3 class=xl6827246 width=183 style='width:138pt'>(C) Net ITC
+      Available (A)-(B)</td>
+      <td colspan=2 class=xl7227246 align=right width=122 style='width:92pt'>0.00</td>
+      <td colspan=2 class=xl7227246 align=right width=122 style='width:92pt'>0.00</td>
+      <td colspan=2 class=xl7227246 align=right width=122 style='width:92pt'>0.00</td>
+      <td colspan=2 class=xl7227246 align=right width=122 style='width:92pt'>0.00</td>
+      <td class=xl1527246></td>
+     </tr>
+    -->
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=3 class=xl7327246 width=183 style='width:138pt'>(d) Ineligible
+                  ITC</td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl6827246 width=61 style='width:46pt'></td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'
+                *ngFor="let itcIneligible of GSTR3Details.lstIneligibleITC; let i=index">
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=3 class=xl6827246 width=183 style='width:138pt'>{{itcIneligible.Details}}</td>
+                <td colspan=2 class=xl7427246 align=right width=122 style='width:92pt'>{{currency}}
+                  {{itcIneligible.IntegratedTax | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl7427246 align=right width=122 style='width:92pt'>{{currency}}
+                  {{itcIneligible.CentralTax | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl7427246 align=right width=122 style='width:92pt'>{{currency}}
+                  {{itcIneligible.StateUTTax | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl7427246 align=right width=122 style='width:92pt'>{{currency}} {{itcIneligible.Cess
+                  | number : '1.2-2'}}</td>
+                <td class=xl1527246></td>
+              </tr>
+
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=12 class=xl1527246>5. Values of exempt,nil-rated and non-gst
+                  inward supplies</td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=3 class=xl6427246 width=183 style='width:138pt'>Nature of
+                  Supplies</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>Inter-state
+                  supplies</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>Intra-State
+                  supplies</td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=3 class=xl6427246 width=183 style='width:138pt'>1</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>2</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>3</td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'
+                *ngFor="let exemptnilnongstDetails of GSTR3Details.lstExemptNilRatedNonGstInward; let i=index">
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=3 class=xl6827246 width=183 style='width:138pt'>{{exemptnilnongstDetails.NatureOfSupplies}}
+                </td>
+                <td colspan=2 class=xl7427246 align=right width=122 style='width:92pt'>
+                  {{exemptnilnongstDetails.InterState | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl7427246 align=right width=122 style='width:92pt'>
+                  {{exemptnilnongstDetails.IntraState | number : '1.2-2'}}</td>
+
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=3 class=xl6827246 width=183 style='width:138pt'>Total
+                </td>
+                <td colspan=2 class=xl7427246 align=right width=122 style='width:92pt'>
+                  {{GSTR3Details.totalExemptNilRatedNonGstInward.TotalInterState | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl7427246 align=right width=122 style='width:92pt'>
+                  {{GSTR3Details.totalExemptNilRatedNonGstInward.TotalIntraState | number : '1.2-2'}}</td>
+
+              </tr>
+              
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+              </tr>
+              <!-- 5.1 section -->
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=12 class=xl1527246>5.1 Interest & late fee
+                  payable</td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=3 class=xl6427246 width=183 style='width:138pt'>Description</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>Integrated Tax</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>Central Tax</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>State/UT Tax</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>Cess</td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=3 class=xl6427246 width=183 style='width:138pt'>1</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>2</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>3</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>4</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>5</td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'
+                >
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=3 class=xl6827246 align=center width=183 style='width:138pt'>{{Description}}
+                </td>
+                <td colspan=2 class=xl7427246 align=center width=122 style='width:92pt'>
+                  {{IntegratedTax | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl7427246 align=center width=122 style='width:92pt'>
+                  {{CentralTax | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl7427246 align=center width=122 style='width:92pt'>
+                  {{StateUTTax | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl7427246 align=center width=122 style='width:92pt'>
+                  {{Cess | number : '1.2-2'}}</td>
+
+              </tr>
+              
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+              </tr>
+<!-- 3.2 section -->
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=12 class=xl1527246>3.2 of the supplies show in 3.1(a)
+                  above,details of inter-state supplies made to unregistered persons,
+                  composition taxable persons and UIN holders</td>
+              </tr>
+              <tr height=20 style='height:60pt'>
+                <td height=20 class=xl1527246 ></td>
+                <td colspan=1 class=xl6427246 width=83 style="padding-top: 40px;">Sr. &nbsp;</td>
+                <td colspan=2 class=xl6427246 width=122 style='padding-top: 25px;border-left:none;width:92pt'>Place
+                  of Supply(State/UT)</td>
+                <td colspan=3 class=xl6427246 width=244 style='border-left:none;width:184pt'>
+                  <div style="height: 30pt;">Supplies made to
+                    Unregistered Persons</div>
+                  <div style="height: auto;border-top: 1px solid black;">
+                    <td style='border-left:none;width:92pt'>Total Taxable Value</td>
+                    <td style="border-left: 1px solid;width:92pt">Amount of Integrated Tax</td>
+                    </div>
+                  </td>
+                <td colspan=3 class=xl6427246 width=244 style='border-left:none;width:184pt'>
+                  <div style="height: 30pt;">Supplies made to
+                    Composition Taxable Persons</div>
+                  <div style="height: auto;border-top: 1px solid black;">
+                    <td style='border-left:none;width:92pt'>Total Taxable Value</td>
+                    <td style="border-left: 1px solid;width:92pt">Amount of Integrated Tax</td>
+                    </div>
+                  </td>
+                <td colspan=3 class=xl6427246 width=244 style='border-left:none;width:184pt'>
+                  <div style="height: 30pt;">Supplies made to
+                    UIN holders</div>
+                  <div style="height: auto;border-top: 1px solid black;">
+                    <td style='border-left:none;width:92pt'>Total Taxable Value</td>
+                    <td style="border-left: 1px solid;width:92pt">Amount of Integrated Tax</td>
+                    </div>
+                  </td>
+              </tr>
+              <!--  -->
+              <tr height=20 style='height:15.0pt' *ngFor="let b2cSupplier of GSTR3Details.otherFormatOfInterStateSuppliesToUnregisteredPeople; let i=index">
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=1 class=xl6427246 width=83 >{{i + 1}}</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>{{b2cSupplier.Place}}</td>
+                <td colspan=3 class=xl6427246 width=244 style='border-left:none;width:184pt'>
+                  <!-- <div style="height: 30pt;">Supplies made to
+                    Unregistered Persons</div> -->
+                  <div style="height: auto;">
+                    <td style='border-left:none;width:92pt'>{{currency}}
+                      {{b2cSupplier.suppliesmadetoUnregisteredPersons.Taxablevalues | number : '1.2-2'}}</td>
+                    <td style="border-left: 1px solid;width:92pt">{{currency}}
+                      {{b2cSupplier.suppliesmadetoUnregisteredPersons.IntegratedTax | number : '1.2-2'}}</td>
+                    </div>
+                  </td>
+                <td colspan=3 class=xl6427246 width=244 style='border-left:none;width:184pt'>
+                  <div style="height: auto;">
+                    <td style='border-left:none;width:92pt'>{{currency}}
+                      {{b2cSupplier.composit.Taxablevalues | number : '1.2-2'}}</td>
+                    <td style="border-left: 1px solid;width:92pt">{{currency}}
+                      {{b2cSupplier.composit.IntegratedTax | number : '1.2-2'}}</td>
+                    </div>
+                  </td>
+                <td colspan=3 class=xl6427246 width=244 style='border-left:none;width:184pt'>
+                  <div style="height: auto;">
+                    <td style='border-left:none;width:92pt'>{{currency}}
+                      {{b2cSupplier.Uin.IntegratedTax | number : '1.2-2'}}</td>
+                    <td style="border-left: 1px solid;width:92pt">{{currency}}
+                      {{b2cSupplier.Uin.IntegratedTax | number : '1.2-2'}}</td>
+                    </div>
+                  </td>
+              </tr>
+              <tr height=20 style='height:15.0pt' >
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=1 class=xl6427246 width=83 ></td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>Total</td>
+                <td colspan=3 class=xl6427246 width=244 style='border-left:none;width:184pt'>
+                  <div style="height: auto;">
+                    <td style='border-left:none;width:92pt'>{{currency}}
+                      {{GSTR3Details.totalOnOtherFormatOfInterStatePlaceofSupply.TotalTaxablevalues | number : '1.2-2'}}</td>
+                    <td style="border-left: 1px solid;width:92pt">{{currency}}
+                      {{GSTR3Details.totalOnOtherFormatOfInterStatePlaceofSupply.TotalIntegratedTax | number : '1.2-2'}}</td>
+                    </div>
+                  </td>
+                <td colspan=3 class=xl6427246 width=244 style='border-left:none;width:184pt'>
+                  <div style="height: auto;">
+                    <td style='border-left:none;width:92pt'>{{currency}}
+                      {{GSTR3Details.totalOnOtherFormatOfInterStatePlaceofSupply.TotalCompositionTaxablevalues | number : '1.2-2'}}</td>
+                    <td style="border-left: 1px solid;width:92pt">{{currency}}
+                      {{GSTR3Details.totalOnOtherFormatOfInterStatePlaceofSupply.TotalCompositionIntegerated | number : '1.2-2'}}</td>
+                    </div>
+                  </td>
+                <td colspan=3 class=xl6427246 width=244 style='border-left:none;width:184pt'>
+                  <div style="height: auto;">
+                    <td style='border-left:none;width:92pt'>{{currency}}
+                      {{GSTR3Details.totalOnOtherFormatOfInterStatePlaceofSupply.TotalUINTaxablevalues | number : '1.2-2'}}</td>
+                    <td style="border-left: 1px solid;width:92pt">{{currency}}
+                      {{GSTR3Details.totalOnOtherFormatOfInterStatePlaceofSupply.TotalUINIntegerated | number : '1.2-2'}}</td>
+                    </div>
+                  </td>
+              </tr>
+
+              <!-- <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=1 class=xl6427246 width=83 style='width:20pt'>Sr. &nbsp;</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>Place
+                  of Supply(State/UT)</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>Total
+                  Taxable Value</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>Amount
+                  of Integrated Tax</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>Total
+                  Taxable Value</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>Amount
+                  of Integrated Tax</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>Total
+                  Taxable Value</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>Amount
+                  of Integrated Tax</td> -->
+                
+               <!-- </tr>  --> 
+
+
+
+              <!-- <tr height=20 style='height:15.0pt'
+                *ngFor="let b2cSupplier of GSTR3Details.lstInterStateSuppliesToUnregisteredPerson; let i=index">
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=1 class=xl6427246 width=83 style='width:20pt'>{{i + 1}}</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>{{b2cSupplier.Place}}</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>{{currency}}
+                  {{b2cSupplier.Taxable_Value | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>{{currency}}
+                  {{b2cSupplier.IntegretedTax | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>{{currency}}
+                  {{b2cSupplier.Taxable_Value | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>{{currency}}
+                  {{b2cSupplier.IntegretedTax | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>{{currency}}
+                  {{b2cSupplier.Taxable_Value | number : '1.2-2'}}</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>{{currency}}
+                  {{b2cSupplier.IntegretedTax | number : '1.2-2'}}</td>
+                
+              </tr> -->
+
+
+
+              <!-- <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=12 class=xl1527246>6.1<span> 
+                  </span>Payment of Tax</td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=3 rowspan=2 class=xl6427246 width=183 style='width:138pt'>Description</td>
+                <td rowspan=2 class=xl6427246 width=61 style='width:46pt'>Tax payble</td>
+                <td colspan=4 class=xl6427246 width=244 style='border-left:none;width:184pt'>Paid
+                  through ITC</td>
+                <td rowspan=2 class=xl6427246 width=61 style='width:46pt'>Tax paid TDS/TCS</td>
+                <td rowspan=2 class=xl6427246 width=61 style='width:46pt'>Tax/cess paid in
+                  cash</td>
+                <td rowspan=2 class=xl6427246 width=61 style='width:46pt'>interest</td>
+                <td rowspan=2 class=xl6427246 width=61 style='width:46pt'>Late fee</td>
+              </tr>
+              <tr height=40 style='height:30.0pt'>
+                <td height=40 class=xl1527246 style='height:30.0pt'></td>
+                <td class=xl6427246 width=61 style='border-top:none;border-left:none;
+                    width:46pt'>Integrated Tax</td>
+                <td class=xl6427246 width=61 style='border-top:none;border-left:none;
+                  width:46pt'>Central Tax</td>
+                <td class=xl6427246 width=61 style='border-top:none;border-left:none;
+                   width:46pt'>State/UT Tax</td>
+                <td class=xl6427246 width=61 style='border-top:none;border-left:none;
+                  width:46pt'>Cess</td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=3 class=xl6427246 width=183 style='width:138pt'>1</td>
+                <td class=xl6427246 width=61 style='border-top:none;border-left:none;
+                  width:46pt'>2</td>
+                <td class=xl6427246 width=61 style='border-top:none;border-left:none;
+                  width:46pt'>3</td>
+                <td class=xl6427246 width=61 style='border-top:none;border-left:none;
+                   width:46pt'>4</td>
+                <td class=xl6427246 width=61 style='border-top:none;border-left:none;
+                   width:46pt'>5</td>
+                <td class=xl6427246 width=61 style='border-top:none;border-left:none;
+                   width:46pt'>6</td>
+                <td class=xl6427246 width=61 style='border-top:none;border-left:none;
+                   width:46pt'>7</td>
+                <td class=xl6427246 width=61 style='border-top:none;border-left:none;
+                   width:46pt'>8</td>
+                <td class=xl6427246 width=61 style='border-top:none;border-left:none;
+                   width:46pt'>9</td>
+                <td class=xl6427246 width=61 style='border-top:none;border-left:none;
+                   width:46pt'>10</td>
+              </tr>
+              <tr height=20 style='height:15.0pt'
+                *ngFor="let payoftaxDetails of GSTR3Details.lstPaymentOfTax; let i=index">
+                <td height=20 classs=xl1527246 style='height:15.0pt'></td>
+
+                <td colspan=3 class=xl6527246 align="center">{{payoftaxDetails.Description}}</td>
+                <td class=xl6527246 align="center">{{currency}}{{payoftaxDetails.TaxPayble | number : '1.2-2'}}</td>
+                <td class=xl6527246 align="center">{{currency}}{{payoftaxDetails.ITCIGST | number : '1.2-2'}}</td>
+                <td class=xl1527246 align="center">{{currency}}{{payoftaxDetails.ITCCentralTax | number : '1.2-2'}}</td>
+                <td class=xl1527246 align="center">{{currency}}{{payoftaxDetails.ITCState_UTTax | number : '1.2-2'}}
+                </td>
+                <td class=xl1527246 align="center">{{currency}}{{payoftaxDetails.ITCCess | number : '1.2-2'}}</td>
+                <td class=xl1527246 align="center">{{currency}}{{payoftaxDetails.TaxPaidTDS_TCS | number : '1.2-2'}}
+                </td>
+                <td class=xl1527246 align="center">{{currency}}{{payoftaxDetails.Tax_Cess_PaidInCash | number :
+                  '1.2-2'}}</td>
+                <td class=xl1527246 align="center">{{currency}}{{payoftaxDetails.Interest | number : '1.2-2'}}</td>
+                <td class=xl1527246 align="center">{{currency}}{{payoftaxDetails.LateFee | number : '1.2-2'}}</td>
+              </tr>
+           <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=12 class=xl1527246>6.2<span> 
+                  </span>TDS/TCS Credit</td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=3 class=xl6427246 width=183 style='width:138pt'>Details</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>Integrated
+                  Tax<span> </span></td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>Central
+                  Tax</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>State/UT
+                  Tax</td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=3 class=xl6427246 width=183 style='width:138pt'>1</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>2</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>3</td>
+                <td colspan=2 class=xl6427246 width=122 style='border-left:none;width:92pt'>4</td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'
+                *ngFor="let tdstcsDetails of GSTR3Details.lstTDSTCSCredit; let i=index">
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+
+                <td colspan=3 class=xl1527246 align="center">{{tdstcsDetails.Details}}</td>
+                <td colspan=2 class=xl1527246 align="center">{{currency}} {{tdstcsDetails.IntegratedTax | number :
+                  '1.2-2'}}</td>
+                <td colspan=2 class=xl1527246 align="center">{{currency}}{{tdstcsDetails.CentralTax | number : '1.2-2'}}
+                </td>
+                <td colspan=2 class=xl1527246 align="center">{{currency}}{{tdstcsDetails.StateUTTax | number : '1.2-2'}}
+                </td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+
+              </tr> -->
+
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=12 class=xl1527246>Verification (by Authorised signatory)</td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=12 class=xl1527246>I hereby solemnly affirm and declare that the
+                  information given herein above is true and<span> </span></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=12 class=xl1527246>correct to the best of my knowledge and belief
+                  and nothing has been concealed there from.</td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td class=xl1527246 colspan=2>Instructions :</td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=12 class=xl1527246>1) Value of Taxable Supplies = Value of
+                  invoices + value of Debit Notes - value of credit notes<span> </span></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=12 class=xl1527246>+ value of advances received for which
+                  invoices have not been issued in the same<span> </span></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=12 class=xl1527246>month - value of advances adjusted against
+                  invoices</td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=12 class=xl1527246>2) Details of advances as well as adjustment
+                  of same against invoices to be adjusted and not shown separately</td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+                <td class=xl1527246></td>
+              </tr>
+              <tr height=20 style='height:15.0pt'>
+                <td height=20 class=xl1527246 style='height:15.0pt'></td>
+                <td colspan=12 class=xl1527246>3) Amendment in any details to be adjusted and
+                  not shown separately.</td>
+              </tr>
+
+            </table>
+
+          </div>
+</div>
+        </div>
+
+
+
+      </div>
+
+    </div>
+    <div class="">
+      <button class="btn " data-toggle="modal" data-target="#gstr3bITCInputModel" data-backdrop="static" hidden
+        #gstr3bITCInputBtn>
+        open gstr3bITCInputModel</button>
+    </div>
+    <div class="modal fade model-form model-sm" id="gstr3bITCInputModel" tabindex="-1" role="dialog"
+      aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document" style="max-width: 90% !important;">
+        <div class="modal-content">
+          <div class="modal-body">
+            <button type="button" class="close pull-right pull-right btn" data-dismiss="modal" aria-label="Close"
+              #closeReturnModalCloseBtn hidden>
+              <span aria-hidden="true">&times;</span>
+            </button>
+            <form [formGroup]="form">
+              <div class="box-profile-content box-profile-form">
+                <div class="form-innerBox">
+                  <div class="p-10">
+                    <h4>(B) ITC REVERSE</h4>
+                    <div class="help-text">
+                      (Reversal of ITC means the credit of inputs utilised earlier would now be added to the output tax
+                      liability, effectively nullifying the credit claimed earlier. Depending upon when such reversal is
+                      done, payment of interest may also be required)
+                    </div>
+                    <div class=" p-b-10">(1)As per rules 42 & 43 of CGST Rules</div>
+                    <div class="row">
+                      <div class="col-sm-3">
+                        <div for="reverseIGST">Integrated Tax</div>
+                        <div class="">
+                          <div class="form-group ">
+                            <input type="number" class="form-control inline-form" id="reverseIGST"
+                              placeholder="reverse IGST" name="reverseIGST" formControlName="reverseIGST"
+                              [(ngModel)]="model.reverseIGST" digitOnly min="0" decimal="true" />
+                            <div class='error sel-wid' *ngIf="form.controls.reverseIGST.touched">
+                              <div
+                                *ngIf="form.controls.reverseIGST.hasError('min')">
+                                Invalid Amount</div>
+
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <div for="reverseCGST">Central Tax</div>
+                        <div class="">
+                          <div class="form-group ">
+                            <input type="number" class="form-control inline-form" id="reverseCGST"
+                              placeholder="reverse CGST" name="reverseCGST" formControlName="reverseCGST"  
+                              [(ngModel)]="model.reverseCGST" digitOnly min="0" decimal="true" />
+                            <div class='error sel-wid' *ngIf="form.controls.reverseCGST.touched">
+                              <div
+                                *ngIf="form.controls.reverseCGST.hasError('min') ">
+                                Invalid Amount</div>
+
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <div for="reverseSGST">State/UT Tax</div>
+                        <div class="">
+                          <div class="form-group ">
+                            <input type="number" class="form-control inline-form" id="reverseSGST"
+                              placeholder="reverse SGST" name="reverseSGST" formControlName="reverseSGST"
+                              [(ngModel)]="model.reverseSGST" digitOnly min="0" decimal="true"/>
+                            <div class='error sel-wid' *ngIf="form.controls.reverseSGST.touched">
+                              <div
+                                *ngIf="form.controls.reverseSGST.hasError('min')">
+                                Invalid Amount</div>
+
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <div for="reverseCESS">Cess</div>
+                        <div class="">
+                          <div class="form-group ">
+                            <input type="number" class="form-control inline-form" id="reverseCESS"
+                              placeholder="reverse CESS" name="reverseCESS" formControlName="reverseCESS"
+                              [(ngModel)]="model.reverseCESS" digitOnly min="0" decimal="true"/>
+                            <div class='error sel-wid' *ngIf="form.controls.reverseCESS.touched">
+                              <div
+                                *ngIf="form.controls.reverseCESS.hasError('min')">
+                                Invalid Amount</div>
+
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="p-10">
+                    <h4>(D) INELIGIBLE ITC</h4>
+                    <div class="help-text">
+                      (It means , a taxable person is not eligible to take Input Tax Credit ( ITC) on the goods and
+                      services specified under 17(5) of CGST Act 2017.)
+                    </div>
+                    <div class="p-b-10">(1)As per section 17(5)</div>
+                    <div class="row">
+                      <div class="col-sm-3">
+                        <div for="ineligibleIGST">Integrated Tax</div>
+                        <div class="">
+                          <div class="form-group ">
+                            <input type="number" class="form-control inline-form" id="ineligibleIGST"
+                              placeholder="ineligible IGST" name="ineligibleIGST" formControlName="ineligibleIGST"
+                              [(ngModel)]="model.ineligibleIGST" digitOnly min="0" decimal="true"/>
+                            <div class='error sel-wid' *ngIf="form.controls.ineligibleIGST.touched">
+                              <div
+                                *ngIf="form.controls.ineligibleIGST.hasError('min')">
+                                Invalid Amount</div>
+
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <div for="ineligibleCGST">Central Tax</div>
+                        <div class="">
+                          <div class="form-group ">
+                            <input type="number" class="form-control inline-form" id="ineligibleCGST"
+                              placeholder="ineligible CGST" name="ineligibleCGST" formControlName="ineligibleCGST"
+                              [(ngModel)]="model.ineligibleCGST" digitOnly min="0" decimal="true"/>
+                            <div class='error sel-wid' *ngIf="form.controls.ineligibleCGST.touched">
+                              <div
+                                *ngIf="form.controls.ineligibleCGST.hasError('min')">
+                                Invalid Amount</div>
+
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <div for="ineligibleSGST">State/UT Tax</div>
+                        <div class="">
+
+                          <div class="form-group ">
+                            <input type="number" class="form-control inline-form" id="ineligibleSGST"
+                              placeholder="ineligible SGST" name="ineligibleSGST" formControlName="ineligibleSGST"
+                              [(ngModel)]="model.ineligibleSGST" digitOnly min="0" decimal="true"/>
+                            <div class='error sel-wid' *ngIf="form.controls.ineligibleSGST.touched">
+                              <div
+                                *ngIf="form.controls.ineligibleSGST.hasError('min')">
+                                Invalid Amount</div>
+
+                            </div>
+                          </div>
+
+
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <div for="ineligibleCESS">Cess</div>
+                        <div class="">
+                          <div class="form-group ">
+                            <input type="number" class="form-control inline-form" id="ineligibleCESS"
+                              placeholder="ineligible CESS" name="ineligibleCESS" formControlName="ineligibleCESS"
+                              [(ngModel)]="model.ineligibleCESS" digitOnly min="0" decimal="true"/>
+                            <div class='error sel-wid' *ngIf="form.controls.ineligibleCESS.touched">
+                              <div
+                                *ngIf="form.controls.ineligibleCESS.hasError('min')">
+                                Invalid Amount</div>
+
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                  <div class="p-10">
+                    <h4>5.1 Interest & late fee payable</h4>
+                    <div class="help-text">
+                      
+                    </div>
+                    <div class="p-b-10"></div>
+                    <div class="row">
+                      <div class="col-sm-3">
+                        <div for="Description">Description</div>
+                        <div class="">
+                          <div class="form-group ">
+                            <input type="text" class="form-control inline-form" id="Description"
+                              placeholder="Description" name="Description" formControlName="Description"
+                              [(ngModel)]="Description" />
+                           
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-sm-3">
+                        <div for="IntegratedTax">Integrated Tax</div>
+                        <div class="">
+                          <div class="form-group ">
+                            <input type="number" class="form-control inline-form" id="IntegratedTax"
+                              placeholder="Integrated Tax" name="IntegratedTax" formControlName="IntegratedTax"
+                              [(ngModel)]="IntegratedTax" digitOnly min="0" decimal="true"/>
+                            <div class='error sel-wid' *ngIf="form.controls.IntegratedTax.touched">
+                              <div
+                                *ngIf="form.controls.IntegratedTax.hasError('min')">
+                                Invalid Amount</div>
+
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-sm-2">
+                        <div for="CentralTax">Central Tax</div>
+                        <div class="">
+
+                          <div class="form-group ">
+                            <input type="number" class="form-control inline-form" id="CentralTax"
+                              placeholder="Central Tax" name="CentralTax" formControlName="CentralTax"
+                              [(ngModel)]="CentralTax" digitOnly min="0" decimal="true"/>
+                            <div class='error sel-wid' *ngIf="form.controls.CentralTax.touched">
+                              <div
+                                *ngIf="form.controls.CentralTax.hasError('min')">
+                                Invalid Amount</div>
+
+                            </div>
+                          </div>
+
+
+                        </div>
+                      </div>
+                      <div class="col-sm-2">
+                        <div for="StateUTTax">State/UT Tax</div>
+                        <div class="">
+
+                          <div class="form-group ">
+                            <input type="number" class="form-control inline-form" id="StateUTTax"
+                              placeholder="State/UT Tax" name="StateUTTax" formControlName="StateUTTax"
+                              [(ngModel)]="StateUTTax" digitOnly min="0" decimal="true"/>
+                            <div class='error sel-wid' *ngIf="form.controls.StateUTTax.touched">
+                              <div
+                                *ngIf="form.controls.StateUTTax.hasError('min')">
+                                Invalid Amount</div>
+
+                            </div>
+                          </div>
+
+
+                        </div>
+                      </div>
+                      <div class="col-sm-2">
+                        <div for="Cess">Cess</div>
+                        <div class="">
+                          <div class="form-group ">
+                            <input type="number" class="form-control inline-form" id="Cess"
+                              placeholder="CESS" name="Cess" formControlName="Cess"
+                              [(ngModel)]="Cess" digitOnly min="0" decimal="true"/>
+                            <div class='error sel-wid' *ngIf="form.controls.Cess.touched">
+                              <div
+                                *ngIf="form.controls.Cess.hasError('min')">
+                                Invalid Amount</div>
+
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <div class="p-10">
+                    <div class="row">
+
+
+
+                      <div class="col-sm-12">
+
+                        <div class="pull-right "> <button type="button" class="btn btn-primary "
+                            (click)="calculateNetItc()" data-dismiss="modal" [disabled]="form.invalid">CONTINUE</button>
+                        </div>
+                        <div class="pull-right pd-r-10">
+                          <button type="button" class="btn" data-dismiss="modal"
+                            (click)="onSkipItcInput()">SKIP</button>
+                        </div>
+                      </div>
+
+                    </div>
+
+
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

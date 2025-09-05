@@ -1,0 +1,475 @@
+
+  <button class="add-user-lookupBtn" data-dismiss="modal" data-target="#model-productmanagement"
+  data-toggle="modal" title="ADD"  data-backdrop="static" #addProductModalBtn hidden>ADD</button>
+
+
+<div class="modal fade" id="model-productmanagement">
+  <div class="modal-dialog modal-lg" style="max-width: 660px;">
+    <div class="modal-content">
+      <div class="custom-modal-header blue-dark-background">
+        <button type="button" class="close pull-right pull-right" data-dismiss="modal"
+            aria-label="Close" (click)="resetForm()" #closeBtn>&times;</button>
+        <p class="no-space"><span >Update Organisation</span></p>
+        
+    </div>
+    <div class="custom-modal-body-content">
+
+        <div class="modal-form-content">
+            <div class="" >
+                <form [formGroup]="form" novalidate>
+
+                    <div class="row no-space">
+                        <div class="custom-modal-add-form">
+                            <div class="row">
+
+                            <div class="form-form-group no-space">
+                                <div class="form-left-Div no-space">
+                                    <div class="form-group ">
+                                        <div class="form-label">Organization Name<span style="color: red; font-family: monospace;">&#42;</span></div>
+                                        <input type="text" class="form-control inline-form"
+                                            name="Name" [(ngModel)]="model.Name"
+                                            formControlName="Name" id="Name"
+                                            required />
+                                        <div class='error sel-wid errorDiv'
+                                            *ngIf="form.controls.Name.touched">
+                                            <div
+                                                *ngIf="form.controls.Name.hasError('required')">
+                                                Organization Name is
+                                                required.</div>
+                                            <div
+                                                *ngIf="form.controls.Name.hasError('invalidName')">
+                                                Organization Name is
+                                                invalid.</div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-right-Div no-space">
+                                    <div class="form-group ">
+                                        <div class="form-label">Organization Short Name<span style="color: red; font-family: monospace;">&#42;</span></div>
+                                        <input type="text" class="form-control" id="shortName"
+                                        placeholder="Organization short name" name="ShortName"
+                                        [(ngModel)]="model.ShortName" formControlName="ShortName" maxlength="5"
+                                        required>
+                                        <div class='error sel-wid errorDiv'
+                                            *ngIf="form.controls.ShortName.touched">
+                                            <div
+                                                *ngIf="form.controls.ShortName.hasError('required')">
+                                                Organization ShortName is
+                                                required.</div>
+                                            <div
+                                                *ngIf="form.controls.ShortName.hasError('invalidShortName')">
+                                                Organization ShortName is
+                                                invalid.</div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                            <div class="form-form-group no-space">
+                                <div class="form-form-group no-space">
+                                    <div class="form-left-Div no-space">
+                                        <div class="form-group ">
+                                            <div class="form-label">Mobile No<span style="color: red; font-family: monospace;">&#42;</span></div>
+                                            <input type="text" class="form-control inline-form"
+                                                name="Mobile" [(ngModel)]="model.Phone"
+                                                formControlName="Mobile" id="Mobile" 
+                                                maxlength="10" digitOnly required />
+                                            <div class='error sel-wid errorDiv'
+                                                *ngIf="form.controls.Mobile.touched">
+                                                <div
+                                                    *ngIf="form.controls.Mobile.hasError('required')">
+                                                    Mobile no is
+                                                    required.</div>
+                                                <div
+                                                    *ngIf="form.controls.Mobile.hasError('invalidNumber')">
+
+                                                    invalid Mobile No.</div>
+                                                <div
+                                                    *ngIf="form.controls.Mobile.hasError('notexist')">
+
+                                                    This Mobile No exist.</div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="form-right-Div no-space">
+                                        <div class="form-group ">
+                                            <div class="form-label">Email Id<span style="color: red; font-family: monospace;">&#42;</span></div>
+                                            <input type="text" class="form-control inline-form"
+                                                name="EmailId" [(ngModel)]="model.EmailId"
+                                                formControlName="EmailId" id="EmailId" (change)="onChangeEmailId()" />
+                                            <div class='error sel-wid errorDiv'
+                                                *ngIf="form.controls.EmailId.touched">
+                                                <div
+                                                    *ngIf="form.controls.EmailId.hasError('required') && model.UserType != 4">
+                                                    Email Id is
+                                                    required.</div>
+
+                                                <div
+                                                    *ngIf="form.controls.EmailId.hasError('invalidEmail')">
+
+                                                    invalid Email Id </div>
+
+                                                <div
+                                                    *ngIf="form.controls.EmailId.hasError('emailexist')">
+
+                                                    This Email Id Exist</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-form-group no-space">
+                                <div class="form-left-Div no-space">
+                                    <div class="form-group ">
+                                        <div class="form-label">GST No</div>
+                                        <input type="text" class="form-control inline-form"
+                                            name="GSTNo" [(ngModel)]="model.GSTNo"
+                                            formControlName="GSTNo" id="GSTNo" (keyup)="onChangeGST()"
+                                            [ngClass]="[IsGSTInvalid ? 'ng-invalid' : 'ng-valid']" />
+                                        <div class='error sel-wid errorDiv'
+                                            *ngIf="form.controls.GSTNo.touched">
+                                            <div
+                                                *ngIf="form.controls.GSTNo.hasError('required')">
+                                                GST No is
+                                                required.</div>
+                                                <div class="" *ngIf="IsGSTInvalid">Invalid Gst No.</div>
+
+
+                                        </div>
+                                    </div>
+                                </div>  
+                                <div class="form-right-Div no-space">
+                                    <div class="form-group " *ngIf="model.GSTNo && (model.GSTNo.length == 15) && !IsGSTInvalid">
+                                        <div class="form-label">GST Type</div>
+                                        <select class="form-control drp-wid" id="GSTTypeID" name="GSTTypeID" placeholder="Select Gst Type"
+                                            [(ngModel)]="model.GSTTypeID" formControlName="GSTTypeID">
+                                            <option disabled hidden>GstType
+                                            </option>
+                                            <option *ngFor="let GstType of getGstRegUnreg" [ngValue]="GstType.GSTType_ID">{{GstType.GSTType}}</option>
+                                        </select>
+                                    </div>
+                                
+                                </div>
+                                
+                            </div>
+                            <div class="form-form-group no-space">
+                                <div class="form-left-Div no-space">
+                                    <div class="form-group">
+                                        <label class="form-label"> Pan Or Tan No </label>
+                                        <input type="text" class="form-control" id="PanOrTan" maxlength="10"
+                                            placeholder="abcde1234f" name="PanOrTan" [(ngModel)]="model.PanOrTan"
+                                            formControlName="PanOrTan" (change)="onChangePanOrTan()" maxlength="10">
+                                        <div class='error errors err-msg' *ngIf='form.controls.PanOrTan.touched'>
+                                          
+                                            <div *ngIf="form.controls.PanOrTan.hasError('invalidpanortan')">PanOrTan
+                                                Invalid.</div>
+    
+                                        </div>
+                                    </div>
+                                </div>  
+                                <div class="form-right-Div no-space">
+                                    <div class="form-group">
+                                        <label class="form-label"><span class=""></span>CIN No </label>
+                                        <input type="text" class="form-control" maxlength="21"
+                                            placeholder="u12345aa1234aaa123456" name="CIN" [(ngModel)]="model.CINNumber"
+                                            formControlName="CIN" (keyup)="onChangeCIN()"
+                                            [ngClass]="[InvalidCIN ? 'ng-invalid' : 'ng-valid']">
+    
+                                        <div class='error errors err-msg' *ngIf='form.controls.CIN.touched'>
+    
+    
+                                            <div *ngIf="InvalidCIN">
+                                                Invalid CIN No
+                                            </div>
+    
+                                        </div>
+                                    </div>
+                                
+                                </div>
+                                
+                            </div>
+                           <div class="form-form-group no-space">
+                                <div class="form-left-Div no-space">
+                                    <div class="form-group"> <label
+                                        class="form-label">Industry Type<span style="color: red; font-family: monospace;">&#42;</span></label>
+                             
+                                        <div (click)="toggleMultiSelectIndustryBox()" class="pointer">
+                                            <div class=" selectIndustryDiv" [ngStyle]="{'border':getBorderColor()}">
+                                                <div style="display: inline-block;" *ngFor="let indType of industryTypes">
+                                                    <span *ngIf="indType.IsSelected"
+                                                        style="margin-left:5px;">{{indType.Name}},</span></div>
+    
+    
+                                            </div>
+    
+                                            <span class="input-group-addon  " style="top:28px !important"><i
+                                                    class="fa fa-angle-down" style="font-size: 26px;
+                                            color: #4b4444 !important;" aria-hidden="true"></i></span>
+                                        </div>
+                                    <div *ngIf="IsSelectIndustryType" class="multi-selectionDiv">
+                                        <div class="multi-selectionBox">
+    
+                                            <div *ngFor="let s of industryTypes; let i=index;" class="form-border">
+                                                <div class="indTypeBox"
+                                                    [ngClass]="[s.IsSelected ? 'selectedIndStyle' : '']"><span
+                                                        class=""><input type="checkbox" style="
+                                                        height: 15px !important;width: 10% !important;" 
+                                                        [checked]="s.IsSelected"
+                                                            (click)="onSelectDemoIndustryType(s,$event,i)"></span><span
+                                                        class="indNameBox">{{s.Name}}</span></div>
+    
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>  
+                                <div class="form-right-Div no-space">
+                                    <div class="form-group" *ngIf="IsOrgOtherIndustry">
+                                        <label class="form-label"> Other Industry Name <span
+                                                style="color: red; font-family: monospace;">&#42;</span></label>
+                                
+                                        <input type="text" class="form-control form-input" maxlength="100" name="OtherIndustryName"
+                                            [(ngModel)]="model.OtherIndustryName" formControlName="OtherIndustryName">
+                                        <div class='error sel-wid errorDiv' *ngIf="form.controls.OtherIndustryName.touched">
+                                            <div *ngIf="form.controls.OtherIndustryName.hasError('required')">
+                                                Other industry name is
+                                                required.</div>
+                                        </div>
+                                    </div>
+                                
+                                </div>
+                                
+                            </div> 
+                            <div class="form-form-group no-space">
+                                <div class="form-left-Div no-space">
+                                    <div class="form-group">
+                                        <label class="form-label"> Address 1 </label>
+                                        <textarea rows="3" cols="50"
+                                                class="form-control inline-form"
+                                                name="Address1"
+                                                [(ngModel)]="model.Address1"
+                                                formControlName="Address1"></textarea>
+                                    </div>
+                                </div>  
+                                <div class="form-right-Div no-space">
+                                    <div class="form-group">
+                                        <label class="form-label"> Address 2 </label>
+                                        <textarea rows="3" cols="50"
+                                                class="form-control inline-form"
+                                                name="Address2"
+                                                [(ngModel)]="model.Address2"
+                                                formControlName="Address2"></textarea>
+                                    </div>
+                                
+                                </div>
+                                
+                            </div>
+                        
+                            <div class="form-form-group no-space">
+                                <div class="form-left-Div no-space">
+
+
+                                    <div class="form-group">
+                                        <div class="form-label">Select Country<span style="color: red; font-family: monospace;">&#42;</span></div>
+                                        <select class="form-control drp-wid"
+                                            (change)="onChangeCountry()" name="CountryId"
+                                            [(ngModel)]="model.CountryId"
+                                            formControlName="CountryId">                                                    
+                                            <option *ngFor="let c of country"
+                                                [ngValue]="c.Id">
+                                                {{c.Name}}
+                                            </option>
+                                        </select>
+                                        <div class='error sel-wid errorDiv'
+                                            *ngIf='form.controls.CountryId.touched'>
+                                            <div
+                                                *ngIf="form.controls.CountryId.hasError('required')">
+                                                Country is required.</div>
+                                            <div
+                                                *ngIf="form.controls.CountryId.hasError('invalidOption')">
+                                                Invalid Country.</div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="form-right-Div no-space">
+                                    <div class="form-group">
+                                        <div class="form-label">Select State<span style="color: red; font-family: monospace;">&#42;</span></div>
+                                        <select class="form-control drp-wid" id="StateId"
+                                            name="StateId" (change)="onChangeState()"
+                                            placeholder="Select State"
+                                            [(ngModel)]="model.StateId"
+                                            formControlName="StateId" required>
+                                           
+                                            <option *ngFor="let s of state"
+                                                [ngValue]="s.Id">
+                                                {{s.Name}}
+                                            </option>
+                                        </select>
+
+                                        <div class='error sel-wid errorDiv'
+                                            *ngIf='form.controls.StateId.touched'>
+                                            <div
+                                                *ngIf="form.controls.StateId.hasError('required')">
+                                                State
+                                                is required.</div>
+                                            <div
+                                                *ngIf="form.controls.StateId.hasError('invalidOption')">
+                                                Invalid State.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-form-group no-space">
+                                <div class="form-left-Div no-space " *ngIf="countryId == 101">
+                                    <div class="form-group">
+                                        <div class="form-label">Select District</div>
+                                        <select class="form-control drp-wid" id="District"
+                                            name="District" (change)="onChangeDistrict()"
+                                            placeholder="Select District"
+                                            [(ngModel)]="model.DistrictId"
+                                            formControlName="District">
+                                            <option  >Select District</option>
+                                            <option *ngFor="let s of district"
+                                                [ngValue]="s.Id">
+                                                {{s.Name}}
+                                            </option>
+                                        </select>
+                                        <div class='error sel-wid errorDiv'
+                                            *ngIf='form.controls.District.touched'>
+                                            <div
+                                                *ngIf="form.controls.District.hasError('required')">
+                                                District is
+                                                required.</div>
+                                            <div
+                                                *ngIf="form.controls.District.hasError('invalidOption')">
+                                                Invalid District.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                    <div class="form-left-Div no-space" *ngIf="countryId == 231">
+                                        <div class="form-group">
+                                            <div class="form-label">Select County </div>
+                                            <select class="form-control drp-wid" id="District"
+                                                name="District" (change)="onChangeDistrict()"
+                                                placeholder="Select District"
+                                                [(ngModel)]="model.DistrictId"
+                                                formControlName="District">
+                                                <option  >Select District</option>
+                                                <option *ngFor="let s of district"
+                                                    [ngValue]="s.Id">
+                                                    {{s.Name}}
+                                                </option>
+                                            </select>
+                                            <div class='error sel-wid errorDiv'
+                                                *ngIf='form.controls.District.touched'>
+                                                <div
+                                                    *ngIf="form.controls.District.hasError('required')">
+                                                    County is
+                                                    required.</div>
+                                                <div
+                                                    *ngIf="form.controls.District.hasError('invalidOption')">
+                                                    Invalid County.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <div class="form-right-Div no-space">
+                                    <div class="form-group">
+                                        <div class="form-label">Select City</div>
+                                        <select class="form-control drp-wid" id="City"
+                                            (change)="onChangeCity()" name="City"
+                                            placeholder="Select City"
+                                            [(ngModel)]="model.City"
+                                            formControlName="City">
+                                            <option  >Select City</option>
+                                            <option *ngFor="let s of city" [ngValue]="s.Id">
+                                                {{s.Name}}
+                                            </option>
+                                        </select>
+                                        <div class='error sel-wid errorDiv'
+                                            *ngIf='form.controls.City.touched'>
+                                            <div
+                                                *ngIf="form.controls.City.hasError('required')">
+                                                City is
+                                                required.</div>
+                                            <div
+                                                *ngIf="form.controls.City.hasError('invalidOption')">
+                                                Invalid City.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-form-group no-space">
+                                <div class="form-left-Div no-space" *ngIf="countryId == 101">
+                                    <div class="form-group">
+                                        <div class="form-label">Pin</div>
+                                        <input type="text" name="Pin"
+                                            class="form-control inline-form" name="Pin" 
+                                            [(ngModel)]="model.Pin" (change)="onChangePin()"
+                                            formControlName="Pin" maxlength="6" digitOnly
+                                             />
+                                        <div class='error sel-wid errorDiv'
+                                            *ngIf='form.controls.Pin.touched'>
+                                            <div
+                                                *ngIf="form.controls.Pin.hasError('required')">
+                                                Pin is
+                                                required.</div>
+                                            <div
+                                                *ngIf="IsPinInvalid && !(form.controls.Pin.hasError('required'))">
+                                                Invalid Pin no.</div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="form-right-Div no-space" *ngIf="countryId == 101">
+                                    <div class="form-group">
+                                        <label class="form-label"style="padding-bottom: 0px;"> Contact Person
+                                            <span style="color: red; font-family: monospace;">&#42;</span> </label>
+                                        <input type="text" class="form-control" placeholder="contact person name"
+                                            name="ContactPerson" [(ngModel)]="model.ContactPerson"
+                                            formControlName="ContactPerson" required>
+                                        <div class='error errors err-msg' *ngIf='form.controls.ContactPerson.touched'>
+                                            <div *ngIf="form.controls.ContactPerson.hasError('required')">Contact Person
+                                                Name is required.</div>
+    
+                                            <div *ngIf="form.controls.ContactPerson.hasError('invalidName')">
+                                                Invalid Person Name
+                                            </div>
+    
+                                        </div>
+    
+                                    </div>
+                                </div>
+                                </div>
+
+                  
+
+                            </div>
+                          
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+        </div>
+    </div>
+    <div class="custom-modal-footer">
+        <div class="">
+            <button class="btn btn-primary" type="button"
+                [disabled]="!(form.valid && !IsGSTInvalid && IsSelectedIndustry)"
+                (click)="PostAddOrg()"><span>Update Organization</span>
+                </button>
+                <button class="btn "
+                data-dismiss="modal" (click)="resetForm()"
+                [disabled]="isLoading">CANCEL</button>
+        </div>
+    </div>
+
+    </div>
+  </div>
+</div>

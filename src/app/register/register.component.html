@@ -1,0 +1,492 @@
+﻿<div class="publicModule">
+<div class="pages-forms body-header-box">
+<article>
+    <div class="box-forms form-registration">
+        <div class="container">
+            <div class="form-innerbox shape-remove">
+                <div class="form-firstColumn">
+                    <div class="tab-steps">
+                        <ul class="nav nav-tabs" role="tablist">
+                            <li role="presentation" *ngFor="let n of list;let i = index" class="">
+                                <a href="javascript:void(0)" aria-controls="step"
+                                    [ngClass]="{'active': isActiveStep(n)}" role="tab"><span><i
+                                            class="fa fa-check-circle" aria-hidden="true"></i></span>{{n}}</a>
+                            </li>
+                        </ul>
+                        <!--<ul class="nav nav-tabs" role="tablist">
+                            <li role="presentation" class="active step1"> <a href="#step1" aria-controls="step1" role="tab" data-toggle="tab"><span><i class="fa fa-check-circle" aria-hidden="true"></i></span> Step 1</a>                                </li>
+                            <li role="presentation" class="step2"> <a href="#step2" aria-controls="step2" role="tab" data-toggle="tab"><span><i class="fa fa-check-circle" aria-hidden="true"></i></span>Step 2</a>                                </li>
+                            <li role="presentation" class="step3"> <a href="#step3" aria-controls="step3" role="tab" data-toggle="tab"><span><i class="fa fa-check-circle" aria-hidden="true"></i></span>Step 3</a>                                </li>
+                        </ul>-->
+                    </div>
+                    <div class="tab-content">
+
+                        <div role="tabpanel" class="" *ngIf="Step1" id="step1">
+                            <h2>Registration For User Profile</h2>
+                            <h3 class="m-b-30">Step-1 </h3>
+                            <form [formGroup]="form" (ngSubmit)="registerSuperUser()" novalidate>
+                                <div>
+                                    <div><label class="registration-form-label"> First Name</label></div>
+                                    <div class="form-group">
+                                        <input class="form-control" placeholder="First Name " type="text"
+                                            [(ngModel)]="model.FirstName" formControlName="FirstName" required>
+                                        <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                                        <div class='error errors err-msg' *ngIf="form.controls.FirstName.touched">
+                                            <div *ngIf="form.controls.FirstName.hasError('required')">First Name is
+                                                required.</div>
+                                            <div *ngIf="form.controls.FirstName.hasError('invalidName')">
+                                                Name is
+                                                invalid.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div> <label class="registration-form-label"> Middle Name</label></div>
+                                    <div class="form-group">
+
+                                        <input type="text" class="form-control" placeholder="Middle Name"
+                                            name="MiddleName" [(ngModel)]="model.MiddleName"
+                                            formControlName="MiddleName" />
+                                        <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class=""><label class="registration-form-label"> Last Name</label></div>
+                                    <div class="form-group">
+
+                                        <input type="text" class="form-control" placeholder="Last Name" name="LastName"
+                                            [(ngModel)]="model.LastName" formControlName="LastName" required />
+                                        <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                                        <div class='error errors err-msg' *ngIf="form.controls.LastName.touched">
+                                            <div *ngIf="form.controls.LastName.hasError('required')">Last Name is
+                                                required.</div>
+                                            <div *ngIf="form.controls.LastName.hasError('invalidName')">
+                                                Name is
+                                                invalid.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class=""> <label class="registration-form-label"> Email Id</label></div>
+                                    <div class="form-group">
+
+                                        <input type="email" class="form-control" name="EmailId" placeholder="EmailId"
+                                            [(ngModel)]="model.EmailId" formControlName="EmailId" required />
+                                        <div class='error errors err-msg' *ngIf="form.controls.EmailId.touched">
+                                            <div *ngIf="form.controls.EmailId.hasError('required')">Email is required.
+                                            </div>
+                                            <div *ngIf="form.controls.EmailId.hasError('invalidEmail')">Email is
+                                                invalid.
+                                            </div>
+                                            <div *ngIf="form.controls.EmailId.hasError('emailexist')">Email already
+                                                exist.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div formGroupName="Address">
+                                    <div>
+                                        <div class=""><label class="registration-form-label"> Address1</label></div>
+                                        <div class="form-group">
+
+                                            <input type="text" class="form-control" name="Address1"
+                                                placeholder="Address1" [(ngModel)]="model.Address.Address1"
+                                                formControlName="Address1" required />
+                                            <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                                            <div class='error errors err-msg'
+                                                *ngIf='form.controls.Address.controls.Address1.touched'>
+                                                <div
+                                                    *ngIf="form.controls.Address.controls.Address1.hasError('required')">
+                                                    Address1
+                                                    is required.</div>
+                                                <div
+                                                    *ngIf="form.controls.Address.controls.Address1.hasError('invalidAddress')">
+                                                    Address1 is invalid
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class=""> <label class="registration-form-label"> Address2</label></div>
+                                        <div class="form-group">
+
+                                            <input type="text" class="form-control" placeholder="Address2"
+                                                name="Address2" [(ngModel)]="model.Address.Address2"
+                                                formControlName="Address2" />
+                                            <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                                            <div class='error errors err-msg'
+                                                *ngIf='form.controls.Address.controls.Address2.touched'>
+                                                <div
+                                                    *ngIf="form.controls.Address.controls.Address2.hasError('required')">
+                                                    Address2
+                                                    is required.</div>
+                                                <div
+                                                    *ngIf="form.controls.Address.controls.Address2.hasError('invalidAddress')">
+                                                    Wrong Address2
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class=""> <label class="registration-form-label"> Select Country</label>
+                                        </div>
+                                        <div class="form-group">
+
+                                            <select class="form-control" (change)="onSelectCountry()" name="CountryId"
+                                                [(ngModel)]="model.Address.CountryId" formControlName="CountryId"
+                                                required>
+                                                <option disabled hidden [value]="selectUndefinedOptionValue">Country
+                                                </option>
+                                                <option *ngFor="let c of country" [ngValue]="c.Id">{{c.Name}}</option>
+                                            </select>
+                                            <div class='error errors err-msg'
+                                                *ngIf='form.controls.Address.controls.CountryId.touched'>
+                                                <div
+                                                    *ngIf="form.controls.Address.controls.CountryId.hasError('required')">
+                                                    Country is required.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class=""> <label class="registration-form-label"> Select State</label>
+                                        </div>
+                                        <div class="form-group">
+
+                                            <select class="form-control" id="StateId" name="StateId"
+                                                (change)="onSelectState()" placeholder="Select State"
+                                                [(ngModel)]="model.Address.StateId" formControlName="StateId" required>
+                                                <option disabled hidden [value]="selectUndefinedOptionValue">State
+                                                </option>
+                                                <option *ngFor="let s of state" [ngValue]="s.Id">{{s.Name}}</option>
+                                            </select>
+                                            <div class='error errors err-msg'
+                                                *ngIf='form.controls.Address.controls.StateId.touched'>
+                                                <div
+                                                    *ngIf="form.controls.Address.controls.StateId.hasError('required')">
+                                                    State is required.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class=""> <label class="registration-form-label">Select District</label>
+                                        </div>
+                                        <div class="form-group">
+
+                                            <select class="form-control drp-wid" id="District" name="District"
+                                                (change)="onSelectDistrict()" placeholder="Select District"
+                                                [(ngModel)]="model.Address.DistrictId" formControlName="District"
+                                                required>
+                                                <option disabled hidden [value]="selectUndefinedOptionValue">
+                                                    District
+                                                </option>
+                                                <option *ngFor="let d of district" [ngValue]="d.Id">
+                                                    {{d.Name}}
+                                                </option>
+                                            </select>
+                                            <div class='error errors err-msg'
+                                                *ngIf='form.controls.Address.controls.District.touched'>
+                                                <div
+                                                    *ngIf="form.controls.Address.controls.District.hasError('required')">
+                                                    District is required.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class=""> <label class="registration-form-label"> Select City</label></div>
+                                        <div class="form-group">
+
+                                            <select class="form-control" id="City" name="City" placeholder="Select City"
+                                                [(ngModel)]="model.Address.City" formControlName="City"  (change)="onChangeCity()" required>
+                                                <option disabled hidden [value]="selectUndefinedOptionValue">City
+                                                </option>
+                                                <option *ngFor="let s of city" [ngValue]="s.Id">{{s.Name}}</option>
+                                            </select>
+                                            <div class='error errors err-msg'
+                                                *ngIf='form.controls.Address.controls.City.touched'>
+                                                <div *ngIf="form.controls.Address.controls.City.hasError('required')">
+                                                    City
+                                                    is required.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class=""> <label class="registration-form-label"> Pin No</label></div>
+                                        <div class="form-group">
+
+                                            <input type="text" name="Pin" class="form-control" placeholder="Pin "
+                                                name="Pin" [(ngModel)]="model.Address.Pin" formControlName="Pin" maxlength="6"
+                                                digitOnly required />
+                                            <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                                            <div class='error  errors err-msg'
+                                                *ngIf='form.controls.Address.controls.Pin.touched'>
+                                                <div *ngIf="form.controls.Address.controls.Pin.hasError('required')">Pin
+                                                    is
+                                                    required.</div>
+                                                <div *ngIf="form.controls.Address.controls.Pin.hasError('invalidPin')">
+                                                    Invalid Pin no.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class=""> <label class="registration-form-label"> Mobile No</label></div>
+                                    <div class="form-group">
+
+                                        <input type="text" class="form-control" name="Mobile" maxlength="10"
+                                            placeholder="mobile number" [(ngModel)]="model.Mobile"
+                                            formControlName="Mobile" digitOnly required />
+                                        <span class="input-group-addon"><i class="fa fa-phone"
+                                                aria-hidden="true"></i></span>
+                                        <div class='error errors err-msg' *ngIf="form.controls.Mobile.touched">
+                                            <div *ngIf="form.controls.Mobile.hasError('required')">Mobile is required.
+                                            </div>
+                                            <div *ngIf="form.controls.Mobile.hasError('notexist')">Mobile number already
+                                                exist.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class=""> <label class="registration-form-label"> User Type</label></div>
+                                    <div class="form-group">
+
+                                        <select class="form-control" id="UserType" name="UserType"
+                                            placeholder="Select UserType" [(ngModel)]="model.UserType"
+                                            formControlName="UserType" required>
+
+                                            <option *ngFor="let s of usertype; let i = index"
+                                                [attr.selected]="i == 0 ? true : null" [ngValue]="s.Id">{{s.Name}}
+                                            </option>
+                                        </select>
+                                        <div class='error errors err-msg' *ngIf='form.controls.UserType.touched'>
+                                            <div *ngIf="form.controls.UserType.hasError('required')">UserType is
+                                                required.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <button type="submit" [disabled]="!form.valid" class="btn btn-primary">Next</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div role="tabpanel" class="" *ngIf="Step2" id="step2">
+                            <h2>Registration For User Profile</h2>
+                            <h3 class="m-b-30">Step-2</h3>
+                            <form [formGroup]="form1" (ngSubmit)="registerAddress()" novalidate>
+                                <div>
+                                    <div class=""><label class="registration-form-label">Select Security
+                                            Question</label></div>
+                                    <div class="form-group">
+
+                                        <select class="form-control f11" id="SecurtyQuestionId" name="SecurtyQuestionId"
+                                            placeholder="Select Question" [(ngModel)]="modeladd.SecurtyQuestionId"
+                                            formControlName="SecurtyQuestionId" required>
+                                            <option *ngFor="let s of question" [ngValue]="s.Id">{{s.Name}}</option>
+                                        </select>
+                                        <div class='error errors err-msg'
+                                            *ngIf='form1.controls.SecurtyQuestionId.touched'>
+                                            <div *ngIf="form1.controls.SecurtyQuestionId.hasError('required')">Securty
+                                                Question is required.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class=""> <label class="registration-form-label"> Security Answer</label></div>
+                                    <div class="form-group">
+
+                                        <input type="text" class="form-control f11" placeholder="Security Answer"
+                                            name="SecurtyAnswer" [(ngModel)]="modeladd.SecurtyAnswer"
+                                            formControlName="SecurtyAnswer" required />
+                                        <span class="input-group-addon"><i class="fa fa-lock"
+                                                aria-hidden="true"></i></span>
+                                        <div class='error errors err-msg' *ngIf='form1.controls.SecurtyAnswer.touched'>
+                                            <div *ngIf="form1.controls.SecurtyAnswer.hasError('required')">Security
+                                                Answer is
+                                                required.</div>
+                                            <div *ngIf="form1.controls.SecurtyAnswer.hasError('invalidAlphanumeric')">Security
+                                                Answer is
+                                                invalid.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class=""> <label class="registration-form-label">Select Government Id </label>
+                                    </div>
+                                    <div class="form-group">
+
+                                        <select class="form-control" id="GovtIdTypeId" name="GovtIdTypeId"
+                                            placeholder="Select Kyc" [(ngModel)]="modeladd.GovtIdTypeId"
+                                            formControlName="GovtIdTypeId">
+                                            <option *ngFor="let s of govt" [ngValue]="s.Id">{{s.Name}}</option>
+                                        </select>
+                                        <!-- <div class='error errors err-msg' *ngIf='form1.controls.GovtIdTypeId.touched'>
+                                            <div *ngIf="form1.controls.GovtIdTypeId.hasError('required')">Kyc type is
+                                                required.</div>
+                                        </div> -->
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class=""> <label class="registration-form-label"> Goverment Id No</label></div>
+                                    <div class="form-group">
+
+                                        <input type="text" class="form-control f11" placeholder="Kyc Id proof"
+                                            name="GovtId" [(ngModel)]="modeladd.GovtId" formControlName="GovtId"
+                                             />
+                                        <!-- <div class='error errors err-msg' *ngIf='form1.controls.GovtId.touched'>
+                                            <div *ngIf="form1.controls.GovtId.hasError('required')">Kyc is required.
+                                            </div>
+                                            <div *ngIf="form1.controls.GovtId.hasError('cannotContainSpace')">Please give a valid Kyc number.
+                                            </div>
+                                        </div> -->
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class=""><label class="registration-form-label">Username</label></div>
+                                    <div class="form-group">
+
+                                        <input type="text" class="form-control f11" placeholder="Username"
+                                            name="Username" [(ngModel)]="modeladd.Username" formControlName="Username"
+                                            required>
+                                        <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                                        <div class='error errors err-msg' *ngIf='form1.controls.Username.touched'>
+                                            <div *ngIf="form1.controls.Username.hasError('required')">Username is
+                                                required.
+                                            </div>
+                                            <div *ngIf="form1.controls.Username.hasError('invalidUserName')">Username is
+                                                invalid. Username must contain atleast 8 character.Special character only _ and - allowed.
+                                            </div>
+                                            <div *ngIf="form1.controls.Username.hasError('notexistUser')">This Username is
+                                                exist.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class=""><label class="registration-form-label">Password</label></div>
+                                    <div class="form-group">
+
+                                        <input [type]="showPassword ? 'text' : 'password'" class="form-control f11" placeholder="Password"
+                                            name="Password" [(ngModel)]="modeladd.Password" formControlName="Password"
+                                            required />
+                                            <div class="eye-icon" (click)="onClickPassword()" ><span *ngIf="!showPassword"><i class="fa fa-eye" aria-hidden="true"></i></span><span *ngIf="showPassword"><i class="fa fa-eye-slash" aria-hidden="true"></i></span></div>
+                                        <div class='error errors err-msg' *ngIf="form1.controls.Password.touched">
+                                            <div *ngIf="form1.controls.Password.hasError('required')">Password is
+                                                required.
+                                            </div>
+                                            <div *ngIf="form1.controls.Password.hasError('minlength')">Password isn't
+                                                long
+                                                enough.</div>
+                                            <div *ngIf="form1.controls.Password.hasError('wrongformat')">Passwords must
+                                                contain at least 1 Uppercase Alphabet, 1 Lowercase Alphabet, 1 Number
+                                                and 1 Special Character and 8 character.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div><label class="registration-form-label">Confirm Password</label></div>
+                                    <div class="form-group">
+                                        <input [type]="showConfirmPassword ? 'text' : 'password'" class="form-control" placeholder="Confirm Password"
+                                            name="Confirmpassword" [(ngModel)]="modeladd.Confirmpassword"
+                                            formControlName="Confirmpassword" required />
+                                            <div class="eye-icon" (click)="onClickConfirmPassword()" ><span *ngIf="!showConfirmPassword"><i class="fa fa-eye" aria-hidden="true"></i></span><span *ngIf="showConfirmPassword"><i class="fa fa-eye-slash" aria-hidden="true"></i></span></div>
+                                        <div class='error errors err-msg'
+                                            *ngIf="form1.controls.Confirmpassword.touched">
+                                            <div *ngIf="form1.hasError('mismatchedPasswords')">Passwords do not match.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row t-p-30 row-btns">
+                                    <!--
+                                    <div class="col-xs-6 col-sm-6 col-md-6">
+                                        <a href="javascript:void(0)" title="PREVIOUS" class="btn btn-primary">PREVIOUS</a>
+                                    </div>
+                                      -->
+                                    <div class="col-xs-6 col-sm-6 col-md-6 text-right">
+                                        <button type="submit" title="Next" [disabled]="!form1.valid"
+                                            class="btn btn-primary">Next</button>
+                                    </div>
+
+                                </div>
+                            </form>
+
+                        </div>
+
+                        <div role="tabpanel" class="" *ngIf="Step3" id="step3">
+                            <div class="text-center">
+                                <div>Thank You.</div>
+                            <div>Your Account is Successfully Created.</div>
+                            <div>Please <a href="javascript:void(0)" routerLink="/login" title="Sign In">Sign In </a>or go to 
+                                <a href="javascript:void(0)" routerLink="/home" title="Home">home</a> page.</div>
+                            </div>
+                            <!--
+                            <h2>Registration For User Profile</h2>
+                            <h3 class="m-b-30">Step-3</h3>
+                            <form>
+                                <div class="row-photos">
+                                    <div class="img-upload">
+                                        <img alt="" title="" />
+                                    </div>
+                                    <div class="btn-upload">
+                                        <input type="file" (change)="uploadImage($event)" class="btn btn-primary"
+                                            value="UPLOAD Photo" placeholder="Upload Image">
+                                    -->
+                                        <!-- <input type="submit" title="UPLOAD Photo" class="btn btn-primary" value="UPLOAD Photo" /> -->
+                                   <!--
+                                    </div>
+                                </div>
+                                <div class="row-photos">
+                                    <div class="img-upload">
+                                    </div>
+                                    <div class="btn-upload">
+                                        <input type="submit" title="UPLOAD Finger Print" class="btn btn-primary"
+                                            value="UPLOAD Finger Print" />
+                                    </div>
+                                </div>
+                                <div class="row row-btns">
+                                -->
+                                    <!--
+                                    <div class="col-xs-6 col-sm-6 col-md-6">
+                                        <a href="javascript:void(0)" title="PREVIOUS" class="btn btn-primary">PREVIOUS</a>
+                                    </div>
+                                    -->
+                                    <!--
+                                    <div class="col-xs-6 col-sm-6 col-md-6 text-center">
+                                        <input type="submit" title="Submit" class="btn btn-primary"
+                                            (click)="SubmitImage()" value="Submit" />
+                                    </div>
+                                </div>
+
+                            </form>
+                        -->
+                        </div>
+                        <div *ngIf="Step4" id="step4">
+                            <div>You are Existance User</div>
+                            <div>Please <a href="javascript:void(0)" routerLink="/login" title="Sign In">Sign In </a>or go to 
+                                <a href="javascript:void(0)" routerLink="/home" title="Home">home</a> page.</div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="form-secondColumn text-center">
+                    <h2>User Profile Management</h2>
+                    <p class="m-b-30">Your Profile Create.Sign In And Manage Your Profile</p>
+                    <p class="no-space"><a href="javascript:void(0)" routerLink="/login" class="btn btn-secondary btn-big"
+                            title="Click Here">Click Here <i class="fa fa-angle-right" aria-hidden="true"></i></a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <p id="back-top">
+        <a title="back to top" href="#top"><i class="fa fa-angle-up" aria-hidden="true"></i></a>
+        <span class="scroll-back-to-top-inner">Back To Top</span>
+    </p>
+</article>
+</div>
+</div>

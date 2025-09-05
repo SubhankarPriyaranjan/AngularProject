@@ -1,0 +1,22 @@
+.paymentDetailsBox{
+  background-color: aliceblue;
+  margin: 0px;
+  padding: 10px;
+  min-height: 500px;
+  h2{
+    font-family: auto;
+  }
+  .success-header{
+      color:#0f0 !important;
+  }
+  .failure-header{
+      color: #f00;
+  }
+  .card{
+      padding: 10px;
+    .label{
+        font-size: 18px;
+        font-weight: bold;
+    }
+  }
+}

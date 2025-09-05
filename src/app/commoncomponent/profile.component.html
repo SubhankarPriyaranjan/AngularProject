@@ -1,0 +1,2382 @@
+<div class="box-content">
+  <div class="tab-content">
+    <div role="tabpanel" class="" id="profilemanagment">
+      <!--
+      <div class="row row-top-action">
+        <div class="col-12 col-sm-12 col-md-12 text-center">
+          <h2>Profile</h2>
+        </div>
+      </div>
+    -->
+    <div *ngIf="ConfigLandWWaiting">
+      <div class="row" style="font-size:20px; color: #721c24;">
+        <div *ngIf="ConfigLandWWaitingmsg" class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+          <p class="alert"><strong>{{ConfigLandWWaitingmsg}}</strong></p>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="!ConfigLandWWaiting">
+      <div class="row no-space">
+        <div class="profileUI">
+          <div class="row" style="font-size:20px; color: #721c24;">
+            <div *ngIf="userMessage" class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+              <p class="alert"><strong>{{userMessage}}</strong></p>
+            </div>
+          </div>
+          <div *ngIf="!userMessage">
+            <div class="row mar-top-5 top-profile-div">
+              <div class="col-12 col-sm-5  profile-content">
+                <div class="profile-left-content">
+
+
+
+                  <div>
+                    <div>
+                      <p><strong>Hello, </strong><br> <strong>{{userDetailsObj.FirstName}} {{userDetailsObj.MiddleName}}
+                          {{userDetailsObj.LastName}} </strong> </p>
+                    </div>
+                    <div>
+                      <p class="no-space">Organisation Id: {{userDetailsObj.OrgId}}</p>
+                      <p class="no-space">Designation: {{userDetailsObj.UserTypeValue}}</p>
+                      <p class="no-space">Email Id: {{userDetailsObj.EmailId|lowercase}}</p>
+                      <p class="no-space">Phone No: {{userDetailsObj.Mobile}}</p>
+                    </div>
+                    <!--
+                <p> <i class="fa fa-map-marker"><strong>
+                      <span>{{c.Address.Address1 |uppercase }}</span>&nbsp;
+                      <span>{{c.Address.Address2 | uppercase}}</span>&nbsp;
+                      <span>{{c.Address.DistrictName | uppercase}}</span>&nbsp;
+                      <span>{{c.Address.CityName | uppercase}}</span>&nbsp;
+                      <span>{{c.Address.StateName | uppercase}}</span>&nbsp;
+                      <span>{{c.Address.Pin}}</span></strong>
+                  </i></p>
+                -->
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-4  row-profile-inner profile-center-content ">
+                <div class="profile-img ">
+                  <div class="status-div"><span class="green-background"></span></div>
+                  <div class="inner-img text-center">
+                    <div>
+
+                      <img class="img-responsive" title="user-profile" alt="userProfile"
+                        [src]="userDetailsObj.UserImageUrl"
+                        onerror="this.onerror=null;this.src='assets/images/User_placeholder.jpg';">
+                    </div>
+
+                    <p class="no-space"><strong>{{userDetailsObj.UserId}}</strong></p>
+                    <div class="img-edit-btnDiv">
+                      <a title="edit-profile-img" class="" data-target="#edit-profile-img" data-toggle="modal"
+                        data-backdrop="static">
+                        <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <span></span>
+                </div>
+              </div>
+
+
+              <div class="col-12 col-sm-3  profile-right-content text-right">
+                <ul class="list-socialMedia">
+                  <!-- <li>
+                    <button class="btn"
+                    (click)="openUpdateOrgModel()">
+                    Update Org</button>
+                  </li>
+                  <li>
+                    <a class="btn-topedit" data-dismiss="modal" (click)="addUserChildComRef.EditUser(userDetailsObj)"
+                      data-target="#edit-top-profile" data-toggle="modal" title="EDIT" data-backdrop="static"> -->
+                      <!-- (click)="editTopProfile(userDetailsObj)"  -->
+                      <!-- <div class="list-socialMedia-icon"> <i class="fa fa-pencil-square-o social-media-icon"
+                          aria-hidden="true"></i> </div>
+                    </a>
+                  </li> -->
+                  <li>
+                    <a title="facebook"
+                      href="https://www.facebook.com/Smaket-Solutions-241273263441661/?modal=admin_todo_tour"
+                      target="_blank">
+                      <div class="list-socialMedia-icon"> <i aria-hidden="true"
+                          class="fa fa-facebook social-media-icon"></i></div>
+                    </a>
+                  </li>
+                  <li>
+                    <a title="twitter" href="https://twitter.com/SmaketSolutions" target="_blank">
+                      <div class="list-socialMedia-icon"> <i aria-hidden="true" class="fa fa-twitter social-media-icon"
+                          style="right: 2px;"></i></div>
+                    </a>
+                  </li>
+                  <!--
+            <li>
+              <a title="google-plus" >
+               <div class="list-socialMedia-icon" > <i aria-hidden="true" class="fa fa-google-plus social-media-icon" style="right:0px;"></i></div>
+              </a>
+            </li>
+          -->
+                  <li>
+                    <a title="instagram" href="https://www.instagram.com/smaketsol/" target="_blank">
+                      <div class="list-socialMedia-icon"><span class="social-media-icon"
+                          style="top:3px; right:8px;">in</span></div>
+                    </a>
+                  </li>
+
+                </ul>
+                <ul class="list-socialMedia">
+                  <li *ngIf="loginUserType === SuperAdminType">
+                    <button class="btn"
+                    (click)="openUpdateOrgModel()">
+                    Update Org</button>
+                  </li>
+                  <li style="padding-top: 5px;">
+                    <button class="btn"
+                    data-dismiss="modal" (click)="addUserChildComRef.EditUser(userDetailsObj)"
+                      data-target="#edit-top-profile" data-toggle="modal" title="EDIT" data-backdrop="static">
+                    Update User Profile</button>
+                  </li>
+                  
+                </ul>
+
+              </div>
+            </div>
+          </div>
+
+
+
+
+          <div class="card" *ngIf="!isLoading">
+            <div class="card-header p-2" (click)="onClickProfileTab($event)">
+              <div class="nav-header">
+              <ul class="nav nav-tabs">
+                <li class="nav-item">
+                  <a class="nav-link active" href="#personal-details" data-toggle="tab">
+                    <i class="las la-user-circle"></i>
+                    <span>My Account</span>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link " href="#myDocument" data-toggle="tab">
+                    <i class="las la-folder"></i>
+                    <span>My Document</span></a></li>
+                <li class="nav-item">
+                  <a class="nav-link " href="#orgDetails" data-toggle="tab">
+                    <i class="las la-sitemap"></i>
+                    <span>Organisation details</span></a></li>
+                <li class="nav-item">
+                  <a class="nav-link " href="#changePassword" data-toggle="tab">
+                    <i class="las la-key"></i>
+                    <span>Change Password</span></a></li>
+                <li class="nav-item">
+                  <a class="nav-link " href="#setting" data-toggle="tab">
+                    <i class="las la-cog"></i>
+                    <span>Setting</span></a></li>
+                <li class="nav-item">
+                  <a class="nav-link " href="#memberCard" data-toggle="tab">
+                    <i class="las la-download"></i>
+                    <span>Download member card</span></a></li>
+              </ul>
+              </div>
+            </div><!-- /.card-header -->
+            <div class="card-body">
+              <div class="tab-content">
+                <div id="personal-details" class="tab-pane active" role="tabpanel" aria-expanded="true">
+                  <div class="row ">
+                    <div class="col-12 col-md-12 col-lg-12 ">
+                      <div class="row " *ngIf="userDetailsObj">
+                        <div class="col-sm-6">
+                          <div class="personal-details detail-card">
+                            <div class="detail-card-header blue-dark-background">Personal details</div>
+                            <div class="detail-card-body">
+                              <div class="">
+
+                                <div class="detail-text-div">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">Name:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space">{{userDetailsObj.FirstName}} {{userDetailsObj.MiddleName}}
+                                      {{userDetailsObj.LastName}}</p>
+                                  </div>
+                                </div>
+                                <div class="detail-text-div">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">Designation:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space">{{userDetailsObj.UserTypeValue}}</p>
+                                  </div>
+                                </div>
+                                <div class="detail-text-div">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">Pan No:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space"></p>
+                                  </div>
+                                </div>
+
+
+                              </div>
+
+                            </div>
+                          </div>
+                          <div class="verification-details detail-card">
+                            <div class="detail-card-header blue-dark-background">Verification</div>
+                            <div class="detail-card-body">
+                              <div class="">
+                                <div class="detail-text-div">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">Email ID:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space">
+                                      <span class="verified-text-color" *ngIf="userDetailsObj.IsEmailVerified">Verified
+                                        <i class="fa fa-check-circle" aria-hidden="true"></i></span>
+                                      <span class="not-verified-text-color" *ngIf="!userDetailsObj.IsEmailVerified">Not
+                                        Verified <i class="las la-times-circle"></i> </span>
+                                      <span class="no-space" *ngIf="!userDetailsObj.IsEmailVerified">
+                                        <button class="not-verified-btn btn" [disabled]="IsVerifyEmailLoading"
+                                          (click)="VerifyUserEmailId()">Verify Now</button></span>
+                                    </p>
+                                  </div>
+                                </div>
+                                <div class="detail-text-div">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">Phone No:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space"><span class="verified-text-color"
+                                        *ngIf="userDetailsObj.IsMobileVerified">Verified <i class="fa fa-check-circle"
+                                          aria-hidden="true"></i></span>
+                                      <span class="not-verified-text-color" *ngIf="!userDetailsObj.IsMobileVerified">Not
+                                        Verified <i class="las la-times-circle"></i> </span> <span
+                                        class="no-space"><button class="not-verified-btn">Verify Now</button></span>
+                                    </p>
+                                  </div>
+                                </div>
+                                <div class="detail-text-div">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">Pan No:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space"><span class="not-verified-text-color"
+                                        *ngIf="!IsGovtIdVerified">Pending </span>
+                                      <span class="verified-text-color" *ngIf="IsGovtIdVerified">Approved <i
+                                          class="fa fa-check-circle" aria-hidden="true"></i></span>
+                                    </p>
+                                  </div>
+                                </div>
+                                <div class="detail-text-div">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">Aadhar No:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space"><span class="not-verified-text-color "
+                                        *ngIf="!IsGovtIdVerified">Pending </span>
+                                      <span class="verified-text-color" *ngIf="IsGovtIdVerified">Approved <i
+                                          class="fa fa-check-circle" aria-hidden="true"></i></span>
+                                    </p>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-sm-6 ">
+                          <div class="contact-details detail-card">
+                            <div class="detail-card-header blue-dark-background">Contact details</div>
+                            <div class="detail-card-body">
+                              <div class="">
+                                <div class="detail-text-div">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">Email ID:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space">{{userDetailsObj.EmailId}}</p>
+                                  </div>
+                                </div>
+                                <div class="detail-text-div">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">Phone No:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space">+91 <span>{{userDetailsObj.Mobile}}</span></p>
+                                  </div>
+                                </div>
+                                <div class="detail-text-div">
+                                  <div class="address-div">
+                                    <p class="no-space"><strong>Address:</strong></p>
+                                    <p class="no-space">{{userDetailsObj.Address.Address1}}
+                                      <span *ngIf="userDetailsObj.Address.Address2">
+                                        ,{{userDetailsObj.Address.Address2}}</span>
+                                    </p>
+
+                                    <p class="no-space">
+                                      <span *ngIf="userDetailsObj.Address.CityName"> {{userDetailsObj.Address.CityName}} ,</span>
+                                      <span *ngIf="userDetailsObj.Address.StateName"> {{userDetailsObj.Address.StateName}}</span>
+                                      <span *ngIf="userDetailsObj.Address.Pin"> -{{userDetailsObj.Address.Pin}}</span>
+                                      <span *ngIf="userDetailsObj.Address.CountryName"> ,{{userDetailsObj.Address.CountryName}}</span>
+                                    </p>
+                                  </div>
+                                </div>
+
+
+
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+                      <div class="text-center future-impDiv" *ngIf="!userDetailsObj">
+                        <p class="alert"><strong>{{userMessage}}</strong></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div id="myDocument" class="tab-pane" role="tabpanel" aria-expanded="false">
+                  <div class="row ">
+                    <div class="col-12 col-md-12 col-lg-12">
+                      <div class="row" *ngIf="!IsGetDocLoading">
+                        <div class="col-sm-6 ">
+                          <div class="approve-document detail-card">
+                            <div class="detail-card-header blue-dark-background">Approved Document</div>
+                            <div class="detail-card-body">
+
+                              <div class="" *ngIf="(approveDocuments.length > 0)">
+                                <div class="row " *ngFor="let approveDoc of approveDocuments; let i=index">
+                                  <div class="col-sm-4  text-left">
+                                    <p class="no-space">{{approveDoc.GovtType}}:</p>
+                                  </div>
+                                  <div class="col-sm-8 text-right">
+                                    <div class="no-space text-right">
+                                      <div class="document-icon">
+                                        <i class="las la-file-image"></i>
+                                      </div>
+                                      <div class="document-text">{{approveDoc.GovtType}}.pdf</div>
+                                      <div class="download-icon download-icon-color pointer"><i
+                                          class="las la-download"></i></div>
+                                    </div>
+                                  </div>
+                                </div>
+
+                              </div>
+
+                              <div class="text-center text-danger t-bold f-20" *ngIf="(approveDocuments.length === 0)">No Approved
+                                Document</div>
+
+
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-sm-6 ">
+                          <div class="pending-document detail-card">
+                            <div class="detail-card-header blue-dark-background">Pending Document</div>
+                            <div class="detail-card-body">
+
+                              <div class="" *ngIf="(pendingDocuments.length > 0)">
+                                <div class="row" *ngFor="let pendingDoc of pendingDocuments; let j=index;">
+                                  <div class="col-sm-4 ">
+                                    <p class="no-space">{{pendingDoc.GovtType}}:</p>
+                                  </div>
+                                  <div class="col-sm-8  text-right">
+                                    <div class="no-space text-right">
+                                      <div class="document-icon"><i class="las la-file-image"></i> </div>
+                                      <div class="document-text">{{pendingDoc.GovtType}}.pdf</div>
+                                      <div class="download-icon download-icon-color pointer"><i
+                                          class="las la-download"></i></div>
+                                      <div class="not-verified-icon not-verified-text-color"><i
+                                          class="las la-times-circle"></i></div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <!--
+                          <div class="detail-text-div">
+                            <div class="detail-text-left"> <p class="no-space">Driving Licence:</p></div>
+                            <div class="detail-text-right"> <div class="no-space text-right"> 
+                              <div class="document-icon"><i class="las la-file-image"></i> </div>
+                              <div class="document-text">Driving.jpg</div>
+                              <div class="download-icon download-icon-color"><i class="las la-download"></i></div>
+                            <div class="not-verified-icon not-verified-text-color"><i class="las la-times-circle"></i></div> 
+                          </div></div>
+                          </div>
+                          <div class="detail-text-div">
+                            <div class="detail-text-left"> <p class="no-space">Pan Card:</p></div>
+                            <div class="detail-text-right"> <div class="no-space text-right">
+                              <div class="document-icon"><i class="las la-file-image"></i> </div>
+                              <div class="document-text">Pan.jpg</div>
+                               <div class="download-icon download-icon-color"><i class="las la-download"></i></div>
+                            <div class="not-verified-icon not-verified-text-color"><i class="las la-times-circle"></i></div> 
+                          </div></div>
+                          </div>
+                        -->
+
+                              </div>
+
+
+                              <div class="text-center text-danger t-bold f-20" *ngIf="(pendingDocuments.length === 0)">No Pending
+                                Document</div> <!-- TODO:API required to get pending document -->
+
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+                      <!--      <div class="text-center future-impDiv" *ngIf="(docAvailableMsg || IsGetDocLoading)"> <p class="alert"><strong>{{docAvailableMsg}}</strong></p></div>
+            -->
+                      <div class="upload-document-btnDiv text-center"><button type="button" class="btn btn-info btn-lg"
+                          data-toggle="modal" data-target="#uploadDocumentModal" data-backdrop="static"
+                          (click)="openUploadDocModal()">Upload Document</button></div>
+                    </div>
+                  </div>
+                </div>
+                <div id="orgDetails" class="tab-pane" role="tabpanel" aria-expanded="false">
+                  <div class="row">
+                    <div class="col-12 col-md-12 col-lg-12">
+                      <div class="row " *ngIf="orgDetailsObj">
+                        <div class="col-sm-6" style="padding-right: 5px !important;">
+                          <div class="org-details detail-card">
+                            <div class="orglogoDiv">
+                              <div class="org-cover-pic">
+                                <!-- [src]="orgDetailsObj.LogoImageUrl"  onerror="this.onerror=null;this.src='assets/images/assets/images/banner-2.jpg';"
+                                src="assets/images/banner-2.jpg"
+                                [src]="orgDetailsObj.ProfileImageUrl"
+                                  onerror="this.onerror=null;this.src='assets/images/user.png';"
+                                -->
+                                <img [src]="orgDetailsObj.LogoImagePath"  onerror="this.onerror=null;this.src='assets/images/Imageplacholder.png';" class="img-fluid" alt="org logo Pic"
+                                  title="Org LOGO">
+                              </div>
+                              <div class="">
+                                <img class="img-responsive" title="user-profile" alt="userProfile"
+                                [src]="orgDetailsObj.LogoImageUrl" style="
+                                position: absolute;
+                                bottom: -70px;
+                                width: 150px;
+                                height: 150px;
+                                border-radius: 50%;
+                                padding: 30px;
+                                left: 40%;
+                            "
+                                onerror="this.onerror=null;this.src='assets/images/User_placeholder.jpg';">
+                              </div>
+                              <div class="img-edit-btnDiv" style="
+                              position: absolute;
+                              bottom: 20%;
+                              right: 40%;
+                              font-size: 17px;
+                              color: #fff;
+                              height: 27px;
+                              width: 30px;
+                              padding: 3px 0 0 7px;
+                              background-color: #1d2345;
+                              border-radius: 50%;
+                          " *ngIf="loginUserType === SuperAdminType">
+                                <a title="edit-profile-img" class="" data-target="#edit-profile-logo-img" data-toggle="modal"
+                                  data-backdrop="static">
+                                  <i class="fa fa-pencil-square-o" aria-hidden="true" style="
+                                  color: white;
+                              "></i>
+                                </a>
+                              </div>
+                            </div>
+                            <div class="detail-card-body">
+                              <div class="">
+
+                                <div class="detail-text-div">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">Organisation Name:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space">{{orgDetailsObj.Name}}</p>
+                                  </div>
+                                </div>
+                                <div class="detail-text-div">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">Org Short Name:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space">{{orgDetailsObj.ShortName}}</p>
+                                  </div>
+                                </div>
+                                <div class="detail-text-div">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">GST No:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space">{{orgDetailsObj.GSTNo}}</p>
+                                  </div>
+                                </div>
+                                <div class="detail-text-div">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">GST Type:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space">{{orgDetailsObj.GSTType}}</p>
+                                  </div>
+                                </div>
+                                <div class="detail-text-div">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">Pan/Tan No:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space">{{orgDetailsObj.PanOrTan}}</p>
+                                  </div>
+                                </div>
+                                <!--
+                      <div class="detail-text-div">
+                        <div class="detail-text-left"> <p class="no-space">TAN No:</p></div>
+                        <div class="detail-text-right"> <p class="no-space">{{orgDetailsObj.PanOrTan}}</p></div>
+                     </div> 
+                    -->
+                                <div class="detail-text-div">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">Industry Type:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space"><span
+                                        *ngFor="let ind of orgDetailsObj.lstIndustryDetails; let index=index"><span
+                                          *ngIf="ind.Name != 'Other'">{{index + 1}}. {{ind.Name}} </span>
+                                        <span *ngIf="ind.Name === 'Other' && ind.Description">{{index + 1}}.
+                                          {{ind.Description}} </span>
+                                      </span>
+                                      <span
+                                        *ngIf="orgDetailsObj.OtherIndustryName">{{orgDetailsObj.OtherIndustryName}}</span>
+                                    </p>
+                                  </div>
+                                </div>
+                              </div>
+
+                            </div>
+
+                          </div>
+                          <div class="row">
+                          <div class="pull-left p-10" *ngIf="loginUserType === SuperAdminType"><button class="btn"
+                              data-dismiss="modal" data-target="#model-uplaod-signature" data-toggle="modal" title="ADD"
+                              data-backdrop="static">
+                              Upload Signature</button></div>
+
+                          <div class="pull-right p-10" *ngIf="loginUserType === SuperAdminType"><button class="btn"
+                              data-dismiss="modal" data-target="#model-add-bank" data-toggle="modal" title="ADD"
+                              data-backdrop="static">
+                              Add Bank</button></div>
+                              <div class="pull-right p-10" *ngIf="loginUserType === SuperAdminType"><button class="btn"
+                                data-dismiss="modal" data-target="#model-add-upi" data-toggle="modal" title="ADD"
+                                data-backdrop="static">
+                                Add UPI</button></div>
+                          <div class="pull-right p-10" *ngIf="loginUserType === SuperAdminType"><button class="btn"
+                              data-dismiss="modal" data-target="#model-add-returnPolicy" data-toggle="modal" title="ADD"
+                              data-backdrop="static">
+                              Add T & C</button></div>
+                              </div>
+                            
+                           
+
+                               <div class=""
+                               *ngIf="orgDetailsObj && orgDetailsObj.lstUPIdetails && orgDetailsObj.lstUPIdetails.length">                  
+                                <div class="" *ngFor="let upi of orgDetailsObj.lstUPIdetails; let i=index">
+                                 <div class="detail-card">
+                                   <div class="detail-card-body">
+                                     <div class="detail-card-header blue-dark-background" style="margin-bottom: 10px;">
+                                       <div class="row">
+                                         <div class="col-sm-7">
+                                           <div class="">UPI-ID: {{upi.filerUpiId}}</div>
+     
+                                         </div>
+                                         <div class="col-sm-5">
+                                           <div class="pull-right" *ngIf="loginUserType === SuperAdminType">
+                                             <div class="d-inline-block p-left-right-10"> <a data-dismiss="modal"
+                                                 data-target="#model-add-upi" data-toggle="modal" title="Update"
+                                                 data-backdrop="static" (click)="openEditUpiDetails(upi)"><i
+                                                   class="fa fa-pencil-square-o" aria-hidden="true"></i></a></div>
+                                             <div class="d-inline-block p-left-right-10">
+                                               <div class="toggleSwitch">
+                                                 <label class="switch">
+                                                   <input type="checkbox" (change)="setAsDefaultUpi(upi)"
+                                                     [disabled]="(IsSetAsDefaultLoadingUpi || upi.IsActive)"
+                                                     [(ngModel)]="upi.IsDefault">
+                                                   <span class="slider round"></span>
+                                                 </label>
+                                               </div>
+                                             </div>
+     
+                                           </div>
+                                         </div>
+                                       </div>
+                                     </div>
+                                     <div class="">
+
+                                      <div class="detail-text-div row">
+                                        <div class="col-sm-7 ">
+                                          <p class="no-space">UPI-ID: {{upi.filerUpiId}}</p>
+                                          <p class="no-space">Created On: {{upi.CreatedOn}}</p>
+                                        </div>
+                                        <div class="col-sm-5 no-space">
+                                          <p class="no-space"> <qrcode [qrdata]="upi.upiIdUrl" [size]="100" [level]="'M'"
+                                            [colordark]="'#111'" [colorlight]="'#ffe'">
+                                          </qrcode></p>
+                                        </div>
+                                        <!-- <div class="col-sm-12 " >
+                                          
+                                        </div> -->
+                                      </div>
+                                      <!-- <div class="detail-text-div row">
+                                        <div class="col-sm-12 " >
+                                          <p class="no-space"> <qrcode [qrdata]="upi.UPI_id" [size]="100" [level]="'M'"
+                                            [colordark]="'#111'" [colorlight]="'#ffe'">
+                                          </qrcode></p>
+                                        </div>
+                                      </div> -->
+
+                                     </div>
+                                   </div>
+                                 </div>
+                               </div>
+                             </div>
+                             <div class=""
+                               *ngIf="!(orgDetailsObj && orgDetailsObj.lstUPIdetails && orgDetailsObj.lstUPIdetails.length)">
+                               
+                               <div class="text-center ">
+                                 <p class="alert"><strong>No UPI Details</strong></p>
+                               </div>
+                             </div>
+
+                             <div class="text-left p-10" *ngIf="ReturnPolicyData">
+                              
+                              <div class=""><span class="t-bold">Terms & Conditions:</span> {{ReturnPolicyData.ReturnPolicy}}</div>
+                              <div class="" *ngIf="ReturnPolicyData.CustomMessage"><span class="t-bold">Custom Message:</span> {{ReturnPolicyData.CustomMessage}}</div>
+                             </div>
+
+                          <div class="text-left p-10" *ngIf="orgDetailsObj.SignatureImage">
+                            <div class="signatureImage">
+                              <img [src]="orgDetailsObj.SignatureImageUrl" class="img-responsive signImage">
+                            </div>
+                            <div class="t-bold f-20">
+                              {{orgDetailsObj.Name | uppercase}}
+                            </div>
+                          </div>
+
+                        </div>
+                        <div class="col-sm-6 " style="padding-left: 5px !important;">
+                          <div class="contact-details detail-card">
+                            <div class="detail-card-header blue-dark-background">Contact details</div>
+                            <div class="detail-card-body">
+                              <div class="">
+                                <div class="detail-text-div">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">Email ID:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space">{{orgDetailsObj.EmailId}}</p>
+                                  </div>
+                                </div>
+                                <div class="detail-text-div">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">Phone No:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space">+91 <span>{{orgDetailsObj.Phone}}</span></p>
+                                  </div>
+                                </div>
+                                <div class="detail-text-div">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">Contact Person Name:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space">{{orgDetailsObj.ContactPerson}}</p>
+                                  </div>
+                                </div>
+
+
+
+                              </div>
+                            </div>
+                          </div>
+                          <div class="address-details detail-card">
+                            <div class="detail-card-header blue-dark-background">Address details</div>
+                            <div class="detail-card-body">
+                              <div class="">
+                                <div class="detail-text-div" *ngIf="orgDetailsObj.Address.Address1">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">Address1:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space">{{orgDetailsObj.Address.Address1}}</p>
+                                  </div>
+                                </div>
+                                <div class="detail-text-div" *ngIf="orgDetailsObj.Address.Address2">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">Address2:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space">{{orgDetailsObj.Address.Address2}}
+                                  </div>
+                                </div>
+                                <div class="detail-text-div" *ngIf="orgDetailsObj.Address.CityName">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">City:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space">{{orgDetailsObj.Address.CityName}}</p>
+                                  </div>
+                                </div>
+                                <div class="detail-text-div" *ngIf="orgDetailsObj.Address.DistrictName">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">District:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space">{{orgDetailsObj.Address.DistrictName}}</p>
+                                  </div>
+                                </div>
+                                <div class="detail-text-div" *ngIf="orgDetailsObj.Address.StateName">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">State:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space">{{orgDetailsObj.Address.StateName}}</p>
+                                  </div>
+                                </div>
+                                <div class="detail-text-div" *ngIf="orgDetailsObj.Address.CountryName">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">Country:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space">{{orgDetailsObj.Address.CountryName}}</p>
+                                  </div>
+                                </div>
+                                <div class="detail-text-div" *ngIf="orgDetailsObj.Address.Pin">
+                                  <div class="detail-text-left">
+                                    <p class="no-space">Zip:</p>
+                                  </div>
+                                  <div class="detail-text-right">
+                                    <p class="no-space">{{orgDetailsObj.Address.Pin}}</p>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!--
+                          <div class="text-center"> <h3 *ngIf="IsDefault">Default Bank</h3>
+                            <h3 *ngIf="!IsDefault">Regular Bank</h3></div>
+                          -->
+                          <div class=" "
+                            *ngIf="orgDetailsObj && orgDetailsObj.lstBankDetails && orgDetailsObj.lstBankDetails.length">
+                            <!--
+                          <div class="toggleSwitch">
+                            <label class="switch">
+                              <input type="checkbox" [(ngModel)]="IsDefault">
+                              <span class="slider round"></span>
+                            </label>
+                            </div>
+                          -->
+                            <div class="" *ngFor="let bank of orgDetailsObj.lstBankDetails; let i=index">
+
+                              <div class="detail-card">
+                                <!--- *ngIf="bank.IsActive === IsDefault"  -->
+                                <div class="detail-card-body">
+                                  <div class="detail-card-header blue-dark-background" style="margin-bottom: 10px;">
+                                    <div class="row">
+                                      <div class="col-sm-7">
+                                        <div class=""> {{bank.Bank_Name | uppercase}} ({{bank.Account_Number}})</div>
+
+                                      </div>
+                                      <div class="col-sm-5">
+                                        <div class="pull-right" *ngIf="loginUserType === SuperAdminType">
+                                          <div class="d-inline-block p-left-right-10"> <a data-dismiss="modal"
+                                              data-target="#model-add-bank" data-toggle="modal" title="Update"
+                                              data-backdrop="static" (click)="openEditBankDetails(bank)"><i
+                                                class="fa fa-pencil-square-o" aria-hidden="true"></i></a></div>
+                                          <div class="d-inline-block p-left-right-10">
+                                            <div class="toggleSwitch">
+                                              <label class="switch">
+                                                <input type="checkbox" (change)="setAsDefaultBank(bank)"
+                                                  [disabled]="(IsSetAsDefaultLoading || bank.IsActive)"
+                                                  [(ngModel)]="bank.IsDefault">
+                                                <span class="slider round"></span>
+                                              </label>
+                                            </div>
+                                          </div>
+
+
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div class="">
+
+                                    <div class="detail-text-div row">
+                                      <div class="col-sm-7 ">
+                                        <p class="no-space">Bank Name : {{bank.Bank_Name}}</p>
+                                      </div>
+                                      <div class="col-sm-5 no-space">
+                                        <p class="no-space">Account Number : {{bank.Account_Number}}</p>
+                                      </div>
+                                    </div>
+                                    <div class="detail-text-div row">
+                                      <div class="col-sm-7 ">
+                                        <p class="no-space">Account Holder : {{bank.Account_HolderName}}</p>
+                                      </div>
+                                      <div class="col-sm-5 no-space">
+                                        <p class="no-space">IFSC Code : {{bank.IFSC_Code}}</p>
+                                      </div>
+                                    </div>
+
+
+
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class=""
+                            *ngIf="!(orgDetailsObj && orgDetailsObj.lstBankDetails && orgDetailsObj.lstBankDetails.length)">
+                            <div class="text-center ">
+                              <p class="alert"><strong>No Bank Details</strong></p>
+                            </div>
+                          </div>
+ 
+                        </div>
+
+                      </div>
+                      <div class="text-center future-impDiv" *ngIf="!orgDetailsObj">
+                        <p class="alert"><strong>{{orgMessage}}</strong></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="changePassword" class="tab-pane" role="tabpanel" aria-expanded="false">
+                  <div class="row justify-content-center">
+                    <div class="col-12  col-lg-10 col-xl-8 mx-auto">
+                      <div class="form-box detail-card">
+                        <form [formGroup]="changPasswordForm" novalidate>
+                          <div class="formRow">
+                            <div class="formInputDiv ">
+                              <div class="form-group">
+                                <input type="text" placeholder="Current Password" class="form-control"
+                                  name="CurrentPassword" [(ngModel)]="changePasswordModel.CurrentPassword"
+                                  formControlName="CurrentPassword" required>
+                              </div>
+                            </div>
+                            <div class="InputErrorDiv ">
+                              <div class='error errors err-msg'
+                                *ngIf="changPasswordForm.controls.CurrentPassword.touched">
+                                <div *ngIf="changPasswordForm.controls.CurrentPassword.hasError('required')">Current
+                                  Password is
+                                  required.
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="formRow">
+                            <div class="formInputDiv">
+                              <div class="form-group">
+                                <input [type]="showNewPassword ? 'text' : 'password'" placeholder="New Password"
+                                  class="form-control" name="NewPassword" [(ngModel)]="changePasswordModel.NewPassword"
+                                  formControlName="NewPassword" minlength="8" required>
+                                <div class="eye-icon" (click)="onClickPassword('new')">
+                                  <span *ngIf="!showNewPassword"><i class="fa fa-eye" aria-hidden="true"></i></span>
+                                  <span *ngIf="showNewPassword"><i class="fa fa-eye-slash"
+                                      aria-hidden="true"></i></span>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="InputErrorDiv">
+                              <div class='error errors err-msg' *ngIf="changPasswordForm.controls.NewPassword.touched">
+                                <div *ngIf="changPasswordForm.controls.NewPassword.hasError('required')">New Password is
+                                  required.
+                                </div>
+                                <!--   <div *ngIf="changPasswordForm.controls.NewPassword.hasError('minlength')">Password isn't
+                          long
+                          enough. Minlength=8</div> -->
+                                <div *ngIf="changPasswordForm.controls.NewPassword.hasError('wrongformat')">Passwords
+                                  must
+                                  contain at least 8 character , 1 Uppercase Alphabet, 1 Lowercase Alphabet, 1 Number
+                                  and 1 Special Character.</div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="formRow">
+                            <div class="formInputDiv">
+                              <div class="form-group">
+                                <input [type]="showPassword ? 'text' : 'password'" placeholder="Confirm Password"
+                                  class="form-control" name="Confirmpassword" [(ngModel)]="confirmPassword"
+                                  formControlName="Confirmpassword" required>
+                                <div class="eye-icon" (click)="onClickPassword('confirm')">
+                                  <span *ngIf="!showPassword"><i class="fa fa-eye" aria-hidden="true"></i></span>
+                                  <span *ngIf="showPassword"><i class="fa fa-eye-slash" aria-hidden="true"></i></span>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="InputErrorDiv">
+                              <div class='error errors err-msg'
+                                *ngIf="changPasswordForm.controls.Confirmpassword.touched">
+                                <span *ngIf="changPasswordForm.controls.Confirmpassword.hasError('required')">Confirm
+                                  Password is
+                                  required.
+                                </span>
+                                <span *ngIf="changPasswordForm.hasError('mismatchedPasswords')"> New and Confirm
+                                  Passwords do not match.
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="t-p-20 ">
+                            <button class="btn btn-primary" type="button" [disabled]="!changPasswordForm.valid"
+                              (click)="onSubmitChangePassword()"> <i aria-hidden="true" class="fa fa-refresh"></i>
+                              UPDATE PASSWORD
+
+                            </button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!--
+                <div id="setting" class="tab-pane" role="tabpanel" aria-expanded="false">
+                  <div class="row">
+                    <div class="col-12 col-md-12 col-lg-12">
+                      <div class="text-center future-impDiv">New Feature coming soon!!</div>
+                    </div>
+                  </div>
+                </div>
+              -->
+                <div id="memberCard" class="tab-pane" role="tabpanel" aria-expanded="false">
+                  <div class="row">
+                    <div class="col-12 col-md-12 col-lg-12">
+                      <div *ngIf="(userDetailsObj && orgDetailsObj)">
+                        <div class="row ">
+                          <div class="col-12 col-sm-12 col-md-12 col-lg-6">
+                            <div class="memberCard-left">
+
+                              <div class="detail-card member-card">
+                                <div class="member-card-front-header">
+                                  <div class="member-header-left">
+                                    <div class="member-picDiv">
+                                      <!--<div class="member-pic-text">SM</div> -->
+                                      <img [src]="orgDetailsObj.LogoImageUrl"
+                                        onerror="this.onerror=null;this.src='assets/images/orglogo.jpg';"
+                                        alt="org logo">
+                                    </div>
+                                  </div>
+                                  <div class="member-header-right">
+                                    <p class="no-space"><strong>{{orgDetailsObj.Name}}</strong></p>
+                                    <p class="no-space">
+                                      <span *ngIf="orgDetailsObj.Address.Address1">{{orgDetailsObj.Address.Address1}},</span>
+                                      <span *ngIf="orgDetailsObj.Address.Address2">{{orgDetailsObj.Address.Address2}},</span>
+                                    </p>
+                                    <p class="no-space">
+                                      <span *ngIf="orgDetailsObj.Address.CityName">{{orgDetailsObj.Address.CityName}},</span>
+                                      <span *ngIf="orgDetailsObj.Address.StateName">{{orgDetailsObj.Address.StateName}},</span>
+                                      <span *ngIf="orgDetailsObj.Address.CountryName">{{orgDetailsObj.Address.CountryName}}</span>
+                                      <span *ngIf="orgDetailsObj.Address.Pin">-{{orgDetailsObj.Address.Pin}}</span>            
+                                      </p>
+                                  </div>
+                                </div>
+                                <div class="member-card-front-body">
+                                  <div class="">
+                                    <div class="member-card-body-left">
+                                      <p class="no-space">{{userDetailsObj.FirstName}} {{userDetailsObj.MiddleName}}
+                                        {{userDetailsObj.LastName}}</p>
+                                      <p class="no-space">{{userDetailsObj.UserTypeValue}}</p>
+                                      <p class="no-space"><i class="las la-envelope"></i> {{userDetailsObj.EmailId}}</p>
+                                      <p class="no-space"><i class="las la-phone-square"></i> +91
+                                        {{userDetailsObj.Mobile}}</p>
+                                    </div>
+                                    <div class="member-card-body-right">
+                                      <div class="member-qrImgDiv">
+                                        <qrcode [qrdata]="123456" [size]="150" [level]="'M'" [colordark]="'#111'"
+                                          [colorlight]="'#ffe'"></qrcode>
+                                      </div>
+                                      <div class="member-id">{{userDetailsObj.UserId}}</div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="text-left bottom-text-left">Front-View</div>
+                            </div>
+                          </div>
+                          <div class="col-12 col-sm-12 col-md-12 col-lg-6">
+                            <div class="mememerCard-right">
+                              <div class="detail-card member-card">
+                                <div class="">
+                                  <div class="member-card-back-body">
+                                    <div class="member-card-body-left">
+                                      <div class="member-picDiv"><img src="assets/images/smaketLogo.png" alt="org logo">
+                                      </div>
+                                    </div>
+                                    <div class="member-card-body-right">
+                                      <p class="no-space"><strong>SMAKET SOLUTIONS PVT LTD </strong></p>
+                                      <p class="no-space"><i class="las la-envelope"></i> info@smaketsolutions.com</p>
+                                      <p class="no-space"><i class="las la-phone-square"></i> +91 9878945698</p>
+                                      <p class="no-space">Parijat Enclave, Plot number-520/1812, Samantarapur, Old Town</p>
+                                      <p class="no-space">BBSR,Odisha-751002, India</p>
+                                    </div>
+
+                                  </div>
+                                  <div class="member-card-back-footer ">
+                                    <div class="no-space text-center"> If this card is lost/found, </div>
+                                    <div class="no-space text-center"> Kindly inform/Return to the above address</div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div class="text-left bottom-text-right">Back-View</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="download-btn text-center"><button>DOWNLOAD NOW</button></div>
+                      </div>
+                      <div class="text-center future-impDiv" *ngIf="!(userDetailsObj && orgDetailsObj)">
+                        <p class="alert"><span *ngIf="!(orgMessage || userMessage)"><strong>Org or User Data not
+                              Available, Please try after some time.</strong></span>
+                          <span *ngIf="(orgMessage || userMessage)"><strong> Loading...</strong> </span>
+                        </p>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+
+           
+                   <!-- /.tab-pane -->
+                <div class=" tab-pane" id="setting">
+                  <!-- Post -->
+                  <div class="row justify-content-center">
+                    <div class="col-12  col-lg-10 col-xl-8 mx-auto">
+            <div class="list-group mb-5 shadow" *ngIf="loginUserType <= AdminType">
+                <div class="list-group-item">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <strong class="mb-2">Strict Mode</strong>
+                            <span class="badge badge-pill badge-danger" *ngIf="!IsStrictMode">Disabled</span>
+                            <span class="badge badge-pill badge-success" *ngIf="IsStrictMode">Enabled</span>
+                            <p class="text-muted mb-0" >
+                              <span *ngIf= "loginUserType != SuperAdminType">Only </span> <span>Super Admin can switch </span>
+                               <span *ngIf="!IsStrictMode ">Inventory from flexible  to strict Mode.</span>
+                              <span *ngIf="IsStrictMode ">Inventory from strict to flexible Mode.</span></p>
+                            
+                            
+                        </div>
+                        <div class="col-auto">
+                          <!-- Default switch -->
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox"  class="custom-control-input" id="strictModeCheckbox"
+                                 [(ngModel)]="IsStrictMode" (change)="onChangeStrictMode()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType)">
+                                <label class="custom-control-label" for="strictModeCheckbox" ></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                  
+                   <!-- billing b2b or b2c  setting  -->
+                 <div class="list-group-item">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <strong class="mb-2">Default Billing Mode</strong>
+                           
+                            <p class="text-muted mb-0" >
+                              <span *ngIf= "loginUserType != SuperAdminType">Only </span> <span>Super Admin can switch Billing Mode </span>
+                            </p>
+                        </div>
+                        <div class="col-auto">    
+                            <div class="custom-control custom-switch">
+                              <select class="" id="BillingModeId" (change)="onChangeB2BB2C()" [(ngModel)]="IsB2BB2CMode"  [disabled]="loginUserType != SuperAdminType">
+                                  <option  [value]="false" [selected]="IsB2BB2CMode == false"><span >B2C</span></option>
+                                  <option  [value]="true"  [selected]="IsB2BB2CMode == true"><span >B2B</span></option>
+                              </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 <!-- -------------------------------------------------- -->
+                 <div class="list-group-item">
+                  <div class="row align-items-center">
+                      <div class="col">
+                          <strong class="mb-2">Currency </strong>
+                         
+                          <p class="text-muted mb-0" >
+                            <span *ngIf= "loginUserType != SuperAdminType">Only </span> <span>Super Admin can chage Currency </span>                                       
+                      </div>
+                      <div class="col-auto">    
+                          <div class="custom-control custom-switch">
+                         
+                            <select  class="" id="Currency" (change)="onChangeCurrency()" [(ngModel)]="CurrencyMode"  [disabled]="loginUserType != SuperAdminType">
+                            
+                              <option *ngFor="let item of Currencydata"  [ngValue]="item"  ><span >{{item}}</span></option>
+                                <!-- <option  [value]="USD"  [selected]="CurrencyMode == 'USD'"><span >USD</span></option>
+                                <option  [value]="SGD"  [selected]="CurrencyMode == 'SGD'"><span >SGD</span></option> -->
+
+                            </select>
+                         
+                          </div>
+                      </div>
+                  </div>
+              </div>
+
+                   <!-- billing add product to cart separate setting  -->
+                 <div class="list-group-item">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <strong class="mb-2">Separate Product Entries: </strong>
+                           
+                            <p class="" >
+                              Products added to the  bills will appear separately listed.
+                            </p>
+                            <p class="text-muted mb-0" >
+                              <span *ngIf= "loginUserType != SuperAdminType">Only </span> <span>Super Admin can switch Separate Product Entries Mode </span>
+                            </p>
+                        </div>
+                        <div class="col-auto">    
+                          <div class="custom-control custom-switch">
+                            <input type="checkbox"  class="custom-control-input" id="AddProductSeparate"
+                             [(ngModel)]="IsAddProductSeparate" (change)="onChangeIsAddProductSeparate()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType)">
+                            <label class="custom-control-label" for="AddProductSeparate" ></label>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                   <!-- org logo show  -->
+                 <div class="list-group-item">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <strong class="mb-2">Show Organisation Logo </strong>
+                          
+                            <p class="text-muted mb-0" >
+                              <span *ngIf= "loginUserType != SuperAdminType">Only </span> <span>Super Admin can switch Separate Product Entries Mode </span>
+                            </p>
+                        </div>
+                        <div class="col-auto">    
+                          <div class="custom-control custom-switch">
+                            <input type="checkbox"  class="custom-control-input" id="showOrgLogo"
+                             [(ngModel)]="IsShowOrgLogo" (change)="onChangeIsShowOrgLogo()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType)">
+                            <label class="custom-control-label" for="showOrgLogo" ></label>
+                          </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =====from now changes for pdf/UI configure======= -->
+                <div class="list-group-item">
+                  <div class="row align-items-center">
+                      <div class="col">
+                          <strong class="mb-2">  UI/PDF Configuration</strong>
+                          <p class="text-muted mb-0" >
+                            <span *ngIf= "loginUserType != SuperAdminType">Only </span> <span>Super Admin can Config </span>  
+                          </p>
+                      </div>
+                      <div class="col-auto">
+                        <div *ngIf="!IsShowUIPdfConfigureSheet">
+                          <button type="button" class="btn btn-primary" (click)="showUIPdfConfigureSheet()">Show Configuration</button>
+                        </div>
+                        <div *ngIf="IsShowUIPdfConfigureSheet">
+                          <button type="button" class="btn btn-primary" (click)="showUIPdfConfigureSheet()">Hide Configuration</button>
+                        </div>
+                      </div>
+                    </div>
+                </div>
+                <div class="list-group-item " *ngIf="IsShowUIPdfConfigureSheet" >
+                 <div class="list-group-item" *ngIf="!IsIndTypeJewellery">
+                  <div  class="text-center">
+                  <strong class="mb-2">  UI and PDF common  Configuration</strong>
+                </div>
+
+                <!-- Settings for length width  -->
+                <div class="list-group-item" *ngIf="IsShowUIPdfConfigureSheet" >
+                  <div class="row align-items-center">
+                    <div class="col">
+                        <strong class="mb-2">Length and Width </strong>
+                        
+                        <span class="badge badge-pill badge-danger" *ngIf="!IsLenthWidthColShow">Disabled</span>
+                        <span class="badge badge-pill badge-success" *ngIf="IsLenthWidthColShow">Enabled</span>
+                        <!-- <p class="text-muted mb-0" >
+                          <span *ngIf= "loginUserType != SuperAdminType">Only </span> <span>Super Admin can switch  </span>
+                        </p> -->
+                    </div>
+                    <div class="col-auto">
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox"  class="custom-control-input" id="IsLenthWidthColShowsCheckbox"
+                              [(ngModel)]="IsLenthWidthColShow" (change)="onChangeLenthWidthColShow()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType)">
+                            <label class="custom-control-label" for="IsLenthWidthColShowsCheckbox" ></label>
+                        </div>
+                    </div>
+                  </div>
+                </div>
+                </div>
+                <!-- <div class="list-group-item" *ngIf="IsShowPdfConfigureSheet">
+                  <div class="row align-items-center">
+                    <div class="col">
+                        <strong class="mb-2">Hide Smaket Logo </strong>
+                        <span class="badge badge-pill badge-danger" *ngIf="!IshideSmaketLogo">Disabled</span>
+                        <span class="badge badge-pill badge-success" *ngIf="IshideSmaketLogo">Enabled</span>   
+                    </div>
+                    <div class="col-auto">
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox"  class="custom-control-input" id="hideSmaketLogoCheckbox"
+                              [(ngModel)]="IshideSmaketLogo" (change)="onChangeHideSmaketLogo()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType)">
+                            <label class="custom-control-label" for="hideSmaketLogoCheckbox" ></label>
+                        </div>
+                    </div>
+                  </div>
+                </div> -->
+                <!-- =====from now changes for pdf configure======= -->
+              <div class="list-group-item">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <strong class="mb-2">  PDF Configuration</strong>
+                        <p class="text-muted mb-0" >
+                          <span *ngIf= "loginUserType != SuperAdminType">Only </span> <span>Super Admin can Config </span>  
+                        </p>
+                    </div>
+                    <div class="col-auto">
+                      <div *ngIf="!IsShowPdfConfigureSheet">
+                        <button type="button" class="btn btn-primary" (click)="showPdfConfigureSheet()">Show Configuration</button>
+                      </div>
+                      <div *ngIf="IsShowPdfConfigureSheet">
+                        <button type="button" class="btn btn-primary" (click)="showPdfConfigureSheet()">Hide Configuration</button>
+                      </div>
+                    </div>
+                  </div>
+              </div>
+              <div class="list-group-item" *ngIf="IsShowPdfConfigureSheet">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <strong class="mb-2">Enable Short name to show Short name in NonTaxable Invoice </strong>
+                        <span class="badge badge-pill badge-danger" *ngIf="!IsOrgShortName">Disabled</span>
+                        <span class="badge badge-pill badge-success" *ngIf="IsOrgShortName">Enabled</span>
+                       
+                        
+                    </div>
+                    <div class="col-auto">
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox"  class="custom-control-input" id="OrgShortNameCheckbox"
+                             [(ngModel)]="IsOrgShortName" (change)="onChangeOrgShortName()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType)">
+                            <label class="custom-control-label" for="OrgShortNameCheckbox" ></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+             
+              <div class="container">
+                <div class="row">
+                 
+                  <div class="col-sm no-space">
+                    <div class="list-group-item" *ngIf="IsShowPdfConfigureSheet">
+                      <div class="row align-items-center">
+                        <div class="col">
+                            <strong class="mb-2">Shipping Address </strong>
+                            <span class="badge badge-pill badge-danger" *ngIf="!IsShippingAddress">Disabled</span>
+                            <span class="badge badge-pill badge-success" *ngIf="IsShippingAddress">Enabled</span>   
+                        </div>
+                        <div class="col-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox"  class="custom-control-input" id="ShippingAddressCheckbox"
+                                  [(ngModel)]="IsShippingAddress" (change)="onChangeShippingAddress()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType)">
+                                <label class="custom-control-label" for="ShippingAddressCheckbox" ></label>
+                            </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="list-group-item" *ngIf="IsShowPdfConfigureSheet">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <strong class="mb-2">Bank Details</strong>
+                            <span class="badge badge-pill badge-danger" *ngIf="!IsBankDetails">Disabled</span>
+                            <span class="badge badge-pill badge-success" *ngIf="IsBankDetails">Enabled</span>
+                                    
+                        </div>
+                        <div class="col-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox"  class="custom-control-input" id="BankDetailsCheckbox"
+                                  [(ngModel)]="IsBankDetails" (change)="onChangeBankDetails()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType)">
+                                <label class="custom-control-label" for="BankDetailsCheckbox" ></label>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="list-group-item" *ngIf="IsShowPdfConfigureSheet">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <strong class="mb-2">UPI QR</strong>
+                            <span class="badge badge-pill badge-danger" *ngIf="!IsUPIQR">Disabled</span>
+                            <span class="badge badge-pill badge-success" *ngIf="IsUPIQR">Enabled</span>      
+                        </div>
+                        <div class="col-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox"  class="custom-control-input" id="UPIQRCheckbox"
+                                  [(ngModel)]="IsUPIQR" (change)="onChangeUPIQR()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType)">
+                                <label class="custom-control-label" for="UPIQRCheckbox" ></label>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="list-group-item" *ngIf="IsShowPdfConfigureSheet">
+                      <div class="row align-items-center">
+                        <div class="col">
+                            <strong class="mb-2">Details QR</strong>
+                              <span class="badge badge-pill badge-danger" *ngIf="!IsDetailsQR">Disabled</span>
+                              <span class="badge badge-pill badge-success" *ngIf="IsDetailsQR">Enabled</span>     
+                          </div>
+                          <div class="col-auto">
+                          <div class="custom-control custom-switch">
+                            <input type="checkbox"  class="custom-control-input" id="IDetailsQRCheckbox"
+                              [(ngModel)]="IsDetailsQR" (change)="onChangeDetailsQR()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType)">
+                            <label class="custom-control-label" for="IDetailsQRCheckbox" ></label>
+                        </div>
+                    </div>
+                  </div>
+                    </div>
+                  </div>
+                  <div class="col-sm no-space">
+                    <div class="list-group-item" *ngIf="IsShowPdfConfigureSheet">
+                        <div class="row align-items-center">
+                          <div class="col">
+                              <strong class="mb-2"> AUTHORIZED SIGNATORY </strong>
+                              <span class="badge badge-pill badge-danger" *ngIf="!IsAuthorizedSignature">Disabled</span>
+                              <span class="badge badge-pill badge-success" *ngIf="IsAuthorizedSignature">Enabled</span>       
+                          </div>
+                          <div class="col-auto">
+                              <div class="custom-control custom-switch">
+                                  <input type="checkbox"  class="custom-control-input" id="AuthorizedSignatureCheckbox"
+                                    [(ngModel)]="IsAuthorizedSignature" (change)="onChangeAuthorizedSignature()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType)">
+                                  <label class="custom-control-label" for="AuthorizedSignatureCheckbox" ></label>
+                              </div>
+                          </div>
+                        </div>
+                    </div>
+                    <div class="list-group-item" *ngIf="IsShowPdfConfigureSheet">
+                      <div class="row align-items-center">
+                        <div class="col">
+                            <strong class="mb-2">Balance Sheet</strong>
+                            <span class="badge badge-pill badge-danger" *ngIf="!IsBalanceSheet">Disabled</span>
+                            <span class="badge badge-pill badge-success" *ngIf="IsBalanceSheet">Enabled</span>
+                        </div>
+                        <div class="col-auto">
+                          <div class="custom-control custom-switch">
+                              <input type="checkbox"  class="custom-control-input" id="BalanceSheetCheckbox"
+                                [(ngModel)]="IsBalanceSheet" (change)="onChangeBalanceSheet()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType)">
+                              <label class="custom-control-label" for="BalanceSheetCheckbox" ></label>
+                          </div>
+                      </div>
+                    </div>
+                    </div>
+                    <div class="list-group-item" *ngIf="IsShowPdfConfigureSheet">
+                      <div class="row align-items-center">
+                        <div class="col">
+                            <strong class="mb-2">Payment Details</strong>
+                            <span class="badge badge-pill badge-danger" *ngIf="!IsPaymentDetails">Disabled</span>
+                            <span class="badge badge-pill badge-success" *ngIf="IsPaymentDetails">Enabled</span>
+                        </div>
+                        <div class="col-auto">
+                          <div class="custom-control custom-switch">
+                              <input type="checkbox"  class="custom-control-input" id="PaymentDetailsCheckbox"
+                                [(ngModel)]="IsPaymentDetails" (change)="onChangePaymentDetails()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType)">
+                              <label class="custom-control-label" for="PaymentDetailsCheckbox" ></label>
+                          </div>
+                      </div>
+                    </div>
+                    </div>
+                    <div class="list-group-item" *ngIf="IsShowPdfConfigureSheet">
+                      <div class="row align-items-center">
+                        <div class="col">
+                            <strong class="mb-2">HSN Grouping</strong>
+                            <span class="badge badge-pill badge-danger" *ngIf="!IsHsnGrouping">Disabled</span>
+                            <span class="badge badge-pill badge-success" *ngIf="IsHsnGrouping">Enabled</span>
+                        </div>
+                        <div class="col-auto">
+                          <div class="custom-control custom-switch">
+                              <input type="checkbox"  class="custom-control-input" id="HsnGroupingCheckbox"
+                                [(ngModel)]="IsHsnGrouping" (change)="onChangeHsnGrouping()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType)">
+                              <label class="custom-control-label" for="HsnGroupingCheckbox" ></label>
+                          </div>
+                      </div>
+                    </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div *ngIf="IsIndTypeJewellery">
+                <div class="list-group-item" *ngIf="IsShowPdfConfigureSheet">
+                  <div class="row align-items-center">
+                    <div class="col">
+                        <strong class="mb-2">MRP</strong>
+                        <span class="badge badge-pill badge-danger" *ngIf="!IsMRP">Disabled</span>
+                        <span class="badge badge-pill badge-success" *ngIf="IsMRP">Enabled</span>
+                    </div>
+                    <div class="col-auto">
+                      <div class="custom-control custom-switch">
+                          <input type="checkbox"  class="custom-control-input" id="MRPCheckbox"
+                            [(ngModel)]="IsMRP" (change)="onChangeMRP()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType) || (!IsMRP && noOfPdfColumnSelected > 2) ">
+                          <label class="custom-control-label" for="MRPCheckbox" ></label>
+                      </div>
+                  </div>
+                </div>
+                </div>
+              </div>
+              <div *ngIf="!IsIndTypeJewellery">
+            <div class="list-group-item" *ngIf="IsShowPdfConfigureSheet">
+              <div class="row justify-content-md-center"> 
+                <strong class="mb-2 ">Select Print Invoice Columns (max 3 Columns allowed)</strong>          
+              </div>
+              </div>
+              </div>
+              <div *ngIf="!IsIndTypeJewellery">
+            <div class="container">
+              <div class="row">
+               
+                <div class="col-sm no-space">
+                  
+                  <div class="list-group-item" *ngIf="IsShowPdfConfigureSheet">
+                    <div class="row align-items-center">
+                      <div class="col">
+                          <strong class="mb-2">MRP</strong>
+                          <span class="badge badge-pill badge-danger" *ngIf="!IsMRP">Disabled</span>
+                          <span class="badge badge-pill badge-success" *ngIf="IsMRP">Enabled</span>
+                      </div>
+                      <div class="col-auto">
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox"  class="custom-control-input" id="MRPCheckbox"
+                              [(ngModel)]="IsMRP" (change)="onChangeMRP()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType) || (!IsMRP && noOfPdfColumnSelected > 2) ">
+                            <label class="custom-control-label" for="MRPCheckbox" ></label>
+                        </div>
+                    </div>
+                  </div>
+                  </div>
+                  <div class="list-group-item" *ngIf="IsShowPdfConfigureSheet">
+                    <div class="row align-items-center">
+                      <div class="col">
+                          <strong class="mb-2">Product Size</strong>
+                          <span class="badge badge-pill badge-danger" *ngIf="!IsProductSize">Disabled</span>
+                          <span class="badge badge-pill badge-success" *ngIf="IsProductSize">Enabled</span>
+                      </div>
+                      <div class="col-auto">
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox"  class="custom-control-input" id="ProductSizeCheckbox"
+                              [(ngModel)]="IsProductSize" (change)="onChangeProductSize()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType) || (!IsProductSize && noOfPdfColumnSelected > 2) ">
+                            <label class="custom-control-label" for="ProductSizeCheckbox" ></label>
+                        </div>
+                    </div>
+                  </div>
+                  </div>
+                  <div class="list-group-item" *ngIf="IsShowPdfConfigureSheet">
+                    <div class="row align-items-center">
+                      <div class="col">
+                          <strong class="mb-2">Product Model / Catlog No</strong>
+                          <span class="badge badge-pill badge-danger" *ngIf="!IsProductModelNumber">Disabled</span>
+                          <span class="badge badge-pill badge-success" *ngIf="IsProductModelNumber">Enabled</span>
+                      </div>
+                      <div class="col-auto">
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox"  class="custom-control-input" id="ProductModelNumberCheckbox"
+                              [(ngModel)]="IsProductModelNumber" (change)="onChangeProductModelNumber()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType) || (!IsProductModelNumber && noOfPdfColumnSelected > 2) ">
+                            <label class="custom-control-label" for="ProductModelNumberCheckbox" ></label>
+                        </div>
+                    </div>
+                  </div>
+                  </div>
+                  <div class="list-group-item" *ngIf="IsShowPdfConfigureSheet">
+                    <div class="row align-items-center">
+                      <div class="col">
+                          <strong class="mb-2">Product Color</strong>
+                          <span class="badge badge-pill badge-danger" *ngIf="!IsProductColor">Disabled</span>
+                          <span class="badge badge-pill badge-success" *ngIf="IsProductColor">Enabled</span>
+                      </div>
+                      <div class="col-auto">
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox"  class="custom-control-input" id="ProductColorCheckbox"
+                              [(ngModel)]="IsProductColor" (change)="onChangeProductColor()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType) || (!IsProductColor && noOfPdfColumnSelected > 2) ">
+                            <label class="custom-control-label" for="ProductColorCheckbox" ></label>
+                        </div>
+                    </div>
+                  </div>
+                  </div>
+                </div>
+                <div class="col-sm no-space">
+                  <div class="list-group-item" *ngIf="IsShowPdfConfigureSheet">
+                    <div class="row align-items-center">
+                      <div class="col">
+                          <strong class="mb-2">Product Brand Name</strong>
+                          <span class="badge badge-pill badge-danger" *ngIf="!IsProductBrandName">Disabled</span>
+                          <span class="badge badge-pill badge-success" *ngIf="IsProductBrandName">Enabled</span>
+                      </div>
+                      <div class="col-auto">
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox"  class="custom-control-input" id="ProductBrandNameCheckbox"
+                              [(ngModel)]="IsProductBrandName" (change)="onChangeProductBrandName()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType) || (!IsProductBrandName && noOfPdfColumnSelected > 2) ">
+                            <label class="custom-control-label" for="ProductBrandNameCheckbox" ></label>
+                        </div>
+                    </div>
+                  </div>
+                  </div>
+                  <div class="list-group-item" *ngIf="IsShowPdfConfigureSheet">
+                    <div class="row align-items-center">
+                      <div class="col">
+                          <strong class="mb-2">Product Expiry Date</strong>
+                          <span class="badge badge-pill badge-danger" *ngIf="!IsProductExpiryDate">Disabled</span>
+                          <span class="badge badge-pill badge-success" *ngIf="IsProductExpiryDate">Enabled</span>
+                      </div>
+                      <div class="col-auto">
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox"  class="custom-control-input" id="ProductExpiryDateCheckbox"
+                              [(ngModel)]="IsProductExpiryDate" (change)="onChangeProductExpiryDate()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType) || (!IsProductExpiryDate && noOfPdfColumnSelected > 2) ">
+                            <label class="custom-control-label" for="ProductExpiryDateCheckbox" ></label>
+                        </div>
+                    </div>
+                  </div>
+                  </div>
+                  <div class="list-group-item" *ngIf="IsShowPdfConfigureSheet">
+                    <div class="row align-items-center">
+                      <div class="col">
+                          <strong class="mb-2">Product Manufacture Date</strong>
+                          <span class="badge badge-pill badge-danger" *ngIf="!IsProductManufactureDate">Disabled</span>
+                          <span class="badge badge-pill badge-success" *ngIf="IsProductManufactureDate">Enabled</span>
+                      </div>
+                      <div class="col-auto">
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox"  class="custom-control-input" id="ProductManufactureDateCheckbox"
+                              [(ngModel)]="IsProductManufactureDate" (change)="onChangeProductManufactureDate()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType) || (!IsProductManufactureDate && noOfPdfColumnSelected > 2) ">
+                            <label class="custom-control-label" for="ProductManufactureDateCheckbox" ></label>
+                        </div>
+                    </div>
+                  </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+                <!-- SettingS for UI Columns-->
+                <div class="list-group-item">
+                  <div class="row align-items-center">
+                      <div class="col">
+                          <strong class="mb-2"> UI Configuration (max 3 Columns allowed)</strong>
+                          <p class="text-muted mb-0" >
+                            <span *ngIf= "loginUserType != SuperAdminType">Only </span> <span>Super Admin can Config </span>  
+                          </p>
+                      </div>
+                      <div class="col-auto">
+                        <div *ngIf="!IsShowUIConfigureSheet">
+                          <button type="button" class="btn btn-primary" (click)="showUIConfigureSheet()">Show Configuration</button>
+                        </div>
+                        <div *ngIf="IsShowUIConfigureSheet">
+                          <button type="button" class="btn btn-primary" (click)="showUIConfigureSheet()">Hide Configuration</button>
+                        </div>
+                      </div>
+                    </div>
+                </div>
+                <div *ngIf="IsIndTypeJewellery">
+                  <div class="list-group-item" *ngIf="IsShowUIConfigureSheet">
+                    <div class="row align-items-center">
+                      <div class="col">
+                          <strong class="mb-2">MRP</strong>
+                          <span class="badge badge-pill badge-danger" *ngIf="!isMrpUI">Disabled</span>
+                          <span class="badge badge-pill badge-success" *ngIf="isMrpUI">Enabled</span>
+                      </div>
+                      <div class="col-auto">
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox"  class="custom-control-input" id="MRPUICheckbox"
+                              [(ngModel)]="isMrpUI" (change)="onChangeMrpUI()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType) || (!isMrpUI && noOfUIColumnSelected > 2) ">
+                            <label class="custom-control-label" for="MRPUICheckbox" ></label>
+                        </div>
+                    </div>
+                  </div>
+                  </div>
+                </div>
+                <div *ngIf="!IsIndTypeJewellery">
+                <div class="container">
+                  <div class="row">
+                   
+                    <div class="col-sm no-space">
+                      
+                      <div class="list-group-item" *ngIf="IsShowUIConfigureSheet">
+                        <div class="row align-items-center">
+                          <div class="col">
+                              <strong class="mb-2">MRP</strong>
+                              <span class="badge badge-pill badge-danger" *ngIf="!isMrpUI">Disabled</span>
+                              <span class="badge badge-pill badge-success" *ngIf="isMrpUI">Enabled</span>
+                          </div>
+                          <div class="col-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox"  class="custom-control-input" id="MRPUICheckbox"
+                                  [(ngModel)]="isMrpUI" (change)="onChangeMrpUI()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType) || (!isMrpUI && noOfUIColumnSelected > 2) ">
+                                <label class="custom-control-label" for="MRPUICheckbox" ></label>
+                            </div>
+                        </div>
+                      </div>
+                      </div>
+                      <div class="list-group-item" *ngIf="IsShowUIConfigureSheet">
+                        <div class="row align-items-center">
+                          <div class="col">
+                              <strong class="mb-2">Product Size</strong>
+                              <span class="badge badge-pill badge-danger" *ngIf="!isSizeUI">Disabled</span>
+                              <span class="badge badge-pill badge-success" *ngIf="isSizeUI">Enabled</span>
+                          </div>
+                          <div class="col-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox"  class="custom-control-input" id="ProductSizeUICheckbox"
+                                  [(ngModel)]="isSizeUI" (change)="onChangeSizeUI()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType) || (!isSizeUI && noOfUIColumnSelected > 2) ">
+                                <label class="custom-control-label" for="ProductSizeUICheckbox" ></label>
+                            </div>
+                        </div>
+                      </div>
+                      </div>
+                      <div class="list-group-item" *ngIf="IsShowUIConfigureSheet">
+                        <div class="row align-items-center">
+                          <div class="col">
+                              <strong class="mb-2">Product Model / Catlog No</strong>
+                              <span class="badge badge-pill badge-danger" *ngIf="!isModelNoUI">Disabled</span>
+                              <span class="badge badge-pill badge-success" *ngIf="isModelNoUI">Enabled</span>
+                          </div>
+                          <div class="col-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox"  class="custom-control-input" id="ProductModelNumberUICheckbox"
+                                  [(ngModel)]="isModelNoUI" (change)="onChangeModelNoUI()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType) || (!isModelNoUI && noOfUIColumnSelected > 2) ">
+                                <label class="custom-control-label" for="ProductModelNumberUICheckbox" ></label>
+                            </div>
+                        </div>
+                      </div>
+                      </div>
+                      <div class="list-group-item" *ngIf="IsShowUIConfigureSheet">
+                        <div class="row align-items-center">
+                          <div class="col">
+                              <strong class="mb-2">Product Color</strong>
+                              <span class="badge badge-pill badge-danger" *ngIf="!isColorUI">Disabled</span>
+                              <span class="badge badge-pill badge-success" *ngIf="isColorUI">Enabled</span>
+                          </div>
+                          <div class="col-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox"  class="custom-control-input" id="ProductColorUICheckbox"
+                                  [(ngModel)]="isColorUI" (change)="onChangeColorUI()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType) || (!isColorUI && noOfUIColumnSelected > 2) ">
+                                <label class="custom-control-label" for="ProductColorUICheckbox" ></label>
+                            </div>
+                        </div>
+                      </div>
+                      </div>
+                    </div>
+                    <div class="col-sm no-space">
+                      <div class="list-group-item" *ngIf="IsShowUIConfigureSheet">
+                        <div class="row align-items-center">
+                          <div class="col">
+                              <strong class="mb-2">Product Brand Name</strong>
+                              <span class="badge badge-pill badge-danger" *ngIf="!isBrandUI">Disabled</span>
+                              <span class="badge badge-pill badge-success" *ngIf="isBrandUI">Enabled</span>
+                          </div>
+                          <div class="col-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox"  class="custom-control-input" id="ProductBrandNameUICheckbox"
+                                  [(ngModel)]="isBrandUI" (change)="onChangeBrandUI()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType) || (!isBrandUI && noOfUIColumnSelected > 2) ">
+                                <label class="custom-control-label" for="ProductBrandNameUICheckbox" ></label>
+                            </div>
+                        </div>
+                      </div>
+                      </div>
+                      <div class="list-group-item" *ngIf="IsShowUIConfigureSheet">
+                        <div class="row align-items-center">
+                          <div class="col">
+                              <strong class="mb-2">Product Expiry Date</strong>
+                              <span class="badge badge-pill badge-danger" *ngIf="!isExpDateUI">Disabled</span>
+                              <span class="badge badge-pill badge-success" *ngIf="isExpDateUI">Enabled</span>
+                          </div>
+                          <div class="col-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox"  class="custom-control-input" id="ProductExpiryDateUICheckbox"
+                                  [(ngModel)]="isExpDateUI" (change)="onChangeExpDateUI()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType) || (!isExpDateUI && noOfUIColumnSelected > 2) ">
+                                <label class="custom-control-label" for="ProductExpiryDateUICheckbox" ></label>
+                            </div>
+                        </div>
+                      </div>
+                      </div>
+                      <div class="list-group-item" *ngIf="IsShowUIConfigureSheet">
+                        <div class="row align-items-center">
+                          <div class="col">
+                              <strong class="mb-2">Product Manufacture Date</strong>
+                              <span class="badge badge-pill badge-danger" *ngIf="!isMfgDateUI">Disabled</span>
+                              <span class="badge badge-pill badge-success" *ngIf="isMfgDateUI">Enabled</span>
+                          </div>
+                          <div class="col-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox"  class="custom-control-input" id="ProductManufactureDateUICheckbox"
+                                  [(ngModel)]="isMfgDateUI" (change)="onChangeMfgDateUI()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType) || (!isMfgDateUI && noOfUIColumnSelected > 2) ">
+                                <label class="custom-control-label" for="ProductManufactureDateUICheckbox" ></label>
+                            </div>
+                        </div>
+                      </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                </div>
+              </div>
+                <!-- jewellery setting  -->
+                <div class="list-group-item" *ngIf="IsIndTypeJewellery">
+                  <div class="row align-items-center">
+                      <div class="col">
+                          <strong class="mb-2"> jewellery Setting</strong>
+                          <p class="text-muted mb-0" >
+                            <span *ngIf= "loginUserType != SuperAdminType">Only </span> <span>Super Admin can Config </span>  
+                          </p>
+                      </div>
+                      <div class="col-auto">
+                        <div *ngIf="!IsshowjewelleryConfigureSheet">
+                          <button type="button" class="btn btn-primary" (click)="showjewelleryConfigureSheet()">Show Configuration</button>
+                        </div>
+                        <div *ngIf="IsshowjewelleryConfigureSheet">
+                          <button type="button" class="btn btn-primary" (click)="showjewelleryConfigureSheet()">Hide Configuration</button>
+                        </div>
+                      </div>
+                    </div>
+                </div>
+                <div class="container">
+                  <div class="row">
+                   
+                    <div class="col-sm no-space">
+                      
+                      <div class="list-group-item" *ngIf="IsshowjewelleryConfigureSheet">
+                        <div class="row align-items-center">
+                          <div class="col">
+                              <strong class="mb-2">Gross Weight</strong>
+                              <span class="badge badge-pill badge-danger" *ngIf="!IsGrossWeight">Disabled</span>
+                              <span class="badge badge-pill badge-success" *ngIf="IsGrossWeight">Enabled</span>
+                          </div>
+                          <div class="col-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox"  class="custom-control-input" id="IsGrossWeight"
+                                  [(ngModel)]="IsGrossWeight" (change)="onChangeGrossWeight()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType) ">
+                                <label class="custom-control-label" for="IsGrossWeight" ></label>
+                            </div>
+                        </div>
+                      </div>
+                      </div>
+                      <div class="list-group-item" *ngIf="IsshowjewelleryConfigureSheet">
+                        <div class="row align-items-center">
+                          <div class="col">
+                              <strong class="mb-2">Net Weight</strong>
+                              <span class="badge badge-pill badge-danger" *ngIf="!IsNetWeight">Disabled</span>
+                              <span class="badge badge-pill badge-success" *ngIf="IsNetWeight">Enabled</span>
+                          </div>
+                          <div class="col-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox"  class="custom-control-input" id="IsNetWeight"
+                                  [(ngModel)]="IsNetWeight" (change)="onChangeNetWeight()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType) ">
+                                <label class="custom-control-label" for="IsNetWeight" ></label>
+                            </div>
+                        </div>
+                      </div>
+                      </div>
+                      <div class="list-group-item" *ngIf="IsshowjewelleryConfigureSheet">
+                        <div class="row align-items-center">
+                          <div class="col">
+                              <strong class="mb-2">Making Charges</strong>
+                              <span class="badge badge-pill badge-danger" *ngIf="!IsMakingCharges">Disabled</span>
+                              <span class="badge badge-pill badge-success" *ngIf="IsMakingCharges">Enabled</span>
+                          </div>
+                          <div class="col-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox"  class="custom-control-input" id="IsMakingCharges"
+                                  [(ngModel)]="IsMakingCharges" (change)="onChangeMakingCharges()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType) ">
+                                <label class="custom-control-label" for="IsMakingCharges" ></label>
+                            </div>
+                        </div>
+                      </div>
+                      </div>
+                     
+
+
+                      
+                    </div>
+                    <div class="col-sm no-space">
+                      <div class="list-group-item" *ngIf="IsshowjewelleryConfigureSheet">
+                        <div class="row align-items-center">
+                          <div class="col">
+                              <strong class="mb-2">Qty</strong>
+                              <span class="badge badge-pill badge-danger" *ngIf="!IsQty">Disabled</span>
+                              <span class="badge badge-pill badge-success" *ngIf="IsQty">Enabled</span>
+                          </div>
+                          <div class="col-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox"  class="custom-control-input" id="IsQty"
+                                  [(ngModel)]="IsQty" (change)="onChangeQty()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType)  ">
+                                <label class="custom-control-label" for="IsQty" ></label>
+                            </div>
+                        </div>
+                      </div>
+                      </div>
+                      <div class="list-group-item" *ngIf="IsshowjewelleryConfigureSheet">
+                        <div class="row align-items-center">
+                          <div class="col">
+                              <strong class="mb-2">Ornament Catagory</strong>
+                              <span class="badge badge-pill badge-danger" *ngIf="!IsOrnamentCatagory">Disabled</span>
+                              <span class="badge badge-pill badge-success" *ngIf="IsOrnamentCatagory">Enabled</span>
+                          </div>
+                          <div class="col-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox"  class="custom-control-input" id="IsOrnamentCatagory"
+                                  [(ngModel)]="IsOrnamentCatagory" (change)="onChangeOrnamentCatagory()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType)  ">
+                                <label class="custom-control-label" for="IsOrnamentCatagory" ></label>
+                            </div>
+                        </div>
+                      </div>
+                      </div>
+                      <div class="list-group-item" *ngIf="IsshowjewelleryConfigureSheet">
+                        <div class="row align-items-center">
+                          <div class="col">
+                              <strong class="mb-2"> Purity</strong>
+                              <span class="badge badge-pill badge-danger" *ngIf="!IsPurity">Disabled</span>
+                              <span class="badge badge-pill badge-success" *ngIf="IsPurity">Enabled</span>
+                          </div>
+                          <div class="col-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox"  class="custom-control-input" id="IsPurity"
+                                  [(ngModel)]="IsPurity" (change)="onChangePurity()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType)  ">
+                                <label class="custom-control-label" for="IsPurity" ></label>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <!-- <div class="list-group-item" *ngIf="IsshowjewelleryConfigureSheet">
+                        <div class="row align-items-center">
+                          <div class="col">
+                              <strong class="mb-2">Stone</strong>
+                              <span class="badge badge-pill badge-danger" *ngIf="!IsStone">Disabled</span>
+                              <span class="badge badge-pill badge-success" *ngIf="IsStone">Enabled</span>
+                          </div>
+                          <div class="col-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox"  class="custom-control-input" id="IsStone"
+                                  [(ngModel)]="IsStone" (change)="onChangeStone()" [disabled]="IsConfigSetting || (loginUserType != SuperAdminType) ">
+                                <label class="custom-control-label" for="IsStone" ></label>
+                            </div>
+                        </div>
+                      </div>
+                      </div> -->
+                    </div>
+                  </div>
+                </div>
+
+              
+                <!--
+                <div class="list-group-item">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <strong class="mb-2">2FA Authentication</strong>
+                            <span class="badge badge-pill badge-success">Enabled</span>
+                            <p class="text-muted mb-0">Maecenas sed diam eget risus varius blandit.</p>
+                        </div>
+                        <div class="col-auto">
+                            <button class="btn btn-primary btn-sm">Disable</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="list-group-item">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <strong class="mb-2">Activate Pin Code</strong>
+                            <p class="text-muted mb-0">Donec id elit non mi porta gravida at eget metus.</p>
+                        </div>
+                        <div class="col-auto">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="pinCode">
+                                <span class="custom-control-label"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            -->
+            </div>
+            </div>
+                  </div>
+                  <!-- /.post -->
+
+                </div>
+    
+                <!-- /.tab-pane -->
+              </div>
+              <!-- /.tab-content -->
+            </div><!-- /.card-body -->
+          </div>
+          <!-- /.card -->
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="modal fade model-form model-sm" id="model-add-returnPolicy" tabindex="-1" role="dialog"
+      aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-body">
+            <add-returnPolicy (updateReturnPolicy)="updateReturnPolicy()"></add-returnPolicy>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade model-form model-sm" id="model-add-bank" tabindex="-1" role="dialog"
+      aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-body">
+            <add-bank (onSubmitAddBank)="onSubmitBankDetails($event)" (updateBankDetails)="updateBankDetails($event)"
+              #addBankComRef></add-bank>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade model-form model-sm" id="model-add-upi" tabindex="-1" role="dialog"
+      aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-body">
+            <add-upi (onSubmitAddUpi)="onSubmitUpiDetails($event)" (updateUpiDetails)="updateUpiDetails($event)"
+              #addUpiComRef></add-upi>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--Upload Documents Modal -->
+    <div id="uploadDocumentModal" class="modal fade" role="dialog">
+      <div class="modal-dialog upload-doc-model-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content upload-doc-model-content">
+          <div class="customModal-close-btnDiv "> <button type="button" class="customModal-circular-close-btn pointer"
+              [disabled]="IsUploading" data-dismiss="modal" #closeBtn1>&times;</button></div>
+          <div class="modal-body">
+            <div class="upload-top scroll-vertically">
+              <div *ngFor="let row of uploadDocForm.get('rows')?.controls;let index = index;" class="uploadInputDiv">
+                <div class=" inputDiv">
+                  <!-- accept="image/*,.pdf,.doc,.docx"-->
+                  <input type="file" [formControl]="row.get('GovDocument')" class="form-control blue-border-stroke"
+                    placeholder="Adhar Card" (change)="fileProgress($event,index)" accept="image/*,.pdf" #file>
+                  <div class="iconDiv textDiv"><span
+                      *ngIf="filesData[index].GovType">{{filesData[index].GovType.Name}}</span><span
+                      *ngIf="!filesData[index].GovType">Select Gov Id Type</span></div>
+                  <div class="iconDiv downIcon pointer" (click)="openGovType(index)"><i class="las la-angle-down"></i>
+                  </div>
+                  <div class="iconDiv linkIcon pointer" (click)="onClickOpenDirectory(file,index)"><i
+                      class="las la-paperclip"></i></div>
+                  <div class="iconDiv lineIcon "></div>
+                  <div class="iconDiv tickIcon " *ngIf="filesData[index].IsUploaded">
+                    <span class="verified-text-color" *ngIf="filesData[index].UploadStatus"><i
+                        class="fa fa-check-circle" aria-hidden="true"></i></span>
+                    <span class="not-verified-text-color pointer" *ngIf="!filesData[index].UploadStatus"
+                      (click)="onRemoveRow(index)"><i class="las la-times-circle"></i> </span>
+                  </div>
+                  <div class="iconDiv deleteIcon pointer" (click)="onRemoveRow(index)"
+                    *ngIf="!filesData[index].IsUploaded "><span aria-hidden="true">&times;</span></div>
+                </div>
+                <div class=" govTypesDiv " *ngIf="documentTypes && filesData[index].IsOpenGovType">
+                  <div *ngFor="let govType of documentTypes" class="govTypeDiv">
+                    <div (click)="onSelectGovType(index, govType)" class="pointer ">{{govType.Name}}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="addBtn text-right"><button type="button" class="btn" (click)="onAddRow()"
+                  *ngIf="uploadDocForm.get('rows')" [disabled]="IsUploading">
+                  <i class="fa fa-plus" aria-hidden="true"></i> AddMore</button></div>
+            </div>
+            <div class="upload-center scroll-vertically">
+              <div *ngFor="let file of filesData;let index = index;" class="upload-center-content">
+
+                <div class="row  blue-border-stroke" *ngIf="file.fileData">
+                  <div class="col-sm-6 ">
+
+                    <div class="upload-imgDiv "><img [src]="file.previewUrl" alt="document"
+                        onerror="this.onerror=null;this.src='assets/images/automate_img.png';"></div>
+                  </div>
+                  <!--
+        <div class="col-sm-3 no-space"><div class="card-name"><span *ngIf="file.GovType">{{file.GovType.Name}}:</span></div></div>
+        <div class="col-sm-2 no-space"><div class="doc-icon"><i class="las la-file-image"></i></div></div>
+          -->
+                  <div class="col-sm-6 ">
+                    <div class="document-name text-overflow-ellipsis">{{file.fileData.name}}</div>
+                  </div>
+                </div>
+                <div class="row  blue-border-stroke" *ngIf="!file.fileData">
+                  <p class="text-center  previewText ">{{fileUploadPreviewText}}</p>
+                </div>
+
+              </div>
+
+            </div>
+            <div class="text-center"><button class="btn uploadDocumentBtn" (click)="onSubmitUplodDoc()"
+                [disabled]="IsUploading"><i class="fa fa-upload" aria-hidden="true"></i> Upload</button></div>
+          </div>
+          <!--
+      <div class="modal-footer">
+       
+        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+      </div>
+    -->
+        </div>
+
+      </div>
+    </div>
+
+
+    <div class="modal fade model-form model-sm" id="edit-top-profile" tabindex="-1" role="dialog"
+      aria-labelledby="exampleModalLabel" aria-hidden="true" #userForm>
+      <div class="modal-dialog" role="document">
+        <div class="modal-content custom-modal-content blue-border-stroke">
+          <div class="modal-body custom-modal-body  ">
+            <add-user (updateUserList)="updateUserList($event)" [IsUserDataAvailable]="IsUserDataAvailable"
+              #addUserChildComRef></add-user>
+
+            <!--
+             <div class="modal fade model-form model-sm" id="edit-top-profile" tabindex="-1" role="dialog"
+    aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-body">
+          <button type="button" class="close pull-right pull-right" data-dismiss="modal" aria-label="Close" (click)="closeAddUserModal()" #closeBtn>
+            <span aria-hidden="true">&times;</span>
+          </button>
+          <h3>Update Users</h3>
+          <form [formGroup]="form" (ngSubmit)="updateTopProfile()" novalidate>
+            <div class="box-profile-content box-profile-form">
+            
+              <div class="row-profile">
+                <div for="FirstName">First Name</div>
+                <div class="row">
+                  <div class="col-md-8">
+                    <div class="form-group ">
+                      <input type="text" class="form-control inline-form" placeholder="First Name" name="FirstName"
+                        [(ngModel)]="model.Firstname" formControlName="FirstName" id="FirstName"  />
+                      
+                    </div>
+                    <div class='error sel-wid' *ngIf="form.controls.FirstName.touched">
+                      <div *ngIf="form.controls.FirstName.hasError('required')">
+                        First Name is
+                        required.</div>
+                      <div *ngIf="form.controls.FirstName.hasError('invalidName')">
+                        First Name is
+                        invalid.</div>
+
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row-profile">
+                <div for="MiddleName">Middle Name</div>
+                <div class="row">
+                  <div class="col-md-8">
+                    <div class="form-group ">
+                      <input type="text" class="form-control inline-form" placeholder="middle Name" name="FirstName"
+                        [(ngModel)]="model.Middlename" formControlName="MiddleName" id="MiddleName"  />
+                    
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row-profile">
+                <div for="LastName">Last Name</div>
+                <div class="row">
+                  <div class="col-md-8">
+                    <div class="form-group ">
+                      <input type="text" class="form-control inline-form" placeholder="Last Name" name="LastName"
+                        [(ngModel)]="model.Lastname" formControlName="LastName" id="LastName" required />
+                      <div class='error sel-wid' *ngIf="form.controls.LastName.touched">
+                        <div *ngIf="form.controls.LastName.hasError('required')">
+                          Last Name is
+                          required.</div>
+                        <div *ngIf="form.controls.LastName.hasError('invalidName')">
+                          Last Name is
+                          invalid.</div>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row-profile">
+                <div for="UserType">User Type</div>
+                <div class="row">
+                  <div class="col-md-8">
+                    <div class="form-group ">
+                      <input type="number" class="form-control inline-form" placeholder="User Type" name="UserType"
+                        [(ngModel)]="model.UserTypeId" formControlName="UserType" id="UserType" hidden />
+                      <strong style="color:black">{{model.UserTypeValue}}</strong>
+
+
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row-profile">
+                <div for="Mobile">Mobile No</div>
+                <div class="row">
+                  <div class="col-md-8">
+                    <div class="form-group ">
+                      <input type="text" class="form-control inline-form" placeholder="Mobile No" name="Mobile"
+                        [(ngModel)]="model.Mobile" formControlName="Mobile" id="Mobile" maxlength="10" digitOnly required />
+                      <div class='error sel-wid' *ngIf="form.controls.Mobile.touched">
+                        <div *ngIf="form.controls.Mobile.hasError('required')">
+                          Mobile no is
+                          required.</div>
+                        <div *ngIf="form.controls.Mobile.hasError('invalidNumber')">
+
+                          invalid Mobile No.</div>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row-profile">
+                <div for="EmailId">Email Id</div>
+                <div class="row">
+                  <div class="col-md-8">
+                    <div class="form-group ">
+                      <input type="text" class="form-control inline-form" placeholder="Email Id" name="EmailId"
+                        [(ngModel)]="model.EmailId" formControlName="EmailId" id="EmailId" required />
+                      <div class='error sel-wid' *ngIf="form.controls.EmailId.touched">
+                        <div *ngIf="form.controls.EmailId.hasError('required')">
+                          Email Id is
+                          required.</div>
+
+                        <div *ngIf="form.controls.EmailId.hasError('invalidEmail')">
+
+                          invalid Email Id </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div [formGroup]="address">
+                <div class="row-profile">
+                  <div for="Address1">Address1</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group">
+                        <input type="text" class="form-control inline-form" placeholder="Address1" name="Address1"
+                          [(ngModel)]="model.Address.Address1" formControlName="Address1" required />
+                        <div class='error sel-wid' *ngIf='address.controls.Address1.touched'>
+                          <div *ngIf="form.controls.Address.controls.Address1.hasError('required')">
+                            Address1 is required.</div>
+                          <div *ngIf="form.controls.Address.controls.Address1.hasError('invalidAddress')">
+                            Address is invalid.</div>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row-profile">
+                  <div for="Address2">Address2</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group">
+                        <input type="text" class="form-control inline-form" placeholder="Address2" name="Address2"
+                          [(ngModel)]="model.Address.Address2" formControlName="Address2"  />
+                        <div class='error sel-wid' *ngIf='address.controls.Address2.touched'>
+                         
+                          <div *ngIf="form.controls.Address.controls.Address2.hasError('invalidAddress')">
+                            invalid Address Name.</div>
+                        </div>
+
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row-profile">
+                  <div for="CountryId">Country</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group">
+                        <select class="form-control drp-wid" (change)="onChangeCountry()" name="CountryId"
+                          [(ngModel)]="model.Address.CountryId" formControlName="CountryId" required>
+                          <option disabled hidden>Country
+                          </option>
+                          <option *ngFor="let c of country" [ngValue]="c.Id">
+                            {{c.Name}}
+                          </option>
+                        </select>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row-profile">
+                  <div for="StateId">State</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group">
+                        <select class="form-control drp-wid" id="StateId" name="StateId" (change)="onChangeState()"
+                          placeholder="Select State" [(ngModel)]="model.Address.StateId" formControlName="StateId"
+                          required>
+                          <option disabled hidden>State
+                          </option>
+                          <option *ngFor="let s of state" [ngValue]="s.Id">{{s.Name}}
+                          </option>
+                        </select>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row-profile">
+                  <div for="District">District</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group">
+                        <select class="form-control drp-wid" id="District" name="District" (change)="onChangeDistrict()"
+                          placeholder="Select District" [(ngModel)]="model.Address.DistrictId"
+                          formControlName="District" required>
+                          <option disabled hidden>
+                            District
+                          </option>
+                          <option *ngFor="let s of district" [ngValue]="s.Id">
+                            {{s.Name}}
+                          </option>
+                        </select>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row-profile">
+                  <div for="City">City</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group">
+                        <select class="form-control drp-wid" id="City" name="City" placeholder="Select City"
+                          [(ngModel)]="model.Address.City" formControlName="City" (change)="onChangeCity()" required>
+                          <option disabled hidden>City
+                          </option>
+                          <option *ngFor="let s of city" [ngValue]="s.Id">{{s.Name}}
+                          </option>
+                        </select>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row-profile">
+                  <div for="Pin">Pin</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group">
+                        <input type="text" name="Pin" class="form-control inline-form" placeholder="Pin " name="Pin"
+                          [(ngModel)]="model.Address.Pin" formControlName="Pin" maxlength="6" digitOnly required />
+
+                        <div class='error sel-wid' *ngIf='address.controls.Pin.touched'>
+                          <div *ngIf="form.controls.Address.controls.Pin.hasError('required')">
+                            Pin is
+                            required.</div>
+                          <div *ngIf="form.controls.Address.controls.Pin.hasError('invalidPin')">
+                            Invalid Pin no.</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+              <div>
+                <p class="t-m-20" style="margin-left: 46%;">
+                  <button type="submit" [disabled]="!(form.valid && !isLoading)" class="btn btn-primary">Submit</button>
+                </p>
+              </div>
+            </div>
+          </form>
+           </div>
+      </div>
+    </div>
+  </div>
+        -->
+
+          </div>
+        </div>
+      </div>
+    </div>
+ <!----------------->
+ <update-organization (updateOrgList)="getOrgDetails()" #addProductChildComRef></update-organization>
+ <!--------------------------------------------------------------->
+
+ <!-------------------->
+
+    <!--   Upload Profile Image modal -->
+    <div class="modal fade" role="dialog" id="edit-profile-img">
+      <div class="modal-dialog ">
+
+        <!-- Modal content-->
+        <div class="modal-content all-modal-content  uplpadImage-modal-content">
+          <div class="modal-header all-modal-header">
+            <h4 class="modal-title ">Upload User Image</h4>
+            <button type="button" class="close all-modal-closeBtn" data-dismiss="modal" aria-label="Close"
+              #uploadImgCloseBtn>&times;</button>
+
+          </div>
+          <!-- Modal body -->
+          <div class="modal-body">
+            <img-upload (onUpload)='onUploadImage($event)' [fileUploadProgress]='fileUploadProgress'
+              [IsProgress]="IsProgress"></img-upload>
+          </div>
+
+          <!-- Modal footer -->
+          <!--
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" data-dismiss="modal" [disabled]="fileUploadProgress">Close</button>
+        </div>-->
+        </div>
+      </div>
+    </div>
+      <!--   Upload Profile Logo modal -->
+      <div class="modal fade" role="dialog" id="edit-profile-logo-img">
+        <div class="modal-dialog ">
+          <!-- Modal content-->
+          <div class="modal-content all-modal-content  uplpadImage-modal-content">
+            <div class="modal-header all-modal-header">
+              <h4 class="modal-title ">Upload Organization Logo Image</h4>
+              <button type="button" class="close all-modal-closeBtn" data-dismiss="modal" aria-label="Close"
+                #uploadLogoImgCloseBtn>&times;</button>
+            </div>
+            <!-- Modal body -->
+            <div class="modal-body">
+              <img-upload (onUpload)='onUploadLogoImage($event)' [fileUploadProgress]='fileUploadProgress'
+                [IsProgress]="IsProgress"></img-upload>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    <!--   Upload Signature  modal -->
+    <div class="modal fade" role="dialog" id="model-uplaod-signature">
+      <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content all-modal-content uplpadImage-modal-content">
+          <div class="modal-header all-modal-header">
+            <h4 class="modal-title ">Upload Signature</h4>
+            <button type="button" class="close all-modal-closeBtn" data-dismiss="modal"
+              #uploadSignImgCloseBtn>&times;</button>
+
+          </div>
+          <!-- Modal body -->
+          <div class="modal-body">
+            <img-upload (onUpload)='onUploadSignatureImage($event)' [fileUploadProgress]='fileUploadSingnatureProgress'
+              [IsProgress]="IsProgress"></img-upload>
+          </div>
+
+
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

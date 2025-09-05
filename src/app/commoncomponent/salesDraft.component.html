@@ -1,0 +1,116 @@
+<div class="box-content">
+    <div class="tab-content">
+      <div role="tabpanel" class="" id="purchaseInvoice">
+        <div class="row  row-top-action  webportal-top">
+          <div class="col-12 col-sm-12 col-md-3">
+            <h2 >Sales Draft</h2>
+  
+          </div>
+          <div class="col-12 col-sm-12 col-md-9">
+          </div>
+        </div>
+  
+        <div class="row no-space">
+          <div class="row" style="font-size:20px; color: #721c24; width: 100%;" >
+            <div *ngIf="saleDataArray.length == 0" class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+              <p class="alert"><strong>No Data Found</strong></p>
+            </div>
+          </div>
+          <div class="transactionUI purchaseInvoiceUI">
+            <div class="row no-space">
+              <div class="col-sm-12 col-md-6 col-lg-4 no-space midiumScreenCard"
+                *ngFor="let draftData of saleDataArray; let index= index;">
+                <div class="transactions-box "
+               >
+                  <div class="transaction-details">                   
+                    <div style="
+                      float: right;
+                      color: red;
+                      font-size: larger;
+                      cursor: pointer;
+                  "><i aria-hidden="true" class="fa fa-trash-o " (click)="onClickDelete(index)"></i></div>
+                  <div style="
+                  float: right;
+                  color: rgb(0, 0, 0);
+                  font-size: larger;
+                  cursor: pointer;
+                  padding-right: 5%;
+              "><i aria-hidden="true" data-toggle="dropdown" class="las la-print" (click)="onClickPrint(index)"></i>
+              <div class="dropdown-menu" style="min-width: 6rem; text-align: center; padding: 0rem 0;" *ngIf="draftData.itemNumber != 0">
+                <a class="dropdown-item" (click)="printInvoice(pageSize.Size58,'print' , index)" >Print58Size</a>
+                <a class="dropdown-item" (click)="printInvoice(pageSize.Size80,'print' , index)" >Print80Size</a>
+              </div>
+            </div>
+                    <div class="transaction-leftDiv no-space scroll-vertically">
+                      <p class="no-space">Draft No : {{draftData.draftNo}}</p>
+                      <p class="no-space" *ngIf="draftData.OrderNo">Order/Table No : {{draftData.OrderNo}}</p>
+                      <p class="no-space" *ngIf="draftData.OrderDate">Order Date : {{draftData.OrderDate  | date : 'mediumDate'}}</p>
+                      <!-- <p class="no-space">
+                  
+                        <span>Supplier Name: </span>
+                      </p> -->
+                      <p class="no-space">Date: {{draftData.draftDate | date : 'medium'}} </p>
+                      <p class="no-space">Total Items: {{draftData.itemNumber}}</p>
+                  
+                  
+                    </div>
+                    <!-- <div class="transaction-rightDiv no-space">
+                                        <div class="transaction-qrcode blue-border-stroke">
+                                          <qrcode [qrdata]="3454335" [size]="100" [level]="'M'" [colordark]="'#111'"
+                                            [colorlight]="'#ffe'">
+                                          </qrcode>
+                    
+                                        </div>
+                    
+                                      </div> -->
+                  </div>
+                  <div class="transaction-balanceDiv">
+                    <div class="row no-space">
+                      <div class="col-sm-10 no-space">
+                        <div class="text-left balanceLeftDiv">Amount: <span>
+                          <strong>{{currency}}{{draftData.TotalAmount}}
+                              </strong> </span></div>
+                      </div>
+                      <div class="col-sm-2 no-space">
+                        <div class="text-right link balanceRightDiv " (click)="onClickEdit(index)">
+                          <span class="right-arrow-img">
+                            <img src="assets/images/right-arrow.png" class="img-responsive" width="30px" height="20px">
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+  
+  
+  
+                </div>
+              </div>
+            </div>
+            <!-- <div class="row no-space  paginationDiv">
+              <ul *ngIf="pager.pages && pager.pages.length" class="pagination">
+                <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+                  <a class="page-link" (click)="setPage(1)">First</a>
+                </li>
+                <li class="page-item" [ngClass]="{disabled:pager.currentPage === 1}">
+                  <a class="page-link" (click)="setPage(pager.currentPage - 1)">Previous</a>
+                </li>
+                <li class="page-item" *ngFor="let page of pager.pages" [ngClass]="{active:pager.currentPage === page}">
+                  <a class="page-link" (click)="setPage(page)">{{page}}</a>
+                </li>
+                <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+                  <a class="page-link" (click)="setPage(pager.currentPage + 1)">Next</a>
+                </li>
+                <li class="page-item" [ngClass]="{disabled:pager.currentPage === pager.totalPages}">
+                  <a class="page-link" (click)="setPage(pager.totalPages)">Last</a>
+                </li>
+              </ul>
+            </div> -->
+          </div>
+  
+        </div>
+      </div>
+  
+  
+    </div>
+  </div>
+  

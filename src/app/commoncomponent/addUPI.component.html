@@ -1,0 +1,75 @@
+<div class="">
+    <button type="button" class="close pull-right pull-right" data-dismiss="modal" aria-label="Close"
+        (click)="resetAddUpiForm()" #upiCloseBtn>
+        <span aria-hidden="true">&times;</span>
+    </button>
+    <h3 class="text-center"><span *ngIf="!IsUpiUpdate">Add</span><span *ngIf="IsUpiUpdate">Update</span> UPI Details</h3>
+   <div class="row upiIdFormBox justify-content-center">
+       <div  [ngClass]="IsToggleHint  ? 'col-sm-12 col-md-8' : 'col-sm-12 col-md-8'">
+    <form [formGroup]="UpiDetailForm" novalidate>
+        <div class="box-profile-content box-profile-form ">
+            <div class="row">
+                <div class="col-sm-4" for="upiId">UPI Id</div>
+                <div class="col-sm-8">
+                    <div class="hintIconDiv"><i class="fas fa-info-circle" (click)="toggleHintDiv()"></i></div>
+                    <div class="">
+                        <div class="form-group ">
+                            <input type="text" placeholder="Enter your UPI-Id" class="form-control" name="UpiId"
+                                formControlName="UpiId" [(ngModel)]="UpiModel.UPI_id">
+                            <div class='error sel-wid' *ngIf="UpiDetailForm.controls.UpiId.touched">
+                                <div *ngIf="UpiDetailForm.controls.UpiId.hasError('required')">UPI Id is
+                                    required.
+                                </div>
+                                <div *ngIf="UpiDetailForm.controls.UpiId.hasError('cannotContainSpace')">UPI Id is
+                                    invalid.
+                                </div>
+
+                              
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+          
+            <div class="row-profile" *ngIf="!IsUpiUpdate">
+
+                <div class="row IsPackageDiv">
+                    <div class="col-md-8">
+                        <div class="form-group text-right">
+                            <div class="toggleSwitch">
+                                <label class="switch">
+                                    <input type="checkbox" [(ngModel)]="UpiModel.IsActive" name="IsDefault"
+                                        formControlName="IsActive" placeholder="Default">
+                                    <span class="slider round"></span>
+                                    <span></span>
+                                </label>
+                            </div>
+                      
+                        </div>
+
+                    </div>
+                </div>
+                <div for="IsDefault" class="IsPackageLable t-black">Default</div>
+            </div>
+
+            <div class="text-center submitBtnDiv">
+
+                <button class="btn btn-primary" type="button" [disabled]="!(UpiDetailForm.valid && !IsUpiLoading)"
+                    (click)="onSubmitUpiDetails()"><span *ngIf="!IsUpiUpdate">Add</span><span
+                        *ngIf="IsUpiUpdate">Update</span> UPI
+
+                </button>
+
+            </div>
+         
+        </div>
+    </form>
+    </div>
+    <div class=""[ngClass]="IsToggleHint  ? 'col-sm-4 col-md-4' : ''">
+        <div class="gifImageDiv"  *ngIf="IsToggleHint">
+            <img src="assets/images/upi-gif.gif" alt="upi">
+        </div>
+    </div>
+    </div>
+</div>

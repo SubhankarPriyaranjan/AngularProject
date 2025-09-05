@@ -1,0 +1,342 @@
+<div class="form-absolute">
+  <button type="button" class="close pull-right pull-right" data-dismiss="modal" aria-label="Close"
+    (click)="closeAddSupplierModal()" #closeBtn>
+    <span aria-hidden="true">&times;</span>
+  </button>
+  <h3>Add Supplier</h3>
+  <form [formGroup]="form" (ngSubmit)="AddSupplier()" novalidate>
+    <div class="box-profile-content box-profile-form">
+      <div class="row-profile">
+        <div for="SupplierName">Supplier Name<span style="color: red;">*</span></div>
+        <div class="row">
+          <div class="col-md-8">
+            <div class="form-group ">
+              <input type="text" class="form-control inline-form" placeholder="Supplier Name" name="SupplierName"
+                [(ngModel)]="supplierModel.SupplierName" formControlName="SupplierName" required />
+              <div class='error sel-wid' *ngIf="form.controls.SupplierName.touched">
+                <div *ngIf="form.controls.SupplierName.hasError('required')">
+                  Supplier Name is
+                  required.</div>
+                <div *ngIf="form.controls.SupplierName.hasError('invalidOrgName')">
+                  Supplier Name is
+                  invalid.</div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row-profile">
+        <div for="ContactNo">Contact No<span style="color: red;">*</span></div>
+        <div class="row">
+          <div class="col-md-8">
+            <div class="form-group ">
+              <input type="text" class="form-control inline-form" placeholder="Contact No" name="ContactNo"
+                [(ngModel)]="supplierModel.ContactNo" maxlength="13" formControlName="ContactNo" digitOnly required />
+              <div class='error sel-wid' *ngIf="form.controls.ContactNo.touched">
+                <div *ngIf="form.controls.ContactNo.hasError('required')">Contact No is
+                  required.</div>
+                <div *ngIf="form.controls.ContactNo.hasError('invalidNumber')">Contact
+                  no is invalid</div>
+                <div *ngIf="form.controls.ContactNo.hasError('notexist')">This Contact
+                  no is exist</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row-profile">
+        <div for="ContactPersonName">Contact Person Name</div>
+        <div class="row">
+          <div class="col-md-8">
+            <div class="form-group ">
+              <input type="text" class="form-control inline-form" placeholder="Contact Person Name"
+                name="ContactPersonName" [(ngModel)]="supplierModel.ContactPersonName"
+                                    formControlName="ContactPersonName"/>
+              <div class='error sel-wid' *ngIf="form.controls.ContactPersonName.touched">
+                <div *ngIf="form.controls.ContactPersonName.hasError('required')">
+                  Contact Person Name is
+                  required.</div>
+                <div *ngIf="form.controls.ContactPersonName.hasError('invalidName')">
+                  Name is
+                  invalid.</div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row-profile">
+        <div for="PanNo">PAN No </div>
+        <div class="row">
+          <div class="col-md-8">
+            <div class="form-group ">
+              <input type="text" class="form-control inline-form" placeholder="dfgdg2345f" name="PanNo"
+                                    [(ngModel)]="supplierModel.TinNo" formControlName="PanNo" maxlength="10"  (change)="onChangePanNo()" />
+              <div class='error sel-wid' *ngIf="form.controls.PanNo.touched">
+                <!-- <div *ngIf="form.controls.PanNo.hasError('required')">
+
+                                      PAN no is required.</div> -->
+                <div *ngIf="form.controls.PanNo.hasError('invalidpanortan')">
+
+                  PAN no is invalid.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row-profile">
+        <div for="GSTNo">GST No </div>
+        <div class="row">
+          <div class="col-md-8">
+            <div class="form-group ">
+              <input type="text" class="form-control inline-form" placeholder="29CBCDE1234F2Z5" name="GSTNo"
+                                    [(ngModel)]="supplierModel.GSTNo" formControlName="GSTNo" maxlength="15"
+                                    (keyup)="onChangeGstNo()"
+                                    />
+              <div class='error sel-wid' *ngIf="form.controls.GSTNo.touched">
+                <!-- <div *ngIf="form.controls.GSTNo.hasError('required')">
+
+                                      GST no is required .</div> -->
+                <div *ngIf="form.controls.GSTNo.hasError('invalidGst')">
+
+                  GST no is invalid .</div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+                          <div class="row-profile" *ngIf="supplierModel.GSTNo && (supplierModel.GSTNo.length == 15) && form.get('GSTNo').valid">
+        <div for="GSTTypeID">GST Type</div>
+        <div class="row">
+          <div class="col-md-8">
+            <div class="form-group">
+                                  <select class="form-control drp-wid" id="GSTTypeID" name="GSTTypeID"
+                                    placeholder="Select Gst Type" [(ngModel)]="supplierModel.GSTTypeID" formControlName="GSTTypeID"
+                                    >
+                <option disabled hidden>GstType
+                </option>
+                                    <option *ngFor="let GstType of getGstRegUnreg" [ngValue]="GstType.GSTType_ID">{{GstType.GSTType}}</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-profile">
+        <div for="EmailId">Email Id</div>
+        <div class="row">
+          <div class="col-md-8">
+            <div class="form-group ">
+              <input type="text" class="form-control inline-form" placeholder="EmailId" name="EmailId"
+                                    [(ngModel)]="supplierModel.EmailId" formControlName="EmailId"
+                                    (change)="onChangeEmailId()"  />
+              <div class='error sel-wid' *ngIf="form.controls.EmailId.touched">
+                <!--
+                                    <div *ngIf="form.controls.EmailId.hasError('required')">
+                                      EmailId is
+                                      required.</div>
+                                    -->
+                <div *ngIf="form.controls.EmailId.hasError('invalidEmail')">
+                  Email Id is invalid.</div>
+                  <!-- commented because of Req. change -->
+                <!-- <div *ngIf="form.controls.EmailId.hasError('emailexist')">
+                  This Email Id is exist.</div> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div [formGroup]="address">
+        <div class="row-profile">
+          <div for="Address1">Address1<span style="color: red;">*</span></div>
+          <div class="row">
+            <div class="col-md-8">
+              <div class="form-group">
+                <input type="text" class="form-control inline-form" placeholder="Address1" name="Address1"
+                                      [(ngModel)]="supplierModel.Address.Address1" formControlName="Address1"  />
+                <div class='error sel-wid' *ngIf='address.controls.Address1.touched'>
+                  <div *ngIf="form.controls.Address.controls.Address1.hasError('required')">
+                    Address1 is required.</div>
+                  <div *ngIf="form.controls.Address.controls.Address1.hasError('invalidAddress')">
+                    Address is invalid.</div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row-profile">
+          <div for="Address2">Address2</div>
+          <div class="row">
+            <div class="col-md-8">
+              <div class="form-group">
+                <input type="text" class="form-control inline-form" placeholder="Address2" name="Address2"
+                  [(ngModel)]="supplierModel.Address.Address2" formControlName="Address2" />
+                <div class='error sel-wid' *ngIf='address.controls.Address2.touched'>
+                  <div *ngIf="address.controls.Address2.hasError('required')">
+                    Address2 is required.</div>
+                  <div *ngIf="form.controls.Address.controls.Address2.hasError('invalidAddress')">
+                    invalid Address Name.</div>
+                </div>
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--
+                            <div class="row-profile">
+                              <div for="CountryId">Country</div>
+                              <div class="row">
+                                <div class="col-md-8">
+                                  <div class="form-group">
+                                    <select class="form-control drp-wid" (change)="onChangeCountry()" name="CountryId"
+                                      [(ngModel)]="supplierModel.Address.CountryId" formControlName="CountryId" >
+                                      <option disabled hidden>Country
+                                      </option>
+                                      <option *ngFor="let c of country" [ngValue]="c.Id">{{c.Name}}
+                                      </option>
+                                    </select>
+                                    <div class='error sel-wid' *ngIf='address.controls.CountryId.touched'>
+                                      <div *ngIf="form.controls.Address.controls.CountryId.hasError('required')">
+                                        Country is required.</div>
+                                      <div *ngIf="form.controls.Address.controls.CountryId.hasError('invalidOption')">
+                                        Invalid Country.</div>
+                                    </div>
+
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          -->
+        <!-- ================================-->
+
+        <div class="row-profile">
+          <div for="CountryId">Select Country</div>
+          <div class="row">
+            <div class="col-md-8">
+              <div class="form-group">
+                <select class="form-control drp-wid" id="CountryId" name="CountryId" (change)="onChangeCountry()"
+                  placeholder="Select Country" [(ngModel)]="supplierModel.Address.CountryId" formControlName="CountryId">
+                  <option disabled hidden>Country
+                  </option>
+                  <option *ngFor="let s of country" [ngValue]="s.Id">{{s.Name}}</option>
+                </select>
+                <div class='error sel-wid' *ngIf='address.controls.CountryId.touched'>
+                  <div *ngIf="form.controls.Address.controls.CountryId.hasError('required')">
+                    Country
+                    is required.</div>
+                  <div *ngIf="form.controls.Address.controls.CountryId.hasError('invalidOption')">
+                    Invalid Data.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================ -->
+
+
+        <div class="row-profile" *ngIf="showState">
+          <div for="StateId">{{ stateName }}</div>
+          <div class="row">
+            <div class="col-md-8">
+              <div class="form-group">
+                <select class="form-control drp-wid" id="StateId" name="StateId" (change)="onChangeState()"
+                                      placeholder="Select State" [(ngModel)]="supplierModel.Address.StateId" formControlName="StateId"
+                                      >
+                  <option disabled hidden>State
+                  </option>
+                  <option *ngFor="let s of state" [ngValue]="s.Id">{{s.Name}}</option>
+                </select>
+                <div class='error sel-wid' *ngIf='address.controls.StateId.touched'>
+                  <div *ngIf="form.controls.Address.controls.StateId.hasError('required')">
+                    Data
+                    is required.</div>
+                  <div *ngIf="form.controls.Address.controls.StateId.hasError('invalidOption')">
+                    Invalid Data.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row-profile" *ngIf="showDist">
+          <div for="District">{{ distName }}</div>
+          <div class="row">
+            <div class="col-md-8">
+              <div class="form-group">
+                <select class="form-control drp-wid" id="District" name="District" (change)="onChangeDistrict()"
+                  placeholder="Select District" [(ngModel)]="supplierModel.Address.DistrictId"
+                                      formControlName="District" >
+                  <option disabled hidden>
+                    District
+                  </option>
+                  <option *ngFor="let s of district" [ngValue]="s.Id">{{s.Name}}
+                  </option>
+                </select>
+                <div class='error sel-wid' *ngIf='address.controls.District.touched'>
+                  <!-- <div *ngIf="form.controls.Address.controls.District.hasError('required')">
+                    Data is
+                    required.</div> -->
+                  <div *ngIf="form.controls.Address.controls.District.hasError('invalidOption')">
+                    Invalid Data.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row-profile" *ngIf="showCiti">
+          <div for="City">Select City</div>
+          <div class="row">
+            <div class="col-md-8">
+              <div class="form-group">
+                <select class="form-control drp-wid" id="City" name="City" placeholder="Select City"
+                  [(ngModel)]="supplierModel.Address.City" formControlName="City" (change)="onChangeCity()">
+                  <option disabled hidden>City
+                  </option>
+                  <option *ngFor="let s of city" [ngValue]="s.Id">{{s.Name}}</option>
+                </select>
+                <div class='error sel-wid' *ngIf='address.controls.City.touched'>
+                  <!-- <div *ngIf="form.controls.Address.controls.City.hasError('required')">
+                    City is
+                    required.</div> -->
+                  <div *ngIf="form.controls.Address.controls.City.hasError('invalidOption')">
+                    Invalid Data.</div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-profile" *ngIf="showPin">
+          <div for="Pin">{{ pinName }}</div>
+          <div class="row">
+            <div class="col-md-8">
+              <div class="form-group">
+                <input type="text" name="Pin" class="form-control inline-form" name="Pin"
+                  maxlength="6" [(ngModel)]="supplierModel.Address.Pin" formControlName="Pin" digitOnly />
+
+                <div class='error sel-wid' *ngIf='address.controls.Pin.touched'>
+                  <!-- <div *ngIf="form.controls.Address.controls.Pin.hasError('required')">
+                    Pin is
+                    required.</div> -->
+                  <div *ngIf="form.controls.Address.controls.Pin.hasError('invalidPin')">
+                    Invalid Data</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="text-center submitBtnDiv">
+
+        <button type="submit" [disabled]="!(form.valid && !isLoading)" class="btn btn-primary">Submit</button>
+
+      </div>
+    </div>
+  </form>
+</div>

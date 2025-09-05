@@ -1,0 +1,482 @@
+.card{
+    margin-left:2px;
+    border:1px solid #c8c8c8;
+}
+.card-header {
+    background-color: transparent !important;
+    border-bottom: 1px solid rgba(0,0,0,.125) !important;
+    padding: 0px !important;
+    border-top-left-radius: 0.25rem !important;
+    border-top-right-radius: 0.25rem !important;
+   
+}
+.card-body{
+   padding: 0px;
+}
+.nav-header{
+    border-bottom: 1px solid #c8c8c8!important;
+}
+ul{
+    padding: 0px !important;
+}
+.nav-pills{
+    padding: 0px !important;
+}
+.nav {
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    padding-left: 0 !important;
+    margin-bottom: 0 !important;
+    list-style: none;
+    margin-top: 0;
+    a{
+        span{
+            color:#000;
+        }
+    }
+}
+.nav-tabs .nav-link.active {
+    color: #495057;
+    background-color: #e5dede;
+    border-color: #dee2e6 #dee2e6 #fff;
+    font-weight: bold;
+}
+.nav-link {
+    display: block;
+    padding: 0.5rem 1rem;
+}
+.text-muted {
+    color: #aeb0b4 !important;
+}
+.text-muted {
+    font-weight: 300;
+}
+.h5, h5 {
+    font-size: 1.25rem;
+}
+a{
+    color: #007bff;
+    text-decoration: none;
+    background-color: transparent;
+}
+.tab-content {
+    margin:0px;
+}
+.tab-content-title{
+    font-weight: bold;
+    font-size: 1rem;
+}
+.badge-pill {
+    padding-right: 0.6em !important;
+    padding-left: 0.6em !important;
+    border-radius: 10rem !important;
+}
+.badge {
+    display: inline-block;
+    padding: 0.25em 0.4em;
+    font-size: 75%;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+   
+    transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+}
+.page-title{
+    margin:10px 10px 0px 10px;
+}
+.list-group{
+    margin-top: 5px;;
+}
+ #myDocument  .download-icon  i, #myDocument  .not-verified-icon i{
+	position: absolute;
+	top:4px;
+	left:4px;
+}
+ #myDocument .upload-document-btnDiv button{
+padding:0px 20px;
+}
+ .future-impDiv{
+margin-top:150px;
+}
+ #orgDetails .org-details{
+width: 100%;
+}
+ #orgDetails .orglogoDiv{
+height:210px;
+background-color: rgba(245,245,245,1);
+position: relative;
+margin-bottom:100px;
+}
+ 
+ #orgDetails .org-cover-pic img{
+	height: 210px !important;
+	width:100%
+
+}
+ #orgDetails .org-logo{
+position: absolute;
+bottom: -70px;
+width:150px;
+height:150px;
+border: 1px solid rgba(200,200,200,1);
+border-radius: 50%;
+padding:30px;
+left:40%;
+background-color: rgba(220,220,220,1);
+}
+ #orgDetails .org-logo img{
+	border-radius:20px;
+}
+ #memberCard .member-card{
+	width:380px;
+	height: 250px;
+	font-size: 15px;
+	background-image: url("../../assets/images/m.card.backgroundImg.jpg"); 
+	background-size:cover;
+	background-repeat: no-repeat;
+	color: #fff;
+}
+ #memberCard .member-card .member-card-front-header{
+	padding: 20px 10px 0px;
+	height: 100px;
+	width: 100%;
+}
+ #memberCard .member-card .member-header-left{
+	width: 25%;
+	float: left;
+}
+ #memberCard .member-card .member-header-right{
+	width: 75%;
+	float: right;
+}
+ #memberCard .member-card .member-card-front-body{
+	padding: 0px 15px;
+	width: 100%;
+}
+ #memberCard .member-card-front-body .member-card-body-left{
+	width: 70%;
+	float: left;
+	padding-top: 30px;
+}
+
+ #memberCard .member-card-front-body .member-card-body-right{
+	width: 30%;
+	float: right;
+}
+ #memberCard .member-qrImgDiv{
+	width: 100px;
+	height: 100px;
+	padding:10px;
+	border-radius:10px;
+	border:1px solid rgba(200,200,200,1);
+	background-color: #fff;
+}
+ #memberCard .member-id{
+	font-size: 16px;
+	padding-top:8px;
+	padding-left:20px;
+	color: #fff;
+}
+ #memberCard .member-card .member-card-back-body{
+	width: 100%;
+	padding-top: 30px;
+	padding-bottom: 10px;
+	height: 180px;
+}
+ #memberCard .member-card .member-card-back-footer{
+	background-color: #000;
+	color:#fff;
+}
+ #memberCard .member-card-back-body .member-card-body-left{
+	width: 25%;
+	float: left;
+	padding-left: 5%;
+}
+
+ #memberCard .member-card-back-body .member-card-body-right{
+	width: 75%;
+	float: right;
+	height: 150px;
+	padding-left:10px;
+}
+ #memberCard .member-picDiv{
+width:75px;
+height:75px;
+border-radius:20px;
+border:1px solid rgba(200,200,200,1);
+padding:10px;
+background-color: #e9e6e6;
+
+}
+ #memberCard .member-pic-text{
+	padding-top:35%;
+	font-size:40px;
+	font-weight: 1000;
+}
+ #memberCard .bottom-text-right{
+	padding-right: 10px;
+}
+ #memberCard .bottom-text-left{
+	padding-left: 10px;
+}
+ #memberCard .small-text{
+font-size:13px;
+}
+#myDocument .noDocTextDiv{
+	font-size: 20px;
+	font-weight: bold;
+	color: #f00;
+	position: relative;
+	top: 50px;
+}
+
+ #memberCard .download-btn button{
+background-color: #000;
+color:#fff;
+padding: 0px 30px;
+}
+#uploadDocumentModal .upload-doc-model-dialog{
+margin:5% 0% 0% 17% !important;
+}
+#uploadDocumentModal .upload-doc-model-content{
+width: 500px !important;
+color:#000;
+}
+#uploadDocumentModal .upload-doc-model-content .upload-top,#uploadDocumentModal .upload-doc-model-content .upload-center{
+padding:10px;
+background-color: rgba(250, 250, 250, 1);
+border-radius: 10px;
+border: 1px solid rgba(245, 245, 245, 1);
+margin-bottom: 10px;
+max-height: 300px;
+
+}
+#uploadDocumentModal .upload-doc-model-content .upload-top .uploadInputDiv{
+padding-bottom:10px;
+}
+#uploadDocumentModal .upload-doc-model-content .upload-top .inputDiv{
+position: relative;
+height: 50px;
+background-color: rgba(235,235,235,1) !important;
+border-radius: 10px !important;
+border: 1px solid #e9e0e0;
+width: 100%;
+}
+#uploadDocumentModal .upload-doc-model-content .upload-top .inputDiv .iconDiv{
+	position: absolute;
+	right: 0px;
+}
+#uploadDocumentModal .upload-doc-model-content .upload-top .inputDiv .textDiv{
+	left:20px !important;
+	top:13px;
+}
+#uploadDocumentModal .upload-doc-model-content .upload-top .inputDiv .downIcon{
+right:17%;
+top:15px;
+}
+#uploadDocumentModal .upload-doc-model-content .upload-top .inputDiv .linkIcon{
+right: 7%;
+background-color: #fff;
+width: 30px;
+height: 30px;
+border-radius: 50%;
+top:10px;
+}
+#uploadDocumentModal .upload-doc-model-content .upload-top .inputDiv .linkIcon i{
+	position: absolute;
+	top:8px;
+	right:2px;
+}
+#uploadDocumentModal .upload-doc-model-content .upload-top .inputDiv .lineIcon{
+	border-left: 1px solid rgba(150,150,150,1);
+	height:30px;
+	right:16%;
+	top:12px;
+}
+#uploadDocumentModal .upload-doc-model-content .upload-top .inputDiv .tickIcon{
+	right:1%;
+	top:15px;
+}
+#uploadDocumentModal .upload-doc-model-content .upload-top .inputDiv .deleteIcon{
+right:5px;
+top:15px;
+}
+
+#uploadDocumentModal .upload-doc-model-content .upload-top .inputDiv .deleteIcon span{
+	color:#f00;
+	font-size: 30px;
+	font-weight: bold;
+}
+#uploadDocumentModal .upload-doc-model-content .upload-center .upload-center-content{
+	padding-bottom:5px;
+
+}
+#uploadDocumentModal .upload-doc-model-content .upload-top .govTypesDiv{
+	position:relative;
+	border:1px solid #e3dede;
+	width: 100%;
+	left:0px;
+	top:0px;
+	border-radius: 5px;
+	background-color: rgba(235,235,235,.5) !important;
+
+}
+
+#uploadDocumentModal .upload-doc-model-content .upload-top .govTypesDiv .govTypeDiv{
+	border-bottom:1px solid #cac8c8;
+	padding:10px;
+
+}
+#uploadDocumentModal .upload-doc-model-content .upload-top .govTypesDiv .govTypeDiv:first-child{
+	border-radius: 5px 5px 0px 0px;
+}
+#uploadDocumentModal .upload-doc-model-content .upload-top .govTypesDiv .govTypeDiv:last-child{
+	border-bottom: none;
+	border-radius: 0px 0px 5px 5px;
+
+}
+
+
+#uploadDocumentModal .upload-doc-model-content .upload-center p.previewText{
+	width: 100%;
+	position: relative;
+	top: 7px;
+	color: #f00;
+	font-weight: bold;
+}
+#uploadDocumentModal .upload-doc-model-content .upload-top input{
+	display: none;
+
+}
+#uploadDocumentModal .upload-doc-model-content .addBtn button{
+border-radius: 10px !important;
+padding: 0px 20px !important;
+}
+#uploadDocumentModal .upload-doc-model-content .uploadDocumentBtn{
+	border-radius: 10px !important;
+	padding: 0px 20px !important;
+}
+#uploadDocumentModal .upload-doc-model-content .doc-icon{
+padding-top: 25px;
+}
+#uploadDocumentModal .upload-doc-model-content .doc-icon i{
+color: #f00;
+font-size: 45px;
+}
+#uploadDocumentModal .upload-doc-model-content .upload-imgDiv{
+width: 100%;
+height:100px;
+padding:13px 10px;
+margin:10px;
+border-radius: 8px;
+}
+#uploadDocumentModal .upload-doc-model-content .upload-imgDiv .no-viewDiv{
+padding:10%;
+color:#f00;
+}
+#uploadDocumentModal .upload-doc-model-content .upload-center .card-name{
+padding:30px 10px;
+}
+#uploadDocumentModal .upload-doc-model-content .upload-center .document-name{
+position: relative;
+top:50px;
+}
+ .form-box{
+	min-width: 600px;
+}
+ .form-box .formRow{
+margin-bottom:10px;
+}
+ .form-box .formInputDiv, .form-box .InputErrorDiv{
+display: inline-block;
+padding-right:10px;
+position: relative;
+}
+ .detail-card{
+    min-height: 200px;
+    border:1px solid rgba(200,200,200,1);
+    margin:5px 5px 10px 5px;
+    border-radius: 5px;
+    box-shadow: 0px 3px 9px 0px rgba(0,0,0,.03);
+    }
+     .detail-card .detail-card-header{
+    border-radius: 5px 5px 0px 0px;
+    padding:10px;
+    color: #fff;
+    }
+     .detail-card .detail-card-body{
+    padding:10px;
+    }
+     .detail-card .detail-card-body .detail-text-div{
+    width: 100% !important;
+    min-height:30px;
+    }
+     .detail-card .detail-card-body .detail-text-left{
+    width:30% !important;
+    float: left;
+    }
+     .detail-card .detail-card-body .detail-text-left p{
+        text-align: left !important;
+    }
+     .detail-card .detail-card-body .detail-text-right{
+    width: 70% !important;
+    float: right;
+    }
+     .detail-card .detail-card-body .detail-text-right p{
+        text-align: right !important;
+    }
+     .detail-card .detail-card-body  button.not-verified-btn{
+        line-height: 10px !important;
+        font-size: 12px !important;
+        height: 25px !important;
+        padding:0px 10px !important;
+        margin-left:10px !important;
+    }
+    
+    
+        #changePassword,#bankDetails{
+             .form-box{
+            padding:15px !important;
+            input, button{
+                width: 300px !important;
+                border-radius: 5px !important;
+            }
+            .eye-icon{
+                top: 6px !important;
+                right: 7px !important;
+    
+            }
+             }
+    }
+    
+    
+    
+    
+    
+     #myDocument  .document-icon, #myDocument  .document-text, #myDocument  .download-icon, #myDocument  .not-verified-icon{
+    display: inline-block;
+    margin:0px 3px;
+    }
+     #myDocument  .document-icon{
+        color:#f00;
+        width:25px;
+    }
+     #myDocument  .document-text{
+    
+        text-align: left;
+    }
+     #myDocument  .download-icon, #myDocument  .not-verified-icon{
+        width:25px;
+        height:25px;
+        background-color: rgba(240,240,240,1);
+        position: relative;
+        border-radius: 50%;
+        top:7px;
+    }
+    .download-icon-color i{
+    color:#000;
+    }

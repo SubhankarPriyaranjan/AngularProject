@@ -1,0 +1,2092 @@
+<!-- Global product Search Modal -->
+<button class="btn" data-dismiss="modal" data-target="#model-Add-Products" data-toggle="modal" title="ADD"
+  data-backdrop="static" #searchGlobalProductBtn hidden>
+  <i class="fa fa-plus" aria-hidden="true"></i> ADD</button>
+  <button class="add-user-lookupBtn" data-dismiss="modal" data-target="#model-productmanagement"
+  data-toggle="modal" title="ADD" (click)="openAddProductModal()" data-backdrop="static" #addProductModalBtn hidden>ADD</button>
+
+
+<div class="modal fade model-form model-sm" id="model-Add-Products" #searchProductModal>
+  <div class="modal-dialog " role="document">
+    <div class="modal-content custom-modal-content blue-border-stroke">
+      <div class="modal-body custom-modal-body  ">
+        <div class="custom-modal-header blue-dark-background">
+          <button type="button" class="close pull-right pull-right" data-dismiss="modal" aria-label="Close"
+            (click)="resetSearchModal()" #searchProductCloseBtn>
+            <span aria-hidden="true">&times;</span>
+          </button>
+          <p class="no-space"><span *ngIf="!openSearchProDetails">Add Product</span><span
+              *ngIf="openSearchProDetails">Local Products</span></p>
+
+        </div>
+        <div class="custom-modal-body-content">
+          <div class="searchList" style="position: relative !important; " id="listSearch1">
+            <div class="" *ngIf="!openSearchProDetails">
+              <div class="add-user-inputDiv">
+                <input type="text" class="form-control addUserInput" placeholder="Search products by Name/Id"
+                  [(ngModel)]="searchProText" (keyup)="searchGlobalProducts()">
+                <button class="add-user-lookupBtn" (click)="searchGlobalProducts()">Look Up</button>
+
+
+
+              </div>
+              <div *ngIf="noProducts">
+                <div class="no-userMsgDiv">
+                  <div class="no-userMsg"> NOT FOUND PLEASE ADD</div>
+                  <button class="add-user-lookupBtn" data-dismiss="modal" data-target="#model-productmanagement"
+                    data-toggle="modal" title="ADD" (click)="onClickAddProduct()" data-backdrop="static">ADD</button>
+
+                </div>
+
+
+              </div>
+            </div>
+
+            <div *ngIf="searchProductDetails  && !searchProductMsg" class="scroll-vertically searchItemBox">
+              <ul class="listSearch">
+                <li *ngFor="let pro of searchProductDetails" class="ItemBoxCard">
+                  <div class="ItemBox" *ngIf="!(pro.IsVerified && pro.IsGlobal)">
+                    <div class="productBoxItem">
+                      <div class="product-header row ">
+                        <div class="text-left col-md-8 col-sm-6 no-space card-title po-text">
+                          <span>
+                            {{pro.Name | uppercase}}</span>
+                        </div>
+                        <div class="po-icon-btn col-sm-6 col-md-4  no-space text-right">
+                          <div>
+                            <div class="tickMark">
+                              <i class="fa fa-check" style="position: absolute; top: 5px; right:1px"
+                                aria-hidden="true"></i>
+
+                            </div>
+                          </div>
+
+
+                        </div>
+                      </div>
+                      <div class="row product-body no-space " style="margin:8px !important">
+                        <div class="col-sm-3 product-img-box no-space">
+                          <div class="product-img"
+                            style="border:1px solid #000; border-radius:50%; padding:10px; margin:10px;">
+
+                            <img [src]="pro.ProductImageUrl" class="img-responsive"
+                              onerror="this.onerror=null;this.src='assets/images/Product_placeholder.jpg';"
+                              style="border-radius: 50%;">
+                          </div>
+                        </div>
+                        <div class="col-sm-9 product-details  no-space" style="height: 100%;">
+
+                          <div class="product-code sub-title-text"><span>Product
+                              Code:</span><span>{{pro.ProductCode}}</span>
+                          </div>
+                          <div class="" *ngIf="pro.HSNCode"><span>
+                              HSN Code:</span><span>{{pro.HSNCode}}</span>
+                          </div>
+
+
+                          <div class="product-description sub-small-text ">
+                            <div class="">
+                              {{pro.Description}}
+                            </div>
+
+
+                          </div>
+                          <div class="purchase-cost sub-small-text">
+                            <span>Purchase Cost: </span><span>{{currency}} {{pro.PurchaseCost | number :
+                              '1.2-2'}}</span>
+                          </div>
+                          <div class="product-sell-cost sub-small-text">
+                            <span>Base Price: </span><span>{{currency}} {{pro.BasePrice | number : '1.2-2'}}</span>
+                          </div>
+                          <div class="product-sell-cost sub-small-text">
+                            <span>Sell Price: </span><span>{{currency}} {{pro.SellPrice | number : '1.2-2'}}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                  <div class="ItemBox" *ngIf="(pro.IsVerified && pro.IsGlobal)">
+                    <div class="productBoxItem text-link pointer" (click)="onSelectProduct(pro)">
+                      <div class="product-header row ">
+                        <div class="text-left col-md-8 col-sm-6 no-space card-title po-text">
+                          <span>
+                            {{pro.Name | uppercase}}</span>
+                        </div>
+                        <div class="po-icon-btn col-sm-6 col-md-4  no-space text-right">
+                          <div>
+                            <div class="tickMark">
+
+                              <i class="fa fa-plus" style="position: absolute; top: 5px; right:1px"
+                                aria-hidden="true"></i>
+                            </div>
+                          </div>
+
+
+                        </div>
+                      </div>
+                      <div class="row product-body no-space " style="margin:8px !important">
+                        <div class="col-sm-3 product-img-box no-space">
+                          <div class="product-img"
+                            style="border:1px solid #000; border-radius:50%; padding:10px; margin:10px;">
+
+                            <img [src]="pro.ProductImageUrl" class="img-responsive"
+                              onerror="this.onerror=null;this.src='assets/images/Product_placeholder.jpg';"
+                              style="border-radius: 50%;">
+                          </div>
+                        </div>
+                        <div class="col-sm-9 product-details  no-space" style="height: 100%;">
+
+                          <div class="product-code sub-title-text"><span>Product
+                              Code:</span><span>{{pro.ProductCode}}</span>
+                          </div>
+                          <div class="" *ngIf="pro.HSNCode"><span>
+                              HSN Code:</span><span>{{pro.HSNCode}}</span>
+                          </div>
+
+
+                          <div class="product-description sub-small-text ">
+                            <div class="">
+                              {{pro.Description}}
+                            </div>
+
+
+
+                          </div>
+                          <div class="purchase-cost sub-small-text">
+                            <span>Purchase Cost: </span><span>{{currency}} {{pro.PurchaseCost | number :
+                              '1.2-2'}}</span>
+                          </div>
+                          <div class="product-sell-cost sub-small-text">
+                            <span>Sell Price: </span><span>{{currency}} {{pro.SellPrice | number : '1.2-2'}}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="" *ngIf="searchProductMsg">
+              <div class="row" style="font-size:20px; color: #721c24;">
+                <div class="col-12 col-sm-12 col-md-12 col-lg-12 mar-top-5 text-center">
+                  <p class="alert"><strong>{{searchProductMsg}}</strong></p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="custom-modal-footer" *ngIf="openSearchProDetails"><button class="btn ">ASSOCIATE</button>
+          <button class="btn " (click)="closeSearchData()" data-dismiss="modal">CANCEL</button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+<!---------------------------------------------------->
+
+  <button data-toggle="modal" class="hide" data-target="#openBatchWiseModel" data-backdrop="static"
+  #openBatchWiseBtn></button>
+
+  <div class="modal fade" id="openBatchWiseModel" role="dialog">
+    <div class="modal-dialog add-po-popUp" style="width: 100%; max-width: 50rem;">
+      <div class="modal-content all-modal-content">
+        <div class="modal-header add-po-header all-modal-header">
+          <div class="modal-title">
+            <h4>{{ batchProductDetails.batcProductName }} &nbsp;&nbsp;|| &nbsp;&nbsp; 
+              New Sale Price : {{currency}}&nbsp;<span *ngIf="IsInclusive">{{ batchProductDetails.newSalePrice }}</span><span *ngIf="!IsInclusive">{{ batchProductDetails.newBaseSalePrice }}</span>
+            </h4>
+          </div>
+          <div>
+            <button type="button" (click)="oncloseSalePriceModel()" class="close all-modal-closeBtn" data-dismiss="modal" #closeBatchWiseBtn>&times;</button>
+          </div>
+        </div>
+        <div class="modal-header additional-header" style="background-color: #fdfdd1;">
+          <div class="note-section">
+            <strong><p><span style="
+              font-size: 70%;"><i class="fa fa-asterisk" aria-hidden="true"></i></span>Please choose from the list below to update the sale price.</p></strong>
+          </div>
+          <div class="right-radio-buttons">
+            <div class="icheck-primary d-inline">
+              <input type="radio" id="radioWithTaxBatch" name="r22" [value]="1" [(ngModel)]="inclusiveType" (change)="onChangeIsInclusiveBatch()">
+              <label for="radioWithTaxBatch">With Tax &nbsp;&nbsp;</label>
+            </div>
+            <div class="icheck-primary d-inline">
+              <input type="radio" id="radioWithoutTaxBatch" name="r22" [value]="2" [(ngModel)]="inclusiveType" (change)="onChangeIsInclusiveBatch()">
+              <label for="radioWithoutTaxBatch">Without Tax</label>
+            </div>
+          </div>
+        </div>
+  
+        <div class="modal-body" style="padding-top: 0px;">
+          <div class="scroll-vertically body">
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead>
+                  <tr *ngIf="batchProductDetails.IsBatchWiseSalePrice">
+                    <th class="col-1">
+                      <div><input type="checkbox" [(ngModel)]="selectAllBatchFlag" (change)="selectAll()"></div>
+                    </th>
+                    <th class="col-5 col-sm-5 col-md-5 col-lg-5 col-xl-5">
+                      <div>Batch No.</div>
+                    </th>
+                    <th class="col-2 col-sm-2 col-md-2 col-lg-2 col-xl-2">
+                      <div>Qty</div>
+                    </th>
+                    <th class="col-2 col-sm-2 col-md-2 col-lg-2 col-xl-2">
+                      <div>Sale Price</div>
+                    </th>
+                    <th class="col-2 col-sm-2 col-md-2 col-lg-2 col-xl-2">
+                      <div class="text-center">New Sale Price</div>
+                    </th>
+                  </tr>
+                  <tr *ngIf="!batchProductDetails.IsBatchWiseSalePrice">
+                    <th class="col-1">
+                      <div><input type="checkbox" [(ngModel)]="selectAllBatchFlag" (change)="selectAll()"></div>
+                    </th>
+                    <th class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                      <div>Qty</div>
+                    </th>
+                    <th class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                      <div>Sale Price</div>
+                    </th>
+                    <th class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                      <div class="text-center">New Sale Price</div>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let batchData of batchWiseSalePriceDetailsArray; let indexb = index">
+                    <td class="col-1">
+                      <input type="checkbox" (change)="selectBatch()" [(ngModel)]="batchData.selected">
+                    </td>
+                    <td *ngIf="batchProductDetails.IsBatchWiseSalePrice" class="col-5 col-sm-5 col-md-5 col-lg-5 col-xl-5">{{ batchData.BatchLotNo }}</td>
+                    <td *ngIf="!batchProductDetails.IsBatchWiseSalePrice" class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4">{{ batchData.Total_Receiveqty }}</td>
+                    <td *ngIf="batchProductDetails.IsBatchWiseSalePrice" class="col-2 col-sm-2 col-md-2 col-lg-2 col-xl-2">{{ batchData.Total_Receiveqty }}</td>
+                    <td class="col-2 col-sm-2 col-md-2 col-lg-2 col-xl-2" *ngIf="IsInclusive">{{ batchData.Old_Sale_Price }}</td>
+                    <td class="col-2 col-sm-2 col-md-2 col-lg-2 col-xl-2" *ngIf="!IsInclusive">{{ batchData.Old_Base_Sale_Price }}</td>
+                    <td class="col-2 col-sm-2 col-md-2 col-lg-2 col-xl-2 text-center" *ngIf="!batchData.selected && IsInclusive">{{ batchData.Sale_Price }}</td>
+                    <td class="col-2 col-sm-2 col-md-2 col-lg-2 col-xl-2 text-center" *ngIf="!batchData.selected && !IsInclusive">{{ batchData.Sale_Base_Price }}</td>
+                    <td class="col-2 col-sm-2 col-md-2 col-lg-2 col-xl-2 text-center" *ngIf="batchData.selected && IsInclusive" >
+                      <input type="number" (change)="updateSalePrice(indexb, batchData.Sale_Price)" placeholder="Sell Price" digitOnly decimal="true"
+                      min="0" [(ngModel)]="batchData.Sale_Price" class="form-control">
+                    </td>
+                    <td class="col-2 col-sm-2 col-md-2 col-lg-2 col-xl-2 text-center" *ngIf="batchData.selected && !IsInclusive" >
+                      <input type="number" (change)="updateSalePrice(indexb, batchData.Sale_Base_Price)" placeholder="Sell Price" digitOnly decimal="true"
+                      min="0" [(ngModel)]="batchData.Sale_Base_Price" class="form-control">
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+  
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" (click)="skipBatch()">Skip&nbsp;>></button>
+          <button type="button" class="btn btn-primary" (click)="saveBatch()" [disabled]="isSaveButtonDisabled" style="margin-left: 5%;"
+          >Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+  
+  
+<!---------------             Add /update product            -->
+<button data-dismiss="modal" data-target="#model-productmanagement" data-toggle="modal" title="ADD"
+  data-backdrop="static" hidden #updateProductModalBtn></button>
+
+<div class="modal fade" id="model-productmanagement">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title"><span *ngIf="products && !IsAddServices">Create New Product</span>
+          <span *ngIf="products && IsAddServices">Create New Services</span>
+          <span *ngIf="productCost && IsProductUpdate">Update Product Details</span>
+        </h4>
+        <button type="button" class="close modalCloseBtn" data-dismiss="modal" aria-label="Close"
+          (click)="ResetModelData()" #closeAddProductModalBtn>
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="card card-primary card-outline">
+          <div class="card-body">
+            <div class="row width-total">
+
+              <div class="row width-total">
+                <div class="col-sm-6">
+                  <div class="form-group" *ngIf="IsProductUpdate">
+                    <p>Type</p>
+                    <div class="icheck-primary d-inline">
+                      <input type="radio" id="radioProduct" name="r1" [value]="1" [(ngModel)]="addType"
+                        (change)="OnChangeAddProductType()">
+                      <label for="radioProduct">
+                        Product &nbsp;&nbsp;
+                      </label>
+                    </div>
+
+                  </div>
+                  <div class="form-group" *ngIf="!IsProductUpdate">
+                    <p>Type</p>
+                    <div class="icheck-primary d-inline">
+                      <input type="radio" id="radioProduct" name="r1" [value]="1" [(ngModel)]="addType"
+                        (change)="OnChangeAddProductType()">
+                      <label for="radioProduct">
+                        Product &nbsp;&nbsp;
+                      </label>
+                    </div>
+                    <div class="icheck-primary d-inline">
+                      <input type="radio" id="radioService" name="r1" [value]="2" [(ngModel)]="addType"
+                        (change)="OnChangeAddProductType()">
+                      <label for="radioService">
+                        Service
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-6 text-right" *ngIf="!IsAddServices">
+                  <div class="form-group ">
+                    <br>
+                    <div class="icheck-primary d-inline">
+                      <input type="radio" id="radioWithTax" name="r2" [value]="1" [(ngModel)]="inclusiveType"
+                        (change)="onChangeIsInclusive($event)">
+                      <label for="radioWithTax">
+                        With Tax &nbsp;&nbsp;
+                      </label>
+                    </div>
+                    <div class="icheck-primary d-inline">
+                      <input type="radio" id="radioWithoutTax" name="r2" [value]="2" [(ngModel)]="inclusiveType"
+                        (change)="onChangeIsInclusive($event)">
+                      <label for="radioWithoutTax">
+                        Without Tax
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="" *ngIf="!IsAddServices">
+                <form [formGroup]="form1" novalidate>
+                  <div class="row">
+
+
+                    <div class="row width-total">
+                      <div class="col-md-4 col-12">
+                        <p><b>Product Name:<span style="color: red;">*</span></b></p>
+                        <div class="input-group">
+                          <input type="text" class="form-control" placeholder="Enter Product Name" name="Name" (keyup)="onChangeProductCode()"
+                            [(ngModel)]="productDetailsModel.Name" formControlName="Name" maxlength="900">
+                        </div>
+                        <div class='error sel-wid error-msgDiv' *ngIf="form1.controls.Name.touched">
+                          <div *ngIf="form1.controls.Name.hasError('required')">
+                            Product Name is required.
+                          </div>
+                          <div *ngIf="form1.controls.Name.hasError('invalidAlphanumeric')">
+                            Product Name is invalid.
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-4 col-12" *ngIf="IsInclusive">
+                        <p><b>Purchase Price:</b></p>
+                        <div class="input-group">
+
+                          <input type="number" class="form-control" placeholder=" 0" formControlName="BasicPrice"
+                            name="PurchaseCost" [(ngModel)]="prodCost.PurchaseCost" (change)="onChangePurchaseCost()" digitOnly min="0" decimal="true">
+                          <!-- [ngClass]="[IsFocusBasicPrice ? 'ng-invalid' : 'ng-valid']"  -->
+
+                        </div>
+                        <div class='error sel-wid error-msgDiv' *ngIf="form1.controls.BasicPrice.touched">
+
+                          <div *ngIf="form1.controls.BasicPrice.hasError('min')">Basic Price should be a positive
+                            number.</div>
+                          <!--
+                      <div *ngIf="!IsInclusive && IsFocusBasicPrice">
+                        Purchase Cost should be less than MRP</div>
+                      -->
+                        </div>
+                        <!-- <div class='error sel-wid error-msgDiv' *ngIf="IsFocusBasicPrice">
+                   Purchase Cost should be less than MRP</div> -->
+                      </div>
+                      <div class="col-md-4 col-12" *ngIf="!IsInclusive">
+                        <p><b>Purchase Base Price:</b></p>
+                        <div class="input-group">
+
+                          <input type="number" class="form-control" placeholder="Basic Price" name="BasicPrice"
+                            [(ngModel)]="prodCost.ActualBasePrice" formControlName="BasicPrice"
+                            (change)="onChangePurchaseCost()" digitOnly min="0" decimal="true">
+                          <!--    [ngClass]="[IsFocusBasicPrice ? 'ng-invalid' : 'ng-valid']" -->
+
+                        </div>
+                        <div class='error sel-wid error-msgDiv' *ngIf="form1.controls.BasicPrice.touched">
+
+                          <div *ngIf="form1.controls.BasicPrice.hasError('min')">Basic Price should be a positive
+                            number.</div>
+                          <!--
+                    <div *ngIf="!IsInclusive && IsFocusBasicPrice">
+                      Purchase Cost should be less than MRP</div>
+                    -->
+                        </div>
+                      </div>
+                      <div class="col-md-4 col-12" *ngIf="IsInclusive">
+                        <p><b>Sales Price:</b></p>
+                        <div class="input-group">
+                          <input type="number" class="form-control" placeholder=" 0" formControlName="SellBasePrice"
+                            name="SellPrice" [(ngModel)]="prodCost.SellPrice" min="1"
+                            (change)="onChangeSellingPrice($event)" digitOnly decimal="true">
+
+                        </div>
+                        <div class='error sel-wid error-msgDiv' *ngIf="form1.controls.SellBasePrice.touched">
+                          <div *ngIf="form1.controls.SellBasePrice.hasError('required')">Sell Price is required.</div>
+                          <div *ngIf="form1.controls.SellBasePrice.hasError('invalidPositiveNumeric') "> Invalid
+                            Sell Price </div>
+
+                        </div>
+                      </div>
+                      <div class="col-md-4 col-12" *ngIf="!IsInclusive">
+                        <p><b>Sales Base Price:</b></p>
+                        <div class="input-group">
+                          <input type="number" class="form-control" placeholder="Sell Base Price"
+                            formControlName="SellBasePrice" name="SellBasePrice" [(ngModel)]="prodCost.SellBasePrice"
+                            min="0" (change)="onChangeSellingPrice($event)" digitOnly decimal="true">
+
+                        </div>
+                        <div class='error sel-wid error-msgDiv' *ngIf="form1.controls.SellBasePrice.touched">
+                          <div *ngIf="form1.controls.SellBasePrice.hasError('required')">Sell Price is required.</div>
+                          <div *ngIf="form1.controls.SellBasePrice.hasError('invalidPositiveNumeric') "> Invalid
+                            Sell Price </div>
+
+                        </div>
+                      </div>
+
+                    </div>
+
+
+                    <br><br>
+                    <div class="row width-total mar-top-20">
+                      <div class="col-5 col-sm-4 col-md-3">
+                        <div class="nav flex-column nav-tabs h-100" id="vert-tabs-tab" role="tablist"
+                          aria-orientation="vertical">
+                          <a class="nav-link active" id="vert-tabs-stock-tab" data-toggle="pill" href="#vert-tabs-stock"
+                            role="tab" aria-controls="vert-tabs-stock" aria-selected="true">Pricing Details</a>
+                          <a class="nav-link" id="vert-tabs-pricing-tab" data-toggle="pill" href="#vert-tabs-pricing"
+                            role="tab" aria-controls="vert-tabs-pricing" aria-selected="false">Stock Details</a>
+                          <a class="nav-link" id="vert-tabs-general-tab" data-toggle="pill" href="#vert-tabs-general"
+                            role="tab" aria-controls="vert-tabs-general" aria-selected="false">General Details</a>
+                        </div>
+                      </div>
+                      <div class="col-7 col-sm-4 col-md-9">
+                        <div class="tab-content" id="vert-tabs-tabContent">
+                          <div class="tab-pane text-left fade show active" id="vert-tabs-stock" role="tabpanel"
+                            aria-labelledby="vert-tabs-stock-tab"><br>
+
+                            <div class="row">
+                              <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                <p>HSN Code:</p>
+                                <!-- Hidden because of requirment changes -->
+                                <!-- <div class="input-group" *ngIf="IsHsnCodeExist">
+                                  <div class="">{{prodCost.HSNCode}}</div>
+                                </div> -->
+                                <div class="input-group">
+                                  <input type="text" class="form-control" placeholder="Enter HSN code" name="HSNCode"
+                                    [(ngModel)]="prodCost.HSNCode" formControlName="HSNCode"
+                                    (change)="getHsnCodeDetails()" digitOnly min="0">
+                                  <!-- <div class="input-group-append" (click)="getHsnCodeDetails()">
+                                    <span class="input-group-text">Search</span>
+                                  </div> -->
+                                </div>
+                              </div>
+                              <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                <div class="form-group">
+                                  <p>Select GST Types</p>
+                                  <select class="form-control" name="GstTypeId" [(ngModel)]="prodCost.GstTypeId"
+                                    formControlName="GstTypeId" required style="width: 150px;" (change)="onChangeGstType()">
+                                    <option *ngFor="let gt of gstTypes" [ngValue]="gt.Id">{{gt.Name}}</option>
+                                  </select>
+                                </div>
+                              </div>
+                              <div class="col-12 col-sm-6 col-md-4 col-lg-3" *ngIf="prodCost.GstTypeId != 4">
+                                <div class="">
+                                  <div class="form-group">
+                                    <p>GST Tax Rate %:</p>
+                                    <select class="form-control" (change)="onchangeGstRate()" name="GstTypeId"
+                                      [(ngModel)]="prodCost.GSTPercentage" formControlName="GstRate">
+                                      <option disabled hidden>GstRate</option>
+                                      <option *ngFor="let gst of gstRates" [ngValue]="gst.Percent_Rate">{{gst.Name}}
+                                      </option>
+                                    </select>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-12 col-sm-6 col-md-4 col-lg-3" *ngIf="prodCost.GstTypeId == 4">
+                                <p>Tax:</p>
+
+                                <div class="input-group">
+                                  <input type="number" class="form-control" placeholder="NonGst_Tax" name="NonGst_Tax"
+                                    id="NonGst_Tax" [(ngModel)]="prodCost.NonGst_Tax" formControlName="NonGst_Tax"
+                                    (change)="calculatePurchaseCostByGstTypeId()" digitOnly min="0" decimal="true">
+
+                                </div>
+                                <div class='error sel-wid error-msgDiv' *ngIf="form1.controls.NonGst_Tax.touched">
+                                  <!-- <div *ngIf="form1.controls.NonGst_Tax.hasError('required')">NonGst_Tax is required.
+                       </div> -->
+                                  <div *ngIf="form1.controls.NonGst_Tax.invalid">Invalid Non-Gst Tax.
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                <p>Cess Percentage:</p>
+
+                                <div class="input-group">
+                                  <input type="number" class="form-control" placeholder="0" name="Cess" id="Cess"
+                                    [(ngModel)]="prodCost.Cess" formControlName="Cess"
+                                    (change)="calculatePurchaseCostByGstTypeId()" digitOnly min="0" decimal="true">
+
+                                </div>
+                                <div class='error sel-wid error-msgDiv' *ngIf="form1.controls.Cess.touched">
+                                  <div *ngIf="form1.controls.Cess.hasError('min')">Invalid Cess Percentage.</div>
+                                </div>
+
+                              </div>
+
+                              <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                <p>MRP:</p>
+
+                                <div class="input-group">
+                                  <input type="number" class="form-control" placeholder="MRP" name="MRP"
+                                    [(ngModel)]="prodCost.MRP" formControlName="MRP"
+                                    (change)="calculateMinMaxSalePrice()" digitOnly min="0" decimal="true">
+
+                                </div>
+                                <div class='error sel-wid error-msgDiv' *ngIf="form1.controls.MRP.touched">
+                                 
+                                  <div *ngIf="form1.controls.MRP.hasError('min')">MRP price should be a positive number.
+                                  </div>
+                               
+                                </div>
+
+
+                              </div>
+                              <!-- <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+
+                                <div class="form-group ">
+
+                                  <div class="icheck-primary d-inline">
+                                    <input type="checkbox" style="width: 20px; height: 20px;" id="isbargening" class=""
+                                      name="isbargening" [checked]="isbargening" (click)="onChangeIsBarganing($event)"
+                                      formControlName="isbargening" />
+                                    <label for="isbargening">
+                                      Is Barganing Allowed
+                                    </label>
+                                  </div>
+
+                                </div>
+                              </div> -->
+
+
+                            </div>
+
+                            <!-- <div class="row">
+                  <div class="col-6">
+                    <a >Check HSN Code</a>
+                  </div> <br><br> 
+                 </div> -->
+                          </div>
+                          <div class="tab-pane fade" id="vert-tabs-pricing" role="tabpanel"
+                            aria-labelledby="vert-tabs-pricing-tab">
+                            <div class="row">
+                              <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                <p>Units:</p>
+                                <div class="input-group md-6">
+                                  <input type="number" class="form-control " placeholder="Units" name="Metricavlunit"
+                                    [(ngModel)]="productDetailsModel.Metricavlunit" formControlName="Metricavlunit"
+                                    style="width: 150px;" digitOnly  min="1" decimal="true"/>
+                                  <select class="form-control" name="MetricUnitId"
+                                    [(ngModel)]="productDetailsModel.MetricId" formControlName="MetricUnitId"
+                                    style="width: 100px;">
+                                    <option disabled hidden>Metric Unit</option>
+                                    <option *ngFor="let mu of metricsUnit" [ngValue]="mu.Id">{{mu.Name}}</option>
+                                  </select>
+
+                                </div>
+                                <div class='error sel-wid error-msgDiv' *ngIf="form1.controls.Metricavlunit.touched">
+                                  <!-- <div *ngIf="form1.controls.Metricavlunit.hasError('required')"> Units value is required.
+                          </div> -->
+                                  <div *ngIf="form1.controls.Metricavlunit.hasError('min')">Invalid Units value.</div>
+                                </div>
+                              </div>
+                              <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                <div class="form-group">
+                                  <p>No Of Units Per Packet:</p>
+                                  <div class="input-group md-6">
+                                    <input type="number" class="form-control " placeholder="No of units per Packet"
+                                      name="NoofunitperPacket" [(ngModel)]="productDetailsModel.NoofunitperPacket"
+                                      min="1" formControlName="NoofunitperPacket" digitOnly>
+                                  </div>
+                                  <div class='error sel-wid error-msgDiv'
+                                    *ngIf="form1.controls.NoofunitperPacket.touched">
+                                    <!-- <div *ngIf="form1.controls.NoofunitperPacket.hasError('required')">No of Units per Packet is
+                          required.</div> -->
+                                    <div *ngIf="form1.controls.NoofunitperPacket.hasError('min')">Invalid per packet
+                                      value.</div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <!-- <div class="row">
+                              <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                <div class="form-group">
+                                  <p>Opening Stock:</p>
+                                  <div class="input-group">
+                                    <input type="number" class="form-control" placeholder="Enter Current Stock"
+                                      name="OpeningStock" [(ngModel)]="openingStockModel.OpeningSt" min="0"
+                                      formControlName="OpeningStock" (change)="onChangeOpeningStock()" digitOnly decimal="true">
+                                  </div>
+                                </div>
+                              </div>
+                              not in use
+                    <div class="col-6">
+                      <div class="form-group">
+                        <p>Updated Date:</p>
+                          <div class="input-group">
+                            <input type="date" class="form-control" placeholder="dd-mm-yyyy">                      
+                        </div>
+                        </div>
+                        </div>  
+                      not in use ------
+                            </div>  -->
+                            <div class="mt-2 p-1" style="
+                            margin-top: 19px;
+                            padding: 9px;
+                            border: 1px solid #cecee1; ">
+                              <div class="row">
+                                <div class="col-12 col-sm-2 col-md-2 col-lg-2">
+                                  <div class="form-group">
+                                    <p>Opening Stock:</p>
+                                    <div class="input-group">
+                                      <input type="number" class="form-control" placeholder="Enter  Stock"
+                                        name="BatchwiseOpeningStock" min="0" (change)="onChangeBatchwiseOpeningStock(BatchwiseOpeningStock.value)"
+                                        digitOnly decimal="true" #BatchwiseOpeningStock>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="col-12 col-sm-3 col-md-3 col-lg-3">
+                                  <div class="form-group">
+                                    <p>Batch/Lot No :</p>
+                                    <div class="input-group">
+                                      <input class="form-control"  type="text" name="BatchId"   placeholder="Enter Batch/Lot No  " #BatchIdInput
+                           >
+                                  </div>
+                                </div>
+                                </div>
+                                <div class="col-12 col-sm-3 col-md-3 col-lg-3">
+                                  <div class="form-group">
+                                    <p>Manufacture Date:</p>
+                                    <div class="input-group">
+                                      <input class="form-control"  name="mfgDate" type="date" #mfgDate>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="col-12 col-sm-3 col-md-3 col-lg-3">
+                                  <div class="form-group">
+                                    <p>Expiry Date :</p>
+                                    <div class="input-group">
+                                      <input class="form-control"  name="expDate" type="date"  #expDate>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="col-12 col-sm-1 col-md-1 col-lg-1">
+                                  <div (click)="onAddBatchIdst()" class="btn addFrQtyBtn pointer h-auto pt-5">
+                                    <p >ADD</p>
+                                  </div>
+                                </div>
+                              </div> 
+                              <div>
+                                <div class="listField" *ngIf="this.openingStockModel.batchLotNoProd.length"  >
+                                  <div class="text-center " style="margin-top:5px" ><strong>Batch/Lot No Details</strong>
+                                  </div>
+                                  <div class="table-responsive">
+                                    <table class="table table-hover">
+                                      <thead>
+                                        <tr>
+                                          <th>Opening Stock</th>
+                                          <th>Batch/Lot No</th>
+                                          <th>Manufacture Date</th>
+                                          <th>Expiry Date</th>
+                                          <th></th>
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                        <tr *ngFor="let Batchwisest of this.openingStockModel.batchLotNoProd; let index= index">
+                                          <td> {{Batchwisest.BatchwiseOpStQty}}</td>
+                                          <td> {{Batchwisest.BatchnoLotNo}}</td>
+                                          <td> {{Batchwisest.Show_Mfg_Date}}</td>
+                                          <td> {{Batchwisest.Show_Exp_Date}}</td>
+                                          <td>
+                                             <div class="center-box pointer" style="font-size: 20px;
+                                            color: #f00;" (click)="removeBatchId(index)"> &times;</div>
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <br><br>
+                          </div>                         
+
+                          <div class="tab-pane fade" id="vert-tabs-general" role="tabpanel"
+                            aria-labelledby="vert-tabs-generals-tab">
+                            <!--
+                            <div class="row">
+                              <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                <p>Category:</p>
+                                <div class="input-group">
+                                  <div class="input-group-append">
+                                    <select class="form-control" (change)="onclickCategory()" name="ProductCategoryId"
+                                      [(ngModel)]="productDetailsModel.ProductCategoryId"
+                                      formControlName="ProductCategoryId">
+                                      <option disabled hidden>ProductCategory</option>
+                                      <option *ngFor="let pc of prodCat" [ngValue]="pc.Id">{{pc.Name}}</option>
+                                    </select>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          -->
+                            <div class="row">
+                              <div class="col-12 col-sm-6 col-md-4 col-lg-3"> <br>
+                                <div class="form-group">
+                                  <p>Product Code:</p>
+                                  <div class="input-group">
+                                    <input type="text" class="form-control" placeholder="Enter Product Code"
+                                      name="ProductCode" [(ngModel)]="productDetailsModel.ProductCode"
+                                      formControlName="ProductCode" (keyup)="onChangeProductCode()"
+                                      [ngClass]="[isProductExist ? 'ng-invalid' : 'ng-valid']">
+                                  </div>
+                                  <div *ngIf="isProductExist" class='error sel-wid error-msgDiv'>
+                                    <div>This Product code already exist.</div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-12 col-sm-6 col-md-4 col-lg-3"> <br>
+                                <div class="form-group">
+                                  <p>Product Size:</p>
+                                  <div class="input-group">
+                                    <input type="text" class="form-control" placeholder="Enter Product Size"
+                                      name="ProductSize" [(ngModel)]="productDetailsModel.ProductSize"
+                                      formControlName="ProductSize">
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-12 col-sm-6 col-md-4 col-lg-3"> <br>
+                                <div class="form-group">
+                                  <p>Product Color:</p>
+                                  <div class="input-group">
+                                    <input type="text" class="form-control" placeholder="Enter Product Color"
+                                      name="productColor" [(ngModel)]="productDetailsModel.ProductColour"
+                                      formControlName="ProductColour">
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-12 col-sm-6 col-md-4 col-lg-3"> <br>
+                                <div class="form-group">
+                                  <p>Model / Catlog No:</p>
+                                  <div class="input-group">
+                                    <input type="text" class="form-control" placeholder="Enter Model No /Catlog " name="ModelNo"
+                                      [(ngModel)]="productDetailsModel.ModelNo" formControlName="ModelNo">
+                                  </div>
+                                </div>
+                              </div>
+
+                            </div>
+                            <div class="row">
+                              <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                <p>Expiry Alert Days:</p>
+                                <div class="input-group md-6">
+                                  <input type="number" class="form-control " style="width:100%" name="ExpiryAlertDate"
+                                    [(ngModel)]="productDetailsModel.ExpiryAlertDate" min="0"
+                                    formControlName="ExpiryAlertDate" digitOnly />
+                                </div>
+                                <br>
+                                <p>Low Stock Level:</p>
+                                <div class="input-group md-6">
+                                  <input type="number" class="form-control " style="width:100%" name="LowStockLevel"
+                                    [(ngModel)]="productDetailsModel.LowStock_Levels" min="0"
+                                    formControlName="LowStockLevel" digitOnly />
+                                </div>
+                              </div>
+                              <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                <p>Brand Name:</p>
+                                <div class="input-group md-6">
+                                  <select class="form-control" name="ManufactureId"
+                                     [(ngModel)]="productDetailsModel.ManufactureId" formControlName="ManufactureId"
+                                       (click)="onClickManufacture()">
+                                       <option *ngIf="productDetailsModel.ManufactureId == 0">Select Brand Name</option>
+                                    <option *ngFor="let m of manufact" [ngValue]="m.Id">{{m.Name}}</option>
+                                 </select>
+                                </div>
+                                <br>
+                                <p *ngIf="productDetailsModel.ManufactureId == otherManufacture.Id">Other's Brand Name:</p>
+                                <div class="input-group md-6" *ngIf="productDetailsModel.ManufactureId == otherManufacture.Id">
+                                  <input type="text" class="form-control" placeholder="Enter other's brand name" [(ngModel)]="productDetailsModel.ManufName"
+                                  formControlName="OtherManufactureName"  (keyup)="onChangeManufactureName()" required>
+                                </div>
+                                <div class='error sel-wid errorDiv'
+                               *ngIf='form1.controls.OtherManufactureName.touched'>
+                               <div
+                                   *ngIf="form1.controls.OtherManufactureName.hasError('required')">
+                                   Brand name  is
+                                   required.</div>
+                                 <div
+                                   *ngIf="IsNameInvalid && !(form1.controls.OtherManufactureName.hasError('required'))">
+                                   Invalid Brand name .</div>
+                                </div>
+                                <!-- <div class='error sel-wid error-msgDiv' *ngIf="form1.controls.Name.touched">
+                                  <div *ngIf="IsNameInvalid">
+                                    Brand name is invalid.
+                                  </div>
+                                </div> -->
+                              </div>
+
+                              <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                <p>Description:</p>
+                                <div class="form-group">
+                                  <textarea class="form-control" rows="2" placeholder="Enter Description"
+                                    name="Description" [(ngModel)]="productDetailsModel.Description"
+                                    formControlName="Description" maxlength="900"></textarea>
+                                </div>
+                              </div>
+                              
+                              <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                                <div class="form-group ">
+
+                                  <div class="icheck-primary d-inline">
+                                    <input type="checkbox" style="width: 20px; height: 20px;"  name="IsPackaged"
+                                     [checked]="IsPackaged" (click)="onChangeIsPackaged($event)"
+                                    formControlName="IsPackaged" id="IsPackaged" />
+                                    <label for="IsPackaged">
+                                      Is Packaged
+                                    </label>
+                                  </div>
+                                  <div class="icheck-primary d-inline">
+                                    <input type="checkbox" style="width: 20px; height: 20px;"  name="IsBatchwiseProduct"
+                                     [checked]="IsBatchwiseProduct" (click)="onChangeIsBatchwiseProduct($event)"
+                                    formControlName="IsBatchwiseProduct" id="IsBatchwiseProduct" />
+                                    <label for="IsBatchwiseProduct">
+                                      Is Batchwise
+                                    </label>
+                                  </div> 
+
+                                </div>
+                              </div>
+
+                            </div> <br><br>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </form>
+              </div>
+              <div class="width-total" *ngIf="IsAddServices">
+                <form [formGroup]="form2">
+                  <div class="row width-total">
+                    <div class="col-sm-6 col-md-4 col-lg-3 col-12">
+                      <div class="row">
+                      <p><b>Service Name:<span style="color: red;">*</span></b></p>
+                      <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Service Name" name="Name"
+                          [(ngModel)]="model.Service_Name" formControlName="Name" maxlength="30">
+                      </div>
+                      <div class='error sel-wid error-msgDiv' *ngIf="form2.controls.Name.touched">
+                        <div *ngIf="form2.controls.Name.hasError('required')">
+                          Service Name is required.
+                        </div>
+                        <div *ngIf="form2.controls.Name.hasError('invalidAlphanumeric')">
+                          Service Name is invalid.
+                        </div>
+                      </div>
+                      </div>
+                      <div class="row">
+                        <p><b>HSN/SAC:</b></p>
+                        <div class="input-group" *ngIf="!IsHsnCodeExist">
+                          <input type="text" class="form-control" placeholder="HSN/SAC Number" name="HSNCode"
+                            [(ngModel)]="model.HSNCode" formControlName="HSNCode" digitOnly min="0">
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-sm-6 col-md-4 col-lg-3 col-12">
+                      <p><b>Service Cost:<span style="color: red;">*</span></b></p>
+                      <div class="input-group">
+
+                        <input type="number" class="form-control" placeholder="Cost" name="Cost" [(ngModel)]="model.Cost"
+                        digitOnly decimal="true" min="0" formControlName="Cost">
+
+                      </div>
+                      <div class='error sel-wid error-msgDiv' *ngIf="form2.controls.Cost.touched">
+                        <div *ngIf="form2.controls.Cost.hasError('required')">Cost is
+                          required.</div>
+                        <div *ngIf="form2.controls.Cost.hasError('invalidPositiveNumeric')">
+                          Invalid Amount. It should be +ve integer</div>
+                      </div>
+
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3" *ngIf="prodCost.GstTypeId != 4">
+                      <div class="">
+                        <div class="form-group">
+                          <p><b> GST Tax Rate % </b></p>
+                          <select class="form-control" (change)="onchangeGstRate()" name="GstTypeId"
+                            [(ngModel)]="model.GSTPercentage" formControlName="GstRate">
+                            <option disabled hidden>GstRate</option>
+                            <option *ngFor="let gst of gstRates" [ngValue]="gst.Percent_Rate">{{gst.Name}}</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                      <p> <b>Note</b></p>
+                      <div class="form-group">
+                        <textarea class="form-control" rows="2" placeholder="Note" name="ServicesDetails"
+                          formControlName="Service_Details" [(ngModel)]="model.Service_Details"
+                          maxlength="900"></textarea>
+                      </div>
+                      <div class='error sel-wid' *ngIf="form2.controls.Service_Details.touched">
+                        <div *ngIf="form2.controls.Service_Details.hasError('required')">
+                          Service Details is required.
+                        </div>
+
+
+                      </div>
+                    </div>
+
+                  </div>
+                  <!-- <div class="row footer width-total">
+                      <div class="col-sm-12">
+                        <div class="" >
+                        <button type="button" class="btn  pull-right" (click)="onSubmitServiceDetails()"
+                        [disabled]="!(form2.valid && !isLoading)">Save</button> 
+                        </div>
+                     
+                        <div class="">
+                       <button type="button" [disabled]="isLoading" class="btn pull-right" data-dismiss="modal" aria-label="Close"  (click)="ResetModelData()">Cancel</button>
+                       </div>
+                      </div>
+                 
+                   
+                    </div> -->
+
+                </form>
+              </div>
+              <div class="row footer width-total">
+                <div class="col-sm-12">
+
+                  <div class="" *ngIf="!IsAddServices">
+                    <button type="button" class="btn  pull-right" (click)="AddProduct()"
+                      [disabled]="!(form1.valid && !isProductExist && !isLoading && !IsNameInvalid)">Save</button>
+                    <!--  && !IsFocusBasicPrice  -->
+                  </div>
+                  <!-- <div class="" *ngIf="!IsAddServices && IsProductUpdate">
+                    <button type="button" class="btn  pull-right" (click)="onClickAddProductCost()"
+                      [disabled]="!(form1.valid && !isProductExist && !isLoading)">Save</button>
+                  
+                  </div> -->
+                  <div class="" *ngIf="IsAddServices">
+                    <button type="button" class="btn  pull-right" (click)="onSubmitServiceDetails()"
+                      [disabled]="!(form2.valid && !isLoading)">Save</button>
+                  </div>
+
+                  <div class="">
+                    <button type="button" [disabled]="isLoading" class="btn pull-right" data-dismiss="modal"
+                      aria-label="Close" (click)="ResetModelData()">Cancel</button>
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- 
+<div class="modal fade model-form model-sm" id="model-productmanagement" tabindex="-1" role="dialog"
+  aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-body">
+        <div class="">
+          <button type="button" class="close pull-right pull-right" data-dismiss="modal" aria-label="Close"
+            (click)="ResetModelData()" #closeAddProductModalBtn>
+            <span aria-hidden="true">&times;</span>
+          </button>
+          <h3><span *ngIf="products">Add Product Details</span>
+              <span *ngIf="productCost && !IsProductUpdate">Add Product Cost Details</span>    
+              <span *ngIf="productCost && IsProductUpdate">Update Product Cost Details</span> 
+              <span *ngIf="IsOpeningStockModal && !IsProductUpdate">Add Opening Stock</span>
+              <span *ngIf="IsOpeningStockModal && IsProductUpdate">Add  Stock</span>       
+          </h3>
+          <form [formGroup]="form1" novalidate>
+            <div class="box-profile-content box-profile-form">
+              <div *ngIf="products">
+                <div class="row-profile">
+                  <div for="ProductCode">Product Code</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group ">
+                        <input #productCodeField type="text" class="form-control" placeholder="Product Code"
+                          name="ProductCode" [(ngModel)]="productDetailsModel.ProductCode" formControlName="ProductCode"
+                          (keyup)="onChangeProductCode()" [ngClass]="[isProductExist ? 'ng-invalid' : 'ng-valid']" />
+                      </div>
+                    </div>
+
+                  </div>
+                  <div *ngIf="isProductExist" class='error sel-wid error-msgDiv'>
+                    <div>This Product code is not available</div>
+                  </div>
+
+                </div>
+                <div class="row-profile">
+                  <div for="Name"><span class="requiredHint">*</span>Product Name</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group ">
+                        <input type="text" class="form-control " placeholder="Product Name" name="Name"
+                          [(ngModel)]="productDetailsModel.Name" formControlName="Name" maxlength="900" required />
+                      </div>
+                    </div>
+                  </div>
+                  <div class='error sel-wid error-msgDiv' *ngIf="form1.controls.Name.touched">
+                    <div *ngIf="form1.controls.Name.hasError('required')">
+                      Product Name is required.
+                    </div>
+                    <div *ngIf="form1.controls.Name.hasError('invalidAlphanumeric')">
+                      Product Name is invalid.
+                    </div>
+                  </div>
+                </div>
+                <div class="row-profile">
+                  <div for="ModelNo">Model No</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group ">
+                        <input type="text" class="form-control " placeholder="ModelNo" name="ModelNo"
+                          [(ngModel)]="productDetailsModel.ModelNo" formControlName="ModelNo" />
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+                <div class="row-profile">
+                  <div for="ProductSize">Product Size</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group ">
+                        <input type="text" class="form-control " placeholder="Product Size" name="ProductSize"
+                          [(ngModel)]="productDetailsModel.ProductSize" formControlName="ProductSize" />
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+                <div class="row-profile">
+                  <div for="ProductColour">Product Color</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group ">
+                        <input type="text" class="form-control " placeholder="ProductColour" name="Name"
+                          [(ngModel)]="productDetailsModel.ProductColour" formControlName="ProductColour" />
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="row-profile">
+                  <div for="Description">Product Description</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group ">
+                        <input type="text" class="form-control " placeholder="Product Description" name="Description"
+                          [(ngModel)]="productDetailsModel.Description" formControlName="Description" maxlength="900"  />
+
+                      </div>
+
+                    </div>
+                  </div> -->
+<!--
+                  <div class='error sel-wid error-msgDiv' *ngIf="form1.controls.Description.touched">
+                    <div *ngIf="form1.controls.Description.hasError('required')">Product Description is required.
+                    </div>
+                    <div *ngIf="form1.controls.Description.hasError('invalidAlphanumeric')">Product Description is invalid.
+                    </div>
+                  </div>
+                  -->
+<!-- </div> -->
+
+<!--
+                <div class="row-profile">
+                  <div for="CountryID">Country</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group ">
+                        <select class="form-control" (change)="onclickCountry()" name="CountryID"
+                          [(ngModel)]="productDetailsModel.CountryID" formControlName="CountryID" required>
+                          <option disabled hidden>Country</option>
+                          <option *ngFor="let c of country" [ngValue]="c.Id">{{c.Name}}</option>
+                        </select>
+
+                      </div>
+                    </div>
+
+                  </div>
+                  <div class='error sel-wid error-msgDiv' *ngIf='form1.controls.CountryID.touched'>
+                    <div *ngIf="form1.controls.CountryID.hasError('required')">Country is required.</div>
+                  </div>
+                </div>
+                <div class="row-profile">
+                  <div for="IndsType">Industry Type</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group ">
+                        <select class="form-control " (change)="onclickIndstry()" id="IndsType" name="IndsType"
+                          placeholder="Industry Type" [(ngModel)]="productDetailsModel.IndsType"
+                          formControlName="IndsType" required>
+                          <option disabled hidden>IndsType</option>
+                          <option *ngFor="let s of common" [ngValue]="s.Id">{{s.Name}}</option>
+                        </select>
+
+                      </div>
+                    </div>
+                  </div>
+                  <div class='error sel-wid error-msgDiv' *ngIf='form1.controls.IndsType.touched'>
+                    <div *ngIf="form1.controls.IndsType.hasError('required')">Industry Type is required.</div>
+                  </div>
+                </div>
+
+                <div class="row-profile">
+                  <div for="ManufactureId">Manufacture</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group ">
+                        <select class="form-control" name="ManufactureId"
+                          [(ngModel)]="productDetailsModel.ManufactureId" formControlName="ManufactureId"
+                          (click)="onClickManufacture()" required>
+                          <option disabled hidden>Manufacture</option>
+                          <option *ngFor="let m of manufact" [ngValue]="m.Id">{{m.Name}}</option>
+                        </select>
+
+                      </div>
+                    </div>
+                  </div>
+                  <div class='error sel-wid error-msgDiv' *ngIf='form1.controls.ManufactureId.touched'>
+                    <div *ngIf="form1.controls.ManufactureId.hasError('required')">Manufacture is required.</div>
+                  </div>
+                </div>
+                <div class="" *ngIf="IsAddManufactureForm">
+                  <div class="row-profile">
+                    <div for="ManufactureName">Manufacture Name</div>
+                    <div class="row">
+                      <div class="col-md-8">
+                        <div class="form-group ">
+                          <input type="text" class="form-control " placeholder="Name" name="ManufactureName"
+                            [(ngModel)]="manufactureModel.Name" formControlName="ManufactureName" />
+
+                        </div>
+                      </div>
+                    </div>
+                    <div class='error sel-wid error-msgDiv' *ngIf='form1.controls.ManufactureName.touched'>
+                      <div *ngIf="form1.controls.ManufactureName.hasError('required')">Manufacture Name is required.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row-profile">
+                    <div for="ManufactureDescription">Manufacture Description</div>
+                    <div class="row">
+                      <div class="col-md-8">
+                        <div class="form-group ">
+                          <input type="text" class="form-control " placeholder="Description"
+                            name="ManufactureDescription" [(ngModel)]="manufactureModel.Description"
+                            formControlName="ManufactureDescription" />
+
+                        </div>
+                      </div>
+                    </div>
+                    <div class='error sel-wid error-msgDiv' *ngIf='form1.controls.ManufactureDescription.touched'>
+                      <div *ngIf="form1.controls.ManufactureDescription.hasError('required')">Manufacture Description is
+                        required.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row-profile">
+                  <div for="ProductCategoryId">Product Category</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group ">
+                        <select class="form-control " (change)="onclickCategory()" name="ProductCategoryId"
+                          [(ngModel)]="productDetailsModel.ProductCategoryId" formControlName="ProductCategoryId"
+                          required>
+                          <option disabled hidden>ProductCategory</option>
+                          <option *ngFor="let pc of prodCat" [ngValue]="pc.Id">{{pc.Name}}</option>
+                        </select>
+
+                      </div>
+                    </div>
+                  </div>
+                  <div class='error sel-wid error-msgDiv' *ngIf='form1.controls.ProductCategoryId.touched'>
+                    <div *ngIf="form1.controls.ProductCategoryId.hasError('required')">ProductCategory is required.
+                    </div>
+                  </div>
+                </div>
+                <div class="row-profile">
+                  <div for="ProductSubCategoryId">Product SubCategory</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group ">
+                        <select class="form-control " (change)='onclickSubCategory()' name="ProductSubCategoryId"
+                          [(ngModel)]="productDetailsModel.ProductSubCategoryId" formControlName="ProductSubCategoryId"
+                          required>
+                          <option disabled hidden>ProductSubCategory</option>
+                          <option *ngFor="let psc of prodSubCat" [ngValue]="psc.Id">{{psc.Name}}</option>
+                        </select>
+
+                      </div>
+                    </div>
+                  </div>
+                  <div class='error sel-wid error-msgDiv' *ngIf='form1.controls.ProductSubCategoryId.touched'>
+                    <div *ngIf="form1.controls.ProductSubCategoryId.hasError('required')">Product SubCategory is
+                      required.</div>
+                  </div>
+                </div>
+                <div class="row-profile">
+                  <div for="ProductClassId">Product Class</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group ">
+                        <select class="form-control" (change)="onclickProdClass()" name="ProductClassId"
+                          [(ngModel)]="productDetailsModel.ProductClassId" formControlName="ProductClassId">
+                          <option disabled hidden>ProductClass</option>
+                          <option *ngFor="let pcls of productClass" [ngValue]="pcls.Id">{{pcls.Name}}</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+
+                <div class="row-profile">
+                  <div for="ProductAttributeId">Product Attribute</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group ">
+                        <select class="form-control" name="ProductAttributeId"
+                          [(ngModel)]="productDetailsModel.ProductAttributeId" formControlName="ProductAttributeId">
+                          <option disabled hidden>ProductAttribute</option>
+                          <option *ngFor="let pattr of ProductAttribute" [ngValue]="pattr.Id">{{pattr.Name}}</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row-profile">
+                  <div for="ProductType">Product Type</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group ">
+                        <select class="form-control" name="Type" [(ngModel)]="productDetailsModel.Type"
+                          formControlName="Type" required>
+                          <option disabled hidden>Product Type</option>
+                          <option *ngFor="let pt of productType" [ngValue]="pt.id">{{pt.Name}}</option>
+                        </select>
+
+                      </div>
+                    </div>
+                  </div>
+                  <div class='error sel-wid error-msgDiv' *ngIf='form1.controls.Type.touched'>
+                    <div *ngIf="form1.controls.Type.hasError('required')">Product Type is required.</div>
+                  </div>
+                </div>
+              -->
+<!-- <div class="row-profile">
+                  <div for="Metricavlunit">Units</div>
+                  <div class="row">
+                    <div class="col-md-6 col-6 unitsLeftDiv">
+                      <div class="form-group ">
+                        <input type="number" class="form-control " placeholder="Units" name="Metricavlunit"
+                          [(ngModel)]="productDetailsModel.Metricavlunit" formControlName="Metricavlunit"
+                          style="width: 150px;"   />
+
+                      </div>
+                      
+                      <div class='error sel-wid error-msgDiv' *ngIf="form1.controls.Metricavlunit.touched">
+                      <div *ngIf="form1.controls.Metricavlunit.hasError('required')"> Units value is required.
+                        </div> -->
+<!-- <div *ngIf="form1.controls.Metricavlunit.hasError('min')">Invalid Units value.</div>
+                      </div>
+                     
+                    </div>
+                    <div class="col-md-6 col-6 unitsRightDiv">
+                      <div class="form-group ">
+                        <select class="form-control" name="MetricUnitId" [(ngModel)]="productDetailsModel.MetricId"
+                          formControlName="MetricUnitId" style="width: 100px;">
+                          <option disabled hidden>Metric Unit</option>
+                          <option *ngFor="let mu of metricsUnit" [ngValue]="mu.Id">{{mu.Name}}</option>
+                        </select> -->
+
+
+<!-- <div class='error sel-wid error-msgDiv' *ngIf='form1.controls.MetricUnitId.touched'>
+                          <div *ngIf="form1.controls.MetricUnitId.hasError('required')"> Units is required.</div>
+                        </div> -->
+<!-- </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="row-profile">
+                  <div for="NoofunitperPacket">No of Units per Packet</div>
+                  <div class="row">
+                    <div class="col-md-8">
+                      <div class="form-group ">
+                        <input type="number" class="form-control " placeholder="No of units per Packet"
+                          name="NoofunitperPacket" [(ngModel)]="productDetailsModel.NoofunitperPacket" min="1"
+                          formControlName="NoofunitperPacket" digitOnly />
+
+                      </div>
+
+                    </div>
+                  </div>
+                  
+                  <div class='error sel-wid error-msgDiv' *ngIf="form1.controls.NoofunitperPacket.touched"> -->
+<!-- <div *ngIf="form1.controls.NoofunitperPacket.hasError('required')">No of Units per Packet is
+                      required.</div> -->
+<!-- <div *ngIf="form1.controls.NoofunitperPacket.hasError('min')">Invalid per packet value.</div>
+                  </div>
+                 
+                </div>
+
+                <div class="row-profile">
+                  <div for="ExpiryAlertDate">Expiry Alert Days</div>
+                  <div class="row">
+                    <div class="col-md-4">
+                      <div class="form-group ">
+                        <input type="number" class="form-control "  style="width:100%"
+                          name="ExpiryAlertDate" [(ngModel)]="productDetailsModel.ExpiryAlertDate" min="0"
+                          formControlName="ExpiryAlertDate" digitOnly />
+
+                      </div>
+
+                    </div>
+                    <div class="col-md-4">
+                      <div class="" style="padding-top:5px">Days</div>
+                    </div>
+                  </div> -->
+<!-- <div class='error sel-wid error-msgDiv' *ngIf="form1.controls.ExpiryAlertDate.touched">
+                    <div *ngIf="form1.controls.ExpiryAlertDate.hasError('required')">Expiry Alert Date is
+                      required.</div>
+
+                  </div>  -->
+<!-- </div>
+
+
+                <div class="row-profile">
+
+                  <div class="row IsPackageDiv">
+                    <div class="col-md-8">
+                      <div class="form-group text-right">
+                        <input type="checkbox" style="width: 20px; height: 20px;" id="IsPackaged" class=""
+                          name="IsPackaged" [checked]="IsPackaged" (click)="onChangeIsPackaged($event)"
+                          formControlName="IsPackaged" />
+                      </div>
+
+                    </div>
+                  </div>
+                  <div for="IsPackaged " class="IsPackageLable">IsPackaged</div>
+                </div>
+
+                <div class="text-center">
+
+                  <button (click)="AddProduct()" type="button" value="Submit"
+                    [disabled]="!(form1.valid && !isProductExist && !isLoading)" class="btn btn-primary">Submit</button>
+                  [disabled]="!(form.valid && !isProductExist)" -->
+<!-- 
+                </div>
+              </div>
+            </div>
+          </form>
+          <div *ngIf="productCost">
+
+            <div class="updateProDetailBox" *ngIf="IsProductUpdate && selectedProductDetails">
+              <div class="row">
+                <div class="col-sm-6">
+                  <div class=""><span>Product Code: </span> <span>{{selectedProductDetails.ProductCode}}</span></div>
+                  <div class=""><span>Product Name: </span> <span>{{selectedProductDetails.Name}}</span></div>
+                  <div class=""><span>MetricUnit: </span> <span>{{selectedProductDetails.MetricUnit}}</span></div> -->
+<!--
+
+                  <div class=""><span>Manufacturer:   </span> <span>{{selectedProductDetails.}}</span></div>
+                              <div class=""><span>HSNCode:   </span> <span>{{selectedProductDetails.}}</span></div>
+                              <div class=""><span>Class:   </span> <span>{{selectedProductDetails.}}</span></div>
+                  <div class=""><span>Attribute:   </span> <span>{{selectedProductDetails.}}</span></div>
+                              -->
+<!-- </div>
+                <div class="col-sm-6"> -->
+<!--
+                                    <div class=""><span>Category: </span> <span>{{selectedProductDetails.Product_CategoryName}}</span>
+                                    </div>
+                                    <div class=""><span>SubCategory: </span>
+                                      <span>{{selectedProductDetails.Product_SubCategoryName}}</span></div>
+                                    -->
+<!-- 
+                  <div class=""><span>Package: </span> <span>{{selectedProductDetails.IsPackaged}}</span></div>
+                  <div class=""><span>No of unit per packet: </span>
+                    <span>{{selectedProductDetails.NoOfUnitPerPacket}}</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+
+
+            <form [formGroup]="form2" novalidate>
+              <div class="box-profile-content box-profile-form">
+                <div>
+
+
+                  <div class="row-profile">
+                    <div for="GstTypeId">Select GST Types</div>
+                    <div class="row">
+                      <div class="col-md-8">
+                        <div class="form-group">
+                          <div class="form-group" (change)="onChangeGstType()">
+                            <select class="form-control" name="GstTypeId" [(ngModel)]="prodCost.GstTypeId"
+                             formControlName="GstTypeId" required style="width: 150px;">
+                             <option *ngFor="let gt of gstTypes" [ngValue]="gt.Id" >{{gt.Name}}</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                      </div>
+                    </div>
+                  <div class="row-profile" *ngIf="IsHsnCodeExist">
+                    <div for="hsncode">HSN Code</div>
+                    <div class="row">
+                      <div class="col-md-8">
+                        <div class="form-group">
+                          {{prodCost.HSNCode}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row-profile" *ngIf="!IsHsnCodeExist">
+                    <div for="Description">HSN Code</div>
+                    <div class="row">
+                      <div class="col-md-8">
+                        <div class="form-group ">
+                          <input type="number" class="form-control " placeholder="HSNCode" name="HSNCode"
+                            [(ngModel)]="prodCost.HSNCode" formControlName="HSNCode" (change)="getHsnCodeDetails()"
+                            digitOnly min="0" />
+
+                        </div>
+
+                      </div>
+                    </div>
+
+                  </div>
+                  <div class="row-profile">
+                    <div for="MRP">MRP</div>
+                    <div class="row">
+                      <div class="col-md-8">
+                        <div class="form-group">
+                          <input type="number" class="form-control " placeholder="MRP" name="MRP"
+                            [(ngModel)]="prodCost.MRP" formControlName="MRP" (change)="calculateMinMaxSalePrice()"
+                             [ngClass]="[IsFocusBasicPrice ? 'ng-invalid' : 'ng-valid']" digitOnly min="0" decimal="true"/>
+
+                        </div>
+                      </div>
+                    </div>
+                     <div class='error sel-wid error-msgDiv' *ngIf="form2.controls.MRP.touched"> -->
+<!-- <div *ngIf="form2.controls.MRP.hasError('required')">
+                        MRP is required.
+                      </div>  -->
+<!-- <div *ngIf="form2.controls.MRP.hasError('min')">MRP price should be a positive number.</div> -->
+<!-- <div class="" *ngIf="IsFocusBasicPrice">
+                        Please Adjust MRP value
+                      </div> -->
+<!-- </div>  
+
+                  </div>
+                  <div class="row-profile" *ngIf="prodCost.GstTypeId == 6 || prodCost.GstTypeId == 4 ">
+
+                    <div class="row IsPackageDiv">
+                      <div class="col-md-8">
+                        <div class="form-group text-right">
+                          <input type="checkbox" style="width: 20px; height: 20px;" id="IsInclusive" class=""
+                            name="IsInclusive" [checked]="IsInclusive" (click)="onChangeIsInclusive($event)" />
+                        </div>
+
+                      </div>
+                    </div>
+                    <div for="IsInclusive" class="IsPackageLable">Tax Inclusive</div>
+                  </div>
+                  <div class="row-profile">
+                    <div for="BasicPrice">Basic Price <span class="hintText">(Without Tax)</span></div>
+                    <div class="row">
+                      <div class="col-md-8">
+                        <div class="form-group ">
+                          <input type="number" class="form-control " placeholder="BasicPrice" name="BasicPrice"
+                            [(ngModel)]="prodCost.ActualBasePrice" formControlName="BasicPrice"
+                            (change)="onChangePurchaseCost()" 
+                            [ngClass]="[IsFocusBasicPrice ? 'ng-invalid' : 'ng-valid']" 
+                            digitOnly min="0" decimal="true"/>
+                        </div>
+                      </div>
+                    </div>
+                 <div class='error sel-wid error-msgDiv' *ngIf="form2.controls.BasicPrice.touched"> -->
+<!--        <div *ngIf="form2.controls.BasicPrice.hasError('required')">Basic Price is required.</div> -->
+<!-- <div *ngIf="form2.controls.BasicPrice.hasError('min')">Basic Price should be a positive number.</div> -->
+<!--
+                      <div *ngIf="!IsInclusive && IsFocusBasicPrice">
+                        Purchase Cost should be less than MRP</div>
+                      -->
+<!-- </div>  
+                  
+                  </div> 
+                  <div class="row-profile longRowDiv">
+                    <div for="PurchaseCost">Purchase Cost <span class="hintText">(With Tax)</span></div>
+                    <div class="row">
+                      <div class="col-md-8">
+                        <div class="form-group ">
+                          <input type="number" class="form-control " placeholder="Purchase Cost"
+                          formControlName="PurchaseCost" name="PurchaseCost" [(ngModel)]="prodCost.PurchaseCost"
+                            (change)="onChangePurchaseCost()"
+                            [ngClass]="[IsFocusBasicPrice ? 'ng-invalid' : 'ng-valid']" digitOnly min="0" decimal="true" />
+
+                        </div>
+
+                      </div>
+                    </div>
+                     <div class='error sel-wid error-msgDiv' *ngIf="form2.controls.PurchaseCost.touched"> -->
+<!-- <div *ngIf="form2.controls.PurchaseCost.hasError('required')">Purchase Cost is required.</div>  -->
+<!-- <div *ngIf="form2.controls.PurchaseCost.hasError('min')">Purchase Cost should be a positive number.</div>                   
+                    </div>
+                    <div class='error sel-wid error-msgDiv' *ngIf="IsFocusBasicPrice">
+                      Purchase Cost should be less than MRP</div>
+
+
+                  </div>
+                  <div class="row-profile">
+
+                    <div class="row IsPackageDiv">
+                      <div class="col-md-8">
+                        <div class="form-group text-right">
+                          <input type="checkbox" style="width: 20px; height: 20px;" id="isbargening" class=""
+                            name="isbargening" [checked]="isbargening" (click)="onChangeIsBarganing($event)"
+                            formControlName="isbargening" #isBargening />
+
+                        </div>
+
+                      </div>
+                    </div>
+                    <div for="isbargening" class="IsPackageLable">Is Barganing Allowed</div>
+
+                  </div> -->
+<!--
+
+
+                  <div class="profitLossDiv">
+                    <div class="profitLossDiv-heading">
+                      Profit Loss Value
+                    </div>
+                    <div class="">
+                      <div class="profit-loss-details row">
+                        <div class="col-sm-12">
+                          <div class="row " (change)="onChangeRadioBtn()">
+                            <div class="radioBtn col-sm-6" *ngIf="!(prodCost.isbargening)">
+                              <input type="radio" name="plDetails" id="plInAmount" [value]="0"
+                                [(ngModel)]="PLRadioBtnValue" [ngModelOptions]="{standalone: true}"><label
+                                for="plInAmount">In Amount</label>
+                            </div>
+                            <div class="radioBtn col-sm-6" *ngIf="!(prodCost.isbargening)">
+                              <input type="radio" name="plDetails" id="plInPercentage" [value]="1"
+                                [(ngModel)]="PLRadioBtnValue" [ngModelOptions]="{standalone: true}"><label
+                                for="plInPercentage"> In Percentage</label>
+                            </div>
+
+
+
+                            <div class="radioBtn col-sm-6" *ngIf="(prodCost.isbargening)">
+                              <input type="radio" name="plDetails" id="plInBtnAmount" [value]="2"
+                                [(ngModel)]="PLRadioBtnValue" [ngModelOptions]="{standalone: true}"><label
+                                for="plInBtnAmount">In Between Amount</label>
+                            </div>
+                            <div class="radioBtn col-sm-6" *ngIf="(prodCost.isbargening)">
+                              <input type="radio" name="plDetails" id="plInBtnPercentage" [value]="3"
+                                [(ngModel)]="PLRadioBtnValue" [ngModelOptions]="{standalone: true}"><label
+                                for="plInBtnPercentage">In Between Percentage</label>
+                            </div>
+
+                          </div>
+
+                          <div #plContents>
+
+                            <div class="pl-in-percentage optional-bg none" id="plInPercentage">
+                              <div class="row">
+                                <div class="col-sm-6 ">
+                                  <div class="percent-select" style="margin:12px 5px 5px 20px;">
+                                    <input type="number" placeholder="0"
+                                      (change)="onChangeInputValue(plPer.value,plPer.id)"
+                                      [value]="((productProfitLossDetails.MaxPercentage).toFixed(2))" id="plPer" #plPer
+                                      [ngClass]="[IsFocusPLInput ? 'ng-invalid' : 'ng-valid']">%
+                                  </div>
+                                  <div class='error sel-wid error-msgDiv' *ngIf="IsFocusPLInput">
+                                    Please adjust Profit loss Percent
+                                  </div>
+                                </div>
+                                <div class="col-sm-6" style="margin-top:18px;">
+                                  {{currency}}<span class="opt-amount">{{productProfitLossDetails.MaxAmount | number :
+                                    '1.2-2'}}</span>
+                                </div>
+                              </div>
+
+                            </div>
+
+                            <div class="pl-in-amount optional-bg showDiv" style="margin-top:5px;" id="plInAmount">
+                              <div class="opt-amount1 text-center">
+                                <input type="number" placeholder="0"
+                                  (change)="onChangeInputValue(plAmount.value,plAmount.id)" id="plAmount" #plAmount
+                                  [value]="((productProfitLossDetails.MaxAmount).toFixed(2))"
+                                  [ngClass]="[IsFocusPLInput ? 'ng-invalid' : 'ng-valid']">
+                              </div>
+                              <div class='error sel-wid error-msgDiv' *ngIf="IsFocusPLInput">
+                                Please adjust profit loss amount
+                              </div>
+                            </div>
+
+                            <div class="row pl-btw-percentage  optional-bg none" id="plInBtnPercentage">
+
+                              <div class="row no-space" style="width: 100%;">
+                                <div class="col-sm-6 no-space">
+                                  <div class="opt-text">Min Percentage</div>
+                                  <div>
+                                    <span class="percent-select" style="padding:0 5px">
+                                      <input type="number" placeholder="0"
+                                        [value]="((productProfitLossDetails.MinPercentage).toFixed(2))"
+                                        (change)="onChangeInputValue(plMinPer.value,plMinPer.id)" id="plMinPer"
+                                        #plMinPer [ngClass]="[IsFocusMinValue ? 'ng-invalid' : 'ng-valid']">%</span>
+                                    {{currency}}<span class="opt-amount">{{productProfitLossDetails.MinAmount | number :
+                                      '1.2-2'}}</span>
+                                  </div>
+
+                                </div>
+                                <div class="col-sm-6 no-space">
+                                  <div class="opt-text">Max percentage</div>
+                                  <div>
+                                    <span class="percent-select" style="padding:0 5px">
+                                      <input type="number" placeholder="0"
+                                        (change)="onChangeInputValue(plMaxPer.value,plMaxPer.id)"
+                                        [value]="((productProfitLossDetails.MaxPercentage).toFixed(2))" id="plMaxPer"
+                                        #plMaxPer
+                                        [ngClass]="[(IsFocusPLInput || IsFocusMaxValue) ? 'ng-invalid' : 'ng-valid']">%
+                                    </span>
+                                    {{currency}} <span class="opt-amount">{{productProfitLossDetails.MaxAmount | number
+                                      : '1.2-2'}}</span>
+                                  </div>
+
+                                </div>
+                              </div>
+                              <div class='error sel-wid error-msgDiv' *ngIf="IsFocusPLInput">
+                                Please adjust profit loss amount
+                              </div>
+
+                            </div>
+
+
+                            <div class="pl-btw-amount optional-bg none" id="plInBtnAmount">
+                              <div class="row">
+                                <div class="col-sm-6">
+                                  <div class="opt-text">Min Amount</div>
+                                  <div class="opt-amount1"><input type="number" placeholder="0"
+                                      (change)="onChangeInputValue(plMinAmount.value,plMinAmount.id)" id="plMinAmount"
+                                      [value]="((productProfitLossDetails.MinAmount).toFixed(2))" #plMinAmount
+                                      [ngClass]="[IsFocusMinValue ? 'ng-invalid' : 'ng-valid']"></div>
+                                </div>
+                                <div class="col-sm-6 ">
+                                  <div class="opt-text">Max Amount</div>
+                                  <div class="opt-amount1"><input type="number" placeholder="0"
+                                      (change)="onChangeInputValue(plMaxAmount.value,plMaxAmount.id)" id="plMaxAmount"
+                                      [value]="((productProfitLossDetails.MaxAmount).toFixed(2))" #plMaxAmount
+                                      [ngClass]="[(IsFocusPLInput || IsFocusMaxValue) ? 'ng-invalid' : 'ng-valid']">
+                                  </div>
+
+                                </div>
+                              </div>
+                              <div class='error sel-wid error-msgDiv ' *ngIf="IsFocusPLInput"
+                                style="text-align: right !important;">
+                                Please adjust profit loss value
+                              </div>
+
+                            </div>
+
+
+                          </div>
+
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                  <div [hidden]="(prodCost.isbargening === 1)">
+                    <div class="row-profile">
+                      <div for="SellPrice">Sell Price</div>
+                      <div class="row">
+                        <div class="col-md-8">
+                          <div class="form-group ">
+                            <input type="number" class="form-control " placeholder="Sell Price" name="SellPrice"
+                              [value]="(prodCost.SellPrice).toFixed(2)" disabled />
+
+                          </div>
+                        </div>
+                      </div>
+                      <div class='error sel-wid error-msgDiv' *ngIf="IsFocusPLInput">
+                        Sell Price cannot be greater than MRP
+                      </div>
+                    </div>
+
+
+
+                  </div>
+                  <div [hidden]="!(prodCost.isbargening === 1)">
+
+                    <div class="row-profile">
+                      <div for="Minimumsellingprice">Minimum Selling Price</div>
+                      <div class="row">
+                        <div class="col-md-8">
+                          <div class="form-group ">
+                            <input type="number" class="form-control " placeholder="Minimum selling price"
+                              name="Minimumsellingprice" [value]="(orgprodCost.Minimumsellingprice).toFixed(2)"
+                              disabled />
+
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+                    <div class="row-profile">
+                      <div for="Maximumsellingprice">Maximum Selling Price</div>
+                      <div class="row">
+                        <div class="col-md-8">
+                          <div class="form-group ">
+                            <input type="number" class="form-control " placeholder="Maximum selling price"
+                              name="Maximumsellingprice" [value]="(prodCost.Maximumsellingprice).toFixed(2)" disabled />
+
+                          </div>
+                        </div>
+                      </div>
+                      <div class='error sel-wid error-msgDiv' *ngIf="IsFocusPLInput">
+                        Maximum or Minumum Sell Price cannot be greater than MRP
+                      </div>
+                    </div>
+
+                      <div *ngIf="prodCost.GstTypeId != 3 ">
+                    <div class="row-profile longRowDiv">
+                      <div for="CGSTPercentage">CGST Percentage</div>
+                      <div class="row">
+                        <div class="col-md-6 col-6 no-space gstLeftDiv text-left">
+                          <div class="form-group ">
+                            <input type="number" class="form-control " placeholder="CGSTPercentage"
+                              name="CGSTPercentage" id="CGSTPercentage" [(ngModel)]="prodCost.CGSTPercentage"
+                              formControlName="CGSTPercentage" (change)="onChangeTax()" required />
+
+                          </div>
+                          <div class='error sel-wid error-msgDiv' *ngIf="form2.controls.CGSTPercentage.touched">
+                            <div *ngIf="form2.controls.CGSTPercentage.hasError('required')">CGST is required.
+                            </div>
+                            <div *ngIf="form2.controls.CGSTPercentage.hasError('invalidPositivewithzeroNumeric')">
+                              Invalid
+                              CGST Percentage.
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-md-6 col-6 no-space gstRightDiv ">
+                          <div class="">
+                            <div *ngIf="!prodCost.isbargening">value:
+                              {{currency}}{{productProfitLossDetails.maxcgstAmount | number : '1.2-2'}}</div>
+                            <div *ngIf="prodCost.isbargening">Min:
+                              {{currency}}{{productProfitLossDetails.mincgstAmount | number : '1.2-2'}} Max:
+                              {{currency}}
+                              {{productProfitLossDetails.maxcgstAmount | number : '1.2-2'}}</div>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+                    <div class="row-profile  longRowDiv">
+                      <div for="SGSTPercentage">SGST Percentage</div>
+                      <div class="row">
+                        <div class="col-md-6 col-6 no-space gstLeftDiv text-left">
+                          <div class="form-group ">
+                            <input type="number" class="form-control " placeholder="SGSTPercentage"
+                              name="SGSTPercentage" id="SGSTPercentage" [(ngModel)]="prodCost.SGSTPercentage"
+                              formControlName="SGSTPercentage" (change)="onChangeTax()" required />
+
+                          </div>
+                          <div class='error sel-wid error-msgDiv' *ngIf="form2.controls.SGSTPercentage.touched">
+                            <div *ngIf="form2.controls.SGSTPercentage.hasError('required')">SGST is required.
+                            </div>
+                            <div *ngIf="form2.controls.SGSTPercentage.hasError('invalidPositivewithzeroNumeric')">
+                              Invalid
+                              SGST Percentage.
+                            </div>
+
+                          </div>
+                        </div>
+                        <div class="col-md-6 col-6 no-space gstRightDiv ">
+                          <div class="">
+                            <div *ngIf="!prodCost.isbargening">value:
+                              {{currency}}{{productProfitLossDetails.maxsgstAmount | number : '1.2-2'}}</div>
+                            <div *ngIf="prodCost.isbargening">Min:
+                              {{currency}}{{productProfitLossDetails.minsgstAmount | number : '1.2-2'}} Max:
+                              {{currency}}
+                              {{productProfitLossDetails.maxsgstAmount | number : '1.2-2'}}</div>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+                    <div class="row-profile longRowDiv">
+                      <div for="IGSTPercentage">IGSTPercentage</div>
+                      <div class="row">
+                        <div class="col-md-6 col-6 no-space gstLeftDiv text-left">
+                          <div class="form-group ">
+                            <input type="number" class="form-control " placeholder="IGSTPercentage"
+                              name="IGSTPercentage" id="IGSTPercentage" [(ngModel)]="prodCost.IGSTPercentage"
+                              formControlName="IGSTPercentage" (change)="onChangeTax()" required />
+
+                          </div>
+                          <div class='error sel-wid error-msgDiv' *ngIf="form2.controls.IGSTPercentage.touched">
+                            <div *ngIf="form2.controls.IGSTPercentage.hasError('required')">IGST is required.
+                            </div>
+                            <div *ngIf="form2.controls.IGSTPercentage.hasError('invalidPositivewithzeroNumeric')">
+                              Invalid
+                              IGSTPercentage.
+                            </div>
+
+                          </div>
+                        </div>
+                        <div class="col-md-6 col-6 no-space gstRightDiv ">
+                          <div class="">
+                            <div *ngIf="!prodCost.isbargening">value:
+                              {{currency}}{{productProfitLossDetails.maxigstAmount | number : '1.2-2'}}</div>
+                            <div *ngIf="prodCost.isbargening">Min:
+                              {{currency}}{{productProfitLossDetails.minigstAmount | number : '1.2-2'}} Max:
+                              {{currency}}
+                              {{productProfitLossDetails.maxigstAmount | number : '1.2-2'}}</div>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+
+                  -->
+<!-- <div class="row-profile longRowDiv" *ngIf="prodCost.GstTypeId != 4 ">
+                    <div for="GstRateId">Gst Rate</div>
+                    <div class="row">
+                      <div class="col-md-6 col-6 no-space gstLeftDiv text-left">
+                        <div class="form-group ">
+                          <select class="form-control" (change)="onchangeGstRate()" name="GstTypeId"
+                            [(ngModel)]="prodCost.GSTPercentage" formControlName="GstRate">
+                            <option disabled hidden>GstRate</option>
+                            <option *ngFor="let gst of gstRates" [ngValue]="gst.Percent_Rate">{{gst.Name}}</option>
+                          </select>
+                          </div>
+                         <div class='error sel-wid error-msgDiv' *ngIf="form2.controls.GstRate.touched"> -->
+<!--   <div *ngIf="form2.controls.GstRate.hasError('required')">GST is required.
+                          </div> 
+                          <div *ngIf="form2.controls.GstRate.hasError('invalidPositivewithzeroNumeric')">
+                            Invalid
+                            GST Percentage.
+                          </div>-->
+<!-- </div> 
+                      </div>
+                      <div class="col-md-6 col-6 no-space gstRightDiv ">
+                        <div class="">
+                          <div *ngIf="!prodCost.isbargening">value:
+                            {{currency}}{{productProfitLossDetails.maxgstAmount | number : '1.2-2'}}</div>
+                          <div *ngIf="prodCost.isbargening">Min:
+                            {{currency}}{{productProfitLossDetails.mingstAmount | number : '1.2-2'}} Max:
+                            {{currency}}
+                            {{productProfitLossDetails.maxgstAmount | number : '1.2-2'}}</div>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                
+
+
+                  <div class="row-profile longRowDiv" *ngIf="prodCost.GstTypeId == 4">
+                    <div for="NonGst_Tax">Tax</div>
+                    <div class="row">
+                      <div class="col-md-6 col-6 no-space gstLeftDiv text-left">
+                        <div class="form-group ">
+                          <input type="number" class="form-control " placeholder="NonGst_Tax" name="NonGst_Tax"
+                            id="NonGst_Tax" [(ngModel)]="prodCost.NonGst_Tax" formControlName="NonGst_Tax"
+                            (change)="calculatePurchaseCostByGstTypeId()" digitOnly min="0" decimal="true" />
+
+                        </div>
+                          <div class='error sel-wid error-msgDiv' *ngIf="form2.controls.NonGst_Tax.touched"> -->
+<!-- <div *ngIf="form2.controls.NonGst_Tax.hasError('required')">NonGst_Tax is required.
+                          </div> -->
+<!-- <div *ngIf="form2.controls.NonGst_Tax.invalid">Invalid Non-Gst Tax.
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-6 col-6 no-space gstRightDiv ">
+                        <div class="">
+                          <div *ngIf="!prodCost.isbargening">value:
+                            {{currency}}{{productProfitLossDetails.maxNonGstTaxAmount | number : '1.2-2'}}</div>
+                          <div *ngIf="prodCost.isbargening">Min:
+                            {{currency}}{{productProfitLossDetails.minNonGstTaxAmount | number : '1.2-2'}} Max:
+                            {{currency}}
+                            {{productProfitLossDetails.maxNonGstTaxAmount | number : '1.2-2'}}</div>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <div class="row-profile longRowDiv">
+                    <div for="Cess">Cess Percentage</div>
+                    <div class="row">
+                      <div class="col-md-6 col-6 no-space gstLeftDiv text-left">
+                        <div class="form-group ">
+                          <input type="number" class="form-control " placeholder="0" name="Cess" id="Cess"
+                            [(ngModel)]="prodCost.Cess" formControlName="Cess"
+                            (change)="calculatePurchaseCostByGstTypeId()" digitOnly min="0" decimal="true" />
+
+                        </div>
+                        <div class='error sel-wid error-msgDiv' *ngIf="form2.controls.Cess.touched">
+                           <div *ngIf="form2.controls.Cess.hasError('min')">Invalid Cess Percentage.</div>                   
+                         </div>
+                      </div>
+                      <div class="col-md-6 col-6 no-space gstRightDiv ">
+                        <div class="">
+                          <div *ngIf="!prodCost.isbargening">value:
+                            {{currency}}{{productProfitLossDetails.maxCessAmount | number : '1.2-2'}}</div>
+                          <div *ngIf="prodCost.isbargening">Min:
+                            {{currency}}{{productProfitLossDetails.minCessAmount | number : '1.2-2'}} Max: {{currency}}
+                            {{productProfitLossDetails.maxCessAmount | number : '1.2-2'}}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row-profile ">
+                    <div for="SellBasePrice" ><span class="requiredHint" *ngIf="!IsInclusive">*</span>Sell Base Price <span class="hintText">(Without Tax)</span></div>
+                    
+                    <div class="row">
+                      <div class="col-md-8">
+                        <div class="form-group ">
+                          <input type="number" class="form-control " placeholder="Sell Base Price"
+                            formControlName="SellBasePrice" name="SellBasePrice" [(ngModel)]="prodCost.SellBasePrice"
+                            digitOnly decimal="true" min="1" (change)="onChangeSellingPrice($event)"
+                         />
+                        </div>
+                      </div>
+                    </div>
+                    <div class='error sel-wid error-msgDiv' *ngIf="form2.controls.SellBasePrice.touched">
+                      <div *ngIf="form2.controls.SellBasePrice.hasError('required')">Sell Price is required.</div>
+                      <div *ngIf="form2.controls.SellBasePrice.hasError('invalidPositiveNumeric') "> Invalid
+                        Sell Price </div>
+                     
+                    </div>
+                  </div>
+                  <div class="row-profile longRowDiv">
+                    <div for="SellPrice"><span class="requiredHint" *ngIf="IsInclusive">*</span>Sell Price <span class="hintText">(With Tax)</span></div>
+                    <div class="row">
+                      <div class="col-md-8">
+                        <div class="form-group ">
+                          <input type="number" class="form-control " placeholder="Sell Price"
+                            formControlName="SellPrice" name="SellPrice" [(ngModel)]="prodCost.SellPrice"
+                            digitOnly decimal="true" min="1" (change)="onChangeSellingPrice($event)"
+                         />
+                        </div>
+                      </div>
+                    </div>
+                    <div class='error sel-wid error-msgDiv' *ngIf="form2.controls.SellPrice.touched">
+                      <div *ngIf="form2.controls.SellPrice.hasError('required')">Sell Price is required.</div>
+                      <div *ngIf="form2.controls.SellPrice.hasError('invalidPositiveNumeric') "> Invalid
+                        Sell Price </div>
+                        <div *ngIf="form2.controls.SellPrice.hasError('invalidSellPrice') ">
+                          Sell Price Should be less than mrp and greater than purchase cost</div>
+                    </div>
+                  </div>
+
+                  <div class="text-center">
+                    <button (click)="onClickAddProductCost()" type="button" class="btn btn-primary"
+                      [disabled]="!(form2.valid && !IsFocusBasicPrice && !isLoading )">
+                      <span *ngIf="this.IsProductUpdate">Update</span><span
+                        *ngIf="!this.IsProductUpdate">Add</span></button>&& !IsFocusPLInput &&  !IsFocusMinValue &&  !IsFocusMaxValue && -->
+<!-- </div>
+                  <div class="text-bold p-10 t-black" *ngIf="prodCost.GstTypeId == 5 && productProfitLossDetails.maxgstAmount >0 ">
+                    <p>  NOTE :This bill contains reverse  GST  charge of {{currency}} {{productProfitLossDetails.maxgstAmount | number : '1.2-2'}} . Its the customers responsibility to pay the reverse charge to the Govt.</p>
+                   </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="" *ngIf="IsOpeningStockModal">
+            <form [formGroup]="form3" novalidate>
+              <div class="box-profile-content box-profile-form">
+                <div>
+                  <div class="row-profile">
+                    <div for="OpeningStock">Opening Stock</div>
+                    <div class="row">
+                      <div class="col-md-8">
+                        <div class="form-group ">
+                          <input type="number" class="form-control " placeholder="0"
+                            name="OpeningStock" [(ngModel)]="openingStockModel.OpeningSt" min="0"
+                            formControlName="OpeningStock" digitOnly />
+  
+                        </div>
+  
+                      </div>
+                    </div>
+                   
+                  </div>
+                  <div class="row">
+                  <div class="col-sm-6 text-left">
+                    <button type="button" (click)="onClickSkip()" class="btn m-10" [disabled]="isLoading">SKIP</button>
+                    </div>
+                    <div class="col-sm-6 text-right">
+                    <button (click)="AddOpeningStock()" type="button" value="Submit" 
+                      [disabled]="!(form3.valid && !isLoading && openingStockModel.OpeningSt)" class="btn btn-primary m-10">Submit</button>
+                  </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->

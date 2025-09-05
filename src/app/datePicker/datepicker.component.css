@@ -1,0 +1,57 @@
+
+.highlight-dates{
+    background: red;
+    border-radius: 100%;
+}
+.matInput{
+    margin:0px !important;
+    height:33px !important;
+    padding:0px 10px !important;
+    position: relative;
+    background-color: #fff !important;
+    top:8px;
+    color: #000 !important;
+}
+.mat-form-field-infix{
+    border:0px;
+    padding:0px  !important;
+    margin:0px;
+}
+
+.mat-datepicker-toggle-default-icon{
+    font-size: 27px;
+    color: #000;
+}
+.mat-form-field-underline{
+    width:0px !important;
+}
+.mat-datepicker-toggle{
+    position:absolute;
+    right:2px;
+    top:-14px;
+}
+
+.mat-icon-button{
+    padding: 0px !important;
+    border: none !important;
+    background: transparent !important;
+}
+.md-datepicker-calendar-pane {
+    z-index: 1200;
+}
+
+.popdatepicker {
+    z-index: 1200;
+}
+
+.mat-datepicker-content .mat-calendar {
+    z-index: 1200 !important;
+    zoom:0.85;
+}
+
+.cdk-overlay-container{ z-index: 1200 !important; }
+
+::ng-deep .cdk-overlay-container {
+    z-index: 1200 !important;
+  }
+  
